@@ -1,0 +1,123 @@
+# Nox: The Hollow Garden
+
+**Demo V1 · PC com teclado · uma arena · um boss**
+
+Um pequeno Nox entra nas ruínas de uma estufa subterrânea. O antigo guardião foi tomado pela corrupção — sua flor luminosa é a única abertura.
+
+## Jogar agora
+
+No Windows, dê dois cliques em **`INICIAR-JOGO.cmd`**. A janela inicia o servidor e abre **http://localhost:8787**. Mantenha a janela aberta enquanto joga; feche-a ou use `Ctrl+C` para encerrar.
+
+É necessário **Node.js 20 ou superior apenas para iniciar o servidor de desenvolvimento**. Já está disponível no ambiente em que esta demo foi criada. Não é preciso instalar pacotes para jogar.
+
+Alternativa pelo terminal, dentro desta pasta:
+
+```sh
+npm start
+```
+
+Se o PowerShell bloquear `npm.ps1`, use **`npm.cmd start`**. Outra opção, com Python instalado:
+
+```sh
+python -m http.server 8787 --bind 127.0.0.1
+```
+
+Depois abra http://localhost:8787. Não abra `index.html` com `file://`: o carregamento de assets da engine exige HTTP.
+
+**Quem acessar a versão publicada só precisa de um navegador.** Não há instalação, conta, backend, CDN ou requisições externas durante o jogo.
+
+## Controles
+
+| Ação | Tecla |
+| --- | --- |
+| Andar | A/D ou ←/→ |
+| Pular | Espaço, W ou ↑ |
+| Dash | Shift ou X |
+| Pausar / continuar | Esc ou P |
+| Recomeçar a luta | R |
+| Ativar / desativar som | M |
+| Tela cheia | F |
+| Confirmar no menu | Enter |
+
+Segure o salto para ir mais alto; solte cedo para um salto curto. O dash funciona no chão ou no ar e oferece proteção durante o deslocamento. Aguarde a barra recarregar para usá-lo novamente.
+
+O som começa **desativado**; use o botão “SOM OFF” ou M para ativar. A trilha ambiente e os efeitos são sintetizados localmente. Há um botão **Reduzir efeitos** para desativar tremores e reduzir partículas; a preferência de movimento reduzido do sistema também é respeitada. Ao trocar de janela, o jogo pausa automaticamente.
+
+## O combate
+
+- **Nox:** 5 pontos de vida, recuo e invulnerabilidade temporária ao sofrer dano.
+- **Boss — O Jardineiro Oco:** 8 pontos de vida. Acerte a **flor no topo enquanto cai**; Nox rebate automaticamente. Encostar nas laterais causa dano.
+- **Avanço:** o boss anuncia a direção antes de correr. Salte sobre ele ou atravesse a investida com o dash.
+- **Salto e impacto:** o boss salta em sua direção; ao pousar, cria duas ondas rasteiras. Pule as ondas ou use dash no momento certo.
+- **Segunda fase:** com metade da vida, o guardião fica mais rápido. Ainda há aviso e recuperação entre ataques.
+- As duas plataformas podem ser atravessadas por baixo e servem de apoio.
+- Há telas de vitória, derrota, pausa e reinício.
+
+É uma prova de conceito pequena, não uma campanha. Não há outros inimigos, exploração entre salas, inventário, salvamento, multiplayer ou suporte a controles de celular nesta versão.
+
+## Publicar no navegador
+
+A demo **já é estática e não precisa de build**. A raiz publicada deve conter:
+
+```text
+index.html
+assets/
+src/
+styles/
+vendor/
+```
+
+Uma cópia pronta desses arquivos está em **`releases/Nox-The-Hollow-Garden-v1.zip`**. Esse ZIP pode ser enviado diretamente ao itch.io como jogo HTML. Ele representa a versão entregue; depois de alterar código ou assets, gere um novo ZIP com os cinco itens acima.
+
+Opções:
+
+- **itch.io:** compacte esses itens com `index.html` na raiz do ZIP. Crie um projeto “HTML”, envie o ZIP e marque “This file will be played in the browser”. Use proporção 16:9 e permita fullscreen.
+- **GitHub Pages:** coloque esses itens na pasta escolhida como origem do Pages e ative a publicação.
+- **Netlify ou hospedagem estática semelhante:** envie a pasta com esses itens. Sem comando de build.
+
+Não envie `node_modules`, `tests`, `test-results`, `artifacts` ou os utilitários locais. Os caminhos são relativos, portanto a demo também funciona em subpastas. A engine está incluída em `vendor`, sem depender da internet após baixar os arquivos.
+
+### Publicação automática pelo GitHub
+
+O workflow `.github/workflows/pages.yml` valida a demo e publica **somente os arquivos do jogo**. No repositório, selecione **Settings → Pages → Source: GitHub Actions**. A cada push na branch `main`, os testes são executados antes da publicação. Pull requests executam os testes, mas não publicam.
+
+O código-fonte e o site são coisas diferentes: a visibilidade do repositório controla quem vê o código; o endereço do Pages deve ser tratado como público. A disponibilidade de Pages para repositórios privados depende do plano do GitHub.
+
+## Organização
+
+```text
+assets/
+  boss/                  Arte SVG original: repouso, ataque e ferido
+  nox/                   Sprites do personagem fornecidos no projeto
+  ui/                    Emblema / favicon
+src/
+  game/model.js          Física, colisões e regras — independente da renderização
+  render/arena.js        Arte original do cenário em Canvas
+  audio/sound.js         Ambiente e efeitos em Web Audio
+  main.js                Cena Phaser, teclado, partículas e interface
+styles/main.css          Interface responsiva
+vendor/                  Phaser 3.90.0 e licença MIT
+tools/                   Servidor local e verificador de arquivos
+tests/                   Testes de regras, servidor e navegador
+docs/                    Notas de arte, créditos e decisões técnicas
+```
+
+O playground anterior em `../Nox-Assets-v1` foi preservado. Esta pasta é independente: os sprites necessários foram copiados para cá.
+
+## Desenvolvimento e testes
+
+```sh
+npm run check
+npm test
+```
+
+Esses comandos usam apenas Node, sem dependências. Para os testes de navegador:
+
+```sh
+npm ci
+npm run test:browser
+```
+
+O Playwright usa o Chrome instalado no Windows quando disponível. Em outros ambientes, execute `npx playwright install chromium` antes dos testes. As capturas vão para `artifacts/`, que não faz parte da publicação.
+
+Veja [docs/TECHNICAL.md](docs/TECHNICAL.md) para detalhes e [docs/CREDITS.md](docs/CREDITS.md) para os créditos.

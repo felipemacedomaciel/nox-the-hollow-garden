@@ -1,0 +1,13 @@
+node_modules/
+playwright-report/
+test-results/
+artifacts/
+*.log
+_site/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+Thumbs.db

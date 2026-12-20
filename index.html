@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e13">
+  <meta name="description" content="Nox: The Hollow Garden — uma pequena batalha nas ruínas de um jardim esquecido. Demo de plataforma para navegador.">
+  <title>Nox: The Hollow Garden · Demo V1</title>
+  <link rel="icon" href="assets/ui/emblem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/main.css">
+  <script src="vendor/phaser-3.90.0.min.js" defer></script>
+  <script src="src/game/model.js" defer></script>
+  <script src="src/render/arena.js" defer></script>
+  <script src="src/audio/sound.js" defer></script>
+  <script src="src/main.js" defer></script>
+</head>
+<body>
+  <div class="site-frame">
+    <header class="site-header">
+      <a href="./" class="wordmark"><img src="assets/ui/emblem.svg" width="25" height="29" alt=""> NOX <span>THE HOLLOW GARDEN</span></a>
+      <span class="edition"><i></i> DEMO V1 <span class="edition-separator">/</span> PC · NAVEGADOR</span>
+    </header>
+    <main>
+      <div class="chapter-line"><span>UM JARDIM ESQUECIDO. ALGO AINDA RESPIRA.</span><span class="chapter-number">CAPÍTULO ZERO <b>01</b></span></div>
+      <section class="game-frame" aria-label="Nox: The Hollow Garden, demo de batalha contra um boss">
+        <div id="game" role="application" tabindex="0" aria-label="Jogo. A e D para andar, espaço para pular, Shift para dash. Pule na flor do boss para atacar."></div>
+        <div class="game-vignette" aria-hidden="true"></div>
+        <div id="hud" class="hud" hidden>
+          <div class="player-status">
+            <span class="hud-eyebrow">NOX</span>
+            <div id="health" class="health" aria-label="5 de 5 pontos de vida"></div>
+            <div class="dash-status"><span id="dash-meter"><i></i></span><span id="dash-label">DASH PRONTO</span></div>
+          </div>
+          <div class="hud-actions"><button id="sound" aria-label="Ativar som" title="Ativar som (M)">SOM OFF</button><button id="pause" aria-label="Pausar" title="Pausar (Esc)">Ⅱ</button><button id="fullscreen" aria-label="Tela cheia" title="Tela cheia (F)">⛶</button></div>
+        </div>
+        <div id="boss-hud" class="boss-hud" hidden>
+          <div class="boss-name"><span></span><div><small>GUARDIÃO DA ESTUFA</small><strong>O Jardineiro Oco</strong></div><span></span></div>
+          <div class="boss-health"><i id="boss-fill"></i><span class="boss-health-ornament">◇</span></div>
+          <p id="boss-hint">Pule na flor luminosa. Evite as laterais.</p>
+        </div>
+        <div class="encounter-label" id="encounter" hidden><span>ESTUFA DAS RAÍZES</span><strong>Algo despertou.</strong></div>
+        <div class="overlay" id="overlay">
+          <div class="title-ornament" aria-hidden="true">✧ ─── ◇ ─── ✧</div>
+          <span class="overlay-eyebrow" id="overlay-eyebrow">UMA PEQUENA AVENTURA NAS SOMBRAS</span>
+          <h1 id="overlay-title"><span>NOX</span><small>THE HOLLOW GARDEN</small></h1>
+          <p id="overlay-copy">Sob as raízes, um jardim espera.<br>E seu antigo guardião já não é o mesmo.</p>
+          <button id="play" class="primary" disabled><span id="play-label">Preparando o jardim…</span><span aria-hidden="true">→</span></button>
+          <span class="overlay-note" id="overlay-note">DEMO V1 · UMA ARENA · UM GUARDIÃO</span>
+          <div class="title-ornament bottom-ornament" aria-hidden="true">◇</div>
+        </div>
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+        <div class="loading-error" id="loading-error" hidden role="alert"></div>
+      </section>
+      <section class="under-game">
+        <div class="controls" aria-label="Controles">
+          <span><kbd>A</kbd><kbd>D</kbd><em>/</em><kbd>←</kbd><kbd>→</kbd> <b>Andar</b></span>
+          <span><kbd>Espaço</kbd> <b>Pular</b></span>
+          <span><kbd>Shift</kbd><em>/</em><kbd>X</kbd> <b>Dash</b></span>
+          <span><kbd>Esc</kbd> <b>Pausar</b></span>
+          <span><kbd>R</kbd> <b>Recomeçar</b></span>
+        </div>
+        <p class="combat-tip"><span>✧</span> Sua arma é o salto. Acerte a flor; rebata e ataque de novo.</p>
+      </section>
+      <footer class="site-footer"><span>FEITO DE SOMBRAS, RAÍZES E UM POUCO DE CORAGEM.</span><span>Uma demo de <strong>Nox: The Hollow Garden</strong><span class="footer-dot">·</span><button id="accessibility">Reduzir efeitos</button></span></footer>
+      <p class="mobile-note">Esta primeira demo foi feita para PC com teclado. Abra em um computador para jogar.</p>
+    </main>
+  </div>
+  <noscript>Ative o JavaScript para jogar Nox: The Hollow Garden.</noscript>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="300" viewBox="0 0 360 300" fill="none">
+  <title>O Jardineiro Oco — ferido</title>
+  <desc>Olhos fechados, flor caída e rachaduras claras na velha carapaça. Mesma âncora horizontal e mesmo chão das demais poses.</desc>
+  <defs>
+    <linearGradient id="shell" x1="153" y1="118" x2="207" y2="267" gradientUnits="userSpaceOnUse"><stop stop-color="#9979a8"/><stop offset=".42" stop-color="#655078"/><stop offset="1" stop-color="#30263f"/></linearGradient>
+    <linearGradient id="plate" x1="180" y1="130" x2="180" y2="220" gradientUnits="userSpaceOnUse"><stop stop-color="#a58aaf"/><stop offset="1" stop-color="#4a365d"/></linearGradient>
+    <linearGradient id="root" x1="180" y1="222" x2="180" y2="282" gradientUnits="userSpaceOnUse"><stop stop-color="#604757"/><stop offset="1" stop-color="#282231"/></linearGradient>
+    <linearGradient id="petal" x1="180" y1="76" x2="180" y2="126" gradientUnits="userSpaceOnUse"><stop stop-color="#c7a1c4"/><stop offset=".6" stop-color="#916c9c"/><stop offset="1" stop-color="#5a425f"/></linearGradient>
+  </defs>
+  <g stroke="#1b172a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M83 219C73 239 77 252 63 266L45 276 39 282H66L83 270 77 282H95L105 259 108 234Z" fill="url(#root)"/>
+    <path d="M120 241L112 263 98 276 96 282H119L136 267 132 282H150L155 258Z" fill="url(#root)"/>
+    <path d="M253 234L255 259 265 282H283L277 270 294 282H321L315 276 297 266C283 252 287 239 277 219Z" fill="url(#root)"/>
+    <path d="M205 258L210 282H228L224 267 241 282H264L262 276 248 263 240 241Z" fill="url(#root)"/>
+    <path d="M98 244L91 261 76 274M129 256L120 270M263 245L270 262 284 274M231 256L240 270" stroke="#8e7281" stroke-width="3"/>
+    <path d="M77 171L49 158 51 137 65 151 74 139 83 165M282 169L302 149 315 152 307 172 290 185" fill="#544054"/>
+    <path d="M81 202L54 203 43 191 45 215 72 225M280 207L309 201 319 186 316 213 289 226" fill="#544054"/>
+    <path d="M62 215C52 185 67 155 90 141C113 121 139 113 180 116C220 113 249 125 273 145C299 164 310 195 299 226C291 251 264 263 237 266L180 270 123 266C94 263 70 250 62 215Z" fill="url(#shell)"/>
+    <path d="M80 183C87 156 114 136 145 132L136 176 109 197 80 210Z" fill="url(#plate)" stroke-width="3"/>
+    <path d="M280 185C269 156 244 137 215 132L223 176 251 199 282 211Z" fill="url(#plate)" stroke-width="3"/>
+    <path d="M145 130L163 121 181 125 199 120 216 130 222 170 202 187 180 180 157 187 137 171Z" fill="url(#plate)" stroke-width="3"/>
+    <path d="M94 233Q111 255 146 255L180 263 217 255Q252 256 270 235L242 240 214 232 180 243 147 232 119 240Z" fill="#392b44" stroke-width="3"/>
+  </g>
+  <g fill="#c1a3c5" opacity=".3">
+    <ellipse cx="102" cy="166" rx="9" ry="5" transform="rotate(-32 102 166)"/><circle cx="119" cy="152" r="4"/><circle cx="91" cy="182" r="3"/>
+    <ellipse cx="252" cy="168" rx="12" ry="5" transform="rotate(33 252 168)"/><circle cx="265" cy="187" r="4"/><ellipse cx="167" cy="146" rx="7" ry="4"/><circle cx="194" cy="138" r="3"/>
+    <circle cx="83" cy="226" r="5"/><circle cx="93" cy="236" r="3"/><ellipse cx="277" cy="227" rx="6" ry="9"/>
+  </g>
+  <!-- Pale exposed seams, not a global white flash: texture remains legible. -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M144 131L152 150 144 169 157 190M217 136L207 153 216 172 203 190M181 126L176 145 187 160 180 178M91 202L103 218 96 234M268 201L255 218 264 233M144 244L156 238 171 246 180 242 195 249 214 240" stroke="#d7b5f1" stroke-width="8" opacity=".35"/>
+    <path d="M144 131L152 150 144 169 157 190M217 136L207 153 216 172 203 190M181 126L176 145 187 160 180 178M91 202L103 218 96 234M268 201L255 218 264 233M144 244L156 238 171 246 180 242 195 249 214 240" stroke="#f9e5ff" stroke-width="3"/>
+    <path d="M152 150L164 157 162 167M208 153L198 158M145 170L132 175M215 172L230 180M103 218L114 222M255 218L245 224M187 160L197 166" stroke="#eacffa" stroke-width="2"/>
+    <path d="M110 214Q128 201 147 215M213 215Q232 201 250 214" stroke="#251c31" stroke-width="7"/>
+    <path d="M114 218L109 224M123 215L121 222M246 218L251 224M237 215L239 222" stroke="#251c31" stroke-width="3"/>
+    <path d="M109 199Q127 193 145 204M215 204Q233 193 251 199" stroke="#b091b1" stroke-width="4"/>
+    <path d="M169 226L180 222 191 226 185 237H175Z" fill="#251e2d" stroke="#251e2d" stroke-width="3"/>
+    <path d="M160 252Q180 241 200 252" stroke="#ab8aa6" stroke-width="3"/>
+  </g>
+  <g stroke="#21192e" stroke-width="4" stroke-linejoin="round">
+    <path d="M165 131L169 106 188 106 197 131 182 145Z" fill="#766078"/>
+    <path d="M173 127Q143 130 134 113Q155 109 176 120M186 124Q212 109 226 117Q218 138 192 135" fill="#746079"/>
+    <path d="M146 105Q123 98 122 84Q144 80 162 99Q154 83 163 74Q181 78 183 96Q196 81 209 83Q218 96 199 105Q223 94 238 105Q232 123 211 121L150 120Z" fill="url(#petal)"/>
+    <path d="M125 106Q143 95 180 97Q217 95 235 106L226 118Q181 130 134 118Z" fill="#92739f"/>
+    <path d="M133 105Q180 94 227 105Q207 116 180 116Q151 116 133 105Z" fill="#dfc3e1" stroke-width="3"/>
+    <path d="M150 106Q179 101 210 106" stroke="#fff1ed" stroke-width="3" stroke-linecap="round"/>
+    <path d="M166 101L160 91M186 99L193 91M212 105L220 103" stroke="#70516e" stroke-width="2"/>
+  </g>
+  <g fill="#e9d2f2" stroke="#584061" stroke-width="1.5">
+    <path d="M60 157L54 148 63 149 66 156Z"/><path d="M299 132L303 122 309 130 306 137Z"/><path d="M117 119L112 110 120 112 122 118Z"/>
+  </g>
+</svg>

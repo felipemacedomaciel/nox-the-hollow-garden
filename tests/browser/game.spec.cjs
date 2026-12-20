@@ -1,0 +1,198 @@
+const { test, expect } = require("@playwright/test");
+
+async function load(page, testMode = true) {
+  await page.goto(testMode ? "/?test=1" : "/");
+  await expect(page.locator("#play")).toBeEnabled();
+}
+async function start(page) {
+  await load(page);
+  await page.locator("#play").click();
+  await expect(page.locator("#overlay")).toBeHidden();
+}
+
+test("carrega offline, sem erros nem pedidos externos; tela inicial", async ({ page }) => {
+  const errors = [], external = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("request", request => {
+    if (!request.url().startsWith("http://127.0.0.1:8787") && !request.url().startsWith("blob:") && !request.url().startsWith("data:")) external.push(request.url());
+  });
+  await load(page, false);
+  await expect(page.locator("canvas")).toHaveCount(1);
+  await expect(page.locator("#overlay-title")).toContainText("THE HOLLOW GARDEN");
+  expect(await page.evaluate(() => window.__NOX_TEST__)).toBeUndefined();
+  expect(errors).toEqual([]);
+  expect(external).toEqual([]);
+  await page.screenshot({ path: "artifacts/01-title.png", fullPage: true });
+});
+
+test("movimento, salto e dash respondem ao teclado real", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await start(page);
+  const x = await page.evaluate(() => window.__NOX_TEST__.state.player.x);
+  await page.keyboard.down("d");
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.player.x)).toBeGreaterThan(x + 100);
+  await page.keyboard.up("d");
+  await page.keyboard.down("Space");
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.player.y)).toBeLessThan(620);
+  await page.keyboard.down("Shift");
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.player.dashCooldown)).toBeGreaterThan(0.1);
+  await page.keyboard.up("Shift");
+  await page.keyboard.up("Space");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#overlay")).toBeVisible();
+  await expect(page.locator("#play-label")).toHaveText("Continuar");
+  await page.screenshot({ path: "artifacts/03-paused.png", fullPage: true });
+  expect(errors).toEqual([]);
+});
+
+test("cena da arena e boss renderizam com as texturas corretas", async ({ page }) => {
+  await start(page);
+  await page.evaluate(() => {
+    const t = window.__NOX_TEST__;
+    t.state.intro = 0;
+    t.state.boss.action = "chargeWindup";
+    t.state.boss.timer = 3;
+    t.state.player.x = 690;
+    t.state.player.y = 610;
+    t.state.player.vy = -400;
+    t.state.player.grounded = false;
+  });
+  await expect(page.locator("#boss-hud")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.game.scene.scenes[0].bossSprite.texture.key)).toBe("boss-attack");
+  await page.screenshot({ path: "artifacts/02-arena.png", fullPage: true });
+  const textures = await page.evaluate(() => {
+    const manager = window.__NOX_TEST__.game.textures;
+    return ["arena-background", "arena-foreground", "nox-idle", "nox-jump", "boss-idle", "boss-attack", "boss-hurt"].every(key => manager.exists(key));
+  });
+  expect(textures).toBe(true);
+});
+
+test("perder foco pausa e retomar não deixa teclas presas", async ({ page }) => {
+  await start(page);
+  await page.keyboard.down("d");
+  await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+  await expect(page.locator("#overlay")).toBeVisible();
+  const x = await page.evaluate(() => window.__NOX_TEST__.state.player.x);
+  await page.locator("#play").click();
+  await page.keyboard.up("d");
+  await expect(page.locator("#overlay")).toBeHidden();
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.player.vx)).toBe(0);
+  const after = await page.evaluate(() => window.__NOX_TEST__.state.player.x);
+  expect(after - x).toBeLessThan(30);
+});
+
+test("UI de vitória, nova partida e derrota", async ({ page }) => {
+  await start(page);
+  await page.evaluate(() => {
+    const t = window.__NOX_TEST__, s = t.state;
+    s.boss.hp = 1;
+    s.boss.hurt = 0;
+    s.player.x = s.boss.x;
+    s.player.y = s.boss.y - 132 - 5;
+    s.player.vy = 500;
+    s.player.grounded = false;
+    t.advance({}, 4);
+  });
+  await expect(page.locator("#overlay-title")).toContainText("Uma pequena luz.");
+  await page.screenshot({ path: "artifacts/04-victory.png", fullPage: true });
+  await page.locator("#play").click();
+  expect(await page.evaluate(() => window.__NOX_TEST__.state.boss.hp)).toBe(8);
+  await page.evaluate(() => {
+    const t = window.__NOX_TEST__, s = t.state;
+    s.player.hp = 1;
+    s.player.x = s.boss.x - 70;
+    s.player.y = 660;
+    s.player.vy = 0;
+    t.advance({}, 1);
+  });
+  await expect(page.locator("#overlay-title")).toContainText("Tente mais uma vez.");
+  await page.keyboard.press("r");
+  await expect(page.locator("#overlay")).toBeHidden();
+  expect(await page.evaluate(() => window.__NOX_TEST__.state.player.hp)).toBe(5);
+});
+
+test("reiniciar durante dash não acumula imagens órfãs", async ({ page }) => {
+  await start(page);
+  await page.keyboard.press("Shift");
+  await expect.poll(() => page.evaluate(() =>
+    window.__NOX_TEST__.game.scene.scenes[0].children.list
+      .filter(child => child.type === "Image" && child.texture?.key.startsWith("nox-")).length
+  ), { intervals: [10, 20, 30] }).toBeGreaterThan(0);
+  await page.keyboard.press("r");
+  await page.keyboard.press("Escape");
+  const extraImages = await page.evaluate(() => {
+    const list = window.__NOX_TEST__.game.scene.scenes[0].children.list;
+    return list.filter(child => child.type === "Image" && child.texture?.key.startsWith("nox-")).length;
+  });
+  expect(extraImages).toBe(0);
+});
+
+test("som, efeitos reduzidos e escala em notebook", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await start(page);
+  await page.locator("#sound").click();
+  await expect(page.locator("#sound")).toHaveText("SOM ON");
+  await page.locator("#accessibility").click();
+  expect(await page.evaluate(() => window.__NOX_TEST__.reduced)).toBe(true);
+  const canvas = await page.locator("canvas").boundingBox();
+  expect(canvas.width).toBeGreaterThan(1100);
+  expect(Math.abs(canvas.width / canvas.height - 1440 / 810)).toBeLessThan(0.01);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: "artifacts/05-notebook.png", fullPage: true });
+});
+
+test("falha de asset mostra erro compreensível sem permitir iniciar", async ({ page }) => {
+  await page.route("**/assets/boss/boss-idle.svg", route => route.abort());
+  await page.goto("/");
+  await expect(page.locator("#loading-error")).toBeVisible();
+  await expect(page.locator("#loading-error")).toContainText("Não foi possível carregar");
+  await expect(page.locator("#play")).toBeDisabled();
+});
+
+test("modo Canvas funciona como alternativa ao WebGL", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      if (type.includes("webgl")) return null;
+      return original.call(this, type, ...args);
+    };
+  });
+  await start(page);
+  expect(await page.evaluate(() => window.__NOX_TEST__.game.renderer.type)).toBe(1);
+  await expect(page.locator("#boss-hud")).toBeVisible();
+});
+
+test("luta completa pode ser vencida apenas com eventos de teclado, sem alterar o estado", async ({ page }) => {
+  await start(page);
+  await page.evaluate(() => {
+    const pressed = new Set();
+    function key(code, down) {
+      if (pressed.has(code) === down) return;
+      if (down) pressed.add(code); else pressed.delete(code);
+      window.dispatchEvent(new KeyboardEvent(down ? "keydown" : "keyup", { code, cancelable: true }));
+    }
+    function control() {
+      const s = window.__NOX_TEST__.state;
+      if (s.mode !== "playing") {
+        for (const code of pressed) key(code, false);
+        return;
+      }
+      const p = s.player, distance = s.boss.x - p.x;
+      key("KeyD", distance > 12);
+      key("KeyA", distance < -12);
+      if (p.grounded && (Math.abs(distance) < 180 || p.y === 552)) key("Space", true);
+      else if (p.vy >= 0) key("Space", false);
+      requestAnimationFrame(control);
+    }
+    requestAnimationFrame(control);
+  });
+  await expect(page.locator("#overlay-title")).toContainText("Uma pequena luz.", { timeout: 20000 });
+  const result = await page.evaluate(() => {
+    const s = window.__NOX_TEST__.state;
+    return { mode: s.mode, stomps: s.stomps, hp: s.player.hp };
+  });
+  expect(result.mode).toBe("won");
+  expect(result.stomps).toBe(8);
+  expect(result.hp).toBeGreaterThan(0);
+});

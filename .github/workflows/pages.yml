@@ -1,0 +1,69 @@
+name: Testar e publicar a demo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Validar a demo
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o projeto
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependências de teste
+        run: npm ci
+      - name: Verificar arquivos
+        run: npm run check
+      - name: Testar regras e servidor
+        run: npm test
+      - name: Instalar Chromium para os testes
+        run: npx playwright install --with-deps chromium
+      - name: Testar no navegador
+        run: npm run test:browser
+
+  deploy:
+    name: Publicar no GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Baixar o projeto
+        uses: actions/checkout@v4
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+      - name: Separar somente os arquivos do jogo
+        run: |
+          mkdir _site
+          cp index.html _site/
+          cp -R assets src styles vendor _site/
+          touch _site/.nojekyll
+      - name: Enviar arquivos da demo
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
