@@ -11,7 +11,7 @@
     fail("Para jogar, abra INICIAR-JOGO.cmd ou execute npm start nesta pasta. Jogos Phaser precisam de um servidor HTTP. Para publicar, envie esta pasta a uma hospedagem estática.");
     return;
   }
-  if (!window.Phaser || !window.NoxModel || !window.NoxArena || !window.GardenSound) {
+  if (!window.Phaser || !window.NoxModel || !window.NoxArena || !window.NoxJourney || !window.GardenSound) {
     fail("Um arquivo do jogo não carregou. Mantenha as pastas assets, src, styles e vendor junto de index.html e recarregue.");
     return;
   }
@@ -20,12 +20,44 @@
   const sound = new window.GardenSound();
   const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = reducedQuery.matches, scene, ready = false;
-  let state = M.create(), currentMode = "", lastHealth = -1;
+  let state = M.createMission(), currentMode = "", lastHealth = -1;
   let animation = "", animationTime = 0, accumulator = 0;
   let messageTime = 0, encounterTime = 0, hitStop = 0;
   const effects = [], ghosts = [];
   const keys = new Set();
   let jumpPressed = false, jumpReleased = false, dashPressed = false;
+  let tutorialSeen = false, tutorialStart = false, tutorialResume = false;
+
+  function syncSound() {
+    $("sound").textContent = sound.enabled ? "SOM ON" : "SOM OFF";
+    $("sound").setAttribute("aria-label", sound.enabled ? "Desativar som" : "Ativar som");
+    $("tutorial-sound").checked = sound.enabled;
+  }
+  function showTutorial() {
+    if (!ready || $("tutorial").open) return;
+    tutorialStart = state.mode === "title";
+    tutorialResume = ["playing", "dying"].includes(state.mode);
+    if (tutorialResume) M.pause(state);
+    clearInput();
+    syncMode();
+    sound.unlock();
+    sound.setActive(!document.hidden);
+    syncSound();
+    $("tutorial-start").firstElementChild.textContent = tutorialStart ? "Começar jornada" : tutorialResume ? "Voltar ao jogo" : "Voltar";
+    $("tutorial").showModal();
+    $("tutorial-start").focus({ preventScroll: true });
+  }
+  function closeTutorial() {
+    if (!$("tutorial").open) return;
+    $("tutorial").close();
+    tutorialSeen = true;
+    clearInput();
+    if (tutorialStart || tutorialResume) begin();
+    else {
+      sound.setActive(["playing", "dying"].includes(state.mode));
+      $("play").focus({ preventScroll: true });
+    }
+  }
 
   function clearInput() {
     keys.clear();
@@ -45,7 +77,7 @@
     const title = state.mode === "title";
     $("overlay").hidden = active;
     $("hud").hidden = title;
-    $("boss-hud").hidden = !active;
+    $("boss-hud").hidden = !active || !M.inBossRoom(state);
     $("pause").textContent = state.mode === "paused" ? "▷" : "Ⅱ";
     $("pause").setAttribute("aria-label", state.mode === "paused" ? "Continuar" : "Pausar");
     $("encounter").hidden = !playing || encounterTime <= 0;
@@ -81,6 +113,7 @@
   }
   function syncHUD() {
     const p = state.player;
+    $("boss-hud").hidden = !["playing", "dying"].includes(state.mode) || !M.inBossRoom(state);
     if (lastHealth !== p.hp) {
       lastHealth = p.hp;
       $("health").replaceChildren(...Array.from({ length: C.playerHP }, (_, i) => {
@@ -110,14 +143,17 @@
   }
   function begin() {
     if (!ready) return;
+    if ($("tutorial").open) { closeTutorial(); return; }
+    if (state.mode === "title" && !tutorialSeen) { showTutorial(); return; }
     sound.unlock();
+    syncSound();
     if (state.mode === "lost" || state.mode === "won") restart();
     else {
       const first = state.mode === "title";
       M.start(state);
       if (first) {
-        encounterTime = 2.4;
-        toast("Pule na flor do guardião para atacar. Shift ou X para dash.", 5);
+        encounterTime = 0;
+        toast(M.inBossRoom(state) ? "Pule na flor aberta do guardião. Shift ou X para dash." : "Siga à direita. Derrote os guardiões para liberar as passagens.", 5);
       }
       clearInput();
       syncMode();
@@ -126,18 +162,19 @@
   }
   function restart() {
     if (!ready) return;
-    state = M.create();
+    if (state.mode === "title" && !tutorialSeen) { showTutorial(); return; }
+    state = M.retry(state);
     M.start(state);
     accumulator = hitStop = 0;
     effects.length = 0;
     for (const ghost of ghosts) ghost.image.destroy();
     ghosts.length = 0;
-    encounterTime = 2;
+    encounterTime = M.inBossRoom(state) ? 2 : 0;
     lastHealth = -1;
     animation = "";
     animationTime = 0;
     clearInput();
-    toast("O jardim oferece outra chance.", 2.2);
+    toast(state.checkpoint ? "Última luz: vida restaurada. O boss está logo à direita." : "O jardim oferece outra chance.", 3);
     syncMode();
     $("game").focus({ preventScroll: true });
   }
@@ -149,10 +186,9 @@
     syncMode();
   }
   function toggleSound() {
-    const enabled = sound.toggle();
-    $("sound").textContent = enabled ? "SOM ON" : "SOM OFF";
-    $("sound").setAttribute("aria-label", enabled ? "Desativar som" : "Ativar som");
-    sound.setActive(state.mode === "playing" || state.mode === "dying");
+    sound.toggle();
+    syncSound();
+    sound.setActive($("tutorial").open || state.mode === "playing" || state.mode === "dying");
   }
   async function fullscreen() {
     try {
@@ -163,6 +199,13 @@
   $("play").addEventListener("click", begin);
   $("pause").addEventListener("click", togglePause);
   $("sound").addEventListener("click", toggleSound);
+  $("help").addEventListener("click", showTutorial);
+  $("tutorial-start").addEventListener("click", closeTutorial);
+  $("tutorial-sound").addEventListener("change", toggleSound);
+  $("tutorial").addEventListener("cancel", event => {
+    event.preventDefault();
+    closeTutorial();
+  });
   $("fullscreen").addEventListener("click", fullscreen);
   $("accessibility").addEventListener("click", () => {
     reduced = !reduced;
@@ -174,6 +217,19 @@
   const motionKeys = new Set(["KeyA", "KeyD", "ArrowLeft", "ArrowRight", ...jumpKeys, ...dashKeys]);
   window.addEventListener("keydown", event => {
     if (event.ctrlKey || event.altKey || event.metaKey || !ready) return;
+    if ($("tutorial").open) {
+      if (event.repeat) return;
+      if (event.code === "Tab") {
+        const first = $("tutorial-sound"), last = $("tutorial-start");
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault(); first.focus();
+        }
+      } else if (event.code === "KeyM") { event.preventDefault(); toggleSound(); }
+      else if (event.code === "Enter") { event.preventDefault(); closeTutorial(); }
+      return;
+    }
     if (motionKeys.has(event.code) && state.mode === "playing") {
       event.preventDefault();
       if (!keys.has(event.code) && !event.repeat) {
@@ -188,6 +244,7 @@
     else if (event.code === "KeyR") { event.preventDefault(); restart(); }
     else if (event.code === "KeyM") { event.preventDefault(); toggleSound(); }
     else if (event.code === "KeyF") { event.preventDefault(); fullscreen(); }
+    else if (event.code === "KeyH") { event.preventDefault(); showTutorial(); }
     else if (event.code === "Enter" && state.mode !== "playing") { event.preventDefault(); begin(); }
   });
   window.addEventListener("keyup", event => {
@@ -202,6 +259,9 @@
   };
   window.addEventListener("blur", leave);
   document.addEventListener("visibilitychange", () => { if (document.hidden) leave(); });
+  window.addEventListener("focus", () => {
+    sound.setActive($("tutorial").open && !document.hidden || ["playing", "dying"].includes(state.mode));
+  });
 
   function burst(event) {
     const purple = ["stomp", "phase", "bossDying", "deathBurst", "slam", "guard"].includes(event.type);
@@ -214,6 +274,21 @@
   }
   function processEvent(event) {
     sound.play(event.type);
+    if (event.type === "room") {
+      effects.length = 0;
+      for (const ghost of ghosts) ghost.image.destroy();
+      ghosts.length = 0;
+      encounterTime = event.room === 5 ? 2.4 : 0;
+      toast(event.room === 4 ? "Checkpoint ativado. Vida restaurada." : M.ROOMS[event.room].name, 3);
+    }
+    if (event.type === "checkpoint") toast("Checkpoint ativado. Vida restaurada.", 4);
+    if (event.type === "gate") toast("A comporta abriu. Siga pela passagem à direita.", 4);
+    if (event.type === "enemyGuard") toast("Carapaça fechada. Provoque a investida e espere a abertura.", 2.5);
+    if (["enemyStomp", "enemyDeath", "gate", "checkpoint", "sporeImpact"].includes(event.type)) burst(event);
+    if (event.type === "enemyStomp") {
+      hitStop = 0.045;
+      sound.play("stomp");
+    }
     if (["jump", "land", "dash", "stomp", "hurt", "slam", "phase", "bossDying", "deathBurst", "guard", "retreat", "lost"].includes(event.type)) burst(event);
     if (event.type === "stomp") {
       hitStop = 0.065;
@@ -237,8 +312,8 @@
     if (["playing", "title", "dying"].includes(state.mode)) animationTime += dt;
     let frame = 0;
     if (animation === "idle") {
-      const durations = [800, 400, 140, 300];
-      let ms = (animationTime * 1000) % 1640;
+      const durations = [1400, 700, 160, 700];
+      let ms = (animationTime * 1000) % durations.reduce((sum, duration) => sum + duration, 0);
       while (frame < 3 && ms >= durations[frame]) { ms -= durations[frame]; frame++; }
     } else if (animation === "jump") frame = p.vy < -280 ? 0 : p.vy < 70 ? 1 : 2;
     else frame = Math.floor(animationTime / (animation === "run" ? 0.07 : 0.11)) % 4;
@@ -267,9 +342,9 @@
     const b = state.boss, p = state.player;
     // Grounded shadows preserve the sense of weight during jumps.
     gfx.fillStyle(0x040b11, 0.35);
-    gfx.fillEllipse(b.x, C.ground + 3, 176, 16);
+    if (M.inBossRoom(state)) gfx.fillEllipse(b.x, C.ground + 3, 176, 16);
     gfx.fillEllipse(p.x, p.grounded ? p.y + 3 : C.ground + 3, p.grounded ? 64 : 42, 10);
-    if (b.hp > 0) {
+    if (M.inBossRoom(state) && b.hp > 0) {
       // The flower's shield/opening is communicated visually, not just by text.
       const open = M.headOpen(state);
       const headY = b.y - C.bossHead;
@@ -348,6 +423,7 @@
         this.load.spritesheet(`nox-${name}`, `assets/nox/nox-${name}.png`, { frameWidth: 320, frameHeight: 350 });
       }
       for (const name of ["idle", "attack", "hurt"]) this.load.svg(`boss-${name}`, `assets/boss/boss-${name}.svg`, { width: 720, height: 600 });
+      NoxJourney.preload(this);
     }
     create() {
       scene = this;
@@ -356,9 +432,10 @@
         const bg = this.textures.createCanvas("arena-background", C.width, C.height);
         NoxArena.paintBackground(bg.context);
         bg.refresh();
-        this.add.image(0, 0, "arena-background").setOrigin(0).setDepth(0);
+        this.arenaBackground = this.add.image(0, 0, "arena-background").setOrigin(0).setDepth(0);
         this.effectsGraphics = this.add.graphics().setDepth(10);
         this.headGraphics = this.add.graphics().setDepth(26);
+        NoxJourney.create(this);
         // SVGs are rasterized at 2× for crisp contours on larger monitors.
         this.bossSprite = this.add.image(state.boss.x, C.ground, "boss-idle")
           .setOrigin(0.5, 282 / 300).setScale(0.36).setDepth(20);
@@ -407,6 +484,7 @@
         $("encounter").hidden = encounterTime <= 0;
       } else accumulator = 0;
       const b = state.boss;
+      sound.setMood(M.inBossRoom(state) && b.hp > 0 ? "boss" : "garden");
       const attack = !M.headOpen(state);
       const dead = b.hp <= 0;
       this.bossSprite.setTexture(dead || b.hurt > 0 ? "boss-hurt" : attack ? "boss-attack" : "boss-idle");
@@ -418,11 +496,12 @@
       this.bossSprite.setScale(0.36 - breath * 0.3 + collapse * 0.045, 0.36 + (dead ? 0 : breath) - collapse * 0.19);
       this.bossSprite.setRotation(dead && !reduced ? collapse * 0.07 : 0);
       this.bossSprite.setAlpha(dead ? 1 - Phaser.Math.Clamp((death - 0.85) / 1.1, 0, 1) : 1);
-      this.bossSprite.setVisible(state.mode !== "won");
+      this.bossSprite.setVisible(M.inBossRoom(state) && state.mode !== "won");
       if (dead) this.bossSprite.setTint(0xccdfc5);
       else if (b.phase === 2) this.bossSprite.setTint(0xe9c5ff);
       else this.bossSprite.clearTint();
       visualPlayer(dt);
+      NoxJourney.render(this, state, reduced);
       renderEffects(dt);
       if (this.visualTime - this.lastMist > 1 / 30 || this.lastMist === 0) {
         this.mist.context.clearRect(0, 0, C.width, C.height);
@@ -450,7 +529,9 @@
     window.__NOX_TEST__ = {
       get state() { return state; }, get ready() { return ready; },
       get game() { return game; }, get reduced() { return reduced; },
+      get sound() { return sound; },
       restart, begin, togglePause,
+      arena() { state = M.create(); currentMode = ""; syncHUD(); syncMode(); },
       advance(input, frames = 1) {
         for (let i = 0; i < frames && ["playing", "dying"].includes(state.mode); i++) {
           M.step(state, input, 1 / 120);

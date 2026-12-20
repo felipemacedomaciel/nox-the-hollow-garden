@@ -11,6 +11,16 @@
     Object.freeze({ x: 250, y: 552, width: 190 }),
     Object.freeze({ x: 1000, y: 552, width: 190 }),
   ]);
+  const ROOMS = Object.freeze([
+    { name: "Canteiro esquecido", hint: "Provoque a investida. Pule na cabeça quando a carapaça abrir.", enemies: [["broto", 780, 660]] },
+    { name: "Galeria dos esporos", hint: "A mariposa mira antes de disparar. Use as plataformas para alcançá-la.", enemies: [["mariposa", 1030, 492]] },
+    { name: "Comporta das raízes", hint: "Suba pelas pedras. Caia sobre o bulbo luminoso para abrir a comporta.", enemies: [] },
+    { name: "Viveiro corrompido", hint: "Separe as ameaças. Não se prenda entre a investida e os esporos.", enemies: [["broto", 730, 660], ["mariposa", 1080, 492]] },
+    { name: "Última luz", hint: "Checkpoint ativado. Vida restaurada. O guardião espera à direita.", enemies: [] },
+    { name: "Estufa das raízes", hint: "Pule na flor aberta. Espere a recuperação para atacar.", enemies: [] },
+  ]);
+  const BULB = Object.freeze({ x: 690, y: 396 });
+  const PUZZLE_PLATFORM = Object.freeze({ x: 580, y: 444, width: 190 });
   const approach = (value, target, amount) => value + Math.sign(target - value) * Math.min(Math.abs(target - value), amount);
   const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
   const emit = (s, type, x, y, extra = {}) => s.events.push({ type, x, y, ...extra });
@@ -38,6 +48,163 @@
     else if (s.mode === "paused") s.mode = s.previousMode;
   }
 
+  // create() remains the isolated arena for logic consumers; the game uses
+  // createMission(). Room-local coordinates keep physics and art at native size.
+  function createMission(checkpoint = false) {
+    const s = create();
+    s.journey = true;
+    s.checkpoint = checkpoint;
+    s.kills = 0;
+    enterRoom(s, checkpoint ? 4 : 0);
+    if (checkpoint) s.player.x = 1160;
+    s.events = [];
+    return s;
+  }
+
+  function retry(s) {
+    return s.journey ? createMission(s.mode !== "won" && s.checkpoint) : create();
+  }
+
+  function enterRoom(s, room) {
+    s.room = room;
+    s.roomTime = 0;
+    s.gateOpen = false;
+    s.projectiles = [];
+    s.waves = [];
+    s.enemies = ROOMS[room].enemies.map(([kind, x, y], id) => ({
+      id, kind, x, y, previousY: y, homeX: x, homeY: y,
+      hp: kind === "broto" ? 2 : 1, facing: -1, action: "patrol",
+      timer: 0.8 + id * 0.5, age: 0, hurt: 0, vx: 0, deathTime: 0,
+    }));
+    Object.assign(s.player, {
+      x: 130, y: C.ground, previousY: C.ground, vx: 0, vy: 0,
+      facing: 1, grounded: true, coyote: 0.11, jumpBuffer: 0,
+      dashTime: 0, dashActive: false, knockback: 0, invulnerable: 0.5,
+    });
+    if (room === 4) {
+      s.checkpoint = true;
+      s.player.hp = C.playerHP;
+      s.player.dashCooldown = 0;
+      emit(s, "checkpoint", 290, C.ground - 60);
+    }
+    s.intro = room === 5 ? 1.5 : 0;
+    emit(s, "room", 130, C.ground, { room });
+  }
+
+  const inBossRoom = s => !s.journey || s.room === 5;
+  const exitOpen = s => s.journey && s.room < 5 &&
+    s.enemies.every(e => e.hp <= 0) && (s.room !== 2 || s.gateOpen);
+  const platforms = s => s.journey && s.room === 2 ? [...PLATFORMS, PUZZLE_PLATFORM] : PLATFORMS;
+  const enemyOpen = e => e.hp > 0 && e.hurt <= 0 &&
+    (e.kind === "mariposa" || e.action === "recover");
+
+  function enemyAction(e, action, timer) {
+    e.action = action;
+    e.timer = timer;
+    e.age = 0;
+  }
+
+  function updateMission(s, dt) {
+    const p = s.player;
+    s.roomTime += dt;
+    for (const e of s.enemies) {
+      e.previousY = e.y;
+      e.age += dt;
+      if (e.hp <= 0) { e.deathTime += dt; continue; }
+      e.hurt = Math.max(0, e.hurt - dt);
+      e.timer -= dt;
+      if (e.kind === "broto") {
+        if (e.action === "patrol") {
+          e.x += e.facing * 65 * dt;
+          if (Math.abs(e.x - e.homeX) > 145) e.facing *= -1;
+          if (Math.abs(p.x - e.x) < 365 && e.timer <= 0) {
+            e.facing = p.x < e.x ? -1 : 1;
+            enemyAction(e, "windup", 0.7);
+            emit(s, "enemyWarning", e.x, e.y - 65);
+          }
+        } else if (e.action === "windup" && e.timer <= 0) {
+          enemyAction(e, "charge", 0.5);
+        } else if (e.action === "charge") {
+          e.x = clamp(e.x + e.facing * 470 * dt, 160, 1250);
+          if (e.timer <= 0 || e.x <= 160 || e.x >= 1250) enemyAction(e, "recover", 1.35);
+        } else if (e.action === "recover" && e.timer <= 0) {
+          e.homeX = e.x;
+          enemyAction(e, "patrol", 0.7);
+        }
+      } else {
+        e.facing = p.x < e.x ? -1 : 1;
+        e.y = e.homeY + Math.sin(s.roomTime * 2.1 + e.id) * 18;
+        if (e.action === "patrol") {
+          e.x = e.homeX + Math.sin(s.roomTime * 0.9) * 65;
+          if (e.timer <= 0 && Math.abs(p.x - e.x) < 850) {
+            // Lock aim during the warning so movement can evade the shot.
+            const dx = p.x - e.x, dy = p.y - 45 - (e.y - 36);
+            const length = Math.max(1, Math.hypot(dx, dy));
+            e.aimX = dx / length; e.aimY = dy / length;
+            enemyAction(e, "shoot", 0.8);
+            e.fired = false;
+            emit(s, "enemyWarning", e.x, e.y - 70);
+          }
+        } else if (e.action === "shoot") {
+          if (e.age >= 0.5 && !e.fired) {
+            e.fired = true;
+            s.projectiles.push({ x: e.x + e.facing * 25, y: e.y - 36, vx: e.aimX * 320, vy: e.aimY * 320, life: 4, impact: 0, age: 0 });
+            emit(s, "spore", e.x, e.y - 36);
+          }
+          if (e.timer <= 0) enemyAction(e, "recover", 1.5);
+        } else if (e.timer <= 0) enemyAction(e, "patrol", 0.4);
+      }
+      const head = e.y - (e.kind === "broto" ? 63 : 67);
+      const previousHead = e.previousY - (e.kind === "broto" ? 63 : 67);
+      if (Math.abs(p.x - e.x) < 39 && p.vy > 0 &&
+          p.previousY <= previousHead + 10 && p.y >= head - 2 && p.y < head + 30) {
+        const open = enemyOpen(e);
+        p.y = head - 2;
+        p.vy = open ? -C.bounce : -440;
+        p.grounded = false;
+        p.coyote = p.jumpBuffer = p.dashTime = 0;
+        p.invulnerable = Math.max(p.invulnerable, 0.22);
+        if (open) {
+          e.hp--; e.hurt = 0.45;
+          enemyAction(e, "recover", 1.15);
+          emit(s, "enemyStomp", e.x, head);
+          if (e.hp === 0) { s.kills++; emit(s, "enemyDeath", e.x, head); }
+        } else {
+          p.vx = (p.x < e.x ? -1 : 1) * 300;
+          p.knockback = 0.2;
+          emit(s, "enemyGuard", e.x, head);
+        }
+      } else if (Math.abs(p.x - e.x) < 49 && p.y > head + 12 && p.y - 88 < e.y - 5) {
+        damagePlayer(s, e.x);
+      }
+      if (s.mode !== "playing") return;
+    }
+    for (const shot of s.projectiles) {
+      shot.age += dt;
+      shot.life -= dt;
+      if (shot.impact > 0) { shot.impact += dt; continue; }
+      shot.x += shot.vx * dt; shot.y += shot.vy * dt;
+      const hit = Math.abs(p.x - shot.x) < 28 && shot.y > p.y - 86 && shot.y < p.y;
+      const wall = platforms(s).some(f => shot.x >= f.x && shot.x <= f.x + f.width && shot.y >= f.y && shot.y <= f.y + 18);
+      if (hit || wall || shot.y >= C.ground) {
+        if (hit) damagePlayer(s, shot.x);
+        shot.impact = dt;
+        emit(s, "sporeImpact", shot.x, shot.y);
+      }
+    }
+    s.projectiles = s.projectiles.filter(q => q.life > 0 && q.impact < 0.2 && q.x > 0 && q.x < C.width && q.y > 0);
+    if (s.mode !== "playing") return;
+    if (s.room === 2 && !s.gateOpen && Math.abs(p.x - BULB.x) < 38 &&
+        p.vy > 0 && p.previousY <= BULB.y + 4 && p.y >= BULB.y) {
+      s.gateOpen = true;
+      p.y = BULB.y; p.vy = -540; p.grounded = false; p.coyote = 0;
+      emit(s, "gate", BULB.x, BULB.y);
+    }
+    // A solid, full-height exit gate cannot be skipped by a dash or high jump.
+    if (!exitOpen(s)) p.x = Math.min(p.x, 1280);
+    if (exitOpen(s) && p.x >= C.right - 4) enterRoom(s, s.room + 1);
+  }
+
   function pause(s) {
     if (s.mode !== "playing" && s.mode !== "dying") return;
     s.previousMode = s.mode;
@@ -55,7 +222,7 @@
 
   // Only the resting flower is an opening. Telegraphs and attacks close it.
   function headOpen(s) {
-    return s.boss.hp > 0 && s.boss.hurt <= 0 &&
+    return inBossRoom(s) && s.boss.hp > 0 && s.boss.hurt <= 0 &&
       ["idle", "recover"].includes(s.boss.action);
   }
 
@@ -236,7 +403,7 @@
     p.y += p.vy * dt;
     p.grounded = false;
     let surface = null;
-    for (const floor of [{ x: 0, y: C.ground, width: C.width }, ...PLATFORMS]) {
+    for (const floor of [{ x: 0, y: C.ground, width: C.width }, ...platforms(s)]) {
       if (p.vy >= 0 && p.previousY <= floor.y + 0.1 && p.y >= floor.y &&
           p.x + 19 > floor.x && p.x - 19 < floor.x + floor.width &&
           (!surface || floor.y < surface.y)) surface = floor;
@@ -296,12 +463,16 @@
     s.elapsed += dt;
     s.intro = Math.max(0, s.intro - dt);
     updatePlayer(s, input, dt);
+    if (!inBossRoom(s)) {
+      updateMission(s, dt);
+      return;
+    }
     if (s.intro <= 0) updateBoss(s, dt);
     else s.boss.previousY = s.boss.y;
     collisions(s, dt);
   }
 
-  const api = Object.freeze({ C, PLATFORMS, create, start, pause, step, headOpen });
+  const api = Object.freeze({ C, PLATFORMS, ROOMS, BULB, PUZZLE_PLATFORM, create, createMission, retry, start, pause, step, headOpen, inBossRoom, exitOpen, platforms, enemyOpen });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.NoxModel = api;
 })(globalThis);

@@ -8,7 +8,7 @@ module.exports = defineConfig({
   workers: 1,
   reporter: "list",
   use: {
-    baseURL: "http://127.0.0.1:8787",
+    baseURL: "http://127.0.0.1:8788",
     viewport: { width: 1440, height: 1080 },
     screenshot: "only-on-failure",
     launchOptions: {
@@ -18,8 +18,9 @@ module.exports = defineConfig({
   },
   webServer: {
     command: "node tools/serve.cjs",
-    url: "http://127.0.0.1:8787",
-    reuseExistingServer: !process.env.CI,
+    env: { PORT: "8788" },
+    url: "http://127.0.0.1:8788",
+    reuseExistingServer: false,
     timeout: 15000,
   },
 });

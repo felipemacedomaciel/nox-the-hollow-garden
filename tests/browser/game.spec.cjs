@@ -5,9 +5,11 @@ async function load(page, testMode = true) {
   await page.goto(testMode ? "/?test=1" : "/");
   await expect(page.locator("#play")).toBeEnabled();
 }
-async function start(page) {
+async function start(page, arena = true) {
   await load(page);
+  if (arena) await page.evaluate(() => window.__NOX_TEST__.arena());
   await page.locator("#play").click();
+  await page.locator("#tutorial-start").click();
   await expect(page.locator("#overlay")).toBeHidden();
 }
 
@@ -15,7 +17,7 @@ test("carrega offline, sem erros nem pedidos externos; tela inicial", async ({ p
   const errors = [], external = [];
   page.on("pageerror", error => errors.push(error.message));
   page.on("request", request => {
-    if (!request.url().startsWith("http://127.0.0.1:8787") && !request.url().startsWith("blob:") && !request.url().startsWith("data:")) external.push(request.url());
+    if (!request.url().startsWith("http://127.0.0.1:8788") && !request.url().startsWith("blob:") && !request.url().startsWith("data:")) external.push(request.url());
   });
   await load(page, false);
   await expect(page.locator("canvas")).toHaveCount(1);
@@ -138,7 +140,7 @@ test("som, efeitos reduzidos e escala em notebook", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await start(page);
   await page.locator("#sound").click();
-  await expect(page.locator("#sound")).toHaveText("SOM ON");
+  await expect(page.locator("#sound")).toHaveText("SOM OFF");
   await page.locator("#accessibility").click();
   expect(await page.evaluate(() => window.__NOX_TEST__.reduced)).toBe(true);
   const canvas = await page.locator("canvas").boundingBox();

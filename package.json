@@ -1,11 +1,11 @@
 {
   "name": "nox-the-hollow-garden",
-  "version": "0.1.1",
+  "version": "0.2.1",
   "private": true,
-  "description": "Demo V1 de Nox: The Hollow Garden — uma arena, um boss, um pequeno Nox.",
+  "description": "Nox: The Hollow Garden — caminho até a estufa, inimigos e um guardião corrompido.",
   "scripts": {
     "start": "node tools/serve.cjs",
-    "test": "node --test tests/model.test.cjs tests/server.test.cjs",
+    "test": "node --test tests/model.test.cjs tests/mission.test.cjs tests/server.test.cjs tests/audio.test.cjs tests/art.test.cjs",
     "test:browser": "playwright test",
     "check": "node tools/check.cjs"
   },

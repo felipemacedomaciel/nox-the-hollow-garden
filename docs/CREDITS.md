@@ -2,14 +2,16 @@
 
 ## Nox
 
-Sprites copiados da coleção local **Nox-Assets-v1**, fornecida no projeto pelo usuário. A demo mantém os PNGs originais, sem alterar os arquivos de origem. A titularidade/licença comercial desses assets não é redefinida por esta implementação.
+Sprites copiados da coleção local **Nox-Assets-v1**, fornecida no projeto pelo usuário. Os PNGs originais estão preservados byte a byte em `assets/nox-default/`. A variante ativa em `assets/nox/` recebeu retoque de expressão, lente e tecido por `tools/style-nox.py`, mantendo as poses e dimensões. A titularidade/licença comercial desses assets não é redefinida por esta implementação.
 
 ## Arte e som da demo
+
+- **Inimigos:** PNGs fornecidos pelo usuário no pacote `Nox-Inimigos-V1`. Atlas e quadros foram preservados em `assets/enemies/`; conceitos, cartelas-fonte e descrição original em `docs/art/enemies/`. A documentação recebida descreve arte gerada quadro a quadro. Esta integração não redefine a titularidade/licença desses arquivos.
 
 - **Cenário:** desenho original em Canvas, em `src/render/arena.js`.
 - **O Jardineiro Oco:** três ilustrações SVG originais, em `assets/boss/`.
 - **Emblema e interface:** criados para esta demo.
-- **Ambiente e efeitos de áudio:** síntese original em Web Audio, em `src/audio/sound.js`.
+- **Mini trilha e efeitos de áudio:** composição e síntese originais em Web Audio, em `src/audio/sound.js`. Oito compassos em ré menor com sinos, pad e graves; pulsação, cordas sintetizadas e percussão adicionais na arena. Sem samples ou músicas de terceiros.
 - **Fontes:** Georgia/Times New Roman e Arial do sistema; nenhuma fonte redistribuída.
 
 Direção visual inspirada na atmosfera de metroidvanias sombrios e em criaturas fúngicas corrompidas. **Não foram extraídos nem incluídos assets, personagens, sons, músicas ou código de Hollow Knight ou Terraria.** Não há associação com seus criadores.

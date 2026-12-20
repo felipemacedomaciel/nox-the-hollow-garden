@@ -1,10 +1,10 @@
 # Nox: The Hollow Garden
 
-**Demo V1 · PC com teclado · uma arena · um boss**
+**Demo 0.2.1 · PC com teclado · caminho até a estufa · um boss**
 
 **[▶ Jogar no navegador](https://felipemacedomaciel.github.io/nox-the-hollow-garden/)** · [Código-fonte](https://github.com/felipemacedomaciel/nox-the-hollow-garden)
 
-Um pequeno Nox entra nas ruínas de uma estufa subterrânea. O antigo guardião foi tomado pela corrupção — sua flor luminosa é a única abertura.
+Um pequeno Nox atravessa os canteiros de uma estufa subterrânea. O antigo guardião foi tomado pela corrupção — sua flor luminosa é a única abertura.
 
 ## Jogar agora
 
@@ -36,16 +36,31 @@ Depois abra http://localhost:8787. Não abra `index.html` com `file://`: o carre
 | Pular | Espaço, W ou ↑ |
 | Dash | Shift ou X |
 | Pausar / continuar | Esc ou P |
-| Recomeçar a luta | R |
+| Recomeçar do checkpoint (ou do início, antes de ativá-lo) | R |
 | Ativar / desativar som | M |
 | Tela cheia | F |
+| Rever tutorial de controles | H ou botão ? |
 | Confirmar no menu | Enter |
 
 Segure o salto para ir mais alto; solte cedo para um salto curto. O dash funciona no chão ou no ar e oferece proteção durante o deslocamento. Aguarde a barra recarregar para usá-lo novamente.
 
-O som começa **desativado**; use o botão “SOM OFF” ou M para ativar. A trilha ambiente e os efeitos são sintetizados localmente. Há um botão **Reduzir efeitos** para desativar tremores e reduzir partículas; a preferência de movimento reduzido do sistema também é respeitada. Ao trocar de janela, o jogo pausa automaticamente.
+Antes da primeira fase aparece um **tutorial de controles**, sem inimigos atacando e sem o tempo da partida correr. Confirme com o botão ou Enter. Durante o jogo, H ou ? reabre o tutorial e pausa a ação. Ele não se repete a cada morte.
+
+O som fica **habilitado por padrão, mas só começa após clicar para entrar**, respeitando a política de áudio do navegador. É possível desativá-lo no tutorial, pelo botão “SOM ON” ou com M. Há uma mini trilha original de aproximadamente 27 segundos em loop: melodia de sinos suaves, acordes graves e uma camada de pulsação/percussão na arena do boss. Trilha e efeitos são sintetizados localmente, sem arquivos ou serviços externos. Pausa/perda de foco silencia a saída; reiniciar não duplica a música.
+
+Há um botão **Reduzir efeitos** para desativar tremores e reduzir partículas; a preferência de movimento reduzido do sistema também é respeitada. Ao trocar de janela, o jogo pausa automaticamente.
 
 ## O combate
+
+Antes do Jardineiro, o caminho passa por cinco salas curtas:
+
+1. **Canteiro esquecido:** Broto de 2 vidas. Provoque a investida e ataque a cabeça na recuperação; a carapaça fechada bloqueia o salto.
+2. **Galeria dos esporos:** Mariposa de 1 vida. A mira fica fixa antes do disparo. Use as plataformas para alcançá-la.
+3. **Comporta das raízes:** suba pelas pedras e caia sobre o bulbo luminoso para abrir a saída. Não exige um botão de interação.
+4. **Viveiro corrompido:** os dois inimigos juntos. As saídas de combate abrem após derrotar todos os inimigos.
+5. **Última luz:** checkpoint automático com vida e dash restaurados. Depois dele, morrer ou usar R retorna a poucos passos do boss, sem repetir os mobs.
+
+O checkpoint vale **somente durante a partida aberta**; recarregar a página recomeça o caminho. “Jogar novamente” após vencer também inicia uma campanha nova.
 
 - **Nox:** 5 pontos de vida, recuo e invulnerabilidade temporária ao sofrer dano.
 - **Boss — O Jardineiro Oco:** 8 pontos de vida. Acerte a **flor aberta no topo enquanto cai**; Nox rebate automaticamente. Encostar nas laterais causa dano.
@@ -58,7 +73,7 @@ O som começa **desativado**; use o botão “SOM OFF” ou M para ativar. A tri
 - Há telas de vitória, derrota, pausa e reinício.
 - Antes da tela de vitória, o boss treme, desaba e se desfaz em partículas numa animação de aproximadamente 2 segundos. Ela respeita pausa e efeitos reduzidos.
 
-É uma prova de conceito pequena, não uma campanha. Não há outros inimigos, exploração entre salas, inventário, salvamento, multiplayer ou suporte a controles de celular nesta versão.
+É um primeiro trecho linear jogável, não uma campanha completa. Não há inventário, salvamento permanente, retorno às salas anteriores, multiplayer ou suporte a controles de celular nesta versão. O balanceamento de duração e dificuldade ainda precisa de playtest humano.
 
 ## Publicar no navegador
 
@@ -93,21 +108,27 @@ O código-fonte e o site são coisas diferentes: a visibilidade do repositório 
 ```text
 assets/
   boss/                  Arte SVG original: repouso, ataque e ferido
-  nox/                   Sprites do personagem fornecidos no projeto
+  enemies/               Atlas, quadros individuais e manifesto dos inimigos
+  nox/                   Variante desgastada: expressão fechada, lente trincada, tecido gasto
+  nox-default/           Cópia exata dos quatro sprites originais, pronta para guardar
   ui/                    Emblema / favicon
 src/
   game/model.js          Física, colisões e regras — independente da renderização
   render/arena.js        Arte original do cenário em Canvas
-  audio/sound.js         Ambiente e efeitos em Web Audio
+  render/journey.js      Salas, saídas, mecanismos e animação dos inimigos
+  audio/sound.js         Mini trilha composta, camada do boss e efeitos em Web Audio
   main.js                Cena Phaser, teclado, partículas e interface
 styles/main.css          Interface responsiva
 vendor/                  Phaser 3.90.0 e licença MIT
 tools/                   Servidor local e verificador de arquivos
 tests/                   Testes de regras, servidor e navegador
 docs/                    Notas de arte, créditos e decisões técnicas
+  art/enemies/           Conceito, cartelas-fonte e documentação do pacote recebido
 ```
 
 O playground anterior em `../Nox-Assets-v1` foi preservado. Esta pasta é independente: os sprites necessários foram copiados para cá.
+
+O Nox anterior está preservado em **`assets/nox-default/`**. Os testes verificam seus checksums. `tools/style-nox.py` reproduz o retoque a partir dessa cópia sem alterá-la; esse utilitário opcional exige Python/Pillow, mas **o jogo não exige Python**. Silhuetas, quadros e âncoras foram mantidos para não alterar o combate.
 
 ## Desenvolvimento e testes
 
