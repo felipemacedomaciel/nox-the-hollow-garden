@@ -164,6 +164,9 @@ test("modo Canvas funciona como alternativa ao WebGL", async ({ page }) => {
 });
 
 test("luta completa pode ser vencida apenas com eventos de teclado, sem alterar o estado", async ({ page }) => {
+  // GitHub runners render WebGL in software: the same battle takes longer in
+  // wall-clock time there. Keep the real keyboard/render path and allow for it.
+  test.setTimeout(process.env.CI ? 120000 : 30000);
   await start(page);
   await page.evaluate(() => {
     const pressed = new Set();
@@ -187,7 +190,9 @@ test("luta completa pode ser vencida apenas com eventos de teclado, sem alterar 
     }
     requestAnimationFrame(control);
   });
-  await expect(page.locator("#overlay-title")).toContainText("Uma pequena luz.", { timeout: 20000 });
+  await expect(page.locator("#overlay-title")).toContainText("Uma pequena luz.", {
+    timeout: process.env.CI ? 90000 : 20000,
+  });
   const result = await page.evaluate(() => {
     const s = window.__NOX_TEST__.state;
     return { mode: s.mode, stomps: s.stomps, hp: s.player.hp };

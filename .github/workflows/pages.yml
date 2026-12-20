@@ -36,6 +36,14 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Testar no navegador
         run: npm run test:browser
+      - name: Guardar diagnóstico em caso de falha
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-test-diagnostics
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
 
   deploy:
     name: Publicar no GitHub Pages
