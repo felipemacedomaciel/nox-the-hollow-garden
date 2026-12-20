@@ -14,7 +14,7 @@ Validação executada no ambiente Windows do projeto, com Node.js 26 e Chrome he
   - Áudio, efeitos reduzidos e escala em notebook.
   - Mensagem de erro para asset ausente.
   - Fallback Canvas sem WebGL.
-  - **Luta completa vencida somente com eventos de teclado**, sem alterar HP ou posições. O controlador espera as aberturas, desvia de investidas com dash e pula as ondas; a pontuação não foi simulada.
+  - **Luta completa vencida somente com eventos de teclado**, sem alterar HP ou posições. O controlador espera as aberturas, desvia de investidas com dash e pula as ondas; a pontuação não foi simulada. Os comandos são entregues antes de cada passo fixo, pelo mesmo caminho de input da cena, para não depender do FPS do servidor de CI.
   - Reação ao golpe, recuo e bloqueio da flor protegida.
   - Animação de morte antes da vitória, com pausa e reinício restaurando a aparência do boss.
   - Campanha começa no canteiro, sem exibir HUD ou sprite do boss.

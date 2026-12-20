@@ -26,6 +26,7 @@
   const effects = [], ghosts = [];
   const keys = new Set();
   let jumpPressed = false, jumpReleased = false, dashPressed = false;
+  let testBeforeStep = null;
   let tutorialSeen = false, tutorialStart = false, tutorialResume = false;
 
   function syncSound() {
@@ -305,6 +306,19 @@
     }
   }
 
+  // One keyboard-to-simulation path, shared by the live loop and test driver.
+  // The callback is exposed only through the explicit ?test=1 interface.
+  function keyboardStep() {
+    if (testBeforeStep) testBeforeStep();
+    const input = {
+      axis: Number(keys.has("KeyD") || keys.has("ArrowRight")) - Number(keys.has("KeyA") || keys.has("ArrowLeft")),
+      jumpPressed, jumpReleased, dashPressed,
+    };
+    M.step(state, input, 1 / 120);
+    jumpPressed = jumpReleased = dashPressed = false;
+    for (const event of state.events) processEvent(event);
+  }
+
   function visualPlayer(dt) {
     const p = state.player;
     const next = p.dashTime > 0 ? "run" : !p.grounded ? "jump" : Math.abs(p.vx) > 25 ? "walk" : "idle";
@@ -467,13 +481,7 @@
           accumulator += dt;
           let steps = 0;
           while (accumulator >= 1 / 120 && ["playing", "dying"].includes(state.mode) && steps++ < 10) {
-            const input = {
-              axis: Number(keys.has("KeyD") || keys.has("ArrowRight")) - Number(keys.has("KeyA") || keys.has("ArrowLeft")),
-              jumpPressed, jumpReleased, dashPressed,
-            };
-            M.step(state, input, 1 / 120);
-            jumpPressed = jumpReleased = dashPressed = false;
-            for (const event of state.events) processEvent(event);
+            keyboardStep();
             accumulator -= 1 / 120;
             if (hitStop > 0) { accumulator = 0; break; }
           }
@@ -530,6 +538,11 @@
       get state() { return state; }, get ready() { return ready; },
       get game() { return game; }, get reduced() { return reduced; },
       get sound() { return sound; },
+      set beforeStep(callback) { testBeforeStep = typeof callback === "function" ? callback : null; },
+      advanceKeyboard(frames = 1) {
+        for (let i = 0; i < frames && ["playing", "dying"].includes(state.mode); i++) keyboardStep();
+        syncHUD(); syncMode();
+      },
       restart, begin, togglePause,
       arena() { state = M.create(); currentMode = ""; syncHUD(); syncMode(); },
       advance(input, frames = 1) {

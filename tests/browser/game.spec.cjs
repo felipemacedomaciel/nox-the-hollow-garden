@@ -172,10 +172,11 @@ test("modo Canvas funciona como alternativa ao WebGL", async ({ page }) => {
 });
 
 test("luta mais difícil pode ser vencida com aberturas e dash pelo teclado", async ({ page }) => {
-  // GitHub runners render WebGL in software: the same battle takes longer in
-  // wall-clock time there. Keep the real keyboard/render path and allow for it.
-  test.setTimeout(process.env.CI ? 240000 : 90000);
+  // Deliver real keyboard events before each fixed simulation step. Driving
+  // the model via render-rate RAF made the bot miss inputs on slow CI GPUs.
+  // No HP, positions, AI or damage rules are changed by this driver.
   await start(page);
+  await page.locator("#sound").click();
   await page.evaluate(source => {
     const decide = (0, eval)(`(${source})`);
     const pressed = new Set();
@@ -196,9 +197,17 @@ test("luta mais difícil pode ser vencida com aberturas e dash pelo teclado", as
       key("ShiftLeft", input.dashPressed);
       if (input.jumpPressed) key("Space", true);
       else if (p.vy >= 0) key("Space", false);
-      requestAnimationFrame(control);
     }
-    requestAnimationFrame(control);
+    const t = window.__NOX_TEST__;
+    t.game.loop.sleep();
+    try {
+      t.beforeStep = control;
+      t.advanceKeyboard(120 * 180);
+    } finally {
+      t.beforeStep = null;
+      for (const code of pressed) key(code, false);
+      t.game.loop.wake();
+    }
   }, control.toString());
   await expect(page.locator("#overlay-title")).toContainText("Uma pequena luz.", {
     timeout: process.env.CI ? 210000 : 75000,

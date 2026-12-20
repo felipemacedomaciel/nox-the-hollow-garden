@@ -47,3 +47,5 @@ Os originais do Nox ficam em `assets/nox-default/`; os PNGs ativos em `assets/no
 O parâmetro `?test=1` expõe uma interface de testes apenas para automação. Ela não existe na página normal. O Playwright inicia servidor exclusivo na porta 8788, separado do servidor de jogo (8787).
 
 No CI, as esperas de interface têm até 30 s (60 s para a vitória animada), com 90 s por teste comum. Os runners renderizam WebGL por software e avançam menos tempo simulado por segundo real. As verificações são as mesmas do teste local; não se pula nenhuma etapa para publicar.
+
+O teste da luta completa usa eventos reais de teclado antes de cada passo fixo pelo mesmo `keyboardStep()` da cena, via `advanceKeyboard` disponível somente em `?test=1`. A física avança sem depender do FPS da GPU; não se alteram HP, posições, IA ou dano. Os testes de movimento e dash continuam usando o teclado com o loop de renderização ativo.
