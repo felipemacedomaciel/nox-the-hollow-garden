@@ -17,7 +17,7 @@ concurrency:
 jobs:
   test:
     name: Validar a demo
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Baixar o projeto
         uses: actions/checkout@v4
@@ -41,7 +41,7 @@ jobs:
     name: Publicar no GitHub Pages
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       pages: write
