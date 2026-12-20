@@ -5,7 +5,7 @@
     width: 1440, height: 810, ground: 660, left: 62, right: 1378,
     speed: 340, gravity: 2200, jump: 830, bounce: 760,
     dashSpeed: 1100, dashDuration: 0.2, dashCooldown: 0.8,
-    playerHP: 5, bossHP: 8, bossHead: 132,
+    playerHP: 5, bossHP: 8, bossHead: 132, deathDuration: 2.3,
   });
   const PLATFORMS = Object.freeze([
     Object.freeze({ x: 250, y: 552, width: 190 }),
@@ -27,7 +27,8 @@
       boss: {
         x: 1060, y: C.ground, previousY: C.ground, vx: 0, vy: 0,
         hp: C.bossHP, action: "idle", timer: 1.5, facing: -1,
-        hurt: 0, cycle: 0, phase: 1, targetX: 0,
+        hurt: 0, cycle: 0, phase: 1, targetX: 0, escapeDirection: -1,
+        deathTime: 0, deathBurst: false,
       },
     };
   }
@@ -38,7 +39,7 @@
   }
 
   function pause(s) {
-    if (s.mode !== "playing") return;
+    if (s.mode !== "playing" && s.mode !== "dying") return;
     s.previousMode = s.mode;
     s.mode = "paused";
     s.player.jumpBuffer = 0;
@@ -50,6 +51,12 @@
     if (["chargeWindup", "leapWindup"].includes(action)) {
       emit(s, "telegraph", s.boss.x, s.boss.y, { action });
     }
+  }
+
+  // Only the resting flower is an opening. Telegraphs and attacks close it.
+  function headOpen(s) {
+    return s.boss.hp > 0 && s.boss.hurt <= 0 &&
+      ["idle", "recover"].includes(s.boss.action);
   }
 
   function damagePlayer(s, sourceX) {
@@ -73,7 +80,7 @@
 
   function stomp(s) {
     const p = s.player, b = s.boss;
-    if (b.hurt > 0 || b.hp <= 0) return false;
+    if (!headOpen(s)) return false;
     b.hp--;
     b.hurt = 0.58;
     p.y = b.y - C.bossHead;
@@ -86,17 +93,42 @@
     s.stomps++;
     emit(s, "stomp", b.x, b.y - C.bossHead);
     if (b.hp <= 0) {
-      s.mode = "won";
+      s.mode = "dying";
       s.waves = [];
+      b.vx = b.vy = 0;
+      b.deathTime = 0;
+      b.deathBurst = false;
+      b.action = "dying";
+      p.dashActive = false;
+      emit(s, "bossDying", b.x, b.y - 80);
+    } else {
+      if (b.hp === C.bossHP / 2) {
+        b.phase = 2;
+        emit(s, "phase", b.x, b.y - 80);
+      }
+      // A hit forces a retreat longer/faster than Nox's rebound can follow.
+      // Pick the side with room so the boss cannot be pinned against a wall.
+      let direction = Math.abs(p.x - b.x) > 8 ? Math.sign(b.x - p.x) : b.x > C.width / 2 ? -1 : 1;
+      if (b.x + direction * 330 < 180 || b.x + direction * 330 > 1260) direction *= -1;
+      b.escapeDirection = direction;
+      b.targetX = clamp(b.x + direction * (b.phase === 2 ? 350 : 300), 180, 1260);
+      b.facing = direction;
       b.vx = 0;
-      emit(s, "won", b.x, b.y - 80);
-    } else if (b.hp === 4) {
-      b.phase = 2;
-      emit(s, "phase", b.x, b.y - 80);
-      // Give the player room to read the transition.
-      if (b.y === C.ground) setAction(s, "recover", 1.1);
+      setAction(s, "recoil", 0.18);
     }
     return true;
+  }
+
+  function deflect(s) {
+    const p = s.player, b = s.boss;
+    p.y = b.y - C.bossHead - 2;
+    p.vy = -430;
+    p.vx = (p.x < b.x ? -1 : 1) * 320;
+    p.knockback = 0.18;
+    p.grounded = false;
+    p.coyote = p.jumpBuffer = p.dashTime = 0;
+    p.invulnerable = Math.max(p.invulnerable, 0.2);
+    emit(s, "guard", b.x, b.y - C.bossHead);
   }
 
   function updateBoss(s, dt) {
@@ -105,24 +137,38 @@
     b.hurt = Math.max(0, b.hurt - dt);
     b.timer -= dt;
     const fast = b.phase === 2;
-    if (b.action === "idle" || b.action === "recover") {
+    if (b.action === "recoil") {
+      if (b.timer <= 0) {
+        b.vx = b.escapeDirection * (fast ? 820 : 700);
+        setAction(s, "retreat", 0.6);
+        emit(s, "retreat", b.x, b.y);
+      }
+    } else if (b.action === "retreat") {
+      if ((b.targetX - b.x) * b.escapeDirection <= 0 || b.timer <= 0) {
+        b.x = b.targetX;
+        b.vx = 0;
+        b.facing = p.x < b.x ? -1 : 1;
+        b.cycle++;
+        setAction(s, b.cycle % 2 ? "chargeWindup" : "leapWindup", fast ? 0.6 : 0.8);
+      }
+    } else if (b.action === "idle" || b.action === "recover") {
       b.vx = approach(b.vx, 0, 1900 * dt);
       b.facing = p.x < b.x ? -1 : 1;
       if (b.timer <= 0) {
         b.cycle++;
-        if (b.cycle % 2 === 1) setAction(s, "chargeWindup", fast ? 0.75 : 1.0);
-        else setAction(s, "leapWindup", fast ? 0.85 : 1.05);
+        if (b.cycle % 2 === 1) setAction(s, "chargeWindup", fast ? 0.6 : 0.85);
+        else setAction(s, "leapWindup", fast ? 0.7 : 0.95);
       }
     } else if (b.action === "chargeWindup") {
       b.vx = 0;
       // Direction locks during the warning: attacks can be read and dodged.
       if (b.timer <= 0) {
-        b.vx = b.facing * (fast ? 560 : 445);
+        b.vx = b.facing * (fast ? 640 : 500);
         setAction(s, "charge", fast ? 1.25 : 1.45);
         emit(s, "charge", b.x, b.y - 40);
       }
     } else if (b.action === "charge") {
-      if (b.timer <= 0 || b.x <= 180 || b.x >= 1260) setAction(s, "recover", fast ? 1.05 : 1.4);
+      if (b.timer <= 0 || b.x <= 180 || b.x >= 1260) setAction(s, "recover", fast ? 1.05 : 1.2);
     } else if (b.action === "leapWindup") {
       b.vx = 0;
       if (b.timer <= 0) {
@@ -139,7 +185,7 @@
         b.y = C.ground;
         b.vy = 0;
         b.vx = 0;
-        setAction(s, "recover", fast ? 1.25 : 1.65);
+        setAction(s, "recover", fast ? 1.1 : 1.45);
         // Only two ground waves, never additional enemies.
         for (const direction of [-1, 1]) {
           s.waves.push({ x: b.x + direction * 95, direction, life: 2.7 });
@@ -209,8 +255,9 @@
     const previousHead = b.previousY - C.bossHead;
     // Swept feet test against the moving head. Side contact is not a stomp.
     if (Math.abs(p.x - b.x) < 76 && p.vy - b.vy > 0 &&
-        p.previousY <= previousHead + 18 && p.y >= head - 2 && p.y <= head + 35 && b.hurt <= 0) {
-      stomp(s);
+        p.previousY <= previousHead + 18 && p.y >= head - 2 && p.y <= head + 35) {
+      if (headOpen(s)) stomp(s);
+      else deflect(s);
     } else if (Math.abs(p.x - b.x) < 104 && p.y > b.y - 111 && p.y - 88 < b.y - 8) {
       damagePlayer(s, b.x);
     }
@@ -227,9 +274,25 @@
 
   function step(s, input = {}, dt = 1 / 120) {
     s.events = [];
-    if (s.mode !== "playing" || !Number.isFinite(dt) || dt <= 0) return;
+    if (!["playing", "dying"].includes(s.mode) || !Number.isFinite(dt) || dt <= 0) return;
     dt = Math.min(dt, 1 / 30);
     s.time += dt;
+    if (s.mode === "dying") {
+      // No attacks or damage during the farewell. Settle Nox naturally and
+      // drive the entire animation with simulation time (pause-safe).
+      updatePlayer(s, {}, dt);
+      const b = s.boss;
+      b.deathTime += dt;
+      if (b.deathTime >= 0.7 && !b.deathBurst) {
+        b.deathBurst = true;
+        emit(s, "deathBurst", b.x, b.y - 80);
+      }
+      if (b.deathTime >= C.deathDuration) {
+        s.mode = "won";
+        emit(s, "won", b.x, b.y - 80);
+      }
+      return;
+    }
     s.elapsed += dt;
     s.intro = Math.max(0, s.intro - dt);
     updatePlayer(s, input, dt);
@@ -238,7 +301,7 @@
     collisions(s, dt);
   }
 
-  const api = Object.freeze({ C, PLATFORMS, create, start, pause, step });
+  const api = Object.freeze({ C, PLATFORMS, create, start, pause, step, headOpen });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.NoxModel = api;
 })(globalThis);

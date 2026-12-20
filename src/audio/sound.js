@@ -42,6 +42,9 @@
         telegraph: [90, 145, 0.3, "sine"], slam: [95, 25, 0.45, "triangle"],
         phase: [180, 90, 0.6, "triangle"], won: [440, 880, 0.9, "sine"],
         lost: [160, 50, 0.8, "sine"], charge: [120, 65, 0.2, "triangle"],
+        guard: [240, 180, 0.12, "triangle"],
+        bossDying: [150, 35, 0.7, "triangle"],
+        deathBurst: [330, 660, 1.1, "sine"],
       };
       const note = notes[event];
       if (!note) return;

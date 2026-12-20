@@ -224,11 +224,16 @@ test("metade da vida ativa segunda fase e oito acertos encerram a luta", () => {
   const s = playing();
   for (let i = 0; i < C.bossHP; i++) {
     s.boss.hurt = 0;
+    s.boss.action = "recover";
+    s.boss.timer = 2;
     airborneAboveHead(s);
     advance(s, 0.025);
     if (i === 3) assert.equal(s.boss.phase, 2);
   }
   assert.equal(s.boss.hp, 0);
+  assert.equal(s.mode, "dying");
+  assert.equal(s.waves.length, 0);
+  advance(s, C.deathDuration + 0.1);
   assert.equal(s.mode, "won");
   assert.equal(s.stomps, 8);
   const elapsed = s.elapsed;
@@ -267,7 +272,7 @@ test("20 mil passos aleatórios não geram NaN nem deixam escapar da arena", () 
   }
 });
 
-test("boss pode ser derrotado desde o início usando somente movimento e salto", () => {
+test("combo antigo de seguir e pular não derrota mais o boss automaticamente", () => {
   const s = playing();
   for (let i = 0; i < 120 * 180 && s.mode === "playing"; i++) {
     const p = s.player, distance = s.boss.x - p.x;
@@ -276,7 +281,73 @@ test("boss pode ser derrotado desde o início usando somente movimento e salto",
       jumpPressed: p.grounded && (Math.abs(distance) < 180 || p.y === 552),
     });
   }
-  assert.equal(s.mode, "won");
+  assert.notEqual(s.mode, "won");
+  assert.ok(s.boss.hp > 0);
+});
+
+test("boss pode ser derrotado lendo aberturas, desviando e usando dash", () => {
+  const control = require("./helpers/controller.cjs");
+  const s = playing();
+  for (let i = 0; i < 120 * 180 && ["playing", "dying"].includes(s.mode); i++) M.step(s, control(s));
+  assert.equal(s.mode, "won", JSON.stringify({ hp: s.player.hp, bossHP: s.boss.hp, time: s.elapsed }));
   assert.equal(s.stomps, C.bossHP);
   assert.ok(s.player.hp > 0);
+});
+
+test("após um acerto o boss recua e não aceita um segundo rebote parado", () => {
+  const s = playing();
+  s.intro = 0;
+  s.player.x = 700;
+  s.boss.x = 700;
+  airborneAboveHead(s);
+  advance(s, 0.025);
+  const initialX = s.boss.x;
+  assert.equal(s.boss.action, "recoil");
+  advance(s, 1.1);
+  assert.ok(Math.abs(s.boss.x - initialX) > 260);
+  advance(s, 5);
+  assert.equal(s.stomps, 1);
+  assert.ok(s.boss.hp > 0);
+});
+
+test("flor protegida rebate para o lado sem perder vida; recuperação reabre", () => {
+  const s = playing();
+  s.boss.action = "chargeWindup";
+  s.boss.timer = 1;
+  assert.equal(M.headOpen(s), false);
+  airborneAboveHead(s);
+  advance(s, 0.025);
+  assert.equal(s.boss.hp, C.bossHP);
+  assert.ok(Math.abs(s.player.vx) > 200);
+  assert.equal(s.player.hp, C.playerHP);
+  s.boss.action = "recover";
+  s.boss.timer = 1;
+  assert.equal(M.headOpen(s), true);
+});
+
+test("animação de morte é inofensiva, pausa e emite cada evento uma vez", () => {
+  const s = playing();
+  s.boss.hp = 1;
+  airborneAboveHead(s);
+  advance(s, 0.025);
+  assert.equal(s.mode, "dying");
+  advance(s, 0.3);
+  M.pause(s);
+  const deathTime = s.boss.deathTime;
+  advance(s, 1);
+  assert.equal(s.boss.deathTime, deathTime);
+  M.start(s);
+  assert.equal(s.mode, "dying");
+  let bursts = 0, wins = 0;
+  const hp = s.player.hp, elapsed = s.elapsed;
+  for (let i = 0; i < 360; i++) {
+    M.step(s, { axis: 1, dashPressed: true });
+    bursts += s.events.filter(e => e.type === "deathBurst").length;
+    wins += s.events.filter(e => e.type === "won").length;
+  }
+  assert.equal(s.mode, "won");
+  assert.equal(s.player.hp, hp);
+  assert.equal(s.elapsed, elapsed);
+  assert.equal(bursts, 1);
+  assert.equal(wins, 1);
 });

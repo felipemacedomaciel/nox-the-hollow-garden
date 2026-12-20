@@ -40,14 +40,23 @@
     if (currentMode === state.mode) return;
     currentMode = state.mode;
     const playing = state.mode === "playing";
+    const cinematic = state.mode === "dying";
+    const active = playing || cinematic;
     const title = state.mode === "title";
-    $("overlay").hidden = playing;
+    $("overlay").hidden = active;
     $("hud").hidden = title;
-    $("boss-hud").hidden = !playing;
+    $("boss-hud").hidden = !active;
     $("pause").textContent = state.mode === "paused" ? "▷" : "Ⅱ";
     $("pause").setAttribute("aria-label", state.mode === "paused" ? "Continuar" : "Pausar");
     $("encounter").hidden = !playing || encounterTime <= 0;
-    sound.setActive(playing);
+    sound.setActive(active);
+    if (cinematic) {
+      clearInput();
+      encounterTime = 0;
+      $("encounter").hidden = true;
+      toast("A corrupção se desfaz…", C.deathDuration);
+      return;
+    }
     if (title || playing) return;
     clearInput();
     $("overlay-title").classList.add("result");
@@ -87,12 +96,15 @@
     $("boss-fill").style.width = `${state.boss.hp / C.bossHP * 100}%`;
     $("boss-hud").setAttribute("aria-label", `O Jardineiro Oco: ${state.boss.hp} de ${C.bossHP} pontos de vida`);
     const hints = {
-      idle: "Pule na flor luminosa. Evite as laterais.",
-      chargeWindup: "Ele vai avançar. Prepare o salto.",
-      charge: "Por cima dele — ou dash para atravessar.",
-      recover: "Uma abertura. Acerte a flor!",
-      leapWindup: "Ele vai saltar. Saia do caminho.",
-      leap: "Pule as ondas depois do impacto.",
+      idle: "Flor aberta. Pule para atacar!",
+      recoil: "Ele fechou a flor. Prepare-se para a reação.",
+      retreat: "Ele está recuando. Reposicione-se!",
+      chargeWindup: "Flor protegida. Ele vai avançar!",
+      charge: "Desvie! Espere a flor abrir na recuperação.",
+      recover: "Flor aberta! Esta é sua chance!",
+      leapWindup: "Flor protegida. Ele vai saltar!",
+      leap: "Pule as ondas. Ataque depois que ele pousar.",
+      dying: "O guardião encontrou seu descanso.",
     };
     $("boss-hint").textContent = hints[state.boss.action];
   }
@@ -131,7 +143,7 @@
   }
   function togglePause() {
     if (!ready) return;
-    if (state.mode === "playing") M.pause(state);
+    if (state.mode === "playing" || state.mode === "dying") M.pause(state);
     else if (state.mode === "paused") M.start(state);
     clearInput();
     syncMode();
@@ -140,7 +152,7 @@
     const enabled = sound.toggle();
     $("sound").textContent = enabled ? "SOM ON" : "SOM OFF";
     $("sound").setAttribute("aria-label", enabled ? "Desativar som" : "Ativar som");
-    sound.setActive(state.mode === "playing");
+    sound.setActive(state.mode === "playing" || state.mode === "dying");
   }
   async function fullscreen() {
     try {
@@ -192,9 +204,9 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden) leave(); });
 
   function burst(event) {
-    const purple = ["stomp", "phase", "won", "slam"].includes(event.type);
-    const color = purple ? 0xc4a0ed : event.type === "hurt" ? 0xf0dfce : 0xb8cec0;
-    const amount = reduced ? 3 : event.type === "won" ? 60 : event.type === "stomp" ? 26 : 12;
+    const purple = ["stomp", "phase", "bossDying", "deathBurst", "slam", "guard"].includes(event.type);
+    const color = event.type === "deathBurst" ? 0xd3e8c8 : purple ? 0xc4a0ed : event.type === "hurt" ? 0xf0dfce : 0xb8cec0;
+    const amount = reduced ? 3 : event.type === "deathBurst" ? 65 : event.type === "stomp" ? 26 : 12;
     for (let i = 0; i < amount; i++) {
       const a = Math.random() * Math.PI * 2, velocity = 35 + Math.random() * (purple ? 260 : 120);
       effects.push({ x: event.x, y: event.y, vx: Math.cos(a) * velocity, vy: Math.sin(a) * velocity - 50, life: 0.35 + Math.random() * 0.5, max: 0.85, color, size: 1 + Math.random() * 3 });
@@ -202,7 +214,7 @@
   }
   function processEvent(event) {
     sound.play(event.type);
-    if (["jump", "land", "dash", "stomp", "hurt", "slam", "phase", "won", "lost"].includes(event.type)) burst(event);
+    if (["jump", "land", "dash", "stomp", "hurt", "slam", "phase", "bossDying", "deathBurst", "guard", "retreat", "lost"].includes(event.type)) burst(event);
     if (event.type === "stomp") {
       hitStop = 0.065;
       if (!reduced) scene.cameras.main.shake(110, 0.0028, true);
@@ -210,9 +222,11 @@
     if (event.type === "hurt" && !reduced) scene.cameras.main.shake(160, 0.004, true);
     if (event.type === "slam" && !reduced) scene.cameras.main.shake(230, 0.005, true);
     if (event.type === "phase") toast("A corrupção desperta. O guardião está mais rápido.", 3.4);
+    if (event.type === "guard") toast("Flor fechada! Espere a recuperação.", 1.6);
+    if (event.type === "bossDying" && !reduced) scene.cameras.main.shake(250, 0.003, true);
     if (event.type === "won") {
-      if (!reduced) scene.cameras.main.flash(550, 177, 201, 180, false);
       encounterTime = 0;
+      $("message").textContent = "";
     }
   }
 
@@ -220,7 +234,7 @@
     const p = state.player;
     const next = p.dashTime > 0 ? "run" : !p.grounded ? "jump" : Math.abs(p.vx) > 25 ? "walk" : "idle";
     if (animation !== next) { animation = next; animationTime = 0; }
-    if (state.mode === "playing" || state.mode === "title") animationTime += dt;
+    if (["playing", "title", "dying"].includes(state.mode)) animationTime += dt;
     let frame = 0;
     if (animation === "idle") {
       const durations = [800, 400, 140, 300];
@@ -248,11 +262,38 @@
   function renderEffects(dt) {
     const gfx = scene.effectsGraphics;
     gfx.clear();
+    const marker = scene.headGraphics;
+    marker.clear();
     const b = state.boss, p = state.player;
     // Grounded shadows preserve the sense of weight during jumps.
     gfx.fillStyle(0x040b11, 0.35);
     gfx.fillEllipse(b.x, C.ground + 3, 176, 16);
     gfx.fillEllipse(p.x, p.grounded ? p.y + 3 : C.ground + 3, p.grounded ? 64 : 42, 10);
+    if (b.hp > 0) {
+      // The flower's shield/opening is communicated visually, not just by text.
+      const open = M.headOpen(state);
+      const headY = b.y - C.bossHead;
+      marker.lineStyle(open ? 2 : 3, open ? 0xe5eac1 : 0xa77ac9, open ? 0.8 : 0.9);
+      if (open) {
+        marker.strokeEllipse(b.x, headY, 90, 17);
+      } else {
+        marker.strokeEllipse(b.x, headY - 5, 110, 50);
+        marker.lineBetween(b.x - 27, headY - 20, b.x + 27, headY + 10);
+        marker.lineBetween(b.x + 27, headY - 20, b.x - 27, headY + 10);
+      }
+    } else if (b.deathTime > 0.7 && b.deathTime < C.deathDuration) {
+      const progress = (b.deathTime - 0.7) / (C.deathDuration - 0.7);
+      gfx.lineStyle(2, 0xc6dec3, (1 - progress) * 0.65);
+      gfx.strokeEllipse(b.x, b.y - 60, 90 + progress * 300, 60 + progress * 160);
+      if (!reduced) {
+        for (let i = 0; i < 14; i++) {
+          const angle = i * Math.PI * 2 / 14 + progress * 0.7;
+          const radius = 35 + progress * 120;
+          gfx.fillStyle(i % 2 ? 0xc6dec3 : 0xba8bdc, (1 - progress) * 0.85);
+          gfx.fillEllipse(b.x + Math.cos(angle) * radius, b.y - 70 + Math.sin(angle) * radius * 0.5 - progress * 60, 5, 11);
+        }
+      }
+    }
     const windup = ["chargeWindup", "leapWindup"].includes(b.action);
     if (windup && state.mode === "playing") {
       const pulse = reduced ? 0.65 : 0.45 + Math.sin(scene.visualTime * 14) * 0.2;
@@ -317,6 +358,7 @@
         bg.refresh();
         this.add.image(0, 0, "arena-background").setOrigin(0).setDepth(0);
         this.effectsGraphics = this.add.graphics().setDepth(10);
+        this.headGraphics = this.add.graphics().setDepth(26);
         // SVGs are rasterized at 2× for crisp contours on larger monitors.
         this.bossSprite = this.add.image(state.boss.x, C.ground, "boss-idle")
           .setOrigin(0.5, 282 / 300).setScale(0.36).setDepth(20);
@@ -342,12 +384,12 @@
       if (!ready) return;
       const dt = Math.min(delta / 1000, 0.08);
       if (state.mode !== "paused") this.visualTime += dt;
-      if (state.mode === "playing") {
+      if (state.mode === "playing" || state.mode === "dying") {
         if (hitStop > 0) hitStop = Math.max(0, hitStop - dt);
         else {
           accumulator += dt;
           let steps = 0;
-          while (accumulator >= 1 / 120 && state.mode === "playing" && steps++ < 10) {
+          while (accumulator >= 1 / 120 && ["playing", "dying"].includes(state.mode) && steps++ < 10) {
             const input = {
               axis: Number(keys.has("KeyD") || keys.has("ArrowRight")) - Number(keys.has("KeyA") || keys.has("ArrowLeft")),
               jumpPressed, jumpReleased, dashPressed,
@@ -365,13 +407,21 @@
         $("encounter").hidden = encounterTime <= 0;
       } else accumulator = 0;
       const b = state.boss;
-      const attack = ["chargeWindup", "charge", "leapWindup", "leap"].includes(b.action);
-      this.bossSprite.setTexture(b.hurt > 0 ? "boss-hurt" : attack ? "boss-attack" : "boss-idle");
-      this.bossSprite.setPosition(b.x, b.y).setFlipX(b.facing > 0);
+      const attack = !M.headOpen(state);
+      const dead = b.hp <= 0;
+      this.bossSprite.setTexture(dead || b.hurt > 0 ? "boss-hurt" : attack ? "boss-attack" : "boss-idle");
+      const death = b.deathTime;
+      const collapse = dead ? Phaser.Math.Clamp((death - 0.3) / 0.7, 0, 1) : 0;
+      const tremble = dead && !reduced && death < 0.7 ? Math.sin(death * 65) * (1 - death / 0.7) * 4 : 0;
+      this.bossSprite.setPosition(b.x + tremble, b.y).setFlipX(b.facing > 0);
       const breath = reduced ? 0 : Math.sin(this.visualTime * (attack ? 9 : 2.5)) * (attack ? 0.01 : 0.005);
-      this.bossSprite.setScale(0.36 - breath * 0.3, 0.36 + breath);
-      this.bossSprite.setAlpha(state.mode === "won" ? 0.2 : 1);
-      if (b.phase === 2) this.bossSprite.setTint(0xe9c5ff); else this.bossSprite.clearTint();
+      this.bossSprite.setScale(0.36 - breath * 0.3 + collapse * 0.045, 0.36 + (dead ? 0 : breath) - collapse * 0.19);
+      this.bossSprite.setRotation(dead && !reduced ? collapse * 0.07 : 0);
+      this.bossSprite.setAlpha(dead ? 1 - Phaser.Math.Clamp((death - 0.85) / 1.1, 0, 1) : 1);
+      this.bossSprite.setVisible(state.mode !== "won");
+      if (dead) this.bossSprite.setTint(0xccdfc5);
+      else if (b.phase === 2) this.bossSprite.setTint(0xe9c5ff);
+      else this.bossSprite.clearTint();
       visualPlayer(dt);
       renderEffects(dt);
       if (this.visualTime - this.lastMist > 1 / 30 || this.lastMist === 0) {
@@ -402,7 +452,7 @@
       get game() { return game; }, get reduced() { return reduced; },
       restart, begin, togglePause,
       advance(input, frames = 1) {
-        for (let i = 0; i < frames && state.mode === "playing"; i++) {
+        for (let i = 0; i < frames && ["playing", "dying"].includes(state.mode); i++) {
           M.step(state, input, 1 / 120);
           for (const event of state.events) processEvent(event);
         }

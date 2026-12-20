@@ -1,6 +1,6 @@
 {
   "name": "nox-the-hollow-garden",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Demo V1 de Nox: The Hollow Garden — uma arena, um boss, um pequeno Nox.",
   "scripts": {

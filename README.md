@@ -48,12 +48,15 @@ O som começa **desativado**; use o botão “SOM OFF” ou M para ativar. A tri
 ## O combate
 
 - **Nox:** 5 pontos de vida, recuo e invulnerabilidade temporária ao sofrer dano.
-- **Boss — O Jardineiro Oco:** 8 pontos de vida. Acerte a **flor no topo enquanto cai**; Nox rebate automaticamente. Encostar nas laterais causa dano.
+- **Boss — O Jardineiro Oco:** 8 pontos de vida. Acerte a **flor aberta no topo enquanto cai**; Nox rebate automaticamente. Encostar nas laterais causa dano.
+- **Reação aos golpes:** depois de cada acerto, ele fecha a flor e recua rapidamente antes de contra-atacar. Não é mais possível vencer deixando Nox rebater parado.
+- **Defesa:** durante a preparação e execução dos ataques, a flor fica protegida por um símbolo roxo. Pular nela nessa hora rebate Nox para o lado, sem causar dano ao boss. O contorno claro indica que ela abriu novamente.
 - **Avanço:** o boss anuncia a direção antes de correr. Salte sobre ele ou atravesse a investida com o dash.
 - **Salto e impacto:** o boss salta em sua direção; ao pousar, cria duas ondas rasteiras. Pule as ondas ou use dash no momento certo.
 - **Segunda fase:** com metade da vida, o guardião fica mais rápido. Ainda há aviso e recuperação entre ataques.
 - As duas plataformas podem ser atravessadas por baixo e servem de apoio.
 - Há telas de vitória, derrota, pausa e reinício.
+- Antes da tela de vitória, o boss treme, desaba e se desfaz em partículas numa animação de aproximadamente 2 segundos. Ela respeita pausa e efeitos reduzidos.
 
 É uma prova de conceito pequena, não uma campanha. Não há outros inimigos, exploração entre salas, inventário, salvamento, multiplayer ou suporte a controles de celular nesta versão.
 

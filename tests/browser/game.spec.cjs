@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const control = require("../helpers/controller.cjs");
 
 async function load(page, testMode = true) {
   await page.goto(testMode ? "/?test=1" : "/");
@@ -94,7 +95,12 @@ test("UI de vitória, nova partida e derrota", async ({ page }) => {
     s.player.grounded = false;
     t.advance({}, 4);
   });
-  await expect(page.locator("#overlay-title")).toContainText("Uma pequena luz.");
+  expect(await page.evaluate(() => window.__NOX_TEST__.state.mode)).toBe("dying");
+  await expect(page.locator("#overlay")).toBeHidden();
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.game.scene.scenes[0].bossSprite.scaleY)).toBeLessThan(0.25);
+  await page.screenshot({ path: "artifacts/07-boss-defeat.png", fullPage: true });
+  await expect(page.locator("#overlay-title")).toContainText("Uma pequena luz.", { timeout: 15000 });
+  expect(await page.evaluate(() => window.__NOX_TEST__.game.scene.scenes[0].bossSprite.visible)).toBe(false);
   await page.screenshot({ path: "artifacts/04-victory.png", fullPage: true });
   await page.locator("#play").click();
   expect(await page.evaluate(() => window.__NOX_TEST__.state.boss.hp)).toBe(8);
@@ -163,12 +169,13 @@ test("modo Canvas funciona como alternativa ao WebGL", async ({ page }) => {
   await expect(page.locator("#boss-hud")).toBeVisible();
 });
 
-test("luta completa pode ser vencida apenas com eventos de teclado, sem alterar o estado", async ({ page }) => {
+test("luta mais difícil pode ser vencida com aberturas e dash pelo teclado", async ({ page }) => {
   // GitHub runners render WebGL in software: the same battle takes longer in
   // wall-clock time there. Keep the real keyboard/render path and allow for it.
-  test.setTimeout(process.env.CI ? 120000 : 30000);
+  test.setTimeout(process.env.CI ? 240000 : 90000);
   await start(page);
-  await page.evaluate(() => {
+  await page.evaluate(source => {
+    const decide = (0, eval)(`(${source})`);
     const pressed = new Set();
     function key(code, down) {
       if (pressed.has(code) === down) return;
@@ -181,17 +188,18 @@ test("luta completa pode ser vencida apenas com eventos de teclado, sem alterar 
         for (const code of pressed) key(code, false);
         return;
       }
-      const p = s.player, distance = s.boss.x - p.x;
-      key("KeyD", distance > 12);
-      key("KeyA", distance < -12);
-      if (p.grounded && (Math.abs(distance) < 180 || p.y === 552)) key("Space", true);
+      const p = s.player, input = decide(s);
+      key("KeyD", input.axis > 0);
+      key("KeyA", input.axis < 0);
+      key("ShiftLeft", input.dashPressed);
+      if (input.jumpPressed) key("Space", true);
       else if (p.vy >= 0) key("Space", false);
       requestAnimationFrame(control);
     }
     requestAnimationFrame(control);
-  });
+  }, control.toString());
   await expect(page.locator("#overlay-title")).toContainText("Uma pequena luz.", {
-    timeout: process.env.CI ? 90000 : 20000,
+    timeout: process.env.CI ? 210000 : 75000,
   });
   const result = await page.evaluate(() => {
     const s = window.__NOX_TEST__.state;
@@ -200,4 +208,53 @@ test("luta completa pode ser vencida apenas com eventos de teclado, sem alterar 
   expect(result.mode).toBe("won");
   expect(result.stomps).toBe(8);
   expect(result.hp).toBeGreaterThan(0);
+});
+
+test("reação fecha a flor, recua e exibe aviso ao bloquear outro pulo", async ({ page }) => {
+  await start(page);
+  await page.evaluate(() => {
+    const t = window.__NOX_TEST__, s = t.state;
+    s.intro = 0;
+    s.player.x = s.boss.x;
+    s.player.y = s.boss.y - 137;
+    s.player.vy = 500;
+    s.player.grounded = false;
+    t.advance({}, 4);
+  });
+  expect(await page.evaluate(() => window.__NOX_TEST__.state.boss.hp)).toBe(7);
+  await expect(page.locator("#boss-hint")).toContainText(/reação|recuando/);
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.boss.x)).toBeLessThan(850);
+  await page.evaluate(() => {
+    const t = window.__NOX_TEST__, s = t.state;
+    s.boss.action = "chargeWindup";
+    s.boss.timer = 2;
+    s.player.x = s.boss.x;
+    s.player.y = s.boss.y - 137;
+    s.player.vy = 500;
+    s.player.grounded = false;
+    t.advance({}, 4);
+  });
+  await expect(page.locator("#message")).toContainText("Flor fechada");
+  expect(await page.evaluate(() => window.__NOX_TEST__.state.boss.hp)).toBe(7);
+});
+
+test("morte pode pausar e reiniciar sem deixar o boss transparente", async ({ page }) => {
+  await start(page);
+  await page.evaluate(() => {
+    const t = window.__NOX_TEST__, s = t.state;
+    s.boss.hp = 1;
+    s.player.x = s.boss.x;
+    s.player.y = s.boss.y - 137;
+    s.player.vy = 500;
+    s.player.grounded = false;
+    t.advance({}, 4);
+    t.togglePause();
+  });
+  expect(await page.evaluate(() => window.__NOX_TEST__.state.previousMode)).toBe("dying");
+  await expect(page.locator("#play-label")).toHaveText("Continuar");
+  await page.locator("#play").click();
+  expect(await page.evaluate(() => window.__NOX_TEST__.state.mode)).toBe("dying");
+  await page.keyboard.press("r");
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.game.scene.scenes[0].bossSprite.alpha)).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.game.scene.scenes[0].bossSprite.visible)).toBe(true);
 });

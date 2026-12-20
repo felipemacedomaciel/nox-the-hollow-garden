@@ -6,8 +6,10 @@
 - **Mundo:** 1440 × 810, arena única. A renderização escala em 16:9, sem alterar as regras.
 - **Física:** modelo determinístico com passo fixo de 1/120 s. A cena acumula tempo entre frames e limita o acúmulo para evitar saltos enormes quando o navegador engasga.
 - **Colisões:** pés do jogador varridos verticalmente contra chão/plataformas e cabeça móvel do boss. Corpo e ondas têm colisões independentes. Caixas são menores que a arte para favorecer o jogador.
-- **Estados:** `title`, `playing`, `paused`, `won`, `lost`. Nenhuma simulação acontece fora de `playing`.
+- **Estados:** `title`, `playing`, `dying`, `paused`, `won`, `lost`. Combate só acontece em `playing`; `dying` executa a despedida do boss, sem ataques nem dano. Ambos podem ser pausados.
 - **Ataques do boss:** `idle → chargeWindup → charge → recover → leapWindup → leap → recover`, alternando os dois padrões. A segunda fase reduz os intervalos, não remove os avisos.
+- **Anti-rebote infinito:** um acerto interrompe a sequência com `recoil → retreat → preparação do próximo ataque`. O recuo escolhe um lado com espaço na arena, mais rápido que o jogador. `headOpen` permite dano apenas em `idle` e `recover`; a defesa rebate o jogador lateralmente, sem dano ao boss.
+- **Morte:** `deathTime` dirige tremor, colapso, dispersão e transparência durante 2,3 s; `deathBurst` é emitido uma única vez, depois vem `won`. Sem timers independentes da física, a sequência pausa e reinicia corretamente. O tempo da luta para no golpe final.
 - **Input:** bordas de botão são consumidas apenas no primeiro passo físico. Inclui buffer de salto, coyote time e altura variável.
 - **Som:** Web Audio sintetizado, inicializado por interação; desligado por padrão. Pausar também silencia o ambiente.
 - **Efeitos:** partículas, rastros do dash, hit-stop no acerto, tremor e iluminação atmosférica. Rastros são destruídos ao terminar ou reiniciar a luta.
