@@ -2,6 +2,8 @@
 
 **Demo V1 · PC com teclado · uma arena · um boss**
 
+**[▶ Jogar no navegador](https://felipemacedomaciel.github.io/nox-the-hollow-garden/)** · [Código-fonte](https://github.com/felipemacedomaciel/nox-the-hollow-garden)
+
 Um pequeno Nox entra nas ruínas de uma estufa subterrânea. O antigo guardião foi tomado pela corrupção — sua flor luminosa é a única abertura.
 
 ## Jogar agora
