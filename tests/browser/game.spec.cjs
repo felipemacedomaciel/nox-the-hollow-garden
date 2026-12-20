@@ -101,7 +101,7 @@ test("UI de vitória, nova partida e derrota", async ({ page }) => {
   await expect(page.locator("#overlay")).toBeHidden();
   await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.game.scene.scenes[0].bossSprite.scaleY)).toBeLessThan(0.25);
   await page.screenshot({ path: "artifacts/07-boss-defeat.png", fullPage: true });
-  await expect(page.locator("#overlay-title")).toContainText("Uma pequena luz.", { timeout: 15000 });
+  await expect(page.locator("#overlay-title")).toContainText("Uma pequena luz.", { timeout: process.env.CI ? 60000 : 15000 });
   expect(await page.evaluate(() => window.__NOX_TEST__.game.scene.scenes[0].bossSprite.visible)).toBe(false);
   await page.screenshot({ path: "artifacts/04-victory.png", fullPage: true });
   await page.locator("#play").click();

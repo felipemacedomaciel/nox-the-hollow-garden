@@ -3,7 +3,10 @@ const fs = require("node:fs");
 const chrome = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 module.exports = defineConfig({
   testDir: "./tests/browser",
-  timeout: 30000,
+  // Software-rendered GitHub runners advance fewer simulation frames per
+  // wall-clock second. Keep every assertion, but allow animations to finish.
+  timeout: process.env.CI ? 90000 : 30000,
+  expect: { timeout: process.env.CI ? 30000 : 5000 },
   fullyParallel: false,
   workers: 1,
   reporter: "list",

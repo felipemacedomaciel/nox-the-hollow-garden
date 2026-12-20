@@ -45,3 +45,5 @@ Os originais do Nox ficam em `assets/nox-default/`; os PNGs ativos em `assets/no
 `npm run check` verifica caminhos, sintaxe e dimensões de assets. `npm test` testa a física e o servidor. `npm run test:browser` cobre carregamento local, teclado, pausa, estados de fim, reinício, áudio, escala, erros de asset e fallback Canvas.
 
 O parâmetro `?test=1` expõe uma interface de testes apenas para automação. Ela não existe na página normal. O Playwright inicia servidor exclusivo na porta 8788, separado do servidor de jogo (8787).
+
+No CI, as esperas de interface têm até 30 s (60 s para a vitória animada), com 90 s por teste comum. Os runners renderizam WebGL por software e avançam menos tempo simulado por segundo real. As verificações são as mesmas do teste local; não se pula nenhuma etapa para publicar.
