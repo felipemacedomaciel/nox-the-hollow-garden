@@ -1,6 +1,6 @@
 # Nox: The Hollow Garden
 
-**Demo 0.2.1 · PC com teclado · caminho até a estufa · um boss**
+**Demo 0.4.0 · PC com teclado · estufa em corrupção · um boss**
 
 **[▶ Jogar no navegador](https://felipemacedomaciel.github.io/nox-the-hollow-garden/)** · [Código-fonte](https://github.com/felipemacedomaciel/nox-the-hollow-garden)
 
@@ -28,6 +28,23 @@ Depois abra http://localhost:8787. Não abra `index.html` com `file://`: o carre
 
 **Quem acessar a versão publicada só precisa de um navegador.** Não há instalação, conta, backend, CDN ou requisições externas durante o jogo.
 
+## Tela inicial
+
+A tela inicial tem arte própria de uma antecâmara da estufa, com Nox sob a luz,
+raízes e partículas discretas. Há apenas três opções: **Começar jornada**,
+**Controles** e **Ouvir o jardim / Som**. As setas ↑/↓ escolhem as opções;
+Enter ou Espaço confirma. H abre os controles e M alterna o som.
+
+O menu tem um tema original mais lento e sem percussão, distinto da música
+da fase. **O navegador exige uma interação para liberar áudio:** clique no
+cenário ou em “Ouvir o jardim”. Isso liga a música sem começar a missão.
+Não há tentativa de autoplay antes do gesto. Mute e perda de foco silenciam
+o menu; a escolha de som é mantida ao entrar na fase.
+
+“Controles” permite ler e voltar ao menu. “Começar jornada” oferece o tutorial
+antes da primeira tentativa; Esc retorna ao menu sem iniciar a fase. Não há
+simulação de inimigos nem avanço do tempo enquanto estiver na tela inicial.
+
 ## Controles
 
 | Ação | Tecla |
@@ -46,21 +63,32 @@ Segure o salto para ir mais alto; solte cedo para um salto curto. O dash funcion
 
 Antes da primeira fase aparece um **tutorial de controles**, sem inimigos atacando e sem o tempo da partida correr. Confirme com o botão ou Enter. Durante o jogo, H ou ? reabre o tutorial e pausa a ação. Ele não se repete a cada morte.
 
-O som fica **habilitado por padrão, mas só começa após clicar para entrar**, respeitando a política de áudio do navegador. É possível desativá-lo no tutorial, pelo botão “SOM ON” ou com M. Há uma mini trilha original de aproximadamente 27 segundos em loop: melodia de sinos suaves, acordes graves e uma camada de pulsação/percussão na arena do boss. Trilha e efeitos são sintetizados localmente, sem arquivos ou serviços externos. Pausa/perda de foco silencia a saída; reiniciar não duplica a música.
+O som fica **habilitado por padrão, mas só começa após clicar para entrar**, respeitando a política de áudio do navegador. É possível desativá-lo no tutorial, pelo botão “SOM ON” ou com M. A exploração tem uma mini trilha original de aproximadamente 27 segundos em loop; ao avançar, entra uma camada de tensão. Na chegada ao boss há um breve silêncio, uma revelação com rugido e **uma composição diferente**, com cordas graves, percussão e pulsação mais rápida. Trilha e efeitos são sintetizados localmente, sem arquivos ou serviços externos. Pausa/perda de foco silencia a saída; reiniciar não duplica a música.
+
+O Jardineiro tem uma voz rouca própria na revelação, investidas, segunda fase e intervalos de combate. Os rugidos usam pulsos vocais, sopro e filtros de ressonância, não samples de outros jogos. Os efeitos estão mais presentes que na 0.3.0, incluindo passos, arrasto da semente, placas e impactos; um compressor na saída controla picos de sons simultâneos.
 
 Há um botão **Reduzir efeitos** para desativar tremores e reduzir partículas; a preferência de movimento reduzido do sistema também é respeitada. Ao trocar de janela, o jogo pausa automaticamente.
 
 ## O combate
 
-Antes do Jardineiro, o caminho passa por cinco salas curtas:
+Antes do Jardineiro, o caminho passa por dez salas curtas. A arquitetura, raízes, cristais e rachaduras ficam progressivamente mais roxos conforme a corrupção aumenta:
 
 1. **Canteiro esquecido:** Broto de 2 vidas. Provoque a investida e ataque a cabeça na recuperação; a carapaça fechada bloqueia o salto.
 2. **Galeria dos esporos:** Mariposa de 1 vida. A mira fica fixa antes do disparo. Use as plataformas para alcançá-la.
-3. **Comporta das raízes:** suba pelas pedras e caia sobre o bulbo luminoso para abrir a saída. Não exige um botão de interação.
+3. **Comporta das raízes:** ative os três bulbos na ordem **I → III → II**. Os símbolos são pistas visíveis; não precisa adivinhar. Uma ativação errada reinicia o circuito, sem dano.
 4. **Viveiro corrompido:** os dois inimigos juntos. As saídas de combate abrem após derrotar todos os inimigos.
-5. **Última luz:** checkpoint automático com vida e dash restaurados. Depois dele, morrer ou usar R retorna a poucos passos do boss, sem repetir os mobs.
+5. **Berçário afogado:** Fungo Oco, 2 vidas. Mira um salto e espalha esporos rasteiros ao pousar. Ataque a cabeça durante patrulha ou recuperação.
+6. **Raízes em alerta:** checkpoint intermediário de seiva, seguido da Larva Espinhosa, com 3 vidas e duas investidas. A cabeça só abre depois da segunda.
+7. **Contrapeso das raízes:** empurre uma semente pesada para a placa, mantenha o peso lá, suba pelo elevador e quebre o núcleo elevado para liberar a passagem. Nox sozinho não aciona a placa. Não há ordem de bulbos nem cronômetro; é um desafio físico diferente da primeira comporta.
+8. **Pátio do Carcereiro:** elite de 4 vidas. Protege a cabeça, anuncia a mira, arremessa uma adaga e abre a guarda na recuperação.
+9. **Coração do viveiro:** Fungo e Mariposa juntos, na região mais tomada pela corrupção.
+10. **Última luz:** checkpoint automático com vida e dash restaurados. Depois dele, morrer ou usar R retorna a poucos passos do boss, sem repetir os mobs.
 
-O checkpoint vale **somente durante a partida aberta**; recarregar a página recomeça o caminho. “Jogar novamente” após vencer também inicia uma campanha nova.
+Os checkpoints valem **somente durante a partida aberta**; recarregar a página recomeça o caminho. “Jogar novamente” após vencer também inicia uma campanha nova.
+
+Os mobs com mais de uma vida **reagem a cada acerto**: protegem a cabeça, recuam e preparam outro ataque antes de oferecer uma nova abertura. Um salto seguido de nenhuma ação não encadeia vários danos automaticamente.
+
+Ao entrar na estufa há uma revelação de 3,6 segundos: a saída se fecha, a trilha recua, a silhueta surge e o tema do Jardineiro toma o lugar da música de exploração. Não há dano ou ataques durante essa apresentação. Ela pausa normalmente e dura apenas 1,5 segundo nas novas tentativas pelo checkpoint final. Efeitos reduzidos removem o tremor e o crescimento da silhueta.
 
 - **Nox:** 5 pontos de vida, recuo e invulnerabilidade temporária ao sofrer dano.
 - **Boss — O Jardineiro Oco:** 8 pontos de vida. Acerte a **flor aberta no topo enquanto cai**; Nox rebate automaticamente. Encostar nas laterais causa dano.
@@ -116,7 +144,8 @@ src/
   game/model.js          Física, colisões e regras — independente da renderização
   render/arena.js        Arte original do cenário em Canvas
   render/journey.js      Salas, saídas, mecanismos e animação dos inimigos
-  audio/sound.js         Mini trilha composta, camada do boss e efeitos em Web Audio
+  render/title.js        Arte própria da tela inicial e ambientação suave
+  audio/sound.js         Temas do menu, exploração, corrupção, boss e efeitos
   main.js                Cena Phaser, teclado, partículas e interface
 styles/main.css          Interface responsiva
 vendor/                  Phaser 3.90.0 e licença MIT
@@ -124,6 +153,7 @@ tools/                   Servidor local e verificador de arquivos
 tests/                   Testes de regras, servidor e navegador
 docs/                    Notas de arte, créditos e decisões técnicas
   art/enemies/           Conceito, cartelas-fonte e documentação do pacote recebido
+  art/enemies-v2/        Fontes, conceitos, manifesto e ZIP original do segundo pacote
 ```
 
 O playground anterior em `../Nox-Assets-v1` foi preservado. Esta pasta é independente: os sprites necessários foram copiados para cá.

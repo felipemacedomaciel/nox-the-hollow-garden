@@ -3,8 +3,8 @@
 Validação executada no ambiente Windows do projeto, com Node.js 26 e Chrome headless via Playwright.
 
 - `npm run check`: referências HTML, sintaxe dos módulos, PNGs e SVGs verificados.
-- `npm test`: **39 testes**, incluindo física, recarga/proteção do dash, salto, plataformas, boss, missão, checkpoint, vitória/derrota, servidor, partitura/loops e preservação do Nox default.
-- `npm run test:browser`: **21 testes** no navegador real:
+- `npm test`: **52 testes**, incluindo física, dash, salto, plataformas, cinco arquétipos de inimigos, sequência, contrapeso, revelação, checkpoints, vitória/derrota, servidor, voz, temas/loops e preservação do Nox default.
+- `npm run test:browser`: **31 testes** no navegador real:
   - Tela inicial e carregamento sem requisições externas.
   - Movimento, salto e dash pelo teclado.
   - Renderização da arena e das poses do boss.
@@ -26,8 +26,20 @@ Validação executada no ambiente Windows do projeto, com Node.js 26 e Chrome he
   - Reabrir ajuda pausa a simulação e não deixa movimento preso.
   - Sinal de áudio real medido com AnalyserNode, camada do boss, silêncio em pausa/mute e número fixo de fontes após reinício.
   - Navegador sem Web Audio continua permitindo tutorial e jogo.
+  - Atlas e cabeças dos três inimigos novos.
+  - Contrapeso resolvido só por comandos: empurrar a semente, alimentar a placa, usar o elevador e quebrar o núcleo.
+  - Mudança de cenário com a corrupção e entrada do boss com silêncio, revelação e tema separado.
+  - Mob reage ao primeiro acerto e sobrevive quando Nox fica sem input durante os rebotes.
+  - Rugido produz sinal real, os efeitos usam ganho maior, há compressor de saída e a voz respeita mute.
+  - Tela inicial tem textura própria, não inicializa áudio antes da interação e mantém a simulação parada.
+  - Música real do menu, silêncio ao perder foco e retomada sem criar novas fontes.
+  - Controles retornam ao menu; cancelar a introdução não inicia a fase.
+  - Navegação por setas/Enter mantém mute; ativar Ouvir o jardim por Tab/Enter não alterna o áudio duas vezes.
+  - Layout de notebook, efeitos reduzidos e menu funcional sem Web Audio.
 
-Além disso, a física passou por 20 mil passos pseudoaleatórios. Um controlador de playtest vence a campanha inteira — quatro mobs, comporta, checkpoint e oito acertos no boss — somente por comandos, sem editar HP, posições ou IA. Isso verifica que o percurso é executável; não mede a dificuldade ou duração para um jogador humano.
+Além disso, a física passou por 20 mil passos pseudoaleatórios. Um controlador de playtest vence a campanha inteira — nove mobs com reação, sequência, contrapeso, dois checkpoints, revelação e oito acertos no boss — somente por comandos, sem editar HP, posições ou IA. Isso verifica que o percurso é executável; não mede a dificuldade ou duração para um jogador humano.
+
+A regressão contra rebote parado verifica Broto, Fungo, Larva e Carcereiro no centro e junto das duas extremidades. Outro teste verifica que nova abertura real permite causar o próximo dano. O teste do elevador confirma transporte do jogador e pausa, e que dash não atravessa/teleporta a semente.
 
 Há regressões específicas para impedir que o antigo controlador de “seguir e pular sempre” vença automaticamente e para verificar que um acerto seguido de nenhuma ação não gera uma cadeia de danos. A morte não causa dano ao jogador e só emite a dispersão e a vitória uma vez.
 

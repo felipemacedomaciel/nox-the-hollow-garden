@@ -17,7 +17,7 @@ test("trilha tem oito compassos, melodia definida e camada de boss distinta", ()
 });
 
 test("loops sintetizados são finitos, audíveis e sem corte brusco na emenda", () => {
-  for (const tension of [false, true]) {
+  for (const tension of [false, true, "boss", "menu"]) {
     const data = Sound.renderScore(22050, tension);
     assert.equal(data.length, Math.round(22050 * Sound.duration));
     let peak = 0, energy = 0;
@@ -30,6 +30,41 @@ test("loops sintetizados são finitos, audíveis e sem corte brusco na emenda", 
     assert.ok(Math.sqrt(energy / data.length) > 0.012, "não é um loop silencioso");
     assert.ok(Math.abs(data[0] - data[data.length - 1]) < 0.025, "continuidade na emenda");
   }
+});
+
+test("boss tem composição própria, mais pulsação e não reutiliza a melodia de exploração", () => {
+  const boss = Sound.score("boss");
+  assert.equal(boss.filter(n => n.voice === "pulse").length, 96);
+  assert.equal(boss.filter(n => n.voice === "drum").length, 32);
+  assert.notDeepEqual(boss, Sound.score(true));
+  assert.notDeepEqual(boss.filter(n => n.voice === "bell").map(n => n.pitch),
+    Sound.score().filter(n => n.voice === "bell").map(n => n.pitch));
+});
+
+test("menu tem tema próprio, sem percussão e com melodia mais espaçada", () => {
+  const menu = Sound.score("menu"), garden = Sound.score();
+  assert.equal(menu.filter(n => n.voice === "drum" || n.voice === "pulse").length, 0);
+  assert.equal(menu.filter(n => n.voice === "bell").length, 8);
+  assert.notDeepEqual(menu, garden);
+  assert.ok(menu.filter(n => n.voice === "pad").every(n => n.length > 6));
+});
+
+test("rugido original tem duração, sopro e dinâmica sem silêncio nem clipping", () => {
+  const data = Sound.renderGrowl();
+  assert.equal(data.length, Math.round(22050 * 1.85));
+  let energy = 0, peak = 0;
+  for (const v of data) {
+    assert.ok(Number.isFinite(v));
+    energy += v * v; peak = Math.max(peak, Math.abs(v));
+  }
+  assert.ok(Math.sqrt(energy / data.length) > 0.08);
+  assert.ok(peak < 0.9);
+  assert.equal(Math.abs(data[0]), 0);
+  assert.ok(Math.abs(data[data.length - 1]) < 0.001);
+  assert.deepEqual(data, Sound.renderGrowl(), "voz sintetizada sem samples externos");
+  assert.ok(Sound.mix.effects > 0.4);
+  assert.ok(Sound.mix.effectPeak > 0.4);
+  assert.ok(Sound.mix.master > 0.65);
 });
 
 test("som não depende de AudioContext para carregar e falha de áudio não impede o jogo", () => {

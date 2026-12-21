@@ -77,17 +77,17 @@ test("trilha produz áudio real, muda no boss, silencia na pausa e não duplica 
   expect(await page.evaluate(() => {
     const s = window.__NOX_TEST__.sound;
     return { running: s.context.state, sources: s.sources.length, loop: s.sources.every(source => source.loop), mood: s.mood };
-  })).toEqual({ running: "running", sources: 2, loop: true, mood: "garden" });
+  })).toEqual({ running: "running", sources: 4, loop: true, mood: "garden" });
   await page.keyboard.press("Escape");
   await expect.poll(() => page.evaluate(() => window.__MUSIC_RMS__())).toBeLessThan(0.0001);
   await page.locator("#play").click();
   await expect.poll(() => page.evaluate(() => window.__MUSIC_RMS__())).toBeGreaterThan(0.002);
   await page.keyboard.press("r");
-  expect(await page.evaluate(() => window.__NOX_TEST__.sound.sources.length)).toBe(2);
+  expect(await page.evaluate(() => window.__NOX_TEST__.sound.sources.length)).toBe(4);
   // Room transition changes the real mix; no additional playback source.
-  await page.evaluate(() => { window.__NOX_TEST__.state.room = 5; });
+  await page.evaluate(() => { window.__NOX_TEST__.state.room = window.NoxModel.BOSS_ROOM; });
   await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.sound.mood)).toBe("boss");
-  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.sound.tension.gain.value)).toBeGreaterThan(0.25);
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.sound.bossMusic.gain.value)).toBeGreaterThan(0.25);
   await page.keyboard.press("m");
   await expect.poll(() => page.evaluate(() => window.__MUSIC_RMS__())).toBeLessThan(0.0001);
   expect(errors).toEqual([]);
@@ -103,4 +103,33 @@ test("navegador sem Web Audio ainda permite tutorial e jogo", async ({ page }) =
   await page.locator("#tutorial-start").click();
   await expect(page.locator("#overlay")).toBeHidden();
   await expect(page.locator("#sound")).toHaveText("SOM OFF");
+});
+
+test("rugido rouco produz sinal real, efeitos têm mais ganho e a saída tem limitador", async ({ page }) => {
+  await intro(page);
+  await page.locator("#tutorial-start").click();
+  const setup = await page.evaluate(() => {
+    const s = window.__NOX_TEST__.sound, analyser = s.context.createAnalyser();
+    s.effects.connect(analyser);
+    analyser.fftSize = 2048;
+    window.__ROAR_RMS__ = () => {
+      const data = new Float32Array(2048);
+      analyser.getFloatTimeDomainData(data);
+      return Math.sqrt(data.reduce((sum, v) => sum + v * v, 0) / data.length);
+    };
+    s.play("bossGrowl");
+    return { roars: s.roarCount, gain: s.effects.gain.value, ratio: s.limiter.ratio.value, duration: s.roarBuffer.duration };
+  });
+  expect(setup.roars).toBe(1);
+  expect(setup.gain).toBeGreaterThan(0.4);
+  expect(setup.ratio).toBeGreaterThan(5);
+  expect(setup.duration).toBeGreaterThan(1.5);
+  await expect.poll(() => page.evaluate(() => window.__ROAR_RMS__())).toBeGreaterThan(0.01);
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.sound.roarVoice === null)).toBe(true);
+  await page.keyboard.press("m");
+  expect(await page.evaluate(() => {
+    const s = window.__NOX_TEST__.sound;
+    s.play("bossGrowl");
+    return s.roarCount;
+  })).toBe(1);
 });

@@ -9,7 +9,7 @@ for (const reference of refs) {
   if (!fs.existsSync(path.join(root, reference))) throw new Error(`Arquivo ausente: ${reference}`);
 }
 const scriptFiles = [
-  "src/main.js", "src/game/model.js", "src/render/arena.js", "src/render/journey.js", "src/audio/sound.js",
+  "src/main.js", "src/game/model.js", "src/render/arena.js", "src/render/journey.js", "src/render/title.js", "src/audio/sound.js",
 ];
 for (const file of scriptFiles) new vm.Script(fs.readFileSync(path.join(root, file), "utf8"), { filename: file });
 for (const name of ["idle", "walk", "run", "jump"]) {

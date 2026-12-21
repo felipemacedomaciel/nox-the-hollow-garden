@@ -11,7 +11,7 @@
     fail("Para jogar, abra INICIAR-JOGO.cmd ou execute npm start nesta pasta. Jogos Phaser precisam de um servidor HTTP. Para publicar, envie esta pasta a uma hospedagem estática.");
     return;
   }
-  if (!window.Phaser || !window.NoxModel || !window.NoxArena || !window.NoxJourney || !window.GardenSound) {
+  if (!window.Phaser || !window.NoxModel || !window.NoxArena || !window.NoxJourney || !window.NoxTitle || !window.GardenSound) {
     fail("Um arquivo do jogo não carregou. Mantenha as pastas assets, src, styles e vendor junto de index.html e recarregue.");
     return;
   }
@@ -27,36 +27,72 @@
   const keys = new Set();
   let jumpPressed = false, jumpReleased = false, dashPressed = false;
   let testBeforeStep = null;
-  let tutorialSeen = false, tutorialStart = false, tutorialResume = false;
+  let tutorialSeen = false, tutorialStart = false, tutorialResume = false, tutorialReturnFocus = null;
+  let menuAudioUnlocked = false, audioObserved = false;
+
+  function audioCanPlay() {
+    return !document.hidden && ($("tutorial").open || state.mode === "title" && menuAudioUnlocked || ["playing", "dying"].includes(state.mode));
+  }
 
   function syncSound() {
     $("sound").textContent = sound.enabled ? "SOM ON" : "SOM OFF";
     $("sound").setAttribute("aria-label", sound.enabled ? "Desativar som" : "Ativar som");
     $("tutorial-sound").checked = sound.enabled;
+    const unavailable = menuAudioUnlocked && !sound.context;
+    const label = unavailable ? "Som indisponível" : !menuAudioUnlocked ? "Ouvir o jardim" : sound.enabled ? "Som ligado" : "Som desligado";
+    $("menu-audio").firstChild.nodeValue = label + " ";
+    $("menu-audio").setAttribute("aria-pressed", String(menuAudioUnlocked && sound.enabled));
+    $("menu-audio").disabled = !ready || unavailable;
+    $("menu-audio-note").textContent = unavailable ? "O jogo também funciona sem áudio."
+      : !menuAudioUnlocked ? "Clique no cenário para ouvir a música."
+      : !sound.enabled ? "Música e efeitos silenciados. M para ativar."
+      : sound.context?.state === "running" ? "Uma luz entre raízes · tema da tela inicial"
+      : "Clique em Ouvir o jardim para liberar o áudio.";
   }
-  function showTutorial() {
+  function unlockMenuAudio() {
+    sound.setMood("menu");
+    sound.unlock();
+    menuAudioUnlocked = true;
+    if (sound.context && !audioObserved) {
+      sound.context.addEventListener("statechange", syncSound);
+      audioObserved = true;
+    }
+    sound.setActive(audioCanPlay());
+    syncSound();
+  }
+  function menuSound() {
+    if (!menuAudioUnlocked) unlockMenuAudio();
+    else toggleSound();
+  }
+  function showTutorial(startOnClose = false) {
     if (!ready || $("tutorial").open) return;
-    tutorialStart = state.mode === "title";
+    tutorialReturnFocus = document.activeElement;
+    tutorialStart = state.mode === "title" && startOnClose;
     tutorialResume = ["playing", "dying"].includes(state.mode);
     if (tutorialResume) M.pause(state);
     clearInput();
     syncMode();
-    sound.unlock();
+    if (state.mode === "title") unlockMenuAudio();
+    else sound.unlock();
     sound.setActive(!document.hidden);
     syncSound();
-    $("tutorial-start").firstElementChild.textContent = tutorialStart ? "Começar jornada" : tutorialResume ? "Voltar ao jogo" : "Voltar";
+    $("tutorial-start").firstElementChild.textContent = tutorialStart ? "Começar jornada" : tutorialResume ? "Voltar ao jogo" : state.mode === "title" ? "Voltar ao menu" : "Voltar";
+    $("tutorial-note").textContent = tutorialStart ? "Enter para começar · Esc para voltar ao menu"
+      : state.mode === "title" ? "Enter ou Esc para voltar ao menu"
+      : "Enter ou Esc para voltar · H ou ? para rever os controles";
     $("tutorial").showModal();
     $("tutorial-start").focus({ preventScroll: true });
   }
-  function closeTutorial() {
+  function closeTutorial(continueStart = true) {
     if (!$("tutorial").open) return;
     $("tutorial").close();
-    tutorialSeen = true;
+    if (tutorialStart && continueStart || tutorialResume) tutorialSeen = true;
     clearInput();
-    if (tutorialStart || tutorialResume) begin();
+    if (tutorialStart && continueStart || tutorialResume) begin();
     else {
-      sound.setActive(["playing", "dying"].includes(state.mode));
-      $("play").focus({ preventScroll: true });
+      sound.setActive(audioCanPlay());
+      const target = tutorialReturnFocus?.isConnected ? tutorialReturnFocus : $("play");
+      target.focus({ preventScroll: true });
     }
   }
 
@@ -76,13 +112,14 @@
     const cinematic = state.mode === "dying";
     const active = playing || cinematic;
     const title = state.mode === "title";
+    $("overlay").classList.toggle("title-screen", title);
     $("overlay").hidden = active;
-    $("hud").hidden = title;
-    $("boss-hud").hidden = !active || !M.inBossRoom(state);
+    $("hud").hidden = title || M.entranceActive(state);
+    $("boss-hud").hidden = !active || !M.inBossRoom(state) || M.entranceActive(state);
     $("pause").textContent = state.mode === "paused" ? "▷" : "Ⅱ";
     $("pause").setAttribute("aria-label", state.mode === "paused" ? "Continuar" : "Pausar");
     $("encounter").hidden = !playing || encounterTime <= 0;
-    sound.setActive(active);
+    sound.setActive(audioCanPlay());
     if (cinematic) {
       clearInput();
       encounterTime = 0;
@@ -96,7 +133,7 @@
     const data = {
       paused: ["O JARDIM ESPERA", "Uma pausa nas raízes", "O guardião pode esperar.", "Continuar", "P OU ESC PARA VOLTAR"],
       lost: ["NEM TODA LUZ SE APAGA", "Tente mais uma vez.", "Leia os movimentos. Encontre a abertura.", "Tentar novamente", "DICA: O DASH ATRAVESSA ATAQUES. PULE AS ONDAS NO CHÃO."],
-      won: ["O JARDIM VOLTOU A RESPIRAR", "Uma pequena luz.", "O Jardineiro Oco encontrou seu descanso.", "Jogar novamente", "FIM DA DEMO V1 · OBRIGADO POR JOGAR"],
+      won: ["O JARDIM VOLTOU A RESPIRAR", "Uma pequena luz.", "O Jardineiro Oco encontrou seu descanso.", "Jogar novamente", "FIM DA DEMO 0.4.0 · OBRIGADO POR JOGAR"],
     }[state.mode];
     $("overlay-eyebrow").textContent = data[0];
     $("overlay-title").replaceChildren();
@@ -114,7 +151,8 @@
   }
   function syncHUD() {
     const p = state.player;
-    $("boss-hud").hidden = !["playing", "dying"].includes(state.mode) || !M.inBossRoom(state);
+    $("hud").hidden = state.mode === "title" || M.entranceActive(state);
+    $("boss-hud").hidden = !["playing", "dying"].includes(state.mode) || !M.inBossRoom(state) || M.entranceActive(state);
     if (lastHealth !== p.hp) {
       lastHealth = p.hp;
       $("health").replaceChildren(...Array.from({ length: C.playerHP }, (_, i) => {
@@ -145,7 +183,7 @@
   function begin() {
     if (!ready) return;
     if ($("tutorial").open) { closeTutorial(); return; }
-    if (state.mode === "title" && !tutorialSeen) { showTutorial(); return; }
+    if (state.mode === "title" && !tutorialSeen) { showTutorial(true); return; }
     sound.unlock();
     syncSound();
     if (state.mode === "lost" || state.mode === "won") restart();
@@ -163,7 +201,7 @@
   }
   function restart() {
     if (!ready) return;
-    if (state.mode === "title" && !tutorialSeen) { showTutorial(); return; }
+    if (state.mode === "title" && !tutorialSeen) { showTutorial(true); return; }
     state = M.retry(state);
     M.start(state);
     accumulator = hitStop = 0;
@@ -175,7 +213,7 @@
     animation = "";
     animationTime = 0;
     clearInput();
-    toast(state.checkpoint ? "Última luz: vida restaurada. O boss está logo à direita." : "O jardim oferece outra chance.", 3);
+    toast(state.checkpoint ? "Última luz: vida restaurada. O boss está logo à direita." : state.restReached ? "Alento de seiva: vida restaurada. O primeiro trecho ficou para trás." : "O jardim oferece outra chance.", 3);
     syncMode();
     $("game").focus({ preventScroll: true });
   }
@@ -189,7 +227,7 @@
   function toggleSound() {
     sound.toggle();
     syncSound();
-    sound.setActive($("tutorial").open || state.mode === "playing" || state.mode === "dying");
+    sound.setActive(audioCanPlay());
   }
   async function fullscreen() {
     try {
@@ -200,12 +238,17 @@
   $("play").addEventListener("click", begin);
   $("pause").addEventListener("click", togglePause);
   $("sound").addEventListener("click", toggleSound);
-  $("help").addEventListener("click", showTutorial);
-  $("tutorial-start").addEventListener("click", closeTutorial);
+  $("help").addEventListener("click", () => showTutorial());
+  $("menu-controls").addEventListener("click", () => { sound.play("menuSelect"); showTutorial(); });
+  $("menu-audio").addEventListener("click", menuSound);
+  document.querySelector(".game-frame").addEventListener("pointerdown", event => {
+    if (ready && state.mode === "title" && !menuAudioUnlocked && !$("tutorial").open && !event.target.closest("#menu-audio")) unlockMenuAudio();
+  });
+  $("tutorial-start").addEventListener("click", () => closeTutorial());
   $("tutorial-sound").addEventListener("change", toggleSound);
   $("tutorial").addEventListener("cancel", event => {
     event.preventDefault();
-    closeTutorial();
+    closeTutorial(false);
   });
   $("fullscreen").addEventListener("click", fullscreen);
   $("accessibility").addEventListener("click", () => {
@@ -229,6 +272,28 @@
         }
       } else if (event.code === "KeyM") { event.preventDefault(); toggleSound(); }
       else if (event.code === "Enter") { event.preventDefault(); closeTutorial(); }
+      return;
+    }
+    if (state.mode === "title") {
+      if (event.target.closest?.("a,button,input") && !event.target.closest(".game-frame")) return;
+      if (event.repeat) { if (["Space", "ArrowUp", "ArrowDown"].includes(event.code)) event.preventDefault(); return; }
+      const audioActivation = document.activeElement === $("menu-audio") && ["Enter", "Space"].includes(event.code);
+      if (!menuAudioUnlocked && !audioActivation && !["Tab", "Escape", "KeyM"].includes(event.code)) unlockMenuAudio();
+      if (["ArrowUp", "ArrowDown"].includes(event.code)) {
+        event.preventDefault();
+        const buttons = [$("play"), $("menu-controls"), $("menu-audio")].filter(button => !button.disabled);
+        const current = buttons.indexOf(document.activeElement), direction = event.code === "ArrowDown" ? 1 : -1;
+        buttons[(current + direction + buttons.length) % buttons.length].focus({ preventScroll: true });
+      } else if (["Enter", "Space"].includes(event.code)) {
+        event.preventDefault();
+        if (document.activeElement === $("menu-controls")) showTutorial();
+        else if (document.activeElement === $("menu-audio")) menuSound();
+        else { sound.play("menuSelect"); begin(); }
+      } else if (event.code === "KeyM") {
+        event.preventDefault();
+        if (!menuAudioUnlocked) { sound.toggle(); unlockMenuAudio(); } else toggleSound();
+      } else if (event.code === "KeyH") { event.preventDefault(); showTutorial(); }
+      else if (event.code === "KeyF") { event.preventDefault(); fullscreen(); }
       return;
     }
     if (motionKeys.has(event.code) && state.mode === "playing") {
@@ -259,9 +324,12 @@
     sound.setActive(false);
   };
   window.addEventListener("blur", leave);
-  document.addEventListener("visibilitychange", () => { if (document.hidden) leave(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) leave();
+    else if (state.mode === "title" || $("tutorial").open) sound.setActive(audioCanPlay());
+  });
   window.addEventListener("focus", () => {
-    sound.setActive($("tutorial").open && !document.hidden || ["playing", "dying"].includes(state.mode));
+    sound.setActive(audioCanPlay());
   });
 
   function burst(event) {
@@ -279,13 +347,36 @@
       effects.length = 0;
       for (const ghost of ghosts) ghost.image.destroy();
       ghosts.length = 0;
-      encounterTime = event.room === 5 ? 2.4 : 0;
-      toast(event.room === 4 ? "Checkpoint ativado. Vida restaurada." : M.ROOMS[event.room].name, 3);
+      encounterTime = 0;
+      $("encounter").classList.remove("boss-reveal");
+      toast(event.room === M.CHECKPOINT_ROOM ? "Checkpoint ativado. Vida restaurada." : M.ROOMS[event.room].name, 3);
     }
+    if (event.type === "bossEntrance") {
+      clearInput();
+      sound.setMood("silence");
+      toast("As raízes prenderam a saída…", 1.2);
+    }
+    if (event.type === "bossReveal") {
+      sound.setMood("boss");
+      encounterTime = state.entrance.duration - state.entrance.time + 0.7;
+      $("encounter").classList.add("boss-reveal");
+      $("encounter").firstElementChild.textContent = "RAIZ DA CORRUPÇÃO";
+      $("encounter").lastElementChild.textContent = "O Jardineiro Oco";
+      toast("O jardim inteiro respira através dele.", 3);
+      if (!reduced) scene.cameras.main.shake(450, 0.005, true);
+      burst(event);
+    }
+    if (event.type === "bossReady") clearInput();
     if (event.type === "checkpoint") toast("Checkpoint ativado. Vida restaurada.", 4);
+    if (event.type === "rest") { toast("Alento de seiva: checkpoint intermediário ativado. Vida restaurada.", 4); sound.play("checkpoint"); }
     if (event.type === "gate") toast("A comporta abriu. Siga pela passagem à direita.", 4);
-    if (event.type === "enemyGuard") toast("Carapaça fechada. Provoque a investida e espere a abertura.", 2.5);
-    if (["enemyStomp", "enemyDeath", "gate", "checkpoint", "sporeImpact"].includes(event.type)) burst(event);
+    if (event.type === "relay") toast(`Selo ativado: ${event.progress}/3.`, 1.8);
+    if (event.type === "pressureOn") toast("O peso alimentou o elevador. Deixe a semente na placa.", 3);
+    if (event.type === "pressureOff") toast("A placa perdeu o peso. Reposicione a semente.", 2.5);
+    if (event.type === "coreBreak") toast("Núcleo rompido. A passagem ficou aberta.", 3);
+    if (event.type === "puzzleReset") toast("O circuito se desfez. Confira a ordem e tente novamente.", 2.8);
+    if (event.type === "enemyGuard") toast("Cabeça protegida. Espere o ataque terminar e procure a abertura.", 2.5);
+    if (["enemyStomp", "enemyDeath", "enemyRetreat", "enemySlam", "gate", "relay", "pressureOn", "coreBreak", "checkpoint", "rest", "sporeImpact"].includes(event.type)) burst(event);
     if (event.type === "enemyStomp") {
       hitStop = 0.045;
       sound.play("stomp");
@@ -461,11 +552,15 @@
         NoxArena.paintForeground(fg.context);
         fg.refresh();
         this.add.image(0, 0, "arena-foreground").setOrigin(0).setDepth(40);
+        NoxTitle.create(this);
         ready = true;
         $("play").disabled = false;
-        $("play-label").textContent = "Entrar no jardim";
+        $("play-label").textContent = "Começar jornada";
+        $("menu-controls").disabled = false;
+        syncSound();
         syncHUD();
         syncMode();
+        $("play").focus({ preventScroll: true });
       } catch (error) {
         fail(`Erro ao preparar o cenário: ${error.message}`);
         console.error(error);
@@ -492,7 +587,10 @@
         $("encounter").hidden = encounterTime <= 0;
       } else accumulator = 0;
       const b = state.boss;
-      sound.setMood(M.inBossRoom(state) && b.hp > 0 ? "boss" : "garden");
+      const entrance = M.entranceActive(state);
+      sound.setMood(state.mode === "title" ? "menu" : entrance && !state.entrance.revealed ? "silence"
+        : M.inBossRoom(state) && b.hp > 0 ? "boss"
+        : M.corruption(state) > 0.55 ? "corruption" : "garden");
       const attack = !M.headOpen(state);
       const dead = b.hp <= 0;
       this.bossSprite.setTexture(dead || b.hurt > 0 ? "boss-hurt" : attack ? "boss-attack" : "boss-idle");
@@ -504,12 +602,19 @@
       this.bossSprite.setScale(0.36 - breath * 0.3 + collapse * 0.045, 0.36 + (dead ? 0 : breath) - collapse * 0.19);
       this.bossSprite.setRotation(dead && !reduced ? collapse * 0.07 : 0);
       this.bossSprite.setAlpha(dead ? 1 - Phaser.Math.Clamp((death - 0.85) / 1.1, 0, 1) : 1);
+      if (entrance) {
+        const progress = state.entrance.time / state.entrance.duration;
+        this.bossSprite.setScale(0.36 + (reduced ? 0 : (1 - progress) * 0.065), 0.36);
+        this.bossSprite.setAlpha(state.entrance.revealed ? 1 : 0.45);
+      }
       this.bossSprite.setVisible(M.inBossRoom(state) && state.mode !== "won");
-      if (dead) this.bossSprite.setTint(0xccdfc5);
+      if (entrance && !state.entrance.revealed) this.bossSprite.setTint(0x10061c);
+      else if (dead) this.bossSprite.setTint(0xccdfc5);
       else if (b.phase === 2) this.bossSprite.setTint(0xe9c5ff);
       else this.bossSprite.clearTint();
       visualPlayer(dt);
       NoxJourney.render(this, state, reduced);
+      NoxTitle.render(this, state, reduced);
       renderEffects(dt);
       if (this.visualTime - this.lastMist > 1 / 30 || this.lastMist === 0) {
         this.mist.context.clearRect(0, 0, C.width, C.height);

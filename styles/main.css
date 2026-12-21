@@ -58,9 +58,29 @@ h1.result>small{font-size:10px;letter-spacing:3px;margin-top:15px}
 .primary>span:last-child{font-size:18px;line-height:12px;opacity:.7}
 .overlay-note{font:6px Arial,sans-serif;letter-spacing:2px;color:#70867b;margin-top:18px}
 .bottom-ornament{margin:21px 0 0;opacity:.35;font-size:16px;letter-spacing:0}
+.overlay:not(.title-screen) .title-only{display:none}
+.overlay.title-screen{align-items:flex-start;text-align:left;padding:5% 9%;background:linear-gradient(90deg,#06101670,transparent 75%)}
+.title-screen .title-ornament{font-size:10px;margin-bottom:19px;opacity:.5}
+.title-screen .overlay-eyebrow{font-size:8px;color:#9fb5a7;letter-spacing:3px}
+.title-screen #overlay-title>span{font-size:clamp(70px,8.2vw,120px);letter-spacing:14px;margin-left:0}
+.title-screen #overlay-title>small{font-size:clamp(11px,1.3vw,19px);letter-spacing:4px;margin-top:11px}
+.title-screen #overlay-copy{font-size:clamp(12px,1.15vw,16px);margin:22px 0 27px;color:#a7b7ac;line-height:1.8}
+.title-screen #play{width:285px;max-width:100%;font-size:10px;letter-spacing:1.7px;background:linear-gradient(90deg,#afc6aa15,#afc6aa04);padding:16px 20px}
+.menu-extras{width:285px;max-width:100%;margin-top:12px}
+.menu-secondary{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:37px;border:0;background:none;color:#a8b9ad;padding:9px 7px;font:12px Georgia,serif;letter-spacing:1px;text-align:left}
+.menu-secondary:hover:not(:disabled){color:#e2e9d8;background:#afc6aa09}
+.menu-secondary>span{font:8px Arial,sans-serif;color:#82998a;border:1px solid #82998a40;border-radius:2px;padding:3px 4px}
+.menu-audio-note{font:9px/1.6 Arial,sans-serif;color:#82998c;margin:9px 7px 0;max-width:280px;min-height:29px;letter-spacing:.2px}
+.title-screen .overlay-note{font-size:7px;letter-spacing:1.5px;margin-top:20px;color:#85998b}
+.title-screen .bottom-ornament{display:none}
+@media(max-width:1100px){.overlay.title-screen{padding:4% 7%}.title-screen .title-ornament{margin-bottom:10px}.title-screen #overlay-copy{margin:16px 0 19px}.title-screen .overlay-note{margin-top:12px}}
+@media(max-width:760px){.title-screen #overlay-title>span{font-size:45px}.title-screen #overlay-title>small{font-size:9px;letter-spacing:2px}.title-screen #overlay-copy{font-size:10px;margin:12px 0}.title-screen #play{width:210px;padding:10px 13px;font-size:9px}.menu-extras{width:210px;margin-top:5px}.menu-secondary{font-size:10px;min-height:28px;padding:6px}.menu-audio-note{font-size:7px;min-height:0}.title-screen .overlay-eyebrow{font-size:6px}.title-screen .overlay-note{font-size:5px;margin-top:8px}}
 .encounter-label{position:absolute;left:50%;top:25%;text-align:center;transform:translateX(-50%);z-index:3;pointer-events:none;text-shadow:0 2px 10px #000}
 .encounter-label span{display:block;font:8px Arial,sans-serif;letter-spacing:4px;color:#b3c1af;margin-bottom:12px}
 .encounter-label strong{font-size:32px;color:#dae1d5;font-weight:400;font-style:italic}
+.encounter-label.boss-reveal{top:22%;width:90%}
+.encounter-label.boss-reveal span{color:#c49bdd;letter-spacing:6px}
+.encounter-label.boss-reveal strong{font-size:clamp(26px,3.6vw,54px);color:#ecd8ed;letter-spacing:3px;text-shadow:0 3px 18px #000,0 0 35px #8c3aab66;font-style:normal}
 .message{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);font:9px Arial,sans-serif;color:#d5c4e5;letter-spacing:1.3px;z-index:3;text-align:center;pointer-events:none;width:75%;text-shadow:0 2px 8px #000}
 .loading-error{position:absolute;bottom:12px;left:12px;right:12px;background:#3d1c28f2;border:1px solid #bd6f8a66;padding:12px;z-index:6;font:12px/1.6 Arial,sans-serif;color:#f3d2dc}
 .tutorial{color:var(--ink);background:radial-gradient(ellipse at 0 70%,#263335,#0b141c 70%);border:1px solid #9fb39b66;padding:32px;width:min(1020px,90vw);max-height:88vh;box-shadow:0 20px 100px #000b}

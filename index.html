@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e13">
-  <meta name="description" content="Nox: The Hollow Garden — uma pequena batalha nas ruínas de um jardim esquecido. Demo de plataforma para navegador.">
-  <title>Nox: The Hollow Garden · Demo V1</title>
+  <meta name="description" content="Nox: The Hollow Garden — atravesse uma estufa em corrupção, domine o salto e enfrente seu guardião. Demo de plataforma para PC com teclado.">
+  <title>Nox: The Hollow Garden · Demo 0.4.0</title>
   <link rel="icon" href="assets/ui/emblem.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles/main.css">
   <script src="vendor/phaser-3.90.0.min.js" defer></script>
   <script src="src/game/model.js" defer></script>
   <script src="src/render/arena.js" defer></script>
   <script src="src/render/journey.js" defer></script>
+  <script src="src/render/title.js" defer></script>
   <script src="src/audio/sound.js" defer></script>
   <script src="src/main.js" defer></script>
 </head>
@@ -19,7 +20,7 @@
   <div class="site-frame">
     <header class="site-header">
       <a href="./" class="wordmark"><img src="assets/ui/emblem.svg" width="25" height="29" alt=""> NOX <span>THE HOLLOW GARDEN</span></a>
-      <span class="edition"><i></i> DEMO V1 <span class="edition-separator">/</span> PC · NAVEGADOR</span>
+      <span class="edition"><i></i> DEMO 0.4.0 <span class="edition-separator">/</span> PC · NAVEGADOR</span>
     </header>
     <main>
       <div class="chapter-line"><span>UM JARDIM ESQUECIDO. ALGO AINDA RESPIRA.</span><span class="chapter-number">CAPÍTULO ZERO <b>01</b></span></div>
@@ -40,13 +41,18 @@
           <p id="boss-hint">Pule na flor luminosa. Evite as laterais.</p>
         </div>
         <div class="encounter-label" id="encounter" hidden><span>ESTUFA DAS RAÍZES</span><strong>Algo despertou.</strong></div>
-        <div class="overlay" id="overlay">
+        <div class="overlay title-screen" id="overlay">
           <div class="title-ornament" aria-hidden="true">✧ ─── ◇ ─── ✧</div>
-          <span class="overlay-eyebrow" id="overlay-eyebrow">UMA PEQUENA AVENTURA NAS SOMBRAS</span>
+          <span class="overlay-eyebrow" id="overlay-eyebrow">UMA LUZ ENTRE AS RAÍZES</span>
           <h1 id="overlay-title"><span>NOX</span><small>THE HOLLOW GARDEN</small></h1>
-          <p id="overlay-copy">Sob as raízes, um jardim espera.<br>E seu antigo guardião já não é o mesmo.</p>
+          <p id="overlay-copy">O jardim adoeceu.<br>Uma pequena luz ainda resiste.</p>
           <button id="play" class="primary" disabled><span id="play-label">Preparando o jardim…</span><span aria-hidden="true">→</span></button>
-          <span class="overlay-note" id="overlay-note">UM CAMINHO CORROMPIDO · UM GUARDIÃO · CHECKPOINT ANTES DO BOSS</span>
+          <div class="menu-extras title-only" aria-label="Opções da tela inicial">
+            <button id="menu-controls" class="menu-secondary" disabled>Controles <span aria-hidden="true">H</span></button>
+            <button id="menu-audio" class="menu-secondary" disabled aria-pressed="false">Ouvir o jardim <span aria-hidden="true">M</span></button>
+            <p id="menu-audio-note" class="menu-audio-note" role="status">Clique no cenário para ouvir a música.</p>
+          </div>
+          <span class="overlay-note" id="overlay-note">ENTER PARA COMEÇAR · PC COM TECLADO</span>
           <div class="title-ornament bottom-ornament" aria-hidden="true">◇</div>
         </div>
         <dialog id="tutorial" class="tutorial" aria-labelledby="tutorial-title" aria-describedby="tutorial-copy">
@@ -64,7 +70,7 @@
               <p class="tutorial-rule">Contorno claro: abertura. Marca roxa: proteção. Leia o ataque antes de pular.</p>
               <div class="tutorial-options"><label><input id="tutorial-sound" type="checkbox" checked> Trilha e efeitos sonoros</label><span><kbd>Esc</kbd> pausa · <kbd>R</kbd> checkpoint · <kbd>M</kbd> som</span></div>
               <button id="tutorial-start" class="primary"><span>Começar jornada</span><span aria-hidden="true">→</span></button>
-              <p class="tutorial-note">Enter para continuar · H ou ? para rever os controles durante a partida</p>
+              <p id="tutorial-note" class="tutorial-note">Enter para continuar · H ou ? para rever os controles durante a partida</p>
             </div>
           </div>
         </dialog>

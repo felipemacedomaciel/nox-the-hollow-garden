@@ -1,5 +1,36 @@
 # Atualizações
 
+## 0.4.0 — Uma luz entre as raízes
+
+- Tela inicial própria, sem mostrar a primeira sala de combate ao fundo: estufa silenciosa, luz nas janelas, Nox no patamar e partículas suaves.
+- Menu simples com Começar jornada, Controles e Som; navegação por setas, Enter/Espaço e atalhos H/M.
+- Tema original de menu com acordes longos e melodia espaçada, sem percussão, com transição para a exploração ao começar.
+- Música liberada pelo primeiro gesto no cenário ou pela opção Ouvir o jardim, respeitando as restrições de autoplay. Nenhum áudio é inicializado antes da interação.
+- Controles podem ser abertos sem iniciar a missão; Esc na introdução volta ao menu. Foco e preferência de mute são preservados.
+- Arte gerada uma vez em Canvas; respiração e partículas congelam com efeitos reduzidos. Sem novas dependências ou downloads.
+
+## 0.3.1 — Contrapesos e criaturas que reagem
+
+- O segundo circuito de sequência foi substituído por um puzzle físico: semente empurrável, placa de pressão, elevador que carrega o jogador e núcleo elevado que mantém a saída aberta ao quebrar.
+- A semente pode ser reposicionada dos dois lados; dash não a teleporta. Nox sozinho não tem peso suficiente para acionar o elevador.
+- Mobs sobreviventes fecham a cabeça, recuam para um lado com espaço e preparam outro ataque. Nova abertura depende do ciclo de comportamento, não apenas do fim de uma invulnerabilidade.
+- Regressões contra rebote parado nos quatro arquétipos com múltiplas vidas, no centro e junto das duas extremidades.
+- Voz original do Jardineiro, com ressonância de peito, vogais moduladas e sopro áspero; vocaliza na entrada, investida, segunda fase, morte e pausas naturais da luta.
+- Efeitos mais altos, passos e sons de arrasto/placa/núcleo. Compressor na saída controla os picos; M e a opção do tutorial continuam silenciando tudo.
+
+## 0.3.0 — A estufa adoece
+
+- Caminho ampliado de cinco para dez salas antes do boss, com nove inimigos em cinco arquétipos.
+- Fungo Oco: salto de alvo anunciado, pouso com dois esporos rasteiros e abertura na recuperação.
+- Larva Espinhosa: duas investidas anunciadas e cabeça protegida até a recuperação.
+- Carcereiro Corrompido: elite com guarda, mira fixa, uma adaga por arremesso e janela de ataque posterior.
+- Circuito I → III → II e circuito II → I → III com 12 segundos. Erro/expiração reinicia sem tirar vida; pistas, progresso e tempo aparecem no cenário.
+- Corrupção crescente por sala: raízes maiores, cristais, fissuras no solo, veios nas paredes, iluminação e tonalidade violeta.
+- Checkpoint intermediário de seiva, além da Última luz antes da arena.
+- Entrada do Jardineiro com silêncio, silhueta, nome, rugido, enquadramento e tema musical próprio. Introdução inofensiva, pausável e encurtada nas novas tentativas.
+- Jardineiro com raízes espinhosas, garras, olhos mais agressivos e mandíbula serrilhada. Âncoras da flor e hitboxes de combate preservadas.
+- Segundo pacote organizado em `assets/enemies/`, com fontes, conceitos, manifesto recebido e arquivo ZIP preservados em `docs/art/enemies-v2/`.
+
 ## 0.2.1 — Ferido, não vencido
 
 - Mini trilha original em ré menor, 72 BPM e oito compassos (~27 s), com melodia, acordes, graves e camada de tensão/percussão no boss.

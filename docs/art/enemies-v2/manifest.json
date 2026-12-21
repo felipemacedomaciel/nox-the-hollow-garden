@@ -1,0 +1,193 @@
+{
+  "fungo-oco": {
+    "atlas": "fungo-oco/atlas.png",
+    "frameWidth": 384,
+    "frameHeight": 320,
+    "frameCount": 16,
+    "facing": "left",
+    "animations": {
+      "idle": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "jump": {
+        "frames": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frameRate": 8,
+        "repeat": 0
+      },
+      "attack": {
+        "frames": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "frameRate": 9,
+        "repeat": 0
+      },
+      "hurt": {
+        "frames": [
+          12,
+          13
+        ],
+        "frameRate": 10,
+        "repeat": 0
+      },
+      "death": {
+        "frames": [
+          14,
+          15
+        ],
+        "frameRate": 6,
+        "repeat": 0
+      }
+    }
+  },
+  "larva-espinhosa": {
+    "atlas": "larva-espinhosa/atlas.png",
+    "frameWidth": 448,
+    "frameHeight": 320,
+    "frameCount": 16,
+    "facing": "left",
+    "animations": {
+      "idle": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "walk": {
+        "frames": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "charge": {
+        "frames": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "frameRate": 10,
+        "repeat": 0
+      },
+      "hurt": {
+        "frames": [
+          12,
+          13
+        ],
+        "frameRate": 10,
+        "repeat": 0
+      },
+      "death": {
+        "frames": [
+          14,
+          15
+        ],
+        "frameRate": 6,
+        "repeat": 0
+      }
+    }
+  },
+  "carcereiro-corrompido": {
+    "atlas": "carcereiro-corrompido/atlas.png",
+    "frameWidth": 384,
+    "frameHeight": 320,
+    "frameCount": 16,
+    "facing": "left",
+    "animations": {
+      "idle": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "walk": {
+        "frames": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frameRate": 7,
+        "repeat": -1
+      },
+      "throw": {
+        "frames": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "frameRate": 8,
+        "repeat": 0
+      },
+      "defend": {
+        "frames": [
+          12,
+          13
+        ],
+        "frameRate": 6,
+        "repeat": 0
+      },
+      "hurt": {
+        "frames": [
+          14
+        ],
+        "frameRate": 8,
+        "repeat": 0
+      },
+      "death": {
+        "frames": [
+          15
+        ],
+        "frameRate": 5,
+        "repeat": 0
+      }
+    },
+    "throwEventFrame": 10
+  },
+  "adaga-corrompida": {
+    "atlas": "adaga-corrompida/atlas.png",
+    "frameWidth": 480,
+    "frameHeight": 480,
+    "frameCount": 4,
+    "facing": "left",
+    "animations": {
+      "spin": {
+        "frames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "frameRate": 12,
+        "repeat": -1
+      }
+    }
+  }
+}

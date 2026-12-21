@@ -8,6 +8,12 @@
     <linearGradient id="petal" x1="180" y1="60" x2="180" y2="119" gradientUnits="userSpaceOnUse"><stop stop-color="#f4acd9"/><stop offset=".6" stop-color="#b95caf"/><stop offset="1" stop-color="#643770"/></linearGradient>
     <radialGradient id="eye"><stop stop-color="#fff"/><stop offset=".65" stop-color="#fff0ff"/><stop offset="1" stop-color="#cf9eff"/></radialGradient>
   </defs>
+  <g fill="#361639" stroke="#130e20" stroke-width="5" stroke-linejoin="round">
+    <path d="M86 165L42 128 27 70 55 100 48 48 78 80 98 134ZM274 165L318 128 333 70 305 100 312 48 282 80 262 134Z"/>
+    <path d="M77 228L30 234 10 266 44 254 23 280 66 270 96 247ZM283 228L330 234 350 266 316 254 337 280 294 270 264 247Z"/>
+    <path d="M118 137L99 72 122 91 126 61 145 122ZM242 137L261 72 238 91 234 61 215 122Z"/>
+    <path d="M46 130L57 111 68 142M292 142L303 111 314 130" stroke="#b86ad6" stroke-width="2"/>
+  </g>
   <g stroke="#1b172a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
     <path d="M83 215C69 235 73 250 59 264L40 275 34 282H63L83 267 77 282H97L110 252 109 230Z" fill="url(#root)"/>
     <path d="M121 238L110 261 94 275 92 282H119L137 264 132 282H152L158 253Z" fill="url(#root)"/>
@@ -36,8 +42,9 @@
     <path d="M117 205L143 213Q130 222 120 216Z" fill="url(#eye)"/>
     <path d="M217 213L243 205 240 216Q230 222 217 213Z" fill="url(#eye)"/>
     <path d="M107 191L150 204M210 204L253 191" stroke="#b782b9" stroke-width="5"/>
-    <path d="M167 222L180 216 193 222 187 233H173Z" fill="#191525" stroke="#191525" stroke-width="3"/>
-    <path d="M154 246L164 240 174 244 180 239 186 244 196 240 206 246" stroke="#bb85b4" stroke-width="3"/>
+    <path d="M180 214L173 230 187 230Z" fill="#100b1b"/>
+    <path d="M144 234L159 239 169 233 180 239 192 233 203 239 217 234 207 259 192 266 180 258 168 266 153 259Z" fill="#0b0813" stroke="#ba6aaf" stroke-width="2"/>
+    <path d="M155 238L161 253 167 236M191 236L198 253 204 239M169 263L174 250 180 259M184 259L190 250 195 264" fill="#e0bad5" stroke="#e0bad5" stroke-width="2"/>
   </g>
   <g stroke="#21192e" stroke-width="4" stroke-linejoin="round">
     <path d="M165 127L170 102 188 102 197 127 182 140Z" fill="#765473"/>

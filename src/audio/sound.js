@@ -4,6 +4,7 @@
   // Original eight-bar miniature in D minor, 72 BPM. No samples, downloads,
   // scheduler timers or random notes. Tails wrap into the start for a true loop.
   const BEAT = 60 / 72, DURATION = BEAT * 32;
+  const MIX = Object.freeze({ master: 0.85, effects: 0.9, effectPeak: 0.55 });
   const frequency = midi => 440 * 2 ** ((midi - 69) / 12);
   function score(tension = false) {
     const notes = [];
@@ -11,7 +12,31 @@
     const melody = [[74, 77], [76, 69], [72, 70], [69, 73], [74, 81], [77, 76], [74, 70], [73, 69]];
     for (let bar = 0; bar < 8; bar++) {
       const start = bar * BEAT * 4;
-      if (!tension) {
+      if (tension === "menu") {
+        // Slow, sparse variation of the garden's harmonic language. No drums.
+        if (bar % 2) continue;
+        const phrase = bar / 2, chord = chords[phrase];
+        for (const pitch of chord) notes.push({ at: start, pitch, length: BEAT * 9, volume: 0.025, voice: "pad" });
+        const motif = [[69, 74], [72, 65], [67, 70], [69, 73]][phrase];
+        motif.forEach((pitch, i) => notes.push({
+          at: start + BEAT * (0.5 + i * 4), pitch, length: BEAT * 5, volume: 0.085, voice: "bell",
+        }));
+        notes.push({ at: start, pitch: chord[0] - 12, length: BEAT * 7.8, volume: 0.035, voice: "bass" });
+      } else if (tension === "boss") {
+        // Separate score, not the exploration tune louder.
+        const root = [38, 34, 31, 33][bar % 4];
+        for (let i = 0; i < 12; i++) notes.push({
+          at: start + i * BEAT / 3, pitch: root + [0, 12, 7, 0, 13, 7][i % 6],
+          length: BEAT * 0.6, volume: i % 3 ? 0.075 : 0.11, voice: "pulse",
+        });
+        for (const pitch of [root + 24, root + 31, root + 36]) notes.push({
+          at: start, pitch, length: BEAT * 4.6, volume: 0.046, voice: "strings",
+        });
+        for (let i = 0; i < 4; i++) notes.push({
+          at: start + BEAT * i, pitch: 34, length: 0.72, volume: i % 2 ? 0.09 : 0.15, voice: "drum",
+        });
+        notes.push({ at: start + BEAT * 2, pitch: [74, 70, 68, 73][bar % 4], length: BEAT * 2.8, volume: 0.075, voice: "bell" });
+      } else if (!tension) {
         for (const pitch of chords[bar % 4]) notes.push({ at: start, pitch, length: BEAT * 5.2, volume: 0.026, voice: "pad" });
         for (let i = 0; i < 2; i++) notes.push({
           at: start + BEAT * (i * 2 + 0.15), pitch: melody[bar][i],
@@ -61,6 +86,27 @@
     return data;
   }
 
+  // Original creature voice: unstable vocal pulses, breath and a rough throat.
+  // No game samples or recorded voices. Native formant filters shape it below.
+  function renderGrowl(sampleRate = 22050) {
+    const duration = 1.85, data = new Float32Array(Math.round(duration * sampleRate));
+    let phase = 0, breath = 0, seed = 7301;
+    for (let i = 0; i < data.length; i++) {
+      const t = i / sampleRate, u = t / duration;
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const noise = seed / 2147483648 - 1;
+      breath += (noise - breath) * 0.16;
+      const hz = 86 - u * 37 + Math.sin(t * 21) * 4.5 + Math.sin(t * 43) * 2;
+      phase += hz / sampleRate;
+      const saw = 2 * (phase % 1) - 1;
+      const throat = Math.sin(phase * Math.PI * 2) * 0.44 + saw * 0.36 + breath * 0.38;
+      const envelope = Math.min(1, t / 0.12) * Math.min(1, (duration - t) / 0.34);
+      const rasp = 0.7 + 0.18 * Math.sin(t * 34) + 0.1 * Math.sin(t * 11 + 0.7);
+      data[i] = Math.tanh(throat * 1.9) * envelope * rasp * 0.72;
+    }
+    return data;
+  }
+
   class GardenSound {
     constructor() {
       this.enabled = true;
@@ -70,7 +116,12 @@
       this.master = null;
       this.music = null;
       this.tension = null;
+      this.bossMusic = null;
+      this.menuMusic = null;
       this.sources = [];
+      this.roarBuffer = null;
+      this.roarVoice = null;
+      this.roarCount = 0;
     }
     unlock() {
       if (!this.context) {
@@ -80,19 +131,32 @@
           this.context = new Audio();
           this.master = this.context.createGain();
           this.master.gain.value = 0;
-          this.master.connect(this.context.destination);
+          this.limiter = this.context.createDynamicsCompressor();
+          this.limiter.threshold.value = -8;
+          this.limiter.knee.value = 5;
+          this.limiter.ratio.value = 10;
+          this.limiter.attack.value = 0.003;
+          this.limiter.release.value = 0.2;
+          this.master.connect(this.limiter);
+          this.limiter.connect(this.context.destination);
           this.effects = this.context.createGain();
-          this.effects.gain.value = 0.4;
+          this.effects.gain.value = MIX.effects;
           this.effects.connect(this.master);
           this.music = this.context.createGain();
           this.tension = this.context.createGain();
-          this.music.gain.value = this.mood === "boss" ? 0.38 : 0.48;
-          this.tension.gain.value = this.mood === "boss" ? 0.52 : 0;
+          this.bossMusic = this.context.createGain();
+          this.menuMusic = this.context.createGain();
+          this.music.gain.value = ["boss", "silence", "menu"].includes(this.mood) ? 0 : 0.48;
+          this.tension.gain.value = this.mood === "corruption" ? 0.16 : 0;
+          this.bossMusic.gain.value = this.mood === "boss" ? 0.62 : 0;
+          this.menuMusic.gain.value = this.mood === "menu" ? 0.55 : 0;
           this.music.connect(this.master);
           this.tension.connect(this.master);
+          this.bossMusic.connect(this.master);
+          this.menuMusic.connect(this.master);
           const start = this.context.currentTime + 0.08;
           // Render once, then let native buffer sources loop without JS timers.
-          const buffers = [false, true].map(tense => {
+          const buffers = [false, true, "boss", "menu"].map(tense => {
             const data = renderScore(22050, tense);
             const buffer = this.context.createBuffer(1, data.length, 22050);
             buffer.copyToChannel(data, 0);
@@ -103,15 +167,19 @@
             const source = this.context.createBufferSource();
             source.buffer = buffer;
             source.loop = true;
-            source.connect(i ? this.tension : this.music);
+            source.connect([this.music, this.tension, this.bossMusic, this.menuMusic][i]);
             source.start(when);
             this.sources.push(source);
           });
+          const voice = renderGrowl();
+          this.roarBuffer = this.context.createBuffer(1, voice.length, 22050);
+          this.roarBuffer.copyToChannel(voice, 0);
         } catch {
           this.enabled = false;
           this.context?.close().catch(() => {});
           this.context = null;
-          this.master = this.music = this.tension = this.effects = null;
+          this.master = this.music = this.tension = this.bossMusic = this.menuMusic = this.effects = this.limiter = null;
+          this.roarBuffer = null;
           this.sources = [];
           return false;
         }
@@ -122,7 +190,7 @@
     }
     applyMix() {
       if (!this.context || !this.master) return;
-      this.master.gain.setTargetAtTime(this.enabled && this.active ? 0.65 : 0, this.context.currentTime, 0.08);
+      this.master.gain.setTargetAtTime(this.enabled && this.active ? MIX.master : 0, this.context.currentTime, 0.08);
     }
     toggle() {
       this.enabled = !this.enabled;
@@ -138,12 +206,51 @@
       if (this.mood === mood) return;
       this.mood = mood;
       if (!this.context || !this.music) return;
-      const boss = mood === "boss";
-      this.music.gain.setTargetAtTime(boss ? 0.38 : 0.48, this.context.currentTime, 0.8);
-      this.tension.gain.setTargetAtTime(boss ? 0.52 : 0, this.context.currentTime, 0.8);
+      const boss = mood === "boss", silence = mood === "silence", menu = mood === "menu";
+      const fade = silence ? 0.07 : boss ? 0.22 : 0.8;
+      this.music.gain.setTargetAtTime(boss || silence || menu ? 0 : 0.48, this.context.currentTime, fade);
+      this.tension.gain.setTargetAtTime(mood === "corruption" ? 0.16 : 0, this.context.currentTime, fade);
+      this.bossMusic.gain.setTargetAtTime(boss ? 0.62 : 0, this.context.currentTime, fade);
+      this.menuMusic.gain.setTargetAtTime(menu ? 0.55 : 0, this.context.currentTime, fade);
+    }
+    growl(rate = 1, volume = 1) {
+      if (!this.enabled || !this.active || !this.roarBuffer || this.context.state !== "running") return;
+      const ctx = this.context, now = ctx.currentTime, duration = this.roarBuffer.duration / rate;
+      if (this.roarVoice) {
+        this.roarVoice.gain.gain.setTargetAtTime(0, now, 0.012);
+        this.roarVoice.source.stop(now + 0.05);
+      }
+      const source = ctx.createBufferSource(), gain = ctx.createGain(), nodes = [];
+      source.buffer = this.roarBuffer; source.playbackRate.value = rate;
+      gain.gain.setValueAtTime(volume, now); gain.connect(this.effects);
+      // Low chest resonance and two moving vowel bands: aaah → uugh.
+      for (const [type, from, to, amount] of [
+        ["lowpass", 220, 150, 0.65], ["bandpass", 570, 310, 1.15], ["bandpass", 1250, 740, 0.65],
+      ]) {
+        const filter = ctx.createBiquadFilter(), band = ctx.createGain();
+        filter.type = type; filter.Q.value = type === "bandpass" ? 1.2 : 0.7;
+        filter.frequency.setValueAtTime(from, now);
+        filter.frequency.exponentialRampToValueAtTime(to, now + duration * 0.85);
+        band.gain.value = amount;
+        source.connect(filter); filter.connect(band); band.connect(gain);
+        nodes.push(filter, band);
+      }
+      const voice = { source, gain };
+      this.roarVoice = voice;
+      this.roarCount++;
+      source.onended = () => {
+        source.disconnect(); gain.disconnect(); nodes.forEach(node => node.disconnect());
+        if (this.roarVoice === voice) this.roarVoice = null;
+      };
+      source.start(now);
     }
     play(event) {
       if (!this.enabled || !this.active || !this.context || this.context.state !== "running") return;
+      if (event === "bossReveal") { this.growl(0.9, 1); return; }
+      if (event === "bossGrowl") { this.growl(1.05, 0.48); return; }
+      if (event === "charge") this.growl(1.5, 0.62);
+      if (event === "phase") this.growl(0.8, 1);
+      if (event === "bossDying") this.growl(0.72, 0.7);
       const notes = {
         jump: [210, 330, 0.11, "sine"], dash: [210, 55, 0.16, "triangle"],
         stomp: [430, 95, 0.23, "triangle"], hurt: [125, 45, 0.3, "sawtooth"],
@@ -156,6 +263,14 @@
         enemyDeath: [290, 75, 0.28, "triangle"], spore: [310, 150, 0.18, "sine"],
         sporeImpact: [170, 65, 0.12, "sine"], gate: [220, 490, 0.6, "triangle"],
         checkpoint: [330, 660, 0.8, "sine"],
+        relay: [290, 540, 0.25, "sine"], puzzleReset: [150, 95, 0.28, "triangle"],
+        dagger: [510, 160, 0.21, "triangle"], enemySlam: [90, 35, 0.25, "triangle"],
+        bossEntrance: [70, 42, 1.2, "sine"],
+        footstep: [115, 55, 0.075, "triangle", 0.14],
+        push: [95, 48, 0.14, "triangle", 0.2], pressureOn: [170, 310, 0.35, "triangle"],
+        pressureOff: [150, 80, 0.2, "triangle"], coreBreak: [780, 100, 0.45, "triangle"],
+        enemyRetreat: [155, 80, 0.13, "triangle", 0.22], bossJump: [130, 62, 0.25, "triangle"],
+        menuSelect: [330, 440, 0.12, "sine", 0.12],
       };
       const note = notes[event];
       if (!note) return;
@@ -165,7 +280,7 @@
       oscillator.frequency.setValueAtTime(from, now);
       oscillator.frequency.exponentialRampToValueAtTime(to, now + duration);
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.4, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(note[4] ?? MIX.effectPeak, now + 0.012);
       gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
       oscillator.connect(gain);
       gain.connect(this.effects);
@@ -176,6 +291,8 @@
   }
   GardenSound.score = score;
   GardenSound.renderScore = renderScore;
+  GardenSound.renderGrowl = renderGrowl;
+  GardenSound.mix = MIX;
   GardenSound.duration = DURATION;
   if (typeof module !== "undefined" && module.exports) module.exports = GardenSound;
   else root.GardenSound = GardenSound;

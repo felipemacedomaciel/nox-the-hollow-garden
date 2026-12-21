@@ -1,33 +1,6 @@
 const { test, expect } = require("@playwright/test");
-
-async function start(page) {
-  await page.goto("/?test=1");
-  await expect(page.locator("#play")).toBeEnabled();
-  await page.locator("#play").click();
-  await page.locator("#tutorial-start").click();
-}
-
-// Set up later rooms using the same stomp/exit rules, not a production skip.
-async function reach(page, room) {
-  await page.evaluate(target => {
-    const t = window.__NOX_TEST__, M = window.NoxModel, s = t.state;
-    for (let safety = 0; s.room < target && safety < 10; safety++) {
-      for (const e of s.enemies) {
-        while (e.hp > 0) {
-          e.hurt = 0; e.action = "recover"; e.timer = 2;
-          Object.assign(s.player, { x: e.x, y: e.y - (e.kind === "broto" ? 63 : 67) - 3, vy: 500, vx: 0, grounded: false, dashTime: 0, knockback: 0 });
-          t.advance({});
-        }
-      }
-      if (s.room === 2) {
-        Object.assign(s.player, { x: M.BULB.x, y: M.BULB.y - 3, vy: 500, vx: 0, grounded: false, dashTime: 0, knockback: 0 });
-        t.advance({});
-      }
-      s.player.x = M.C.right;
-      t.advance({});
-    }
-  }, room);
-}
+const { start, reach } = require("../helpers/browser.cjs");
+const control = require("../helpers/mission-controller.cjs");
 
 test("campanha abre com Broto, tutorial e saída protegida, sem HUD do boss", async ({ page }) => {
   const errors = [];
@@ -64,28 +37,17 @@ test("mariposa e gosma renderizam; mudança de sala limpa tiros e sprites", asyn
 test("comporta é alcançável apenas com movimento e saltos normais", async ({ page }) => {
   await start(page);
   await reach(page, 2);
-  const result = await page.evaluate(() => {
+  const result = await page.evaluate(source => {
+    const navigation = new WeakMap();
+    const decide = eval(`(${source})`);
     const t = window.__NOX_TEST__, s = t.state;
     // Freeze the wall-clock loop and exercise fixed-step input, with no edits
     // to coordinates, velocity, health or gate state after room setup.
     t.game.loop.sleep();
-    let stage = 0;
-    for (let i = 0; i < 1800 && !s.gateOpen; i++) {
-      const p = s.player;
-      if (stage === 0 && p.grounded && p.y === 552) stage = 1;
-      if (stage === 1 && p.grounded && p.y === 444) stage = 2;
-      const target = stage === 0 ? 350 : stage === 1 ? (p.y === 552 && p.grounded ? 427 : 680) : 690;
-      const axis = Math.abs(target - p.x) > 5 ? Math.sign(target - p.x) : 0;
-      const jump = p.grounded && (
-        stage === 0 && p.x > 275 ||
-        stage === 1 && p.y === 552 && p.x > 415 ||
-        stage === 2 && Math.abs(p.x - 690) < 18
-      );
-      t.advance({ axis, jumpPressed: jump });
-    }
+    for (let i = 0; i < 2400 && !s.gateOpen; i++) t.advance(decide(s));
     t.game.loop.wake();
     return { open: s.gateOpen, hp: s.player.hp, room: s.room, x: s.player.x, y: s.player.y };
-  });
+  }, control.toString());
   expect(result.open, JSON.stringify(result)).toBe(true);
   expect(result.hp).toBe(5);
   expect(result.room).toBe(2);
@@ -94,12 +56,12 @@ test("comporta é alcançável apenas com movimento e saltos normais", async ({ 
 
 test("checkpoint cura e reinicia junto do boss; vencer começa campanha nova", async ({ page }) => {
   await start(page);
-  await reach(page, 3);
+  await reach(page, 8);
   await page.evaluate(() => { window.__NOX_TEST__.state.player.hp = 1; });
-  await reach(page, 4);
+  await reach(page, 9);
   expect(await page.evaluate(() => window.__NOX_TEST__.state.player.hp)).toBe(5);
   await page.screenshot({ path: "artifacts/11-checkpoint.png", fullPage: true });
-  await reach(page, 5);
+  await reach(page, 10);
   await expect(page.locator("#boss-hud")).toBeVisible();
   await page.evaluate(() => {
     const t = window.__NOX_TEST__, s = t.state;
@@ -112,7 +74,7 @@ test("checkpoint cura e reinicia junto do boss; vencer começa campanha nova", a
   expect(await page.evaluate(() => {
     const s = window.__NOX_TEST__.state;
     return { room: s.room, hp: s.player.hp, checkpoint: s.checkpoint, boss: s.boss.hp };
-  })).toEqual({ room: 4, hp: 5, checkpoint: true, boss: 8 });
+  })).toEqual({ room: 9, hp: 5, checkpoint: true, boss: 8 });
   await page.keyboard.down("d");
   await expect(page.locator("#boss-hud")).toBeVisible();
   await page.keyboard.up("d");

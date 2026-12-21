@@ -20,10 +20,27 @@ function clear(s) {
       e.hurt = 0;
       e.action = "recover";
       e.timer = 2;
-      fall(s, e.x, e.y - (e.kind === "broto" ? 63 : 67));
+      e.vy = 0;
+      fall(s, e.x, e.y - M.ENEMIES[e.kind].head);
       M.step(s);
     }
   }
+}
+function solve(s) {
+  if (!s.puzzle) return;
+  if (s.puzzle.type === "counterweight") {
+    s.puzzle.crateX = M.COUNTERWEIGHT.plateX;
+    advance(s, 2);
+    fall(s, M.COUNTERWEIGHT.core.x, M.COUNTERWEIGHT.core.y); M.step(s);
+    return;
+  }
+  for (const i of s.puzzle.order) {
+    s.puzzle.cooldown = 0;
+    fall(s, M.BULBS[i].x, M.BULBS[i].y); M.step(s);
+  }
+}
+function reach(s, room) {
+  while (s.room < room) { clear(s); solve(s); exit(s); }
 }
 
 test("missão inicia no canteiro e não simula o boss fora da arena", () => {
@@ -70,6 +87,7 @@ test("broto bloqueia a cabeça fechada e recebe dois acertos na recuperação", 
   M.step(s);
   assert.equal(e.hp, 1, "hurt impede dano repetido");
   e.hurt = 0;
+  e.action = "recover"; e.timer = 2;
   fall(s, e.x, e.y - 63);
   M.step(s);
   assert.equal(e.hp, 0);
@@ -136,7 +154,7 @@ test("mariposa mira antes do tiro e gosma tem impacto sem dano persistente", () 
   assert.equal(s.projectiles.length, 0);
 });
 
-test("bulbo exige queda por cima e libera a passagem apenas uma vez", () => {
+test("circuito exige ordem dos três bulbos e libera a passagem apenas uma vez", () => {
   const s = playing();
   clear(s); exit(s); clear(s); exit(s);
   assert.equal(s.room, 2);
@@ -148,6 +166,9 @@ test("bulbo exige queda por cima e libera a passagem apenas uma vez", () => {
   assert.equal(s.gateOpen, false);
   fall(s, M.BULB.x, M.BULB.y);
   M.step(s);
+  assert.equal(s.gateOpen, false, "começar pelo selo II está errado");
+  assert.equal(s.puzzle.progress, 0);
+  solve(s);
   assert.equal(s.gateOpen, true);
   assert.ok(s.player.vy < 0);
   assert.ok(s.events.some(e => e.type === "gate"));
@@ -160,27 +181,26 @@ test("bulbo exige queda por cima e libera a passagem apenas uma vez", () => {
 
 test("rota completa ativa checkpoint e tentativa seguinte não repete os mobs", () => {
   const s = playing();
-  clear(s); exit(s); clear(s); exit(s);
-  fall(s, M.BULB.x, M.BULB.y); M.step(s); exit(s);
+  reach(s, M.CHECKPOINT_ROOM - 1);
   clear(s);
   s.player.hp = 1;
   exit(s);
-  assert.equal(s.room, 4);
+  assert.equal(s.room, M.CHECKPOINT_ROOM);
   assert.equal(s.checkpoint, true);
   assert.equal(s.player.hp, C.playerHP);
   exit(s);
-  assert.equal(s.room, 5);
+  assert.equal(s.room, M.BOSS_ROOM);
   assert.equal(M.inBossRoom(s), true);
   assert.equal(s.enemies.length, 0);
   s.mode = "lost";
   const retry = M.retry(s);
   assert.equal(retry.checkpoint, true);
-  assert.equal(retry.room, 4);
+  assert.equal(retry.room, M.CHECKPOINT_ROOM);
   assert.equal(retry.player.hp, C.playerHP);
   assert.equal(retry.boss.hp, C.bossHP);
   M.start(retry);
   advance(retry, 0.9, { axis: 1 });
-  assert.equal(retry.room, 5);
+  assert.equal(retry.room, M.BOSS_ROOM);
   retry.mode = "won";
   assert.equal(M.retry(retry).room, 0, "nova campanha após vitória");
 });
@@ -203,14 +223,216 @@ test("campanha inteira pode ser vencida só com comandos, sem editar estado", ()
   const boss = require("./helpers/controller.cjs");
   const s = playing();
   const rooms = new Set([s.room]);
-  for (let i = 0; i < 120 * 180 && ["playing", "dying"].includes(s.mode); i++) {
-    M.step(s, s.room < 5 ? mission(s) : boss(s));
+  for (let i = 0; i < 120 * 300 && ["playing", "dying"].includes(s.mode); i++) {
+    M.step(s, M.inBossRoom(s) ? boss(s) : mission(s));
     rooms.add(s.room);
   }
   assert.equal(s.mode, "won", JSON.stringify({ room: s.room, hp: s.player.hp }));
-  assert.equal(rooms.size, 6);
-  assert.equal(s.kills, 4);
+  assert.equal(rooms.size, M.ROOMS.length);
+  assert.equal(s.kills, 9);
   assert.equal(s.stomps, 8);
   assert.ok(s.player.hp > 0);
   assert.equal(s.checkpoint, true);
+});
+
+test("Fungo anuncia alvo, salta com física e só libera esporos ao pousar", () => {
+  const s = playing(); reach(s, 4);
+  const e = s.enemies[0];
+  e.timer = 0; s.player.x = 600; s.player.invulnerable = 50;
+  M.step(s);
+  assert.equal(e.action, "windup");
+  const target = e.targetX;
+  advance(s, 0.8);
+  assert.equal(e.action, "leap");
+  assert.ok(e.y < C.ground);
+  assert.equal(M.enemyOpen(e), false);
+  s.player.x = 1200;
+  assert.equal(e.targetX, target, "alvo não persegue depois do aviso");
+  advance(s, 0.65);
+  assert.equal(e.action, "recover");
+  assert.equal(e.y, C.ground);
+  assert.equal(s.projectiles.length, 2);
+  assert.equal(M.enemyOpen(e), true);
+});
+
+test("Larva mantém a cabeça protegida nas duas investidas e abre depois", () => {
+  const s = playing(); reach(s, 5);
+  const e = s.enemies[0];
+  e.timer = 0; s.player.x = 600; s.player.invulnerable = 50;
+  let charges = 0, previous = "", warned = 0;
+  for (let i = 0; i < 360; i++) {
+    M.step(s);
+    if (e.action === "charge" && previous !== "charge") charges++;
+    if (["charge", "windup"].includes(e.action)) assert.equal(M.enemyOpen(e), false);
+    warned += s.events.filter(e => e.type === "enemyWarning").length;
+    previous = e.action;
+  }
+  assert.equal(charges, 2);
+  assert.equal(warned, 2);
+  assert.equal(e.hp, 3);
+  assert.equal(e.action, "recover");
+  assert.equal(M.enemyOpen(e), true);
+});
+
+test("Carcereiro arremessa uma única adaga por animação e abre a guarda", () => {
+  const s = playing(); reach(s, 7);
+  const e = s.enemies[0];
+  e.timer = 0; s.player.x = 600; s.player.invulnerable = 50;
+  let throws = 0, sawDagger = false;
+  for (let i = 0; i < 300; i++) {
+    M.step(s);
+    throws += s.events.filter(e => e.type === "dagger").length;
+    sawDagger ||= s.projectiles.some(q => q.kind === "dagger");
+  }
+  assert.equal(throws, 1);
+  assert.equal(e.action, "recover");
+  assert.equal(M.enemyOpen(e), true);
+  assert.ok(sawDagger);
+  fall(s, e.x, e.y - M.ENEMIES.carcereiro.head);
+  M.step(s);
+  assert.equal(e.hp, 3);
+  assert.equal(e.maxHP, 4);
+});
+
+test("contrapeso exige a semente, move o elevador e só abre ao quebrar o núcleo", () => {
+  const s = playing(); reach(s, 6);
+  const q = s.puzzle, c = M.COUNTERWEIGHT;
+  assert.equal(q.type, "counterweight");
+  assert.equal(q.order, undefined, "não é outro puzzle de sequência");
+  s.player.x = c.plateX;
+  advance(s, 0.5);
+  assert.equal(q.plateActive, false, "Nox sozinho é leve demais");
+  assert.equal(q.liftY, c.liftBottom);
+  q.crateX = c.plateX;
+  advance(s, 0.5);
+  assert.equal(q.plateActive, true);
+  assert.ok(q.liftY < c.liftBottom);
+  M.pause(s);
+  const y = q.liftY;
+  advance(s, 2);
+  assert.equal(q.liftY, y);
+  M.start(s);
+  advance(s, 2);
+  assert.equal(q.liftY, c.liftTop);
+  assert.equal(s.gateOpen, false);
+  fall(s, c.core.x, c.core.y); M.step(s);
+  assert.equal(q.coreBroken, true);
+  assert.equal(s.gateOpen, true);
+});
+
+test("corrupção cresce sem regressão e o alento salva o trecho intermediário", () => {
+  const s = playing();
+  let last = -1;
+  for (const room of M.ROOMS) {
+    assert.ok(room.corruption >= last && room.corruption <= 1);
+    last = room.corruption;
+  }
+  reach(s, M.REST_ROOM);
+  assert.equal(s.player.hp, C.playerHP);
+  s.mode = "lost";
+  const retry = M.retry(s);
+  assert.equal(retry.room, M.REST_ROOM);
+  assert.equal(retry.restReached, true);
+  assert.equal(retry.player.hp, C.playerHP);
+});
+
+test("entrada do boss revela uma vez, não fere, pausa e encurta na nova tentativa", () => {
+  const s = playing(); reach(s, M.BOSS_ROOM);
+  const x = s.player.x, hp = s.player.hp;
+  assert.equal(M.entranceActive(s), true);
+  assert.equal(M.headOpen(s), false);
+  advance(s, 0.5, { axis: 1, jumpPressed: true, dashPressed: true });
+  assert.equal(s.player.x, x);
+  assert.equal(s.player.hp, hp);
+  M.pause(s);
+  const time = s.entrance.time;
+  advance(s, 1);
+  assert.equal(s.entrance.time, time);
+  M.start(s);
+  let reveals = 0, ready = 0;
+  for (let i = 0; i < 400; i++) {
+    M.step(s);
+    reveals += s.events.filter(e => e.type === "bossReveal").length;
+    ready += s.events.filter(e => e.type === "bossReady").length;
+  }
+  assert.equal(reveals, 1); assert.equal(ready, 1);
+  assert.equal(s.boss.hp, C.bossHP);
+  assert.equal(s.player.hp, hp);
+  s.mode = "lost";
+  const retry = M.retry(s); M.start(retry);
+  exit(retry);
+  assert.ok(retry.entrance.duration < s.entrance.duration);
+});
+
+test("rebote parado não encadeia dano em nenhum mob com mais de uma vida", () => {
+  for (const [room, kind] of [[0, "broto"], [4, "fungo"], [5, "larva"], [7, "carcereiro"]]) {
+    for (const x of [160, 780, 1250]) {
+      const s = playing(); reach(s, room);
+      const e = s.enemies[0];
+      e.x = e.homeX = x; e.action = "recover"; e.timer = 2; e.hurt = 0;
+      fall(s, e.x, e.y - M.ENEMIES[kind].head);
+      M.step(s);
+      assert.equal(e.hp, M.ENEMIES[kind].hp - 1);
+      assert.equal(e.action, "recoil");
+      assert.equal(M.enemyOpen(e), false);
+      advance(s, 0.65);
+      assert.ok(Math.abs(e.x - x) > 140, `${kind} precisa sair debaixo do rebote`);
+      advance(s, 6);
+      assert.equal(e.hp, M.ENEMIES[kind].hp - 1, `${kind}: um salto sem input só causa um dano`);
+    }
+  }
+});
+
+test("nova abertura depois do recuo permite outro acerto e a reação pausa", () => {
+  const s = playing(), e = s.enemies[0];
+  e.action = "recover"; e.timer = 2;
+  fall(s, e.x, e.y - M.ENEMIES.broto.head); M.step(s);
+  M.pause(s);
+  const snapshot = JSON.stringify(e);
+  advance(s, 1);
+  assert.equal(JSON.stringify(e), snapshot);
+  M.start(s);
+  s.player.x = 130;
+  for (let i = 0; i < 600 && e.action !== "recover"; i++) M.step(s);
+  assert.equal(e.action, "recover");
+  assert.equal(M.enemyOpen(e), true);
+  fall(s, e.x, e.y - M.ENEMIES.broto.head); M.step(s);
+  assert.equal(e.hp, 0);
+});
+
+test("semente não atravessa o jogador no dash, pode ser empurrada e o elevador carrega Nox", () => {
+  const s = playing(); reach(s, 6);
+  const q = s.puzzle, c = M.COUNTERWEIGHT;
+  s.player.x = q.crateX - 70;
+  const initial = q.crateX;
+  advance(s, 0.12, { axis: 1, dashPressed: true });
+  assert.equal(q.crateX, initial, "dash não teleporta a semente");
+  assert.ok(s.player.x <= q.crateX - 51);
+  advance(s, 0.5, { axis: 1 });
+  assert.ok(q.crateX > initial, "andar empurra a semente");
+  q.crateX = c.plateX;
+  Object.assign(s.player, { x: 950, y: q.liftY, vy: 0, vx: 0, grounded: true, dashTime: 0 });
+  advance(s, 1);
+  assert.ok(q.liftY < c.liftBottom);
+  assert.equal(s.player.y, q.liftY);
+  q.crateX = 850;
+  advance(s, 2);
+  assert.equal(q.plateActive, false);
+  assert.equal(q.liftY, c.liftBottom);
+  assert.equal(s.gateOpen, false);
+});
+
+test("boss vocaliza sem spammar por frame e pausa congela a cadência", () => {
+  const s = M.create(); M.start(s);
+  s.intro = 0; s.boss.timer = 20; s.boss.voiceCooldown = 0;
+  M.step(s);
+  assert.equal(s.events.filter(e => e.type === "bossGrowl").length, 1);
+  M.pause(s);
+  const remaining = s.boss.voiceCooldown;
+  advance(s, 1);
+  assert.equal(s.boss.voiceCooldown, remaining);
+  M.start(s);
+  let roars = 0;
+  for (let i = 0; i < 120; i++) { M.step(s); roars += s.events.filter(e => e.type === "bossGrowl").length; }
+  assert.equal(roars, 0);
 });
