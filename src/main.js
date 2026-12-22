@@ -11,27 +11,32 @@
     fail("Para jogar, abra INICIAR-JOGO.cmd ou execute npm start nesta pasta. Jogos Phaser precisam de um servidor HTTP. Para publicar, envie esta pasta a uma hospedagem estática.");
     return;
   }
-  if (!window.Phaser || !window.NoxModel || !window.NoxArena || !window.NoxJourney || !window.NoxTitle || !window.GardenSound) {
+  if (!window.Phaser || !window.NoxModel || !window.NoxArena || !window.NoxAtmosphere || !window.NoxBoss || !window.NoxJourney || !window.NoxTitle || !window.NoxOpening || !window.GardenSound) {
     fail("Um arquivo do jogo não carregou. Mantenha as pastas assets, src, styles e vendor junto de index.html e recarregue.");
     return;
   }
 
   const M = window.NoxModel, C = M.C;
   const sound = new window.GardenSound();
+  // Synthesize buffers off the render thread while the artwork is loading.
+  const audioReady = GardenSound.prepare();
   const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = reducedQuery.matches, scene, ready = false;
-  let state = M.createMission(), currentMode = "", lastHealth = -1;
+  const bossPreview = new URLSearchParams(location.search).get("boss") === "1";
+  let state = bossPreview ? M.create() : M.createMission(), currentMode = "", lastHealth = -1;
   let animation = "", animationTime = 0, accumulator = 0;
   let messageTime = 0, encounterTime = 0, hitStop = 0;
+  let lastDashPercent = -1, lastBossHP = -1;
   const effects = [], ghosts = [];
   const keys = new Set();
-  let jumpPressed = false, jumpReleased = false, dashPressed = false;
+  let jumpPressed = false, jumpReleased = false, dashPressed = false, dropPressed = false;
   let testBeforeStep = null;
-  let tutorialSeen = false, tutorialStart = false, tutorialResume = false, tutorialReturnFocus = null;
+  let tutorialSeen = bossPreview, tutorialStart = false, tutorialResume = false, tutorialReturnFocus = null;
   let menuAudioUnlocked = false, audioObserved = false;
+  let opening = null, openingSeen = false, openingPaused = false;
 
   function audioCanPlay() {
-    return !document.hidden && ($("tutorial").open || state.mode === "title" && menuAudioUnlocked || ["playing", "dying"].includes(state.mode));
+    return !document.hidden && !openingPaused && ($("tutorial").open || opening?.active || state.mode === "title" && menuAudioUnlocked || ["playing", "dying"].includes(state.mode));
   }
 
   function syncSound() {
@@ -98,7 +103,7 @@
 
   function clearInput() {
     keys.clear();
-    jumpPressed = jumpReleased = dashPressed = false;
+    jumpPressed = jumpReleased = dashPressed = dropPressed = false;
     state.player.jumpBuffer = 0;
   }
   function toast(text, seconds = 2.8) {
@@ -163,37 +168,42 @@
       }));
       $("health").setAttribute("aria-label", `${p.hp} de ${C.playerHP} pontos de vida`);
     }
-    $("dash-meter").firstElementChild.style.width = `${(1 - p.dashCooldown / C.dashCooldown) * 100}%`;
-    $("dash-label").textContent = p.dashCooldown <= 0 ? "DASH PRONTO" : "RECARREGANDO";
-    $("boss-fill").style.width = `${state.boss.hp / C.bossHP * 100}%`;
-    $("boss-hud").setAttribute("aria-label", `O Jardineiro Oco: ${state.boss.hp} de ${C.bossHP} pontos de vida`);
-    const hints = {
-      idle: "Flor aberta. Pule para atacar!",
-      recoil: "Ele fechou a flor. Prepare-se para a reação.",
-      retreat: "Ele está recuando. Reposicione-se!",
-      chargeWindup: "Flor protegida. Ele vai avançar!",
-      charge: "Desvie! Espere a flor abrir na recuperação.",
-      recover: "Flor aberta! Esta é sua chance!",
-      leapWindup: "Flor protegida. Ele vai saltar!",
-      leap: "Pule as ondas. Ataque depois que ele pousar.",
-      dying: "O guardião encontrou seu descanso.",
-    };
-    $("boss-hint").textContent = hints[state.boss.action];
+    const dashPercent = Math.round((1 - p.dashCooldown / C.dashCooldown) * 100);
+    if (dashPercent !== lastDashPercent) {
+      $("dash-meter").firstElementChild.style.width = `${dashPercent}%`;
+      if (lastDashPercent === 100 || dashPercent === 100 || lastDashPercent < 0) {
+        $("dash-label").textContent = dashPercent === 100 ? "DASH PRONTO" : "RECARREGANDO";
+      }
+      lastDashPercent = dashPercent;
+    }
+    if (state.boss.hp !== lastBossHP) {
+      lastBossHP = state.boss.hp;
+      $("boss-fill").style.width = `${lastBossHP / C.bossHP * 100}%`;
+      $("boss-hud").setAttribute("aria-label", `O Jardineiro Oco: ${lastBossHP} de ${C.bossHP} pontos de vida`);
+    }
   }
   function begin() {
     if (!ready) return;
+    if (opening?.active) return;
     if ($("tutorial").open) { closeTutorial(); return; }
     if (state.mode === "title" && !tutorialSeen) { showTutorial(true); return; }
     sound.unlock();
     syncSound();
+    if (state.mode === "title" && state.journey && !openingSeen) {
+      clearInput();
+      accumulator = hitStop = 0;
+      $("overlay").hidden = true;
+      sound.setMood("silence");
+      sound.setActive(audioCanPlay());
+      openingPaused = false;
+      opening.start();
+      sound.setActive(audioCanPlay());
+      return;
+    }
     if (state.mode === "lost" || state.mode === "won") restart();
     else {
-      const first = state.mode === "title";
       M.start(state);
-      if (first) {
-        encounterTime = 0;
-        toast(M.inBossRoom(state) ? "Pule na flor aberta do guardião. Shift ou X para dash." : "Siga à direita. Derrote os guardiões para liberar as passagens.", 5);
-      }
+      encounterTime = 0;
       clearInput();
       syncMode();
       $("game").focus({ preventScroll: true });
@@ -213,7 +223,7 @@
     animation = "";
     animationTime = 0;
     clearInput();
-    toast(state.checkpoint ? "Última luz: vida restaurada. O boss está logo à direita." : state.restReached ? "Alento de seiva: vida restaurada. O primeiro trecho ficou para trás." : "O jardim oferece outra chance.", 3);
+    toast(state.restReached ? "Alento de seiva restaurado." : "Mais uma tentativa.", 2);
     syncMode();
     $("game").focus({ preventScroll: true });
   }
@@ -257,10 +267,28 @@
   });
   if (reduced) $("accessibility").textContent = "Efeitos reduzidos ✓";
   const jumpKeys = new Set(["Space", "KeyW", "ArrowUp"]);
-  const dashKeys = new Set(["ShiftLeft", "ShiftRight", "KeyX"]);
+  const dashKeys = new Set(["ShiftLeft", "ShiftRight"]);
   const motionKeys = new Set(["KeyA", "KeyD", "ArrowLeft", "ArrowRight", ...jumpKeys, ...dashKeys]);
   window.addEventListener("keydown", event => {
     if (event.ctrlKey || event.altKey || event.metaKey || !ready) return;
+    if (opening?.active) {
+      if (event.code === "Tab") {
+        event.preventDefault();
+        const next = $("opening-next"), skip = $("opening-skip");
+        (document.activeElement === next ? skip : next).focus();
+      } else if (["Enter", "Space"].includes(event.code)) {
+        event.preventDefault();
+        if (!event.repeat) {
+          if (document.activeElement === $("opening-skip")) opening.finish();
+          else opening.advance();
+        }
+      } else if (event.code === "Escape") {
+        event.preventDefault(); opening.escape(true);
+      } else if (event.code === "KeyM" && !event.repeat) {
+        event.preventDefault(); toggleSound();
+      } else if (event.code.startsWith("Arrow")) event.preventDefault();
+      return;
+    }
     if ($("tutorial").open) {
       if (event.repeat) return;
       if (event.code === "Tab") {
@@ -296,6 +324,11 @@
       else if (event.code === "KeyF") { event.preventDefault(); fullscreen(); }
       return;
     }
+    if (["ArrowDown", "KeyS"].includes(event.code) && state.mode === "playing") {
+      event.preventDefault();
+      if (!event.repeat) dropPressed = true;
+      return;
+    }
     if (motionKeys.has(event.code) && state.mode === "playing") {
       event.preventDefault();
       if (!keys.has(event.code) && !event.repeat) {
@@ -314,10 +347,12 @@
     else if (event.code === "Enter" && state.mode !== "playing") { event.preventDefault(); begin(); }
   });
   window.addEventListener("keyup", event => {
+    if (event.code === "Escape") opening?.escape(false);
     keys.delete(event.code);
     if (jumpKeys.has(event.code) && ![...jumpKeys].some(key => keys.has(key))) jumpReleased = true;
   });
   const leave = () => {
+    if (opening?.active) { openingPaused = true; opening.escape(false); sound.setActive(false); clearInput(); return; }
     M.pause(state);
     clearInput();
     syncMode();
@@ -326,9 +361,13 @@
   window.addEventListener("blur", leave);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) leave();
-    else if (state.mode === "title" || $("tutorial").open) sound.setActive(audioCanPlay());
+    else {
+      openingPaused = false;
+      if (state.mode === "title" || $("tutorial").open) sound.setActive(audioCanPlay());
+    }
   });
   window.addEventListener("focus", () => {
+    openingPaused = false;
     sound.setActive(audioCanPlay());
   });
 
@@ -369,13 +408,12 @@
     if (event.type === "bossReady") clearInput();
     if (event.type === "checkpoint") toast("Checkpoint ativado. Vida restaurada.", 4);
     if (event.type === "rest") { toast("Alento de seiva: checkpoint intermediário ativado. Vida restaurada.", 4); sound.play("checkpoint"); }
-    if (event.type === "gate") toast("A comporta abriu. Siga pela passagem à direita.", 4);
-    if (event.type === "relay") toast(`Selo ativado: ${event.progress}/3.`, 1.8);
-    if (event.type === "pressureOn") toast("O peso alimentou o elevador. Deixe a semente na placa.", 3);
-    if (event.type === "pressureOff") toast("A placa perdeu o peso. Reposicione a semente.", 2.5);
-    if (event.type === "coreBreak") toast("Núcleo rompido. A passagem ficou aberta.", 3);
-    if (event.type === "puzzleReset") toast("O circuito se desfez. Confira a ordem e tente novamente.", 2.8);
-    if (event.type === "enemyGuard") toast("Cabeça protegida. Espere o ataque terminar e procure a abertura.", 2.5);
+    if (event.type === "gate") toast("A comporta se abriu.", 2.5);
+    if (event.type === "relay") toast("Um selo brilhou.", 1.2);
+    if (event.type === "pressureOn") toast("O mecanismo despertou.", 2);
+    if (event.type === "pressureOff") toast("O mecanismo silenciou.", 2);
+    if (event.type === "coreBreak") toast("O núcleo se partiu.", 2.5);
+    if (event.type === "puzzleReset") toast("A luz dos selos se apagou.", 2);
     if (["enemyStomp", "enemyDeath", "enemyRetreat", "enemySlam", "gate", "relay", "pressureOn", "coreBreak", "checkpoint", "rest", "sporeImpact"].includes(event.type)) burst(event);
     if (event.type === "enemyStomp") {
       hitStop = 0.045;
@@ -388,8 +426,7 @@
     }
     if (event.type === "hurt" && !reduced) scene.cameras.main.shake(160, 0.004, true);
     if (event.type === "slam" && !reduced) scene.cameras.main.shake(230, 0.005, true);
-    if (event.type === "phase") toast("A corrupção desperta. O guardião está mais rápido.", 3.4);
-    if (event.type === "guard") toast("Flor fechada! Espere a recuperação.", 1.6);
+    if (event.type === "phase") toast("A corrupção desperta.", 2.5);
     if (event.type === "bossDying" && !reduced) scene.cameras.main.shake(250, 0.003, true);
     if (event.type === "won") {
       encounterTime = 0;
@@ -403,10 +440,10 @@
     if (testBeforeStep) testBeforeStep();
     const input = {
       axis: Number(keys.has("KeyD") || keys.has("ArrowRight")) - Number(keys.has("KeyA") || keys.has("ArrowLeft")),
-      jumpPressed, jumpReleased, dashPressed,
+      jumpPressed, jumpReleased, dashPressed, dropPressed,
     };
     M.step(state, input, 1 / 120);
-    jumpPressed = jumpReleased = dashPressed = false;
+    jumpPressed = jumpReleased = dashPressed = dropPressed = false;
     for (const event of state.events) processEvent(event);
   }
 
@@ -434,6 +471,7 @@
       const ghost = scene.add.image(p.x, p.y, `nox-${animation}`, frame)
         .setOrigin(0.5, feet / 350).setScale(0.34).setFlipX(p.facing < 0)
         .setTint(0xa2d0c4).setAlpha(0.3).setDepth(15);
+      scene.worldLayer.add(ghost); scene.worldLayer.sort("depth");
       ghosts.push({ image: ghost, life: 0.18 });
       scene.lastGhost = scene.visualTime;
     }
@@ -453,10 +491,18 @@
       // The flower's shield/opening is communicated visually, not just by text.
       const open = M.headOpen(state);
       const headY = b.y - C.bossHead;
-      marker.lineStyle(open ? 2 : 3, open ? 0xe5eac1 : 0xa77ac9, open ? 0.8 : 0.9);
       if (open) {
-        marker.strokeEllipse(b.x, headY, 90, 17);
+        const glow = reduced ? 0.2 : 0.19 + Math.sin(scene.visualTime * 5) * 0.05;
+        marker.fillStyle(0xffdb70, glow);
+        marker.fillEllipse(b.x, headY, 108, 31);
+        marker.lineStyle(8, 0x17121c, 0.95);
+        marker.strokeEllipse(b.x, headY, 94, 20);
+        marker.lineStyle(4, 0xffd65e, 1);
+        marker.strokeEllipse(b.x, headY, 94, 20);
+        marker.lineStyle(1.2, 0xfff5c4, 1);
+        marker.strokeEllipse(b.x, headY - 1, 90, 17);
       } else {
+        marker.lineStyle(3, 0xa77ac9, 0.9);
         marker.strokeEllipse(b.x, headY - 5, 110, 50);
         marker.lineBetween(b.x - 27, headY - 20, b.x + 27, headY + 10);
         marker.lineBetween(b.x + 27, headY - 20, b.x - 27, headY + 10);
@@ -527,7 +573,8 @@
       for (const name of ["idle", "walk", "run", "jump"]) {
         this.load.spritesheet(`nox-${name}`, `assets/nox/nox-${name}.png`, { frameWidth: 320, frameHeight: 350 });
       }
-      for (const name of ["idle", "attack", "hurt"]) this.load.svg(`boss-${name}`, `assets/boss/boss-${name}.svg`, { width: 720, height: 600 });
+      NoxBoss.preload(this);
+      NoxOpening.preload(this);
       NoxJourney.preload(this);
     }
     create() {
@@ -535,41 +582,75 @@
       if (!$("loading-error").hidden) return;
       try {
         const bg = this.textures.createCanvas("arena-background", C.width, C.height);
-        NoxArena.paintBackground(bg.context);
+        NoxArena.paintBackground(bg.context, { platforms: false });
         bg.refresh();
         this.arenaBackground = this.add.image(0, 0, "arena-background").setOrigin(0).setDepth(0);
         this.effectsGraphics = this.add.graphics().setDepth(10);
         this.headGraphics = this.add.graphics().setDepth(26);
+        NoxAtmosphere.create(this);
+        NoxAtmosphere.build(this, state);
         NoxJourney.create(this);
-        // SVGs are rasterized at 2× for crisp contours on larger monitors.
-        this.bossSprite = this.add.image(state.boss.x, C.ground, "boss-idle")
-          .setOrigin(0.5, 282 / 300).setScale(0.36).setDepth(20);
+        this.bossSprite = NoxBoss.create(this);
         this.nox = this.add.sprite(state.player.x, C.ground, "nox-idle", 0)
           .setOrigin(0.5, 325 / 350).setScale(0.34).setDepth(25);
-        this.mist = this.textures.createCanvas("arena-mist", C.width, C.height);
-        this.add.image(0, 0, "arena-mist").setOrigin(0).setDepth(30).setAlpha(0.65);
         const fg = this.textures.createCanvas("arena-foreground", C.width, C.height);
         NoxArena.paintForeground(fg.context);
         fg.refresh();
         this.add.image(0, 0, "arena-foreground").setOrigin(0).setDepth(40);
+        this.worldLayer = this.add.container(0, 0);
+        this.worldLayer.add(this.children.list.filter(object => object !== this.worldLayer));
+        this.worldLayer.sort("depth");
         NoxTitle.create(this);
-        ready = true;
-        $("play").disabled = false;
-        $("play-label").textContent = "Começar jornada";
-        $("menu-controls").disabled = false;
-        syncSound();
-        syncHUD();
-        syncMode();
-        $("play").focus({ preventScroll: true });
+        opening = NoxOpening.create(this, sound, () => {
+          openingSeen = true;
+          openingPaused = false;
+          clearInput();
+          begin();
+        });
+        audioReady.then(() => {
+          ready = true;
+          $("play").disabled = false;
+          $("play-label").textContent = bossPreview ? "Enfrentar Jardineiro" : "Começar jornada";
+          $("menu-controls").disabled = false;
+          syncSound(); syncHUD(); syncMode();
+          $("play").focus({ preventScroll: true });
+        }).catch(error => fail(`Erro ao preparar o áudio: ${error.message}`));
       } catch (error) {
         fail(`Erro ao preparar o cenário: ${error.message}`);
         console.error(error);
       }
     }
     update(_now, delta) {
+      this.fpsElapsed = (this.fpsElapsed || 0) + Math.max(0, delta);
+      this.fpsFrames = (this.fpsFrames || 0) + 1;
+      if (this.fpsElapsed >= 500) {
+        const fps = Math.round(this.fpsFrames * 1000 / this.fpsElapsed);
+        const monitor = $("fps-monitor");
+        monitor.textContent = `FPS ${fps}`;
+        monitor.classList.toggle("fps-good", fps >= 58);
+        monitor.classList.toggle("fps-warn", fps >= 55 && fps < 58);
+        monitor.classList.toggle("fps-low", fps < 55);
+        this.fpsElapsed = this.fpsFrames = 0;
+      }
       if (!ready) return;
       const dt = Math.min(delta / 1000, 0.08);
+      if (opening?.active) {
+        this.worldLayer.setVisible(false);
+        this.titleLayer.setVisible(false);
+        opening.update(dt, reduced, openingPaused || document.hidden);
+        return;
+      }
       if (state.mode !== "paused") this.visualTime += dt;
+      const title = state.mode === "title";
+      this.worldLayer.setVisible(!title);
+      if (title) {
+        sound.setMood("menu");
+        NoxTitle.render(this, state, reduced);
+        return;
+      }
+      if (state.mode === "paused" && this.lastWorldMode === "paused" && this.lastReduced === reduced) return;
+      this.lastWorldMode = state.mode;
+      this.lastReduced = reduced;
       if (state.mode === "playing" || state.mode === "dying") {
         if (hitStop > 0) hitStop = Math.max(0, hitStop - dt);
         else {
@@ -582,7 +663,7 @@
           }
         }
         messageTime = Math.max(0, messageTime - dt);
-        if (messageTime <= 0) $("message").textContent = "";
+        if (messageTime <= 0 && $("message").textContent) $("message").textContent = "";
         encounterTime = Math.max(0, encounterTime - dt);
         $("encounter").hidden = encounterTime <= 0;
       } else accumulator = 0;
@@ -591,15 +672,13 @@
       sound.setMood(state.mode === "title" ? "menu" : entrance && !state.entrance.revealed ? "silence"
         : M.inBossRoom(state) && b.hp > 0 ? "boss"
         : M.corruption(state) > 0.55 ? "corruption" : "garden");
-      const attack = !M.headOpen(state);
       const dead = b.hp <= 0;
-      this.bossSprite.setTexture(dead || b.hurt > 0 ? "boss-hurt" : attack ? "boss-attack" : "boss-idle");
+      NoxBoss.update(this, state, reduced);
       const death = b.deathTime;
       const collapse = dead ? Phaser.Math.Clamp((death - 0.3) / 0.7, 0, 1) : 0;
       const tremble = dead && !reduced && death < 0.7 ? Math.sin(death * 65) * (1 - death / 0.7) * 4 : 0;
       this.bossSprite.setPosition(b.x + tremble, b.y).setFlipX(b.facing > 0);
-      const breath = reduced ? 0 : Math.sin(this.visualTime * (attack ? 9 : 2.5)) * (attack ? 0.01 : 0.005);
-      this.bossSprite.setScale(0.36 - breath * 0.3 + collapse * 0.045, 0.36 + (dead ? 0 : breath) - collapse * 0.19);
+      this.bossSprite.setScale(0.36 + collapse * 0.045, 0.36 - collapse * 0.19);
       this.bossSprite.setRotation(dead && !reduced ? collapse * 0.07 : 0);
       this.bossSprite.setAlpha(dead ? 1 - Phaser.Math.Clamp((death - 0.85) / 1.1, 0, 1) : 1);
       if (entrance) {
@@ -610,18 +689,14 @@
       this.bossSprite.setVisible(M.inBossRoom(state) && state.mode !== "won");
       if (entrance && !state.entrance.revealed) this.bossSprite.setTint(0x10061c);
       else if (dead) this.bossSprite.setTint(0xccdfc5);
+      else if (b.hurt > 0) this.bossSprite.setTint(0xf5d6dd);
       else if (b.phase === 2) this.bossSprite.setTint(0xe9c5ff);
       else this.bossSprite.clearTint();
       visualPlayer(dt);
       NoxJourney.render(this, state, reduced);
       NoxTitle.render(this, state, reduced);
       renderEffects(dt);
-      if (this.visualTime - this.lastMist > 1 / 30 || this.lastMist === 0) {
-        this.mist.context.clearRect(0, 0, C.width, C.height);
-        NoxArena.paintMist(this.mist.context, this.visualTime * 1000, reduced);
-        this.mist.refresh();
-        this.lastMist = this.visualTime;
-      }
+      NoxAtmosphere.update(this, state, reduced);
       syncHUD();
       syncMode();
     }
@@ -634,7 +709,9 @@
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     render: { roundPixels: false, pixelArt: false },
     input: { keyboard: false, mouse: false, touch: false, gamepad: false },
-    fps: { target: 60, smoothStep: true },
+    // Physics stays at 120 Hz. A 61 Hz ceiling tolerates RAF rounding around
+    // 16.67 ms; Phaser's strict 60 Hz limiter otherwise drops valid 60 Hz frames.
+    fps: { target: 60, limit: 61, smoothStep: false },
     scene: GardenScene,
   });
   // Test hooks exist only when explicitly requested, never on the public page.
@@ -643,6 +720,7 @@
       get state() { return state; }, get ready() { return ready; },
       get game() { return game; }, get reduced() { return reduced; },
       get sound() { return sound; },
+      get opening() { return opening; },
       set beforeStep(callback) { testBeforeStep = typeof callback === "function" ? callback : null; },
       advanceKeyboard(frames = 1) {
         for (let i = 0; i < frames && ["playing", "dying"].includes(state.mode); i++) keyboardStep();

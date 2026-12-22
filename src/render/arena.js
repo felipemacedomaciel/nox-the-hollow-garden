@@ -153,6 +153,27 @@
     g.addColorStop(1, '#10272e');
     c.fillStyle = g;
     c.fillRect(x - width / 2, top, width, bottom - top);
+    // A garden beyond the panes: soft silhouettes, not another playable layer.
+    glow(c, x + width * 0.18, top + 110, width * 0.8, 190, 'rgba(132,171,175,0.09)');
+    for (var tree = 0; tree < 4; tree++) {
+      var tx = x - width * 0.5 + tree * width * 0.34;
+      var crown = top + 140 + r() * 95;
+      c.beginPath(); c.moveTo(tx, bottom);
+      c.bezierCurveTo(tx + 12, bottom - 110, tx - 14, crown + 90, tx + 7, crown);
+      c.strokeStyle = '#142e37'; c.lineWidth = 5 + r() * 8; c.stroke();
+      for (var branch = 0; branch < 3; branch++) {
+        var by = crown + 40 + branch * 60, direction = branch % 2 ? 1 : -1;
+        c.beginPath(); c.moveTo(tx, by + 50);
+        c.quadraticCurveTo(tx + direction * 22, by + 12, tx + direction * 43, by);
+        c.lineWidth = 2; c.stroke();
+        ellipse(c, tx + direction * 35, by, 32, 12, '#17343a', direction * 0.35);
+      }
+    }
+    var distance = c.createLinearGradient(0, top + 180, 0, bottom);
+    distance.addColorStop(0, 'rgba(47,83,90,0)');
+    distance.addColorStop(1, 'rgba(47,83,90,0.24)');
+    c.fillStyle = distance;
+    c.fillRect(x - width / 2, top, width, bottom - top);
     for (var row = 0; row < 8; row++) {
       for (var col = 0; col < 4; col++) {
         var px = x - width / 2 + col * width / 4;
@@ -179,6 +200,18 @@
       var hy = top + 70 + r() * (bottom - top - 90);
       path(c, [[hx, hy], [hx + 12, hy - 22], [hx + 23, hy - 8],
         [hx + 17, hy + 28], [hx - 6, hy + 12]], '#0b2029');
+      path(c, [[hx + 12, hy - 22], [hx + 23, hy - 8], [hx + 17, hy + 28]],
+        null, 'rgba(130,166,164,0.22)', 0.7);
+      path(c, [[hx + 12, hy - 22], [hx + 7, hy - 37], [hx + 12, hy - 49]],
+        null, 'rgba(120,155,155,0.18)', 0.6);
+    }
+    // Condensation catches only a little light; avoid bright repeated stripes.
+    for (var drip = 0; drip < 17; drip++) {
+      var dx = x + (r() - 0.5) * width, dy = top + 80 + r() * (bottom - top - 100);
+      var trail = 7 + r() * 27;
+      path(c, [[dx, dy], [dx - 0.6, dy + trail]],
+        null, 'rgba(151,184,179,0.09)', 0.7);
+      ellipse(c, dx - 0.6, dy + trail, 0.8, 1.5, 'rgba(151,184,179,0.15)');
     }
     c.restore();
     arch(c, x, top, width, bottom);
@@ -222,9 +255,122 @@
       c.lineWidth = 1;
       c.stroke();
     }
+    // Broken masonry under a flat, unambiguous landing lip.
+    path(c, [[x + 3, 560], [x + 187, 560], [x + 179, 577],
+      [x + 154, 580], [x + 143, 589], [x + 115, 581],
+      [x + 82, 585], [x + 57, 578], [x + 21, 580]], '#1a3037', '#10242c', 1.2);
+    for (var block = 0; block < 5; block++) {
+      var left = x + 7 + block * 36;
+      path(c, [[left, 562], [left + 31, 562], [left + 28, 574],
+        [left + 5, 576]], block % 2 ? '#30464a' : '#293e44', '#142b31', 1);
+      path(c, [[left + 3, 563], [left + 27, 563]], null, '#48605c', 0.7);
+    }
+    for (var moss = 0; moss < 15; moss++) {
+      var mx = x + 5 + r() * 180, my = 553 + r() * 5;
+      ellipse(c, mx, my, 3 + r() * 8, 1 + r() * 2, moss % 3 ? '#3a5547' : '#61715a');
+    }
+    for (var vine = 0; vine < 4; vine++) {
+      var ax = x + 18 + vine * 47, length = 24 + r() * 29;
+      c.beginPath(); c.moveTo(ax, 573);
+      c.bezierCurveTo(ax + 8, 583, ax - 8, 591, ax + 4, 573 + length);
+      c.strokeStyle = '#354e40'; c.lineWidth = 1.2; c.stroke();
+      for (var leaf = 0; leaf < 4; leaf++) {
+        var ly = 580 + leaf * length / 5, direction = leaf % 2 ? 1 : -1;
+        ellipse(c, ax + direction * 3, ly, 4.5, 1.8, '#405c48', direction * 0.65);
+      }
+    }
   }
 
-  function paintBackground(c) {
+  // Stable seeded clumps: no random allocations or changing blade layout per frame.
+  var vegetation = [];
+  (function () {
+    var r = random(28183);
+    function bed(x, y, width, count, height) {
+      for (var i = 0; i < count; i++) {
+        var cx = x + r() * width;
+        for (var j = 0; j < 4 + Math.floor(r() * 4); j++) {
+          vegetation.push({ x: cx + (r() - 0.5) * 14, y: y + r() * 2,
+            height: height * (0.35 + r() * 0.8), lean: (r() - 0.5) * 19,
+            phase: r() * TAU, width: 0.8 + r() * 1.5, leaf: r() > 0.86,
+            color: ['#29483d', '#365546', '#46624c', '#536e53'][Math.floor(r() * 4)] });
+        }
+      }
+    }
+    bed(28, 660, 1380, 58, 27);
+    bed(255, 552, 178, 12, 15);
+    bed(1005, 552, 178, 12, 15);
+    bed(0, 790, 1440, 23, 52);
+  })();
+
+  function paintPlatform(c, spec, seed) {
+    c.save(); c.translate(spec.x, spec.y - 552);
+    c.scale(spec.width / 190, 1); platform(c, 0, seed); c.restore();
+  }
+
+  function paintVegetation(c, time, reducedMotion, groundOnly, surfaces, platformOnly) {
+    var t = reducedMotion ? 0 : time * 0.001;
+    c.save();
+    for (var i = 0; !platformOnly && i < vegetation.length; i++) {
+      var b = vegetation[i];
+      if (groundOnly && (b.y < 600 || b.y > 700)) continue;
+      if (surfaces && b.y < 600) continue;
+      // Coherent traveling wind, with a much smaller individual flutter.
+      var wind = reducedMotion ? 0 : Math.sin(t * 1.35 - b.x * 0.006) * 3.2 +
+        Math.sin(t * 2.1 + b.phase) * 0.8;
+      var tip = b.lean + wind * b.height / 25;
+      c.beginPath(); c.moveTo(b.x - b.width, b.y);
+      c.bezierCurveTo(b.x + tip * 0.1, b.y - b.height * 0.45,
+        b.x + tip * 0.65, b.y - b.height * 0.9, b.x + tip, b.y - b.height);
+      c.bezierCurveTo(b.x + tip * 0.45, b.y - b.height * 0.65,
+        b.x + b.width, b.y - b.height * 0.25, b.x + b.width, b.y);
+      c.fillStyle = b.color; c.fill();
+      if (b.leaf) {
+        var lx = b.x + tip * 0.35, ly = b.y - b.height * 0.55;
+        c.beginPath(); c.moveTo(lx, ly);
+        c.quadraticCurveTo(lx - 12, ly - 10, lx - 13, ly - 5);
+        c.quadraticCurveTo(lx - 8, ly + 2, lx, ly);
+        c.fill();
+      }
+    }
+    if (!groundOnly && surfaces) {
+      for (var f = 0; f < surfaces.length; f++) {
+        var surface = surfaces[f];
+        for (var blade = 0; blade < 28; blade++) {
+          var gx = surface.x + 5 + (blade * 37.13 % (surface.width - 10));
+          var h = 5 + blade * 7.7 % 13;
+          var bend = Math.sin(blade * 3.1) * 5 +
+            (reducedMotion ? 0 : Math.sin(t * 1.35 - gx * 0.006) * 2);
+          c.beginPath(); c.moveTo(gx - 1.3, surface.y);
+          c.quadraticCurveTo(gx, surface.y - h * 0.6, gx + bend, surface.y - h);
+          c.quadraticCurveTo(gx + 1, surface.y - h * 0.4, gx + 1.3, surface.y);
+          c.fillStyle = blade % 3 ? '#365546' : '#536e53'; c.fill();
+        }
+      }
+    }
+    // Fine hanging shoots move at their tips, never at their attachment points.
+    for (var platformIndex = 0; !groundOnly && platformIndex < (surfaces ? surfaces.length : 2); platformIndex++) {
+      var baseX = surfaces ? surfaces[platformIndex].x : platformIndex ? 1000 : 250;
+      var baseY = surfaces ? surfaces[platformIndex].y + 24 : 576;
+      var spacing = surfaces ? surfaces[platformIndex].width / 3.4 : 57;
+      for (var shoot = 0; shoot < 3; shoot++) {
+        var anchorX = baseX + 18 + shoot * spacing;
+        var drop = 34 + shoot * 11;
+        var sway = reducedMotion ? 0 : Math.sin(t * 1.15 + shoot + platformIndex) * 4;
+        c.beginPath(); c.moveTo(anchorX, baseY);
+        c.bezierCurveTo(anchorX - 4, baseY + 13, anchorX + sway + 5, baseY + 21,
+          anchorX + sway, baseY + drop);
+        c.strokeStyle = '#3c5747'; c.lineWidth = 0.9; c.stroke();
+        for (var n = 0; n < 3; n++) {
+          var fraction = (n + 1) / 4, side = n % 2 ? 1 : -1;
+          ellipse(c, anchorX + sway * fraction + side * 3,
+            baseY + 2 + drop * fraction, 4, 1.6, '#426049', side * 0.8);
+        }
+      }
+    }
+    c.restore();
+  }
+
+  function paintBackground(c, options) {
     c.save();
     var r = random(74023);
     var base = c.createLinearGradient(0, 0, 0, H);
@@ -242,6 +388,11 @@
       c.stroke();
     }
     glow(c, 662, 325, 600, 380, 'rgba(68,112,124,0.16)');
+    // Distant foliage is deliberately low contrast against the glasshouse.
+    for (var distant = 0; distant < 24; distant++) {
+      fern(c, 35 + distant * 61, 650, 45 + r() * 75,
+        (r() - 0.5) * 0.8, '#173533');
+    }
     // Layer two: the broken glass house and its slender stone ribs.
     [160, 440, 720, 1000, 1280].forEach(function (x, index) {
       windowBay(c, x, 47 + (index % 2) * 32, 196, 589, 100 + index);
@@ -260,6 +411,8 @@
       path(c, [[pillar - 23, 650], [pillar - 20, 609], [pillar + 20, 609], [pillar + 27, 650]], '#1c343c');
       for (var seam = 260; seam < 590; seam += 71) {
         path(c, [[pillar - 15, seam], [pillar + 15, seam - 2]], null, '#122930');
+        path(c, [[pillar - 13, seam + 2], [pillar + 12, seam]],
+          null, 'rgba(114,139,131,0.12)', 0.7);
       }
       c.beginPath();
       c.moveTo(pillar, 208);
@@ -268,6 +421,29 @@
       c.lineWidth = 9;
       c.stroke();
     }
+    // Old overhead ironwork and sparse trailing ivy frame the upper glass.
+    c.save();
+    c.globalAlpha = 0.65;
+    for (var hanger = 0; hanger < 4; hanger++) {
+      var hookX = 300 + hanger * 280, dropY = 105 + hanger % 2 * 47;
+      path(c, [[hookX, 0], [hookX, dropY - 16]], null, '#20383d', 1);
+      path(c, [[hookX - 21, dropY - 14], [hookX + 21, dropY - 14],
+        [hookX + 12, dropY + 7], [hookX - 12, dropY + 7]], '#142d31', '#2a4243', 1);
+      for (var tendril = 0; tendril < 3; tendril++) {
+        var ivyX = hookX - 14 + tendril * 14, ivyLength = 35 + r() * 65;
+        c.beginPath(); c.moveTo(ivyX, dropY);
+        c.bezierCurveTo(ivyX + 14, dropY + 25, ivyX - 16, dropY + 52,
+          ivyX - 5, dropY + ivyLength);
+        c.strokeStyle = '#274239'; c.lineWidth = 1.2; c.stroke();
+        for (var ivyLeaf = 0; ivyLeaf < 5; ivyLeaf++) {
+          var iy = dropY + 8 + ivyLeaf * ivyLength / 6;
+          var side = ivyLeaf % 2 ? 1 : -1;
+          ellipse(c, ivyX + side * 4, iy, 5, 2.7,
+            ivyLeaf % 3 ? '#29463c' : '#385247', side * 0.7);
+        }
+      }
+    }
+    c.restore();
     // Moonlight is translucent and sits behind all walkable surfaces.
     c.save();
     c.globalCompositeOperation = 'screen';
@@ -329,8 +505,10 @@
       var pebbleX = r() * W, pebbleY = 674 + r() * 136;
       ellipse(c, pebbleX, pebbleY, 1 + r() * 5, 0.5 + r() * 1.6, 'rgba(68,91,87,0.23)');
     }
-    platform(c, 250, 34);
-    platform(c, 1000, 56);
+    if (!options || options.platforms !== false) {
+      platform(c, 250, 34);
+      platform(c, 1000, 56);
+    }
     // Corner shading belongs to the static texture, not to a per-frame filter.
     var shade = c.createRadialGradient(720, 410, 260, 720, 410, 850);
     shade.addColorStop(0, 'rgba(0,5,10,0)');
@@ -399,6 +577,9 @@
   global.NoxArena = {
     paintBackground: paintBackground,
     paintForeground: paintForeground,
-    paintMist: paintMist
+    paintMist: paintMist,
+    paintVegetation: paintVegetation,
+    paintWindowBay: windowBay,
+    paintPlatform: paintPlatform
   };
 })(globalThis);

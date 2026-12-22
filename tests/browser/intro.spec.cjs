@@ -22,6 +22,7 @@ test("tutorial aparece antes da fase, mostra botões e bloqueia movimento até c
   await page.screenshot({ path: "artifacts/12-tutorial.png", fullPage: true });
   await page.keyboard.press("Enter");
   await expect(page.locator("#tutorial")).not.toBeVisible();
+  await page.locator("#opening-skip").click();
   await expect(page.locator("#overlay")).toBeHidden();
   expect(await page.evaluate(() => window.__NOX_TEST__.state.mode)).toBe("playing");
 });
@@ -31,6 +32,7 @@ test("opção de som no tutorial e M funcionam; reinício não repete o tutorial
   await expect(page.locator("#tutorial-sound")).toBeChecked();
   await page.locator("#tutorial-sound").uncheck();
   await page.locator("#tutorial-start").click();
+  await page.locator("#opening-skip").click();
   await expect(page.locator("#sound")).toHaveText("SOM OFF");
   await page.keyboard.press("m");
   await expect(page.locator("#sound")).toHaveText("SOM ON");
@@ -42,6 +44,7 @@ test("opção de som no tutorial e M funcionam; reinício não repete o tutorial
 test("rever controles pausa o jogo, prende foco e retoma sem teclas presas", async ({ page }) => {
   await intro(page);
   await page.locator("#tutorial-start").click();
+  await page.locator("#opening-skip").click();
   await page.keyboard.down("d");
   await page.keyboard.press("h");
   await expect(page.locator("#tutorial")).toBeVisible();
@@ -62,6 +65,7 @@ test("trilha produz áudio real, muda no boss, silencia na pausa e não duplica 
   page.on("pageerror", e => errors.push(e.message));
   await intro(page);
   await page.locator("#tutorial-start").click();
+  await page.locator("#opening-skip").click();
   await page.evaluate(() => {
     const s = window.__NOX_TEST__.sound;
     const analyser = s.context.createAnalyser();
@@ -101,6 +105,7 @@ test("navegador sem Web Audio ainda permite tutorial e jogo", async ({ page }) =
   await intro(page);
   await expect(page.locator("#tutorial-sound")).not.toBeChecked();
   await page.locator("#tutorial-start").click();
+  await page.locator("#opening-skip").click();
   await expect(page.locator("#overlay")).toBeHidden();
   await expect(page.locator("#sound")).toHaveText("SOM OFF");
 });
@@ -108,6 +113,7 @@ test("navegador sem Web Audio ainda permite tutorial e jogo", async ({ page }) =
 test("rugido rouco produz sinal real, efeitos têm mais ganho e a saída tem limitador", async ({ page }) => {
   await intro(page);
   await page.locator("#tutorial-start").click();
+  await page.locator("#opening-skip").click();
   const setup = await page.evaluate(() => {
     const s = window.__NOX_TEST__.sound, analyser = s.context.createAnalyser();
     s.effects.connect(analyser);

@@ -30,6 +30,13 @@ Depois abra http://localhost:8787. Não abra `index.html` com `file://`: o carre
 
 ## Tela inicial
 
+Após o tutorial, uma abertura curta mostra o rapto da companheira de Nox e
+a perseguição até a grade da estufa. Enter/Espaço avança as cenas; segurar
+Esc por um segundo ou clicar em “Pular abertura” inicia a primeira sala.
+A missão não simula durante a cena; perder foco congela a abertura.
+A sequência não se repete ao morrer ou reiniciar na mesma sessão.
+Personagens secundários usam arte procedural provisória, sem dublagem.
+
 A tela inicial tem arte própria de uma antecâmara da estufa, com Nox sob a luz,
 raízes e partículas discretas. Há apenas três opções: **Começar jornada**,
 **Controles** e **Ouvir o jardim / Som**. As setas ↑/↓ escolhem as opções;
@@ -50,8 +57,9 @@ simulação de inimigos nem avanço do tempo enquanto estiver na tela inicial.
 | Ação | Tecla |
 | --- | --- |
 | Andar | A/D ou ←/→ |
+| Descer de uma plataforma | S ou ↓ |
 | Pular | Espaço, W ou ↑ |
-| Dash | Shift ou X |
+| Dash | Shift |
 | Pausar / continuar | Esc ou P |
 | Recomeçar do checkpoint (ou do início, antes de ativá-lo) | R |
 | Ativar / desativar som | M |

@@ -4,6 +4,95 @@
   const KINDS = ["gosma-corrompida", "adaga-corrompida"];
   const texture = kind => M.ENEMIES[kind].texture;
 
+  function paintDoor(c, open) {
+    // Local 180×480 artwork; the inner left jamb meets the x=1280 barrier.
+    const arch = () => {
+      c.beginPath(); c.moveTo(24, 465); c.lineTo(24, 117);
+      c.bezierCurveTo(24, 72, 54, 41, 88, 24);
+      c.bezierCurveTo(122, 41, 152, 72, 152, 117); c.lineTo(152, 465);
+    };
+    c.save();
+    arch(); c.closePath();
+    const darkness = c.createLinearGradient(24, 0, 152, 0);
+    darkness.addColorStop(0, "#020b10"); darkness.addColorStop(0.65, "#0b1e23");
+    darkness.addColorStop(1, "#172c30");
+    c.fillStyle = darkness; c.fill();
+    c.save(); c.clip();
+    if (open) {
+      // Depth, distant threshold and indirect light replace the old UI arrow.
+      for (let i = 0; i < 4; i++) {
+        c.strokeStyle = `rgba(77,105,97,${0.19 - i * 0.035})`; c.lineWidth = 2;
+        c.strokeRect(52 + i * 12, 115 + i * 28, 100, 350);
+      }
+      const light = c.createLinearGradient(0, 340, 0, 465);
+      light.addColorStop(0, "rgba(140,165,130,0)");
+      light.addColorStop(1, "rgba(140,165,130,0.18)");
+      c.fillStyle = light; c.fillRect(26, 300, 125, 165);
+    } else {
+      // Heavy wrought iron with inset panels, rivets and a small central seal.
+      const iron = c.createLinearGradient(24, 0, 152, 0);
+      iron.addColorStop(0, "#15262c"); iron.addColorStop(0.48, "#293b3e");
+      iron.addColorStop(0.52, "#14262b"); iron.addColorStop(1, "#24363a");
+      c.fillStyle = iron; c.fillRect(24, 0, 128, 465);
+      for (const left of [32, 96]) {
+        for (const top of [139, 290]) {
+          c.fillStyle = "#112329"; c.fillRect(left, top, 48, 130);
+          c.strokeStyle = "#3b4e4d"; c.lineWidth = 1; c.strokeRect(left, top, 48, 130);
+          c.beginPath(); c.moveTo(left + 5, top + 123);
+          c.lineTo(left + 5, top + 6); c.lineTo(left + 41, top + 6);
+          c.strokeStyle = "#0a1a20"; c.stroke();
+        }
+        for (let bar = 0; bar < 3; bar++) {
+          c.strokeStyle = "#607168"; c.lineWidth = 1.5;
+          c.beginPath(); c.moveTo(left + 10 + bar * 13, 52);
+          c.lineTo(left + 10 + bar * 13, 124); c.stroke();
+        }
+      }
+      c.fillStyle = "#101e24"; c.fillRect(84, 40, 6, 425);
+      for (const y of [132, 280, 430]) {
+        c.fillStyle = "#344547"; c.fillRect(25, y, 127, 8);
+        for (const x of [33, 74, 100, 141]) {
+          c.beginPath(); c.arc(x, y + 4, 1.7, 0, Math.PI * 2);
+          c.fillStyle = "#6e7970"; c.fill();
+        }
+      }
+      c.fillStyle = "#273038"; c.beginPath();
+      c.moveTo(87, 242); c.lineTo(103, 260); c.lineTo(87, 280); c.lineTo(71, 260);
+      c.closePath(); c.fill(); c.strokeStyle = "#796582"; c.lineWidth = 1; c.stroke();
+      c.strokeStyle = "#b59bb8"; c.lineWidth = 1.3;
+      c.beginPath(); c.moveTo(87, 252); c.lineTo(87, 267); c.stroke();
+    }
+    c.restore();
+    arch(); c.strokeStyle = "#0a191e"; c.lineWidth = 24; c.stroke();
+    arch(); c.strokeStyle = "#33464a"; c.lineWidth = 16; c.stroke();
+    arch(); c.strokeStyle = "#53615b"; c.lineWidth = 1; c.stroke();
+    // Individual arch stones, worn jamb blocks and moss tucked into joints.
+    for (const side of [17, 145]) {
+      for (let row = 0; row < 7; row++) {
+        const y = 132 + row * 46;
+        c.fillStyle = row % 3 ? "#293c40" : "#354648";
+        c.fillRect(side, y, 14, 43);
+        c.strokeStyle = "#101f25"; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(side, y); c.lineTo(side + 14, y + 1); c.stroke();
+        if (row % 2 === 0) {
+          c.fillStyle = "#3b5041";
+          c.beginPath(); c.ellipse(side + 4, y + 3, 6, 2, -0.2, 0, Math.PI * 2); c.fill();
+        }
+      }
+    }
+    for (let stone = 0; stone < 9; stone++) {
+      const angle = Math.PI + stone * Math.PI / 8;
+      const x = 88 + Math.cos(angle) * 65, y = 115 + Math.sin(angle) * 81;
+      c.strokeStyle = "#16282e"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(x - Math.cos(angle) * 7, y - Math.sin(angle) * 7);
+      c.lineTo(x + Math.cos(angle) * 8, y + Math.sin(angle) * 8); c.stroke();
+    }
+    c.fillStyle = "#293e40"; c.fillRect(13, 460, 150, 6);
+    c.strokeStyle = "#68796a"; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(14, 460); c.lineTo(163, 460); c.stroke();
+    c.restore();
+  }
+
   function preload(scene) {
     for (const def of Object.values(M.ENEMIES)) scene.load.spritesheet(def.texture, `assets/enemies/${def.texture}/atlas.png`, {
       frameWidth: def.width, frameHeight: def.height,
@@ -14,6 +103,14 @@
   }
 
   function create(scene) {
+    scene.platformSurface = scene.textures.createCanvas("room-platforms", 1440, 810);
+    scene.add.image(0, 0, "room-platforms").setOrigin(0).setDepth(4);
+    for (const open of [false, true]) {
+      const key = open ? "journey-door-open" : "journey-door-closed";
+      const canvas = scene.textures.createCanvas(key, 180, 480);
+      paintDoor(canvas.context, open); canvas.refresh();
+    }
+    scene.exitDoor = scene.add.image(1256, 195, "journey-door-closed").setOrigin(0).setDepth(7);
     scene.roomAtmosphere = scene.add.graphics().setDepth(2);
     scene.corruptionCanvas = scene.textures.createCanvas("corruption-surface", 1440, 810);
     scene.add.image(0, 0, "corruption-surface").setOrigin(0).setDepth(3);
@@ -90,15 +187,18 @@
 
   function render(scene, s, reduced) {
     const active = s.journey && !M.inBossRoom(s);
+    scene.exitDoor.setVisible(active);
     const g = scene.journeyGraphics, markers = scene.enemyGraphics;
     g.clear(); markers.clear();
     scene.roomLabel.setText(active ? M.ROOMS[s.room].name.toUpperCase() : "");
-    scene.routeLabel.setText(active
-      ? s.room !== M.CHECKPOINT_ROOM && M.exitOpen(s) ? "Passagem livre. Siga à direita." : M.ROOMS[s.room].hint
-      : "");
+    scene.routeLabel.setText(active && s.room !== M.CHECKPOINT_ROOM && M.exitOpen(s) ? "PASSAGEM ABERTA" : "");
     const room = active ? s.room : M.BOSS_ROOM;
     if (scene.journeyRoom !== room) {
       scene.journeyRoom = room;
+      const platforms = scene.platformSurface.context;
+      platforms.clearRect(0, 0, 1440, 810);
+      M.roomPlatforms(s).forEach((p, i) => root.NoxArena.paintPlatform(platforms, p, 34 + i * 23 + room * 7));
+      scene.platformSurface.refresh();
       const level = M.corruption(s);
       const mix = (a, b) => Math.round(a + (b - a) * level);
       scene.arenaBackground.setTint((mix(194, 213) << 16) | (mix(210, 138) << 8) | mix(189, 246));
@@ -148,14 +248,16 @@
     }
     const q = active ? s.puzzle : null;
     scene.puzzleLabel.setText(q?.type === "counterweight"
-      ? s.gateOpen ? "NÚCLEO QUEBRADO · PASSAGEM LIBERADA" : q.plateActive ? "CONTRAPESO ATIVO · SUBA NO ELEVADOR" : "SEMENTE PESADA → PLACA → ELEVADOR → NÚCLEO"
-      : q ? `${q.order.map(i => ["I", "II", "III"][i]).join("  →  ")}     ${q.progress}/3${s.gateOpen ? "   ·   ABERTA" : ""}` : "");
-    scene.puzzleLabel.setColor("#d6c4e4");
+      ? s.gateOpen ? "MECANISMO CONCLUÍDO" : q.plateActive ? "MECANISMO ATIVO" : ""
+      : q ? `${q.progress}/3${s.gateOpen ? "   ·   ABERTA" : q.type === "resonance" && q.remaining > 0 ? `   ·   ${Math.ceil(q.remaining)}s` : ""}` : "");
     scene.bulbLabels.forEach(label => label.setVisible(q?.type === "sequence"));
     const enemies = active ? s.enemies : [];
     while (scene.enemyImages.length > enemies.length) scene.enemyImages.pop().destroy();
     enemies.forEach((e, i) => {
-      if (!scene.enemyImages[i]) scene.enemyImages[i] = scene.add.image(0, 0, texture(e.kind)).setDepth(20);
+      if (!scene.enemyImages[i]) {
+        scene.enemyImages[i] = scene.add.image(0, 0, texture(e.kind)).setDepth(20);
+        scene.worldLayer.add(scene.enemyImages[i]); scene.worldLayer.sort("depth");
+      }
       const image = scene.enemyImages[i];
       const dead = e.hp <= 0;
       const elite = e.kind === "carcereiro", def = M.ENEMIES[e.kind];
@@ -205,7 +307,10 @@
     while (scene.shotImages.length > shots.length) scene.shotImages.pop().destroy();
     shots.forEach((q, i) => {
       const dagger = q.kind === "dagger", key = dagger ? KINDS[1] : KINDS[0];
-      if (!scene.shotImages[i]) scene.shotImages[i] = scene.add.image(0, 0, key).setDepth(22);
+      if (!scene.shotImages[i]) {
+        scene.shotImages[i] = scene.add.image(0, 0, key).setDepth(22);
+        scene.worldLayer.add(scene.shotImages[i]); scene.worldLayer.sort("depth");
+      }
       scene.shotImages[i].setPosition(q.x, q.y).setScale(dagger ? 0.12 : q.impact ? 0.16 : 0.12)
         .setTexture(key, dagger ? Math.floor(q.age * 12) % 4 : q.impact ? 2 + Math.min(1, Math.floor(q.impact * 10)) : Math.floor(q.age * 9) % 2)
         .setFlipX(q.vx > 0).setAlpha(q.impact ? Math.max(0, 1 - q.impact * 4) : 1);
@@ -214,24 +319,31 @@
     // Exit architecture stays outside combat space; a closed gate spans the
     // full playable height and matches the model's x=1280 barrier.
     const open = M.exitOpen(s);
-    g.fillStyle(0x07151a, 0.86); g.fillRect(1300, 235, 100, 425);
-    g.lineStyle(5, open ? 0x9bbca3 : 0x624e76, 0.85);
-    g.strokeRoundedRect(1290, 226, 112, 438, 45);
-    if (!open) {
-      g.lineStyle(4, 0x80648b, 0.8);
-      for (let x = 1304; x < 1400; x += 18) g.lineBetween(x, 260, x, 660);
-    } else {
-      g.fillStyle(0xb8d4b0, 0.85);
-      g.fillTriangle(1330, 540, 1330, 566, 1350, 553);
-    }
-    if (s.puzzle?.type === "sequence") {
+    scene.exitDoor.setTexture(open ? "journey-door-open" : "journey-door-closed");
+    if (["sequence", "resonance"].includes(s.puzzle?.type)) {
       const f = M.PUZZLE_PLATFORM;
-      g.fillStyle(0x263e43, 1); g.fillRect(f.x, f.y, f.width, 19);
-      g.lineStyle(2, 0x91ab99, 1); g.lineBetween(f.x, f.y, f.x + f.width, f.y);
       g.lineStyle(3, s.gateOpen ? 0x9fcca4 : 0x5f586c, 0.6);
       g.lineBetween(M.BULB.x, f.y, 1240, f.y); g.lineBetween(1240, f.y, 1290, 500);
       M.BULBS.forEach((b, i) => {
-        const lit = s.puzzle.order.slice(0, s.puzzle.progress).includes(i);
+        const resonance = s.puzzle.type === "resonance";
+        const ready = resonance && s.puzzle.active.every(Boolean) && s.enemies.every(e => e.hp <= 0);
+        const lit = resonance ? i === 1 ? s.gateOpen || ready : s.puzzle.active[i === 0 ? 0 : 1]
+          : s.puzzle.order.slice(0, s.puzzle.progress).includes(i);
+        if (resonance) {
+          g.lineStyle(lit ? 3 : 2, lit ? 0x8ba97f : 0x3d5050, lit ? 0.8 : 0.5);
+          g.lineBetween(b.x, b.y + 22, b.x, 610);
+          g.lineBetween(b.x, 610, M.BULB.x, 610);
+          if (i === 1) {
+            g.fillStyle(lit ? 0xc5d4a3 : 0x54455f, 1);
+            g.fillTriangle(b.x, b.y - 16, b.x - 14, b.y + 9, b.x + 14, b.y + 9);
+            if (!ready && !s.gateOpen) {
+              g.lineStyle(1.5, 0x80608f, 0.5);
+              for (const enemy of s.enemies.filter(e => e.hp > 0)) {
+                g.lineBetween(b.x, b.y + 22, enemy.x, enemy.y - M.ENEMIES[enemy.kind].head);
+              }
+            }
+          }
+        }
         g.fillStyle(lit ? 0xa4d6a1 : 0x705887, 1);
         g.fillEllipse(b.x, b.y + 15, 46, 31);
         g.lineStyle(2, lit ? 0xe4edc1 : 0xc39ae3, 0.9); g.strokeEllipse(b.x, b.y, 46, 10);
@@ -251,10 +363,6 @@
 
   function renderCounterweight(g, s) {
     const q = s.puzzle, c = M.COUNTERWEIGHT;
-    for (const f of [c.step, c.ledge]) {
-      g.fillStyle(0x293c43, 1); g.fillRect(f.x, f.y, f.width, 18);
-      g.lineStyle(2, 0x97aa99, 1); g.lineBetween(f.x, f.y, f.x + f.width, f.y);
-    }
     // One heavy seed, one pressure plate and an actual moving lift.
     g.fillStyle(q.plateActive ? 0x8fc498 : 0x8e7455, 1);
     g.fillRoundedRect(c.plateX - 46, 651, 92, 9, 3);

@@ -3,8 +3,8 @@
 Validação executada no ambiente Windows do projeto, com Node.js 26 e Chrome headless via Playwright.
 
 - `npm run check`: referências HTML, sintaxe dos módulos, PNGs e SVGs verificados.
-- `npm test`: **52 testes**, incluindo física, dash, salto, plataformas, cinco arquétipos de inimigos, sequência, contrapeso, revelação, checkpoints, vitória/derrota, servidor, voz, temas/loops e preservação do Nox default.
-- `npm run test:browser`: **31 testes** no navegador real:
+- `npm test`: **57 testes**, incluindo física, dash, salto, plataformas por sala, cinco arquétipos de inimigos, patrulha aérea, sequência, ressonância, contrapeso, revelação, checkpoints, vitória/derrota, servidor, voz, temas/loops e preservação do Nox default.
+- `npm run test:browser`: **47 testes aprovados**:
   - Tela inicial e carregamento sem requisições externas.
   - Movimento, salto e dash pelo teclado.
   - Renderização da arena e das poses do boss.
@@ -36,6 +36,16 @@ Validação executada no ambiente Windows do projeto, com Node.js 26 e Chrome he
   - Controles retornam ao menu; cancelar a introdução não inicia a fase.
   - Navegação por setas/Enter mantém mute; ativar Ouvir o jardim por Tab/Enter não alterna o áudio duas vezes.
   - Layout de notebook, efeitos reduzidos e menu funcional sem Web Audio.
+  - Abertura de rapto, controles para avançar/pular, pausa ao perder foco e mute.
+  - Marcador de FPS, descida de plataformas por S/↓ e dash somente por Shift; toque duplo nas setas não ativa dash.
+  - Texto não entrega ordem do puzzle ou janela de ataque dos mobs; feedback continua sem instruções.
+  - Relés e núcleo das salas 5 e 9 resolvidos por comandos, incluindo combate, sem alterações de HP ou posição depois da preparação da sala.
+  - Canvas das plataformas acompanha suas superfícies físicas nas salas com percursos diferentes.
+  - Pacote do boss, flor protegida/aberta, pausa e atalho `?boss=1`.
+  - Vento sem repintura ou upload por quadro; mundo oculto sem atualização no menu; cache limitado ao trocar de sala.
+  - Áudio preparado em Worker e fallback sem Worker.
+
+Medição de desempenho antes/depois em `docs/PERFORMANCE.md`: aproximadamente 60 FPS efetivos no menu, boss e sala 9; nenhum intervalo de RAF acima de 25 ms nas três janelas finais de 5 segundos. São resultados locais, não garantia para qualquer hardware.
 
 Além disso, a física passou por 20 mil passos pseudoaleatórios. Um controlador de playtest vence a campanha inteira — nove mobs com reação, sequência, contrapeso, dois checkpoints, revelação e oito acertos no boss — somente por comandos, sem editar HP, posições ou IA. Isso verifica que o percurso é executável; não mede a dificuldade ou duração para um jogador humano.
 

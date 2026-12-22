@@ -1,5 +1,33 @@
 # Atualizações
 
+## Em desenvolvimento — O que a noite levou
+
+- Otimização medida: plantas e névoa em imagens cacheadas, vento por transformação e mundo oculto sem atualizações no menu. Sem uploads contínuos de Canvas em tela inteira.
+- Síntese das músicas e do rugido em Worker durante o carregamento, com fallback; o primeiro clique não sintetiza as trilhas na thread principal.
+- HUD atualiza apenas valores alterados; geometrias e quadros são reutilizados. Física a 120 Hz com renderização mirando 60 FPS. Diagnóstico e medições em `docs/PERFORMANCE.md`.
+
+- Boss integrado ao pacote `Nox-Jardineiro-Oco-Assets-V1`: 15 quadros, pivô comum e animações de idle, preparação, investida e recuperação. Flor fechada acompanha os estados protegidos, sem alterar a física da luta.
+- Salto, dano e morte ainda reaproveitam as poses disponíveis com os efeitos do jogo; não há desenhos específicos no pacote V1.
+- Atalho `?boss=1` abre a luta sem campanha, tutorial ou abertura. A página normal continua iniciando na primeira sala.
+
+- Percursos por sala, com mais apoios e alturas alternadas na galeria, viveiro, alento e pátio; arte e vegetação usam as mesmas superfícies da física.
+- Mariposa patrulha uma área maior em dois eixos, para durante a mira e retoma sem teletransporte.
+- Berçário e Coração recebem relés de ressonância e núcleo elevado; a versão final tem pulsos temporários. Combate e mecanismo precisam ser concluídos.
+- Placa que mostrava a sequência removida: sem indicação da ordem no cenário ou no HUD. Progressão detalhada em `docs/ROOMS.md`.
+
+- Plataformas com alvenaria fraturada, musgo e raízes, preservando o topo de colisão.
+- Vegetação em tufos irregulares com vento contínuo e brotos pendentes animados; camada atrás dos personagens, movimentada por transformações e imóvel com efeitos reduzidos.
+- Folhagens de baixo contraste no fundo para reforçar a profundidade sem mudar a estética do viveiro.
+- Tela inicial usa os mesmos vidros envelhecidos, jardim distante e vegetação com vento; patamar com blocos de pedra.
+- Portas das salas redesenhadas com arco de alvenaria, ferro trabalhado, rebites e musgo. Abertas mostram profundidade e luz indireta, sem seta; barreiras de colisão preservadas.
+
+- Abertura de 27 segundos, após o tutorial e antes da primeira sala: companheira de Nox raptada por um morcego sombrio, perseguição e laço preso à grade.
+- Falas legendadas, sons sintetizados e personagens secundários em arte procedural provisória.
+- Enter/Espaço avança; segurar Esc por um segundo ou botão pula a cena. Sem repetição em mortes e reinícios na mesma sessão.
+- Missão congelada durante a abertura; perda de foco pausa imagem e áudio. Suporte a mute, efeitos reduzidos e navegador sem áudio.
+- Dicas textuais de solução de puzzles e estratégia dos mobs removidas; estados são comunicados por animação, cenário e sons. Ficam controles, nomes de salas e feedback neutro.
+- Passos, pousos, dash e dano do Nox receberam camadas sintetizadas para dar mais peso e personalidade, sem samples externos.
+
 ## 0.4.0 — Uma luz entre as raízes
 
 - Tela inicial própria, sem mostrar a primeira sala de combate ao fundo: estufa silenciosa, luz nas janelas, Nox no patamar e partículas suaves.

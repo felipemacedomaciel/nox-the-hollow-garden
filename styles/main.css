@@ -19,6 +19,17 @@ button:hover{color:#fff}
 .chapter-number{color:#637570;letter-spacing:1.8px}
 .chapter-number b{color:#bcc7b9;margin-left:17px;font-weight:400}
 .game-frame{position:relative;isolation:isolate;aspect-ratio:1440/810;background:#101b21;border:1px solid #83998c38;box-shadow:0 20px 80px #0006;overflow:hidden}
+.fps-monitor{position:absolute;right:12px;bottom:12px;z-index:5;padding:5px 7px;border:1px solid #a5c6b326;border-radius:3px;background:#08121bcc;color:#a8b9ad;font:8px/1 Arial,sans-serif;letter-spacing:.8px;pointer-events:none;font-variant-numeric:tabular-nums}
+.fps-monitor.fps-good{color:#b9d8b7}.fps-monitor.fps-warn{color:#e3c891}.fps-monitor.fps-low{color:#e49b91}
+.opening{position:absolute;inset:0;z-index:6;background:#04080f}
+.opening>canvas{width:100%;height:100%;object-fit:contain}
+.opening-caption{position:absolute;left:8%;right:8%;bottom:10.5%;text-align:center;text-shadow:0 2px 8px #000}
+.opening-chapter{position:absolute;top:5%;left:8%;right:8%;text-align:center;font:8px Arial,sans-serif;letter-spacing:3px;color:#8fa59c}
+.opening-caption>small{font:9px Arial,sans-serif;letter-spacing:2px;color:#c295b9}
+.opening-caption>p{font-size:clamp(14px,2vw,26px);color:#e1e4d9;margin:9px 0}
+.opening-actions{position:absolute;bottom:3%;left:5%;right:5%;display:flex;align-items:center;justify-content:center;gap:18px;font:9px Arial,sans-serif;color:#879c95}
+.opening-actions button{background:#132021;border:1px solid #8fa59c44;border-radius:3px;padding:9px 12px;font:10px Georgia,serif;color:#cbd6ce}
+@media(max-width:760px){.opening-actions{gap:8px;flex-wrap:wrap;bottom:1%}.opening-actions button{font-size:8px;padding:5px}.opening-actions small{display:none}.opening-caption>span{margin-bottom:8px;font-size:6px}}
 #game{position:absolute;inset:0;outline-offset:-3px!important}
 #game canvas{display:block!important;width:100%!important;height:100%!important;object-fit:contain}
 .game-vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px #04090d6e;z-index:1}

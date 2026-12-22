@@ -1,0 +1,369 @@
+{
+  "name": "O Jardineiro Oco",
+  "game": "Nox: The Hollow Garden",
+  "version": 1,
+  "frameCount": 15,
+  "width": 1024,
+  "height": 768,
+  "origin": {
+    "x": 0.5,
+    "y": 0.9401041666666666
+  },
+  "groundAnchorPixels": {
+    "x": 512,
+    "y": 722
+  },
+  "scaleFromSourceSheet": 1.25,
+  "sequences": {
+    "idle": {
+      "key": "boss.jardineiro-oco.idle",
+      "fps": 4,
+      "repeat": -1,
+      "frames": [
+        {
+          "key": "boss.jardineiro-oco.idle.01",
+          "path": "idle/idle-01.png",
+          "flowerVisual": "open",
+          "alphaBounds": [
+            157,
+            248,
+            874,
+            725
+          ],
+          "sourceCell": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "placementOffset": [
+            32,
+            170
+          ]
+        },
+        {
+          "key": "boss.jardineiro-oco.idle.02",
+          "path": "idle/idle-02.png",
+          "flowerVisual": "open",
+          "alphaBounds": [
+            165,
+            224,
+            862,
+            725
+          ],
+          "sourceCell": [
+            768,
+            0,
+            768,
+            512
+          ],
+          "placementOffset": [
+            32,
+            168
+          ]
+        },
+        {
+          "key": "boss.jardineiro-oco.idle.03",
+          "path": "idle/idle-03.png",
+          "flowerVisual": "open",
+          "alphaBounds": [
+            169,
+            194,
+            862,
+            725
+          ],
+          "sourceCell": [
+            0,
+            512,
+            768,
+            512
+          ],
+          "placementOffset": [
+            32,
+            166
+          ]
+        },
+        {
+          "key": "boss.jardineiro-oco.idle.04",
+          "path": "idle/idle-04.png",
+          "flowerVisual": "open",
+          "alphaBounds": [
+            154,
+            230,
+            874,
+            725
+          ],
+          "sourceCell": [
+            768,
+            512,
+            768,
+            512
+          ],
+          "placementOffset": [
+            32,
+            167
+          ]
+        }
+      ]
+    },
+    "charge-prepare": {
+      "key": "boss.jardineiro-oco.charge-prepare",
+      "fps": 6,
+      "repeat": 0,
+      "frames": [
+        {
+          "key": "boss.jardineiro-oco.charge-prepare.01",
+          "path": "charge-prepare/charge-prepare-01.png",
+          "flowerVisual": "open",
+          "alphaBounds": [
+            164,
+            169,
+            885,
+            724
+          ],
+          "sourceCell": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "placementOffset": [
+            32,
+            124
+          ]
+        },
+        {
+          "key": "boss.jardineiro-oco.charge-prepare.02",
+          "path": "charge-prepare/charge-prepare-02.png",
+          "flowerVisual": "closed",
+          "alphaBounds": [
+            124,
+            243,
+            900,
+            723
+          ],
+          "sourceCell": [
+            768,
+            0,
+            768,
+            512
+          ],
+          "placementOffset": [
+            32,
+            123
+          ]
+        },
+        {
+          "key": "boss.jardineiro-oco.charge-prepare.03",
+          "path": "charge-prepare/charge-prepare-03.png",
+          "flowerVisual": "closed",
+          "alphaBounds": [
+            103,
+            280,
+            926,
+            723
+          ],
+          "sourceCell": [
+            0,
+            512,
+            768,
+            512
+          ],
+          "placementOffset": [
+            32,
+            128
+          ]
+        }
+      ]
+    },
+    "charge": {
+      "key": "boss.jardineiro-oco.charge",
+      "fps": 12,
+      "repeat": 0,
+      "frames": [
+        {
+          "key": "boss.jardineiro-oco.charge.01",
+          "path": "charge/charge-01.png",
+          "flowerVisual": "closed",
+          "alphaBounds": [
+            138,
+            155,
+            854,
+            723
+          ],
+          "sourceCell": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "placementOffset": [
+            32,
+            138
+          ]
+        },
+        {
+          "key": "boss.jardineiro-oco.charge.02",
+          "path": "charge/charge-02.png",
+          "flowerVisual": "closed",
+          "alphaBounds": [
+            62,
+            182,
+            881,
+            724
+          ],
+          "sourceCell": [
+            768,
+            0,
+            768,
+            512
+          ],
+          "placementOffset": [
+            32,
+            131
+          ]
+        },
+        {
+          "key": "boss.jardineiro-oco.charge.03",
+          "path": "charge/charge-03.png",
+          "flowerVisual": "closed",
+          "alphaBounds": [
+            67,
+            230,
+            914,
+            723
+          ],
+          "sourceCell": [
+            0,
+            512,
+            768,
+            512
+          ],
+          "placementOffset": [
+            32,
+            144
+          ]
+        },
+        {
+          "key": "boss.jardineiro-oco.charge.04",
+          "path": "charge/charge-04.png",
+          "flowerVisual": "closed",
+          "alphaBounds": [
+            50,
+            234,
+            977,
+            723
+          ],
+          "sourceCell": [
+            768,
+            512,
+            768,
+            512
+          ],
+          "placementOffset": [
+            32,
+            148
+          ]
+        }
+      ],
+      "notes": "Quadro 1 é a arrancada. Se a investida durar mais, manter o último quadro ou considerar loop dos quadros 2–4, respeitando o tempo da luta."
+    },
+    "recovery": {
+      "key": "boss.jardineiro-oco.recovery",
+      "fps": 5,
+      "repeat": 0,
+      "frames": [
+        {
+          "key": "boss.jardineiro-oco.recovery.01",
+          "path": "recovery/recovery-01.png",
+          "flowerVisual": "open",
+          "alphaBounds": [
+            143,
+            234,
+            899,
+            725
+          ],
+          "sourceCell": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "placementOffset": [
+            32,
+            127
+          ]
+        },
+        {
+          "key": "boss.jardineiro-oco.recovery.02",
+          "path": "recovery/recovery-02.png",
+          "flowerVisual": "open",
+          "alphaBounds": [
+            113,
+            216,
+            882,
+            724
+          ],
+          "sourceCell": [
+            768,
+            0,
+            768,
+            512
+          ],
+          "placementOffset": [
+            32,
+            130
+          ]
+        },
+        {
+          "key": "boss.jardineiro-oco.recovery.03",
+          "path": "recovery/recovery-03.png",
+          "flowerVisual": "open",
+          "alphaBounds": [
+            133,
+            191,
+            899,
+            725
+          ],
+          "sourceCell": [
+            0,
+            512,
+            768,
+            512
+          ],
+          "placementOffset": [
+            32,
+            141
+          ]
+        },
+        {
+          "key": "boss.jardineiro-oco.recovery.04",
+          "path": "recovery/recovery-04.png",
+          "flowerVisual": "open",
+          "alphaBounds": [
+            123,
+            178,
+            886,
+            725
+          ],
+          "sourceCell": [
+            768,
+            512,
+            768,
+            512
+          ],
+          "placementOffset": [
+            32,
+            141
+          ]
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Indicadores de flor são visuais, não regras de dano; preservar a máquina de estados existente.",
+    "FPS e repetição sugeridos; adaptar à duração atual da luta, não substituir a lógica.",
+    "Os 15 desenhos são distintos. A escala de extração é única para todas as poses, com alinhamento de base e pivô horizontal da célula fixo.",
+    "O desenho é gerado por cartelas; pequenas variações de proporção entre poses podem ocorrer."
+  ]
+}

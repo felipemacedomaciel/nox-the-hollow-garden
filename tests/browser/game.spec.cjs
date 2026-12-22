@@ -10,6 +10,7 @@ async function start(page, arena = true) {
   if (arena) await page.evaluate(() => window.__NOX_TEST__.arena());
   await page.locator("#play").click();
   await page.locator("#tutorial-start").click();
+  if (!arena) await page.locator("#opening-skip").click();
   await expect(page.locator("#overlay")).toBeHidden();
 }
 
@@ -20,7 +21,7 @@ test("carrega offline, sem erros nem pedidos externos; tela inicial", async ({ p
     if (!request.url().startsWith("http://127.0.0.1:8788") && !request.url().startsWith("blob:") && !request.url().startsWith("data:")) external.push(request.url());
   });
   await load(page, false);
-  await expect(page.locator("canvas")).toHaveCount(1);
+  await expect(page.locator("#game canvas")).toHaveCount(1);
   await expect(page.locator("#overlay-title")).toContainText("THE HOLLOW GARDEN");
   expect(await page.evaluate(() => window.__NOX_TEST__)).toBeUndefined();
   expect(errors).toEqual([]);
@@ -38,15 +39,45 @@ test("movimento, salto e dash respondem ao teclado real", async ({ page }) => {
   await page.keyboard.up("d");
   await page.keyboard.down("Space");
   await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.player.y)).toBeLessThan(620);
-  await page.keyboard.down("Shift");
+  await page.keyboard.press("x");
+  expect(await page.evaluate(() => window.__NOX_TEST__.state.player.dashCooldown)).toBe(0);
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  expect(await page.evaluate(() => window.__NOX_TEST__.state.player.dashCooldown)).toBe(0);
+  await page.keyboard.press("Shift");
   await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.player.dashCooldown)).toBeGreaterThan(0.1);
-  await page.keyboard.up("Shift");
   await page.keyboard.up("Space");
   await page.keyboard.press("Escape");
   await expect(page.locator("#overlay")).toBeVisible();
   await expect(page.locator("#play-label")).toHaveText("Continuar");
   await page.screenshot({ path: "artifacts/03-paused.png", fullPage: true });
   expect(errors).toEqual([]);
+});
+
+test("marcador mostra FPS e seta para baixo atravessa plataformas", async ({ page }) => {
+  await start(page);
+  await expect.poll(() => page.locator("#fps-monitor").textContent()).toMatch(/^FPS \d+$/);
+  await page.evaluate(() => {
+    const p = window.__NOX_TEST__.state.player;
+    Object.assign(p, { x: 320, y: 552, previousY: 552, vy: 0, grounded: true });
+  });
+  await page.keyboard.press("ArrowDown");
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.player.y)).toBeGreaterThan(552);
+  expect(await page.evaluate(() => window.__NOX_TEST__.state.player.grounded)).toBe(false);
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.player.y)).toBe(660);
+});
+
+test("S também faz Nox descer por uma plataforma", async ({ page }) => {
+  await start(page);
+  await page.evaluate(() => {
+    const p = window.__NOX_TEST__.state.player;
+    Object.assign(p, { x: 320, y: 552, previousY: 552, vy: 0, grounded: true });
+  });
+  await page.keyboard.press("s");
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.player.y)).toBeGreaterThan(552);
+  expect(await page.evaluate(() => window.__NOX_TEST__.state.player.grounded)).toBe(false);
 });
 
 test("cena da arena e boss renderizam com as texturas corretas", async ({ page }) => {
@@ -62,11 +93,11 @@ test("cena da arena e boss renderizam com as texturas corretas", async ({ page }
     t.state.player.grounded = false;
   });
   await expect(page.locator("#boss-hud")).toBeVisible();
-  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.game.scene.scenes[0].bossSprite.texture.key)).toBe("boss-attack");
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.game.scene.scenes[0].bossSprite.texture.key)).toMatch(/^boss\.jardineiro-oco\.charge-prepare\./);
   await page.screenshot({ path: "artifacts/02-arena.png", fullPage: true });
   const textures = await page.evaluate(() => {
     const manager = window.__NOX_TEST__.game.textures;
-    return ["arena-background", "arena-foreground", "nox-idle", "nox-jump", "boss-idle", "boss-attack", "boss-hurt"].every(key => manager.exists(key));
+    return ["arena-background", "arena-foreground", "nox-idle", "nox-jump", "boss.jardineiro-oco.idle.01", "boss.jardineiro-oco.charge.01", "boss.jardineiro-oco.recovery.01"].every(key => manager.exists(key));
   });
   expect(textures).toBe(true);
 });
@@ -124,13 +155,13 @@ test("reiniciar durante dash não acumula imagens órfãs", async ({ page }) => 
   await start(page);
   await page.keyboard.press("Shift");
   await expect.poll(() => page.evaluate(() =>
-    window.__NOX_TEST__.game.scene.scenes[0].children.list
+    window.__NOX_TEST__.game.scene.scenes[0].worldLayer.list
       .filter(child => child.type === "Image" && child.texture?.key.startsWith("nox-")).length
   ), { intervals: [10, 20, 30] }).toBeGreaterThan(0);
   await page.keyboard.press("r");
   await page.keyboard.press("Escape");
   const extraImages = await page.evaluate(() => {
-    const list = window.__NOX_TEST__.game.scene.scenes[0].children.list;
+    const list = window.__NOX_TEST__.game.scene.scenes[0].worldLayer.list;
     return list.filter(child => child.type === "Image" && child.texture?.key.startsWith("nox-")).length;
   });
   expect(extraImages).toBe(0);
@@ -143,7 +174,7 @@ test("som, efeitos reduzidos e escala em notebook", async ({ page }) => {
   await expect(page.locator("#sound")).toHaveText("SOM OFF");
   await page.locator("#accessibility").click();
   expect(await page.evaluate(() => window.__NOX_TEST__.reduced)).toBe(true);
-  const canvas = await page.locator("canvas").boundingBox();
+  const canvas = await page.locator("#game canvas").boundingBox();
   expect(canvas.width).toBeGreaterThan(1100);
   expect(Math.abs(canvas.width / canvas.height - 1440 / 810)).toBeLessThan(0.01);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -151,7 +182,7 @@ test("som, efeitos reduzidos e escala em notebook", async ({ page }) => {
 });
 
 test("falha de asset mostra erro compreensível sem permitir iniciar", async ({ page }) => {
-  await page.route("**/assets/boss/boss-idle.svg", route => route.abort());
+  await page.route("**/assets/Nox-Jardineiro-Oco-Assets-V1/idle/idle-01.png", route => route.abort());
   await page.goto("/");
   await expect(page.locator("#loading-error")).toBeVisible();
   await expect(page.locator("#loading-error")).toContainText("Não foi possível carregar");
@@ -221,7 +252,7 @@ test("luta mais difícil pode ser vencida com aberturas e dash pelo teclado", as
   expect(result.hp).toBeGreaterThan(0);
 });
 
-test("reação fecha a flor, recua e exibe aviso ao bloquear outro pulo", async ({ page }) => {
+test("reação fecha a flor e recua sem explicar a abertura por texto", async ({ page }) => {
   await start(page);
   await page.evaluate(() => {
     const t = window.__NOX_TEST__, s = t.state;
@@ -233,7 +264,7 @@ test("reação fecha a flor, recua e exibe aviso ao bloquear outro pulo", async 
     t.advance({}, 4);
   });
   expect(await page.evaluate(() => window.__NOX_TEST__.state.boss.hp)).toBe(7);
-  await expect(page.locator("#boss-hint")).toContainText(/reação|recuando/);
+  await expect(page.locator("#boss-hint")).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.boss.x)).toBeLessThan(850);
   await page.evaluate(() => {
     const t = window.__NOX_TEST__, s = t.state;
@@ -245,7 +276,7 @@ test("reação fecha a flor, recua e exibe aviso ao bloquear outro pulo", async 
     s.player.grounded = false;
     t.advance({}, 4);
   });
-  await expect(page.locator("#message")).toContainText("Flor fechada");
+  await expect(page.locator("#message")).toBeEmpty();
   expect(await page.evaluate(() => window.__NOX_TEST__.state.boss.hp)).toBe(7);
 });
 

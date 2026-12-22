@@ -4,6 +4,7 @@ async function start(page) {
   await expect(page.locator("#play")).toBeEnabled();
   await page.locator("#play").click();
   await page.locator("#tutorial-start").click();
+  await page.locator("#opening-skip").click();
 }
 
 async function reach(page, room, finishEntrance = true) {

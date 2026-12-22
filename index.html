@@ -11,8 +11,11 @@
   <script src="vendor/phaser-3.90.0.min.js" defer></script>
   <script src="src/game/model.js" defer></script>
   <script src="src/render/arena.js" defer></script>
+  <script src="src/render/atmosphere.js" defer></script>
+  <script src="src/render/boss.js" defer></script>
   <script src="src/render/journey.js" defer></script>
   <script src="src/render/title.js" defer></script>
+  <script src="src/render/opening.js" defer></script>
   <script src="src/audio/sound.js" defer></script>
   <script src="src/main.js" defer></script>
 </head>
@@ -25,7 +28,7 @@
     <main>
       <div class="chapter-line"><span>UM JARDIM ESQUECIDO. ALGO AINDA RESPIRA.</span><span class="chapter-number">CAPÍTULO ZERO <b>01</b></span></div>
       <section class="game-frame" aria-label="Nox: The Hollow Garden, caminho até a estufa e batalha contra um boss">
-        <div id="game" role="application" tabindex="0" aria-label="Jogo. A e D para andar, espaço para pular, Shift para dash. Pule na flor do boss para atacar."></div>
+        <div id="game" role="application" tabindex="0" aria-label="Jogo. A e D ou setas para andar, espaço para pular, Shift para dash, S ou seta para baixo para descer de plataformas."></div>
         <div class="game-vignette" aria-hidden="true"></div>
         <div id="hud" class="hud" hidden>
           <div class="player-status">
@@ -38,7 +41,6 @@
         <div id="boss-hud" class="boss-hud" hidden>
           <div class="boss-name"><span></span><div><small>GUARDIÃO DA ESTUFA</small><strong>O Jardineiro Oco</strong></div><span></span></div>
           <div class="boss-health"><i id="boss-fill"></i><span class="boss-health-ornament">◇</span></div>
-          <p id="boss-hint">Pule na flor luminosa. Evite as laterais.</p>
         </div>
         <div class="encounter-label" id="encounter" hidden><span>ESTUFA DAS RAÍZES</span><strong>Algo despertou.</strong></div>
         <div class="overlay title-screen" id="overlay">
@@ -64,10 +66,10 @@
               <p id="tutorial-copy">Você não tem uma espada. Seu salto é sua arma.</p>
               <div class="tutorial-controls">
                 <section><div><kbd>A</kbd> <kbd>D</kbd><span>ou ← →</span></div><h3>Mover</h3><p>Escolha sua distância. Não se encurrale.</p></section>
-                <section><div><kbd>Espaço</kbd><span>ou W / ↑</span></div><h3>Saltar e atacar</h3><p>Segure para subir mais. Caia sobre a cabeça aberta.</p></section>
-                <section><div><kbd>Shift</kbd><span>ou X</span></div><h3>Dash</h3><p>Atravesse o perigo. Espere a barra recarregar.</p></section>
+                <section><div><kbd>Espaço</kbd><span>ou W / ↑</span></div><h3>Saltar e atacar</h3><p>Segure para subir mais; solte cedo para um salto curto.</p></section>
+                <section><div><kbd>Shift</kbd></div><h3>Dash</h3><p>Pressione Shift para avançar rapidamente. Espere a barra recarregar.</p></section>
               </div>
-              <p class="tutorial-rule">Contorno claro: abertura. Marca roxa: proteção. Leia o ataque antes de pular.</p>
+              <p class="tutorial-rule">Cada criatura conta sua história em movimento. <kbd>S</kbd> ou <kbd>↓</kbd> desce de plataformas.</p>
               <div class="tutorial-options"><label><input id="tutorial-sound" type="checkbox" checked> Trilha e efeitos sonoros</label><span><kbd>Esc</kbd> pausa · <kbd>R</kbd> checkpoint · <kbd>M</kbd> som</span></div>
               <button id="tutorial-start" class="primary"><span>Começar jornada</span><span aria-hidden="true">→</span></button>
               <p id="tutorial-note" class="tutorial-note">Enter para continuar · H ou ? para rever os controles durante a partida</p>
@@ -76,12 +78,28 @@
         </dialog>
         <div id="message" class="message" role="status" aria-live="polite"></div>
         <div class="loading-error" id="loading-error" hidden role="alert"></div>
+        <output id="fps-monitor" class="fps-monitor" aria-label="Taxa de quadros">FPS --</output>
+        <section id="opening" class="opening" aria-label="Abertura: o que a noite levou" hidden>
+          <canvas id="opening-canvas" width="1440" height="810" aria-hidden="true"></canvas>
+          <span id="opening-chapter" class="opening-chapter"></span>
+          <div class="opening-caption" aria-live="polite" aria-atomic="true">
+            <small id="opening-speaker"></small>
+            <p id="opening-line"></p>
+          </div>
+          <div class="opening-actions">
+            <span id="opening-progress"></span>
+            <button id="opening-next">Continuar · Enter / Espaço</button>
+            <button id="opening-skip">Pular abertura</button>
+            <small>Segure Esc para pular · M som</small>
+          </div>
+        </section>
       </section>
       <section class="under-game">
         <div class="controls" aria-label="Controles">
           <span><kbd>A</kbd><kbd>D</kbd><em>/</em><kbd>←</kbd><kbd>→</kbd> <b>Andar</b></span>
+          <span><kbd>S</kbd><em>/</em><kbd>↓</kbd> <b>Descer plataforma</b></span>
           <span><kbd>Espaço</kbd> <b>Pular</b></span>
-          <span><kbd>Shift</kbd><em>/</em><kbd>X</kbd> <b>Dash</b></span>
+          <span><kbd>Shift</kbd> <b>Dash</b></span>
           <span><kbd>Esc</kbd> <b>Pausar</b></span>
           <span><kbd>R</kbd> <b>Recomeçar</b></span>
         </div>

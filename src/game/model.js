@@ -12,20 +12,38 @@
     Object.freeze({ x: 1000, y: 552, width: 190 }),
   ]);
   const ROOMS = Object.freeze([
-    { name: "Canteiro esquecido", corruption: 0, hint: "Provoque a investida. Pule na cabeça quando a carapaça abrir.", enemies: [["broto", 780, 660]] },
-    { name: "Galeria dos esporos", corruption: 0.08, hint: "A mariposa mira antes de disparar. Use as plataformas para alcançá-la.", enemies: [["mariposa", 1030, 492]] },
-    { name: "Comporta das raízes", corruption: 0.17, puzzle: "sequence", hint: "Leia os selos: I → III → II. Caia sobre os bulbos nessa ordem.", enemies: [] },
-    { name: "Viveiro corrompido", corruption: 0.27, hint: "Separe as ameaças. Não se prenda entre a investida e os esporos.", enemies: [["broto", 730, 660], ["mariposa", 1080, 492]] },
-    { name: "Berçário afogado", corruption: 0.38, hint: "O Fungo mira o salto. Saia do pouso e ataque durante a recuperação.", enemies: [["fungo", 820, 660]] },
-    { name: "Raízes em alerta", corruption: 0.5, hint: "Alento salvo. A Larva investe DUAS vezes; espere os espinhos baixarem.", enemies: [["larva", 830, 660]] },
-    { name: "Contrapeso das raízes", corruption: 0.63, puzzle: "counterweight", hint: "Empurre a semente pesada até a placa. Suba no elevador e quebre o núcleo no alto.", enemies: [] },
-    { name: "Pátio do Carcereiro", corruption: 0.75, hint: "Desvie da adaga. A guarda do Carcereiro só abre depois do arremesso.", enemies: [["carcereiro", 880, 660]] },
-    { name: "Coração do viveiro", corruption: 0.87, hint: "Não pare sob o Fungo. Separe o salto do disparo da Mariposa.", enemies: [["fungo", 720, 660], ["mariposa", 1080, 492]] },
-    { name: "Última luz", corruption: 0.94, hint: "Checkpoint ativado. Vida restaurada. O guardião espera à direita.", enemies: [] },
-    { name: "Estufa das raízes", corruption: 1, hint: "Pule na flor aberta. Espere a recuperação para atacar.", enemies: [] },
+    { name: "Canteiro esquecido", corruption: 0, enemies: [["broto", 780, 660]] },
+    { name: "Galeria dos esporos", corruption: 0.08, enemies: [["mariposa", 1030, 492]] },
+    { name: "Comporta das raízes", corruption: 0.17, puzzle: "sequence", enemies: [] },
+    { name: "Viveiro corrompido", corruption: 0.27, enemies: [["broto", 730, 660], ["mariposa", 1080, 492]] },
+    { name: "Berçário afogado", corruption: 0.38, puzzle: "resonance", enemies: [["fungo", 820, 660]] },
+    { name: "Raízes em alerta", corruption: 0.5, enemies: [["larva", 830, 660]] },
+    { name: "Contrapeso das raízes", corruption: 0.63, puzzle: "counterweight", enemies: [] },
+    { name: "Pátio do Carcereiro", corruption: 0.75, enemies: [["carcereiro", 880, 660]] },
+    { name: "Coração do viveiro", corruption: 0.87, puzzle: "resonance", pulseDuration: 22, enemies: [["fungo", 720, 660], ["mariposa", 1080, 492]] },
+    { name: "Última luz", corruption: 0.94, enemies: [] },
+    { name: "Estufa das raízes", corruption: 1, enemies: [] },
   ]);
   const BOSS_ROOM = ROOMS.length - 1, CHECKPOINT_ROOM = BOSS_ROOM - 1;
   const REST_ROOM = 5;
+  // Each room has its own route; puzzle supports are appended separately.
+  const ROOM_PLATFORMS = Object.freeze([
+    PLATFORMS,
+    [{ x: 250, y: 552, width: 190 }, { x: 560, y: 480, width: 175 },
+      { x: 810, y: 420, width: 150 }, { x: 1000, y: 552, width: 190 }],
+    PLATFORMS,
+    [{ x: 300, y: 552, width: 190 }, { x: 650, y: 465, width: 190 },
+      { x: 1000, y: 552, width: 190 }],
+    PLATFORMS,
+    [{ x: 280, y: 552, width: 190 }, { x: 610, y: 490, width: 170 },
+      { x: 1000, y: 552, width: 190 }],
+    PLATFORMS,
+    [{ x: 250, y: 552, width: 190 }, { x: 570, y: 450, width: 180 },
+      { x: 810, y: 540, width: 150 }, { x: 1000, y: 552, width: 190 }],
+    PLATFORMS,
+    [{ x: 380, y: 570, width: 210 }, { x: 850, y: 510, width: 210 }],
+    PLATFORMS,
+  ].map(layout => Object.freeze(layout.map(p => Object.freeze(p)))));
   const ENEMIES = Object.freeze({
     broto: { texture: "broto-corrompido", hp: 2, head: 63, scale: 0.38, width: 384, height: 320 },
     mariposa: { texture: "mariposa-de-esporos", hp: 1, head: 67, scale: 0.35, width: 384, height: 320 },
@@ -43,6 +61,9 @@
     ledge: Object.freeze({ x: 1080, y: 390, width: 170 }),
     core: Object.freeze({ x: 1160, y: 350 }),
   });
+  const ROOM_FLOORS = ROOM_PLATFORMS.map((base, room) => ROOMS[room].puzzle === "counterweight"
+    ? Object.freeze([...base, COUNTERWEIGHT.step, COUNTERWEIGHT.ledge])
+    : ROOMS[room].puzzle ? Object.freeze([...base, PUZZLE_PLATFORM]) : base);
   const approach = (value, target, amount) => value + Math.sign(target - value) * Math.min(Math.abs(target - value), amount);
   const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
   const emit = (s, type, x, y, extra = {}) => s.events.push({ type, x, y, ...extra });
@@ -53,7 +74,7 @@
       events: [], stomps: 0, hits: 0, waves: [], intro: 1.5,
       player: {
         x: 320, y: C.ground, previousY: C.ground, vx: 0, vy: 0, facing: 1,
-        hp: C.playerHP, grounded: true, coyote: 0.11, jumpBuffer: 0,
+        hp: C.playerHP, grounded: true, coyote: 0.11, jumpBuffer: 0, dropThroughY: null,
         dashTime: 0, dashCooldown: 0, dashActive: false, invulnerable: 0, knockback: 0, stepDistance: 0,
       },
       boss: {
@@ -96,6 +117,9 @@
     s.puzzle = ROOMS[room].puzzle === "counterweight" ? {
       type: "counterweight", crateX: COUNTERWEIGHT.crateStart, pushDistance: 0,
       liftY: COUNTERWEIGHT.liftBottom, plateActive: false, coreBroken: false,
+    } : ROOMS[room].puzzle === "resonance" ? {
+      type: "resonance", order: [0, 2, 1], progress: 0, cooldown: 0, last: -1,
+      active: [false, false], remaining: 0,
     } : ROOMS[room].puzzle ? {
       type: "sequence", order: [0, 2, 1], progress: 0, cooldown: 0, last: -1,
     } : null;
@@ -110,7 +134,7 @@
     }));
     Object.assign(s.player, {
       x: 130, y: C.ground, previousY: C.ground, vx: 0, vy: 0,
-      facing: 1, grounded: true, coyote: 0.11, jumpBuffer: 0,
+      facing: 1, grounded: true, coyote: 0.11, jumpBuffer: 0, dropThroughY: null,
       dashTime: 0, dashActive: false, knockback: 0, invulnerable: 0.5, stepDistance: 0,
     });
     emit(s, "room", 130, C.ground, { room });
@@ -138,11 +162,12 @@
   const corruption = s => s.journey ? ROOMS[s.room].corruption : 1;
   const exitOpen = s => s.journey && s.room < BOSS_ROOM &&
     s.enemies.every(e => e.hp <= 0) && (!s.puzzle || s.gateOpen);
+  const roomPlatforms = s => s.journey ? ROOM_FLOORS[s.room] : PLATFORMS;
   const platforms = s => s.puzzle?.type === "counterweight" ? [
-    ...PLATFORMS, COUNTERWEIGHT.step, COUNTERWEIGHT.ledge,
+    ...roomPlatforms(s),
     { x: s.puzzle.crateX - 32, y: COUNTERWEIGHT.crateTop, width: 64 },
     { x: COUNTERWEIGHT.liftX, y: s.puzzle.liftY, width: COUNTERWEIGHT.liftWidth },
-  ] : s.journey && ROOMS[s.room].puzzle ? [...PLATFORMS, PUZZLE_PLATFORM] : PLATFORMS;
+  ] : roomPlatforms(s);
   const enemyOpen = e => e.hp > 0 && e.hurt <= 0 &&
     (e.kind === "mariposa" || e.action === "recover" || e.kind === "fungo" && e.action === "patrol");
 
@@ -268,9 +293,15 @@
         } else if (e.action === "recover" && e.timer <= 0) enemyAction(e, "patrol", 0.55);
       } else {
         e.facing = p.x < e.x ? -1 : 1;
-        e.y = e.homeY + Math.sin(s.roomTime * 2.1 + e.id) * 18;
+        // Patrol and recovery travel continuously; warning/fire hold position.
+        // Bounded velocity avoids a snap when leaving the stationary windup.
+        if (e.action !== "shoot") {
+          const targetX = e.homeX + Math.sin(s.roomTime * 0.85 + e.id) * 185;
+          const targetY = e.homeY + Math.sin(s.roomTime * 1.35 + e.id) * 42;
+          e.x = approach(e.x, clamp(targetX, 180, 1235), 155 * dt);
+          e.y = approach(e.y, targetY, 65 * dt);
+        }
         if (e.action === "patrol") {
-          e.x = e.homeX + Math.sin(s.roomTime * 0.9) * 65;
           if (e.timer <= 0 && Math.abs(p.x - e.x) < 850) {
             // Lock aim during the warning so movement can evade the shot.
             const dx = p.x - e.x, dy = p.y - 45 - (e.y - 36);
@@ -362,6 +393,34 @@
     }
     if (s.gateOpen) return;
     q.cooldown = Math.max(0, q.cooldown - dt);
+    if (q.type === "resonance") {
+      if (q.remaining > 0) {
+        q.remaining = Math.max(0, q.remaining - dt);
+        if (q.remaining === 0) {
+          q.active.fill(false); q.progress = 0;
+          emit(s, "puzzleReset", BULB.x, BULB.y);
+        }
+      }
+      for (const i of [0, 2, 1]) {
+        const b = BULBS[i], relay = i === 0 ? 0 : 1;
+        const lit = i !== 1 && q.active[relay];
+        if (q.cooldown > 0 || lit || Math.abs(p.x - b.x) >= 38 || p.vy <= 0 ||
+            p.previousY > b.y + 2 || p.y < b.y) continue;
+        p.y = b.y; p.vy = -540; p.grounded = false; p.coyote = 0;
+        q.cooldown = 0.45; q.last = i;
+        if (i !== 1) {
+          q.active[relay] = true;
+          q.progress = q.active.filter(Boolean).length;
+          if (q.remaining === 0) q.remaining = ROOMS[s.room].pulseDuration || 0;
+          emit(s, "relay", b.x, b.y, { progress: q.progress });
+        } else if (q.active.every(Boolean) && s.enemies.every(e => e.hp <= 0)) {
+          q.progress = 3; s.gateOpen = true;
+          emit(s, "coreBreak", b.x, b.y); emit(s, "gate", b.x, b.y);
+        } else emit(s, "guard", b.x, b.y);
+        break;
+      }
+      return;
+    }
     for (let i = 0; i < BULBS.length; i++) {
       const b = BULBS[i];
       if (q.cooldown > 0 || q.order.slice(0, q.progress).includes(i)) continue;
@@ -556,6 +615,13 @@
     p.knockback = Math.max(0, p.knockback - dt);
     p.dashCooldown = Math.max(0, p.dashCooldown - dt);
     p.coyote = p.grounded ? 0.11 : Math.max(0, p.coyote - dt);
+    if (input.dropPressed && p.grounded && p.y < C.ground - 0.1 &&
+        platforms(s).some(floor => floor.y === p.y && p.x + 19 > floor.x && p.x - 19 < floor.x + floor.width)) {
+      p.dropThroughY = p.y;
+      p.grounded = false;
+      p.coyote = 0;
+      p.vy = 60;
+    }
     p.jumpBuffer = input.jumpPressed ? 0.13 : Math.max(0, p.jumpBuffer - dt);
     if (input.axis && p.knockback <= 0 && p.dashTime <= 0) p.facing = Math.sign(input.axis);
 
@@ -601,6 +667,7 @@
     p.grounded = false;
     let surface = null;
     for (const floor of [{ x: 0, y: C.ground, width: C.width }, ...platforms(s)]) {
+      if (floor.y === p.dropThroughY && p.previousY < floor.y + 20) continue;
       if (p.vy >= 0 && p.previousY <= floor.y + 0.1 && p.y >= floor.y &&
           p.x + 19 > floor.x && p.x - 19 < floor.x + floor.width &&
           (!surface || floor.y < surface.y)) surface = floor;
@@ -611,6 +678,7 @@
       p.grounded = true;
       if (!wasGrounded) emit(s, "land", p.x, p.y);
     }
+    if (p.dropThroughY !== null && p.y >= p.dropThroughY + 20) p.dropThroughY = null;
     if (p.grounded && !p.dashActive && Math.abs(p.vx) > 50) {
       p.stepDistance += Math.abs(p.x - previousX);
       if (p.stepDistance >= 94) { p.stepDistance = 0; emit(s, "footstep", p.x, p.y); }
@@ -689,7 +757,7 @@
     collisions(s, dt);
   }
 
-  const api = Object.freeze({ C, PLATFORMS, ROOMS, ENEMIES, BOSS_ROOM, CHECKPOINT_ROOM, REST_ROOM, BULB, BULBS, PUZZLE_PLATFORM, COUNTERWEIGHT, create, createMission, retry, start, pause, step, headOpen, inBossRoom, entranceActive, corruption, exitOpen, platforms, enemyOpen });
+  const api = Object.freeze({ C, PLATFORMS, ROOM_PLATFORMS, ROOMS, ENEMIES, BOSS_ROOM, CHECKPOINT_ROOM, REST_ROOM, BULB, BULBS, PUZZLE_PLATFORM, COUNTERWEIGHT, create, createMission, retry, start, pause, step, headOpen, inBossRoom, entranceActive, corruption, exitOpen, platforms, roomPlatforms, enemyOpen });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.NoxModel = api;
 })(globalThis);

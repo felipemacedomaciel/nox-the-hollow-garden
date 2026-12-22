@@ -1,0 +1,864 @@
+{
+  "name": "Nox: The Hollow Garden — Opening Assets",
+  "version": 1,
+  "format": "PNG RGBA",
+  "frameCount": 31,
+  "distinctSourcePoses": 25,
+  "sourcePoseOrder": "top-to-bottom, left-to-right per sheet",
+  "sequences": {
+    "companion": {
+      "idle": {
+        "key": "companion.idle",
+        "width": 512,
+        "height": 512,
+        "fps": 3,
+        "repeat": -1,
+        "origin": {
+          "x": 0.5,
+          "y": 0.90625
+        },
+        "frames": [
+          {
+            "key": "companion.idle.01",
+            "path": "companion/idle-01.png",
+            "source": "sources/Folha de poses da morcega companheira.webp",
+            "pose": 1,
+            "sourceCrop": [
+              66,
+              7,
+              248,
+              324
+            ],
+            "sourceScale": 0.95,
+            "sourceAnchor": [
+              213,
+              326
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          },
+          {
+            "key": "companion.idle.02",
+            "path": "companion/idle-02.png",
+            "source": "sources/Folha de poses da morcega companheira.webp",
+            "pose": 2,
+            "sourceCrop": [
+              428,
+              7,
+              251,
+              324
+            ],
+            "sourceScale": 0.95,
+            "sourceAnchor": [
+              575,
+              326
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          }
+        ]
+      },
+      "walk": {
+        "key": "companion.walk",
+        "width": 512,
+        "height": 512,
+        "fps": 8,
+        "repeat": -1,
+        "origin": {
+          "x": 0.5,
+          "y": 0.90625
+        },
+        "frames": [
+          {
+            "key": "companion.walk.01",
+            "path": "companion/walk-01.png",
+            "source": "sources/Folha de poses da morcega companheira.webp",
+            "pose": 3,
+            "sourceCrop": [
+              790,
+              9,
+              247,
+              322
+            ],
+            "sourceScale": 0.95,
+            "sourceAnchor": [
+              938,
+              326
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          },
+          {
+            "key": "companion.walk.02",
+            "path": "companion/walk-02.png",
+            "source": "sources/Folha de poses da morcega companheira.webp",
+            "pose": 5,
+            "sourceCrop": [
+              67,
+              373,
+              245,
+              320
+            ],
+            "sourceScale": 0.95,
+            "sourceAnchor": [
+              213,
+              688
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          },
+          {
+            "key": "companion.walk.03",
+            "path": "companion/walk-03.png",
+            "source": "sources/Folha de poses da morcega companheira.webp",
+            "pose": 4,
+            "sourceCrop": [
+              1148,
+              10,
+              248,
+              321
+            ],
+            "sourceScale": 0.95,
+            "sourceAnchor": [
+              1296,
+              326
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          },
+          {
+            "key": "companion.walk.04",
+            "path": "companion/walk-04.png",
+            "source": "sources/Folha de poses da morcega companheira.webp",
+            "pose": 6,
+            "sourceCrop": [
+              430,
+              373,
+              245,
+              320
+            ],
+            "sourceScale": 0.95,
+            "sourceAnchor": [
+              574,
+              688
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          }
+        ]
+      },
+      "alert": {
+        "key": "companion.alert",
+        "width": 512,
+        "height": 512,
+        "fps": 4,
+        "repeat": 0,
+        "origin": {
+          "x": 0.5,
+          "y": 0.90625
+        },
+        "frames": [
+          {
+            "key": "companion.alert.01",
+            "path": "companion/alert-01.png",
+            "source": "sources/Folha de poses da morcega companheira.webp",
+            "pose": 7,
+            "sourceCrop": [
+              789,
+              373,
+              259,
+              320
+            ],
+            "sourceScale": 0.95,
+            "sourceAnchor": [
+              938,
+              688
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          },
+          {
+            "key": "companion.alert.02",
+            "path": "companion/alert-02.png",
+            "source": "sources/Folha de poses da morcega companheira.webp",
+            "pose": 8,
+            "sourceCrop": [
+              1150,
+              366,
+              247,
+              327
+            ],
+            "sourceScale": 0.95,
+            "sourceAnchor": [
+              1296,
+              688
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          }
+        ]
+      },
+      "scared": {
+        "key": "companion.scared",
+        "width": 512,
+        "height": 512,
+        "fps": 5,
+        "repeat": 0,
+        "origin": {
+          "x": 0.5,
+          "y": 0.90625
+        },
+        "frames": [
+          {
+            "key": "companion.scared.01",
+            "path": "companion/scared-01.png",
+            "source": "sources/Folha de poses da morcega companheira.webp",
+            "pose": 9,
+            "sourceCrop": [
+              67,
+              737,
+              247,
+              319
+            ],
+            "sourceScale": 0.95,
+            "sourceAnchor": [
+              214,
+              1051
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          },
+          {
+            "key": "companion.scared.02",
+            "path": "companion/scared-02.png",
+            "source": "sources/Folha de poses da morcega companheira.webp",
+            "pose": 10,
+            "sourceCrop": [
+              427,
+              738,
+              251,
+              317
+            ],
+            "sourceScale": 0.95,
+            "sourceAnchor": [
+              575,
+              1051
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          }
+        ]
+      },
+      "reach": {
+        "key": "companion.reach",
+        "width": 512,
+        "height": 512,
+        "fps": 5,
+        "repeat": 0,
+        "origin": {
+          "x": 0.5,
+          "y": 0.90625
+        },
+        "frames": [
+          {
+            "key": "companion.reach.01",
+            "path": "companion/reach-01.png",
+            "source": "sources/Folha de poses da morcega companheira.webp",
+            "pose": 11,
+            "sourceCrop": [
+              783,
+              738,
+              256,
+              318
+            ],
+            "sourceScale": 0.95,
+            "sourceAnchor": [
+              937,
+              1051
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          },
+          {
+            "key": "companion.reach.02",
+            "path": "companion/reach-02.png",
+            "source": "sources/Folha de poses da morcega companheira.webp",
+            "pose": 12,
+            "sourceCrop": [
+              1125,
+              738,
+              279,
+              318
+            ],
+            "sourceScale": 0.95,
+            "sourceAnchor": [
+              1290,
+              1051
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          }
+        ]
+      }
+    },
+    "kidnapper": {
+      "watch": {
+        "key": "kidnapper.watch",
+        "width": 512,
+        "height": 512,
+        "fps": 3,
+        "repeat": -1,
+        "origin": {
+          "x": 0.5,
+          "y": 0.90625
+        },
+        "frames": [
+          {
+            "key": "kidnapper.watch.01",
+            "path": "kidnapper/watch-01.png",
+            "source": "sources/Folha de animação do morcego sombrio.webp",
+            "pose": 1,
+            "sourceCrop": [
+              69,
+              4,
+              283,
+              426
+            ],
+            "sourceScale": 1.0,
+            "sourceAnchor": [
+              218,
+              425
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          },
+          {
+            "key": "kidnapper.watch.02",
+            "path": "kidnapper/watch-02.png",
+            "source": "sources/Folha de animação do morcego sombrio.webp",
+            "pose": 2,
+            "sourceCrop": [
+              518,
+              4,
+              277,
+              426
+            ],
+            "sourceScale": 1.0,
+            "sourceAnchor": [
+              658,
+              425
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          }
+        ]
+      },
+      "grab": {
+        "key": "kidnapper.grab",
+        "width": 512,
+        "height": 512,
+        "fps": 7,
+        "repeat": 0,
+        "origin": {
+          "x": 0.5,
+          "y": 0.90625
+        },
+        "frames": [
+          {
+            "key": "kidnapper.grab.01",
+            "path": "kidnapper/grab-01.png",
+            "source": "sources/Folha de animação do morcego sombrio.webp",
+            "pose": 3,
+            "sourceCrop": [
+              937,
+              7,
+              308,
+              419
+            ],
+            "sourceScale": 1.0,
+            "sourceAnchor": [
+              1062,
+              421
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          },
+          {
+            "key": "kidnapper.grab.02",
+            "path": "kidnapper/grab-02.png",
+            "source": "sources/Folha de animação do morcego sombrio.webp",
+            "pose": 4,
+            "sourceCrop": [
+              1358,
+              14,
+              395,
+              415
+            ],
+            "sourceScale": 1.0,
+            "sourceAnchor": [
+              1510,
+              424
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          }
+        ]
+      },
+      "dash": {
+        "key": "kidnapper.dash",
+        "width": 512,
+        "height": 512,
+        "fps": 8,
+        "repeat": 0,
+        "origin": {
+          "x": 0.5,
+          "y": 0.90625
+        },
+        "frames": [
+          {
+            "key": "kidnapper.dash.01",
+            "path": "kidnapper/dash-01.png",
+            "source": "sources/Folha de animação do morcego sombrio.webp",
+            "pose": 5,
+            "sourceCrop": [
+              32,
+              497,
+              351,
+              353
+            ],
+            "sourceScale": 1.0,
+            "sourceAnchor": [
+              205,
+              845
+            ],
+            "canvasAnchor": [
+              256,
+              464
+            ]
+          },
+          {
+            "key": "kidnapper.dash.02",
+            "path": "kidnapper/dash-02.png",
+            "source": "sources/Folha de animação do morcego sombrio.webp",
+            "pose": 6,
+            "sourceCrop": [
+              455,
+              458,
+              393,
+              377
+            ],
+            "sourceScale": 1.0,
+            "sourceAnchor": [
+              650,
+              830
+            ],
+            "canvasAnchor": [
+              256,
+              426
+            ]
+          }
+        ]
+      },
+      "wings-open": {
+        "key": "kidnapper.wings-open",
+        "width": 512,
+        "height": 512,
+        "fps": 1,
+        "repeat": 0,
+        "origin": {
+          "x": 0.5,
+          "y": 0.90625
+        },
+        "frames": [
+          {
+            "key": "kidnapper.wings-open.01",
+            "path": "kidnapper/wings-open-01.png",
+            "source": "sources/Folha de animação do morcego sombrio.webp",
+            "pose": 7,
+            "sourceCrop": [
+              868,
+              451,
+              466,
+              405
+            ],
+            "sourceScale": 1.0,
+            "sourceAnchor": [
+              1105,
+              851
+            ],
+            "canvasAnchor": [
+              256,
+              426
+            ]
+          }
+        ]
+      }
+    },
+    "abduction": {
+      "capture": {
+        "key": "abduction.capture",
+        "width": 1024,
+        "height": 768,
+        "fps": 5,
+        "repeat": 0,
+        "origin": {
+          "x": 0.5,
+          "y": 0.8463541666666666
+        },
+        "frames": [
+          {
+            "key": "abduction.capture.01",
+            "path": "abduction/capture-01.png",
+            "source": "sources/Quatro poses de sprites com asas-3.webp",
+            "pose": 1,
+            "sourceCrop": [
+              238,
+              11,
+              409,
+              487
+            ],
+            "sourceScale": 0.87,
+            "sourceAnchor": [
+              390,
+              493
+            ],
+            "canvasAnchor": [
+              512,
+              650
+            ]
+          },
+          {
+            "key": "abduction.capture.02",
+            "path": "abduction/capture-02.png",
+            "source": "sources/Quatro poses de sprites com asas-3.webp",
+            "pose": 2,
+            "sourceCrop": [
+              900,
+              12,
+              413,
+              486
+            ],
+            "sourceScale": 0.87,
+            "sourceAnchor": [
+              1053,
+              493
+            ],
+            "canvasAnchor": [
+              512,
+              650
+            ]
+          }
+        ],
+        "provisional": false,
+        "notes": "Duas poses de captura disponíveis."
+      },
+      "carry": {
+        "key": "abduction.carry",
+        "width": 1024,
+        "height": 768,
+        "fps": 6,
+        "repeat": 0,
+        "origin": {
+          "x": 0.5,
+          "y": 0.8463541666666666
+        },
+        "frames": [
+          {
+            "key": "abduction.carry.01",
+            "path": "abduction/carry-01.png",
+            "source": "sources/Quatro poses de sprites com asas-3.webp",
+            "pose": 3,
+            "sourceCrop": [
+              73,
+              522,
+              661,
+              477
+            ],
+            "sourceScale": 0.87,
+            "sourceAnchor": [
+              387,
+              994
+            ],
+            "canvasAnchor": [
+              512,
+              650
+            ]
+          },
+          {
+            "key": "abduction.carry.02",
+            "path": "abduction/carry-02.png",
+            "source": "sources/Quatro poses de sprites com asas-3.webp",
+            "pose": 4,
+            "sourceCrop": [
+              734,
+              519,
+              706,
+              445
+            ],
+            "sourceScale": 0.87,
+            "sourceAnchor": [
+              1092,
+              959
+            ],
+            "canvasAnchor": [
+              512,
+              612
+            ]
+          },
+          {
+            "key": "abduction.carry.03",
+            "path": "abduction/carry-03.png",
+            "source": "sources/Quatro poses de sprites com asas-3.webp",
+            "pose": 4,
+            "sourceCrop": [
+              734,
+              519,
+              706,
+              445
+            ],
+            "sourceScale": 0.87,
+            "sourceAnchor": [
+              1092,
+              959
+            ],
+            "canvasAnchor": [
+              512,
+              612
+            ]
+          },
+          {
+            "key": "abduction.carry.04",
+            "path": "abduction/carry-04.png",
+            "source": "sources/Quatro poses de sprites com asas-3.webp",
+            "pose": 4,
+            "sourceCrop": [
+              734,
+              519,
+              706,
+              445
+            ],
+            "sourceScale": 0.87,
+            "sourceAnchor": [
+              1092,
+              959
+            ],
+            "canvasAnchor": [
+              512,
+              612
+            ]
+          }
+        ],
+        "provisional": true,
+        "notes": "Provisória: pose 3 (decolagem) e pose 4 (voo), mantida por três quadros. Não é um ciclo de voo desenhado; não repetir em loop."
+      },
+      "watch-back": {
+        "key": "abduction.watch-back",
+        "width": 1024,
+        "height": 768,
+        "fps": 3,
+        "repeat": 0,
+        "origin": {
+          "x": 0.5,
+          "y": 0.8463541666666666
+        },
+        "frames": [
+          {
+            "key": "abduction.watch-back.01",
+            "path": "abduction/watch-back-01.png",
+            "source": "sources/Quatro poses de sprites com asas-3.webp",
+            "pose": 2,
+            "sourceCrop": [
+              900,
+              12,
+              413,
+              486
+            ],
+            "sourceScale": 0.87,
+            "sourceAnchor": [
+              1053,
+              493
+            ],
+            "canvasAnchor": [
+              512,
+              650
+            ]
+          },
+          {
+            "key": "abduction.watch-back.02",
+            "path": "abduction/watch-back-02.png",
+            "source": "sources/Quatro poses de sprites com asas-3.webp",
+            "pose": 1,
+            "sourceCrop": [
+              238,
+              11,
+              409,
+              487
+            ],
+            "sourceScale": 0.87,
+            "sourceAnchor": [
+              390,
+              493
+            ],
+            "canvasAnchor": [
+              512,
+              650
+            ]
+          }
+        ],
+        "provisional": true,
+        "notes": "Provisória: reaproveita as duas poses de captura; a cartela não tem giro independente de cabeça. Usar antes da perda do laço/decolagem."
+      },
+      "escape": {
+        "key": "abduction.escape",
+        "width": 1024,
+        "height": 768,
+        "fps": 8,
+        "repeat": 0,
+        "origin": {
+          "x": 0.5,
+          "y": 0.8463541666666666
+        },
+        "frames": [
+          {
+            "key": "abduction.escape.01",
+            "path": "abduction/escape-01.png",
+            "source": "sources/Quatro poses de sprites com asas-3.webp",
+            "pose": 3,
+            "sourceCrop": [
+              73,
+              522,
+              661,
+              477
+            ],
+            "sourceScale": 0.87,
+            "sourceAnchor": [
+              387,
+              994
+            ],
+            "canvasAnchor": [
+              512,
+              650
+            ]
+          },
+          {
+            "key": "abduction.escape.02",
+            "path": "abduction/escape-02.png",
+            "source": "sources/Quatro poses de sprites com asas-3.webp",
+            "pose": 4,
+            "sourceCrop": [
+              734,
+              519,
+              706,
+              445
+            ],
+            "sourceScale": 0.87,
+            "sourceAnchor": [
+              1092,
+              959
+            ],
+            "canvasAnchor": [
+              512,
+              612
+            ]
+          }
+        ],
+        "provisional": true,
+        "notes": "Provisória: reaproveita decolagem e voo; deslocamento e saída de cena devem ser animados por tween."
+      }
+    }
+  },
+  "props": {
+    "ribbon": {
+      "key": "props.ribbon",
+      "path": "props/ribbon.png",
+      "width": 256,
+      "height": 256,
+      "origin": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "sources/Dois laços rosa_ um intacto, outro esticado-2.webp",
+      "pose": 1,
+      "sourceCrop": [
+        235,
+        181,
+        566,
+        325
+      ],
+      "sourceScale": 0.27,
+      "sourceAnchor": [
+        522,
+        350
+      ],
+      "canvasAnchor": [
+        128,
+        128
+      ]
+    },
+    "ribbon-caught": {
+      "key": "props.ribbon-caught",
+      "path": "props/ribbon-caught.png",
+      "width": 256,
+      "height": 256,
+      "origin": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "sources/Dois laços rosa_ um intacto, outro esticado-2.webp",
+      "pose": 2,
+      "sourceCrop": [
+        1180,
+        91,
+        705,
+        506
+      ],
+      "sourceScale": 0.27,
+      "sourceAnchor": [
+        1468,
+        350
+      ],
+      "canvasAnchor": [
+        128,
+        128
+      ]
+    }
+  },
+  "notes": [
+    "Sem novas poses ou redesenho.",
+    "Abduction: 4 poses originais reutilizadas em 10 arquivos.",
+    "Laço visível nas poses 1 e 2 de abduction; ausente nas poses 3 e 4.",
+    "As escalas são uniformes por cartela; manter o mesmo display scale para todos os personagens e ajustar após teste em cena."
+  ]
+}

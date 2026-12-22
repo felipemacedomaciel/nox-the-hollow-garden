@@ -3,6 +3,7 @@
 ## Arquitetura
 
 - **Engine:** Phaser 3.90.0, arquivo minificado local. WebGL automático com fallback Canvas.
+- **Orçamento visual:** alvo de 60 FPS, física independente a 120 Hz. `src/render/atmosphere.js` rasteriza as plantas ao trocar de sala e anima pequenos recortes; névoa e partículas usam texturas cacheadas. Mundo invisível no menu não é desenhado nem atualizado. Medições em `docs/PERFORMANCE.md`.
 - **Mundo:** salas de 1440 × 810, com coordenadas locais e progressão linear. A renderização escala em 16:9, sem alterar as regras.
 - **Física:** modelo determinístico com passo fixo de 1/120 s. A cena acumula tempo entre frames e limita o acúmulo para evitar saltos enormes quando o navegador engasga.
 - **Colisões:** pés do jogador varridos verticalmente contra chão/plataformas e cabeça móvel do boss. Corpo e ondas têm colisões independentes. Caixas são menores que a arte para favorecer o jogador.
@@ -29,15 +30,17 @@
 
 ## Ajustar o jogo
 
-As constantes de movimento, vida, dash e salto ficam em `src/game/model.js`, objeto `C`. As plataformas ficam em `PLATFORMS`; ao alterar suas posições, atualize também a arte em `src/render/arena.js`.
+As constantes de movimento, vida, dash e salto ficam em `src/game/model.js`, objeto `C`. As plataformas de cada sala ficam em `ROOM_PLATFORMS`, combinadas pelos mecanismos em `roomPlatforms()`; a arte e a vegetação usam automaticamente essa geometria. `PLATFORMS` preserva a arena isolada.
 
 Tempos e velocidades dos padrões estão em `updateBoss`. Preserve os avisos para que os ataques continuem legíveis.
 
-As três imagens do boss são SVGs em `assets/boss`. O modelo usa a altura da flor como superfície de ataque e a origem da imagem nos pés. A animação do Nox usa os sprites fornecidos (quatro quadros por ação), com correção da âncora dos quadros aéreos.
+Os quadros ativos do boss vêm do manifesto em `assets/Nox-Jardineiro-Oco-Assets-V1`, carregados por `src/render/boss.js`; os SVGs anteriores continuam preservados. O modelo usa a altura da flor como superfície de ataque e a origem da imagem nos pés. A animação do Nox usa os sprites fornecidos (quatro quadros por ação), com correção da âncora dos quadros aéreos.
 
 Os originais do Nox ficam em `assets/nox-default/`; os PNGs ativos em `assets/nox/` receberam um retoque determinístico de expressão/desgaste. `tools/style-nox.py` (Python/Pillow opcional) regenera a variante mantendo dimensões e alfa de cada quadro. Os checksums originais estão em `docs/nox-default-sha256.json`.
 
 A música usa quatro fontes nativas em loop criadas uma vez: exploração, tensão, boss e menu. `setMood("silence")` recua as quatro na entrada, `corruption` acrescenta tensão à exploração, `boss` troca para outra composição e `menu` seleciona um arranjo sem percussão, de notas mais espaçadas.
+
+Os dados PCM das trilhas e do rugido são preparados em `src/audio/prepare.worker.js` durante o carregamento. O clique do usuário apenas cria/desbloqueia o Web Audio e copia os dados; os arrays intermediários são liberados. Sem Worker, a preparação ocorre no carregamento como fallback; sem áudio, a missão continua disponível.
 
 `renderGrowl()` cria uma voz áspera de 1,85 s, com pulsos instáveis e ruído de sopro determinístico. `growl()` mistura ressonância grave e duas bandas vocais móveis, alterando pitch/intensidade conforme o evento. A próxima vocalização faz fade da anterior; os nós temporários são desconectados ao terminar. Não há samples externos. `MIX` centraliza ganho master, efeitos e pico dos envelopes; um DynamicsCompressor após o master controla sobreposições. Passos usam distância percorrida no chão; a voz incidental do boss usa tempo simulado e não dispara a cada frame.
 

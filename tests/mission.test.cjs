@@ -39,6 +39,21 @@ function solve(s) {
     fall(s, M.BULBS[i].x, M.BULBS[i].y); M.step(s);
   }
 }
+
+test("seta para baixo deixa Nox atravessar plataforma, mas não o chão", () => {
+  const s = playing();
+  Object.assign(s.player, { x: 320, y: 552, previousY: 552, vy: 0, grounded: true });
+  M.step(s, { dropPressed: true });
+  assert.equal(s.player.grounded, false);
+  assert.ok(s.player.y > 552);
+  advance(s, 0.5);
+  assert.equal(s.player.y, C.ground);
+  assert.equal(s.player.grounded, true);
+
+  M.step(s, { dropPressed: true });
+  assert.equal(s.player.grounded, true);
+  assert.equal(s.player.y, C.ground);
+});
 function reach(s, room) {
   while (s.room < room) { clear(s); solve(s); exit(s); }
 }
@@ -154,6 +169,80 @@ test("mariposa mira antes do tiro e gosma tem impacto sem dano persistente", () 
   assert.equal(s.projectiles.length, 0);
 });
 
+test("salas têm percursos distintos e todas as superfícies ficam dentro da área jogável", () => {
+  assert.equal(M.ROOM_PLATFORMS.length, M.ROOMS.length);
+  assert.ok(new Set(M.ROOM_PLATFORMS.map(p => JSON.stringify(p))).size >= 6);
+  const s = playing();
+  for (let room = 0; room < M.ROOMS.length; room++) {
+    reach(s, room);
+    const staticFloors = M.roomPlatforms(s);
+    for (const floor of staticFloors) {
+      assert.ok(floor.x >= 60 && floor.x + floor.width <= 1280);
+      assert.ok(floor.y >= 350 && floor.y < C.ground);
+      assert.ok(M.platforms(s).includes(floor));
+    }
+    if ([1, 3, 5, 7].includes(room)) assert.ok(staticFloors.length >= 3);
+  }
+  assert.deepEqual(M.roomPlatforms(M.create()), M.PLATFORMS, "arena isolada preservada");
+});
+
+test("mariposa percorre o ar, para para mirar e retoma sem teletransporte", () => {
+  const s = playing(); reach(s, 1);
+  const e = s.enemies[0];
+  s.player.invulnerable = 100;
+  s.player.x = 600;
+  const xs = [], ys = [];
+  let held = false, resumed = false;
+  for (let i = 0; i < 1440; i++) {
+    const x = e.x, y = e.y, action = e.action;
+    M.step(s);
+    assert.ok(Math.abs(e.x - x) <= 155 / 120 + 0.001);
+    assert.ok(Math.abs(e.y - y) <= 65 / 120 + 0.001);
+    if (action === "shoot") {
+      held = true; assert.equal(e.x, x); assert.equal(e.y, y);
+    }
+    if (action === "recover" && Math.abs(e.x - x) > 0.01) resumed = true;
+    xs.push(e.x); ys.push(e.y);
+  }
+  assert.ok(Math.max(...xs) - Math.min(...xs) > 230);
+  assert.ok(Math.max(...ys) - Math.min(...ys) > 45);
+  assert.ok(held && resumed);
+});
+
+test("ressonância aceita relés em qualquer ordem mas protege o núcleo enquanto houver inimigos", () => {
+  const s = playing(); reach(s, 4);
+  function hit(index) {
+    s.puzzle.cooldown = 0;
+    fall(s, M.BULBS[index].x, M.BULBS[index].y); M.step(s);
+  }
+  hit(1); assert.equal(s.gateOpen, false);
+  hit(2); hit(0);
+  assert.deepEqual(s.puzzle.active, [true, true]);
+  hit(1); assert.equal(s.gateOpen, false, "a criatura ainda alimenta a proteção");
+  clear(s); hit(1);
+  assert.equal(s.gateOpen, true);
+  assert.equal(M.exitOpen(s), true);
+  advance(s, 25);
+  assert.equal(s.gateOpen, true, "núcleo rompido permanece aberto");
+});
+
+test("circuito final expira, pode ser reativado e congela seus pulsos na pausa", () => {
+  const s = playing(); reach(s, 8); clear(s);
+  fall(s, M.BULBS[0].x, M.BULBS[0].y); M.step(s);
+  assert.ok(s.puzzle.remaining > 21);
+  M.pause(s);
+  const remaining = s.puzzle.remaining;
+  advance(s, 3);
+  assert.equal(s.puzzle.remaining, remaining);
+  M.start(s);
+  advance(s, 23);
+  assert.deepEqual(s.puzzle.active, [false, false]);
+  assert.equal(s.puzzle.progress, 0);
+  assert.equal(s.gateOpen, false);
+  solve(s);
+  assert.equal(s.gateOpen, true);
+});
+
 test("circuito exige ordem dos três bulbos e libera a passagem apenas uma vez", () => {
   const s = playing();
   clear(s); exit(s); clear(s); exit(s);
@@ -183,6 +272,7 @@ test("rota completa ativa checkpoint e tentativa seguinte não repete os mobs", 
   const s = playing();
   reach(s, M.CHECKPOINT_ROOM - 1);
   clear(s);
+  solve(s);
   s.player.hp = 1;
   exit(s);
   assert.equal(s.room, M.CHECKPOINT_ROOM);

@@ -6,6 +6,8 @@ Sprites copiados da coleção local **Nox-Assets-v1**, fornecida no projeto pelo
 
 ## Arte e som da demo
 
+- **Abertura:** roteiro e desenhos procedurais originais em `src/render/opening.js`; Nox usa os sprites existentes. Companheira e sequestrador são representações provisórias, sem nomes definitivos ou dublagem. Sinais sonoros sintetizados localmente, sem samples externos.
+
 - **Inimigos:** PNGs fornecidos pelo usuário no pacote `Nox-Inimigos-V1`. Atlas e quadros foram preservados em `assets/enemies/`; conceitos, cartelas-fonte e descrição original em `docs/art/enemies/`. A documentação recebida descreve arte gerada quadro a quadro. Esta integração não redefine a titularidade/licença desses arquivos.
 - **Segundo pacote:** Fungo Oco, Larva Espinhosa, Carcereiro Corrompido e Adaga, fornecidos pelo usuário em `Nox-Inimigos-V2.zip`. PNGs usados sem redesenho; fontes/conceitos/README/manifesto e ZIP original preservados em `docs/art/enemies-v2/`.
 

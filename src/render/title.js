@@ -11,21 +11,7 @@
     halo.addColorStop(0, "#739d9d40"); halo.addColorStop(0.5, "#45617719"); halo.addColorStop(1, "#10172600");
     c.fillStyle = halo; c.fillRect(0, 0, 1440, 810);
     for (const [x, top, width] of [[790, 125, 170], [1080, 55, 300], [1370, 130, 180]]) {
-      const left = x - width / 2, right = x + width / 2;
-      c.beginPath(); c.moveTo(left, 660); c.lineTo(left, top + width * 0.6);
-      c.bezierCurveTo(left, top + 60, x - 30, top, x, top);
-      c.bezierCurveTo(x + 30, top, right, top + 60, right, top + width * 0.6);
-      c.lineTo(right, 660);
-      c.fillStyle = "#19323b"; c.fill(); c.strokeStyle = "#31454b"; c.lineWidth = 12; c.stroke();
-      c.strokeStyle = "#0e222c"; c.lineWidth = 5;
-      for (const offset of [-0.25, 0, 0.25]) {
-        c.beginPath(); c.moveTo(x + width * offset, top + 75 + Math.abs(offset) * 100);
-        c.lineTo(x + width * offset, 660); c.stroke();
-      }
-      c.strokeStyle = "#52677740"; c.lineWidth = 1;
-      for (let y = top + 140; y < 640; y += 92) {
-        c.beginPath(); c.moveTo(left + 10, y); c.lineTo(right - 10, y - 35); c.stroke();
-      }
+      root.NoxArena.paintWindowBay(c, x, top, width, 660, x + 97);
     }
     const light = c.createLinearGradient(1000, 90, 1160, 690);
     light.addColorStop(0, "#c7d5ca26"); light.addColorStop(1, "#abcac500");
@@ -39,6 +25,12 @@
     c.strokeStyle = "#263a3d"; c.lineWidth = 2;
     for (let x = 900; x < 1380; x += 65) {
       c.beginPath(); c.moveTo(x, 676); c.lineTo(x - 14, 712); c.lineTo(x + 7, 745); c.stroke();
+      c.fillStyle = "#2a3b3d";
+      c.beginPath(); c.moveTo(x + 3, 677); c.lineTo(x + 61, 677);
+      c.lineTo(x + 49, 703); c.lineTo(x - 6, 707); c.closePath(); c.fill();
+      c.strokeStyle = "#465a50"; c.lineWidth = 0.8;
+      c.beginPath(); c.moveTo(x + 5, 678); c.lineTo(x + 59, 678); c.stroke();
+      c.strokeStyle = "#263a3d"; c.lineWidth = 2;
     }
     c.lineCap = "round";
     for (const [x, y, dx, dy, width] of [
@@ -69,6 +61,8 @@
     paint(bg.context); bg.refresh();
     scene.titleLayer = scene.add.container(0, 0).setDepth(60);
     scene.titleLayer.add(scene.add.image(0, 0, "title-background").setOrigin(0));
+    scene.titleWind = root.NoxAtmosphere.title(scene);
+    scene.titleLayer.add(scene.titleWind.group);
     scene.titleNox = scene.add.sprite(1100, 670, "nox-idle", 0)
       .setOrigin(0.5, 325 / 350).setScale(0.65).setFlipX(true).setTint(0xd4dccc);
     scene.titleLayer.add(scene.titleNox);
@@ -81,6 +75,7 @@
     scene.titleLayer.setVisible(visible);
     if (!visible) return;
     const t = reduced ? 0 : scene.visualTime;
+    root.NoxAtmosphere.sway(scene.titleWind.plants, t, reduced);
     const breath = reduced ? 0 : Math.sin(t * 1.3) * 0.004;
     scene.titleNox.setScale(0.65, 0.65 + breath);
     scene.titleMotes.clear();

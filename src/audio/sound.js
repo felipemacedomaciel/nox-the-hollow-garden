@@ -6,6 +6,7 @@
   const BEAT = 60 / 72, DURATION = BEAT * 32;
   const MIX = Object.freeze({ master: 0.85, effects: 0.9, effectPeak: 0.55 });
   const frequency = midi => 440 * 2 ** ((midi - 69) / 12);
+  let preparedAudio = null, preparingAudio = null;
   function score(tension = false) {
     const notes = [];
     const chords = [[50, 57, 62, 65], [46, 53, 57, 62], [43, 50, 57, 58], [45, 52, 55, 61]];
@@ -156,8 +157,8 @@
           this.menuMusic.connect(this.master);
           const start = this.context.currentTime + 0.08;
           // Render once, then let native buffer sources loop without JS timers.
-          const buffers = [false, true, "boss", "menu"].map(tense => {
-            const data = renderScore(22050, tense);
+          const buffers = [false, true, "boss", "menu"].map((tense, index) => {
+            const data = preparedAudio ? preparedAudio.music[index] : renderScore(22050, tense);
             const buffer = this.context.createBuffer(1, data.length, 22050);
             buffer.copyToChannel(data, 0);
             return buffer;
@@ -171,9 +172,11 @@
             source.start(when);
             this.sources.push(source);
           });
-          const voice = renderGrowl();
+          const voice = preparedAudio ? preparedAudio.roar : renderGrowl();
           this.roarBuffer = this.context.createBuffer(1, voice.length, 22050);
           this.roarBuffer.copyToChannel(voice, 0);
+          // AudioBuffer owns its copies now; release the worker's PCM arrays.
+          preparedAudio = null;
         } catch {
           this.enabled = false;
           this.context?.close().catch(() => {});
@@ -252,8 +255,12 @@
       if (event === "phase") this.growl(0.8, 1);
       if (event === "bossDying") this.growl(0.72, 0.7);
       const notes = {
-        jump: [210, 330, 0.11, "sine"], dash: [210, 55, 0.16, "triangle"],
-        stomp: [430, 95, 0.23, "triangle"], hurt: [125, 45, 0.3, "sawtooth"],
+        jump: [210, 330, 0.11, "sine"],
+        footstep: [[105, 48, 0.11, "triangle", 0.24], [720, 210, 0.045, "sawtooth", 0.065]],
+        land: [[95, 42, 0.14, "triangle", 0.3], [510, 180, 0.06, "sine", 0.08]],
+        dash: [[240, 55, 0.2, "triangle", 0.32], [1050, 170, 0.13, "sawtooth", 0.11]],
+        stomp: [[430, 95, 0.23, "triangle", 0.42], [980, 280, 0.07, "sawtooth", 0.16]],
+        hurt: [[125, 45, 0.3, "sawtooth", 0.4], [72, 31, 0.2, "triangle", 0.26]],
         telegraph: [90, 145, 0.3, "sine"], slam: [95, 25, 0.45, "triangle"],
         phase: [180, 90, 0.6, "triangle"], won: [440, 880, 0.9, "sine"],
         lost: [160, 50, 0.8, "sine"], charge: [120, 65, 0.2, "triangle"],
@@ -266,27 +273,33 @@
         relay: [290, 540, 0.25, "sine"], puzzleReset: [150, 95, 0.28, "triangle"],
         dagger: [510, 160, 0.21, "triangle"], enemySlam: [90, 35, 0.25, "triangle"],
         bossEntrance: [70, 42, 1.2, "sine"],
-        footstep: [115, 55, 0.075, "triangle", 0.14],
         push: [95, 48, 0.14, "triangle", 0.2], pressureOn: [170, 310, 0.35, "triangle"],
         pressureOff: [150, 80, 0.2, "triangle"], coreBreak: [780, 100, 0.45, "triangle"],
         enemyRetreat: [155, 80, 0.13, "triangle", 0.22], bossJump: [130, 62, 0.25, "triangle"],
         menuSelect: [330, 440, 0.12, "sine", 0.12],
+        openingWind: [95, 48, 1.6, "sine", 0.1],
+        openingClick: [1800, 360, 0.12, "triangle", 0.18],
+        openingSnatch: [880, 45, 0.5, "sawtooth", 0.2],
+        openingRibbon: [330, 660, 1.4, "sine", 0.16],
       };
       const note = notes[event];
       if (!note) return;
-      const [from, to, duration, type] = note, now = this.context.currentTime;
-      const oscillator = this.context.createOscillator(), gain = this.context.createGain();
-      oscillator.type = type;
-      oscillator.frequency.setValueAtTime(from, now);
-      oscillator.frequency.exponentialRampToValueAtTime(to, now + duration);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(note[4] ?? MIX.effectPeak, now + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-      oscillator.connect(gain);
-      gain.connect(this.effects);
-      oscillator.start(now);
-      oscillator.stop(now + duration + 0.02);
-      oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+      const layers = Array.isArray(note[0]) ? note : [note];
+      const now = this.context.currentTime;
+      for (const [from, to, duration, type, volume] of layers) {
+        const oscillator = this.context.createOscillator(), gain = this.context.createGain();
+        oscillator.type = type;
+        oscillator.frequency.setValueAtTime(from, now);
+        oscillator.frequency.exponentialRampToValueAtTime(to, now + duration);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume ?? MIX.effectPeak, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        oscillator.connect(gain);
+        gain.connect(this.effects);
+        oscillator.start(now);
+        oscillator.stop(now + duration + 0.02);
+        oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+      }
     }
   }
   GardenSound.score = score;
@@ -294,6 +307,26 @@
   GardenSound.renderGrowl = renderGrowl;
   GardenSound.mix = MIX;
   GardenSound.duration = DURATION;
+  GardenSound.prepare = function () {
+    if (preparingAudio) return preparingAudio;
+    if (!root.AudioContext && !root.webkitAudioContext) return Promise.resolve();
+    preparingAudio = new Promise(resolve => {
+      function fallback() {
+        try {
+          preparedAudio = { music: [false, true, "boss", "menu"].map(mood => renderScore(22050, mood)),
+            roar: renderGrowl() };
+        } catch { preparedAudio = null; }
+        resolve();
+      }
+      if (!root.Worker) { fallback(); return; }
+      try {
+        const worker = new Worker("src/audio/prepare.worker.js");
+        worker.onmessage = event => { preparedAudio = event.data; worker.terminate(); resolve(); };
+        worker.onerror = event => { event.preventDefault(); worker.terminate(); fallback(); };
+      } catch { fallback(); }
+    });
+    return preparingAudio;
+  };
   if (typeof module !== "undefined" && module.exports) module.exports = GardenSound;
   else root.GardenSound = GardenSound;
 })(globalThis);

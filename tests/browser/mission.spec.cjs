@@ -8,7 +8,7 @@ test("campanha abre com Broto, tutorial e saída protegida, sem HUD do boss", as
   await start(page);
   await expect(page.locator("#boss-hud")).toBeHidden();
   await expect(page.locator("#overlay")).toBeHidden();
-  await expect(page.locator("#message")).toContainText("liberar as passagens");
+  await expect(page.locator("#message")).toBeEmpty();
   expect(await page.evaluate(() => {
     const t = window.__NOX_TEST__, scene = t.game.scene.scenes[0];
     return { room: t.state.room, texture: scene.enemyImages[0].texture.key, bossVisible: scene.bossSprite.visible };
