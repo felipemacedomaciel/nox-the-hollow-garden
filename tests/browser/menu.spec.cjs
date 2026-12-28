@@ -34,7 +34,7 @@ test("menu tem cenário próprio e música após interação, sem avançar a fas
   expect(await page.evaluate(() => {
     const t = window.__NOX_TEST__;
     return { mode: t.state.mode, time: t.state.elapsed, mood: t.sound.mood, sources: t.sound.sources.length };
-  })).toEqual({ mode: "title", time: 0, mood: "menu", sources: 4 });
+  })).toEqual({ mode: "title", time: 0, mood: "menu", sources: 5 });
   await page.screenshot({ path: "artifacts/13-title-menu.png", fullPage: true });
   await page.evaluate(() => window.dispatchEvent(new Event("blur")));
   await expect.poll(() => page.evaluate(() => window.__MENU_RMS__())).toBeLessThan(0.0001);
@@ -83,7 +83,7 @@ test("menu funciona por setas e Enter, preservando mute e sem duplicar fontes", 
   await page.locator("#opening-skip").click();
   await expect(page.locator("#overlay")).toBeHidden();
   await expect(page.locator("#sound")).toHaveText("SOM OFF");
-  expect(await page.evaluate(() => window.__NOX_TEST__.sound.sources.length)).toBe(4);
+  expect(await page.evaluate(() => window.__NOX_TEST__.sound.sources.length)).toBe(5);
 });
 
 test("menu em notebook respeita efeitos reduzidos e funciona sem Web Audio", async ({ page }) => {
