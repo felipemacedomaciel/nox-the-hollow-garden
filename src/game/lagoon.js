@@ -140,7 +140,9 @@
       ...PLAN[14], water: { x: 315, width: 320, level: 700, current: -20 },
       surfaces: [solid("bank-left", 62, 660, 253), solid("bank-right", 635, 660, 743),
         ledge("basin-shelf-a", 370, 600, 145), ledge("basin-shelf-b", 535, 625, 100)],
-      floats: [], valves: [{ x: 390, y: 627 }, { x: 820, y: 610 }],
+      // Keep the first bulb in front of the shelf so a shot from the bank
+      // reaches it before the projectile meets the shelf underside.
+      floats: [], valves: [{ x: 345, y: 627 }, { x: 820, y: 610 }],
       reactiveGate: true, mobs: [["parasite", 900, 650], ["artillery", 1120, 660]],
       spawn: { x: 130, y: 660 },
     },
