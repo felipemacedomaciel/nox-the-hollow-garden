@@ -11,7 +11,7 @@
     fail("Para jogar, abra INICIAR-JOGO.cmd ou execute npm start nesta pasta. Jogos Phaser precisam de um servidor HTTP. Para publicar, envie esta pasta a uma hospedagem estática.");
     return;
   }
-  if (!window.Phaser || !window.NoxModel || !window.NoxArena || !window.NoxAtmosphere || !window.NoxBoss || !window.NoxJourney || !window.NoxTitle || !window.NoxOpening || !window.GardenSound) {
+  if (!window.Phaser || !window.NoxModel || !window.NoxLagoonModel || !window.NoxLagoon || !window.NoxArena || !window.NoxAtmosphere || !window.NoxBoss || !window.NoxBlood || !window.NoxJourney || !window.NoxTitle || !window.NoxOpening || !window.GardenSound) {
     fail("Um arquivo do jogo não carregou. Mantenha as pastas assets, src, styles e vendor junto de index.html e recarregue.");
     return;
   }
@@ -22,18 +22,69 @@
   const audioReady = GardenSound.prepare();
   const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = reducedQuery.matches, scene, ready = false;
-  const bossPreview = new URLSearchParams(location.search).get("boss") === "1";
-  let state = bossPreview ? M.create() : M.createMission(), currentMode = "", lastHealth = -1;
+  const lagoonPreview = new URLSearchParams(location.search).get("lagoon") === "1";
+  const chalicePreview = new URLSearchParams(location.search).get("chalice") === "1";
+  const bossPreview = new URLSearchParams(location.search).get("boss") === "1" || chalicePreview || lagoonPreview;
+  let state = lagoonPreview ? M.createLagoonPreview() : chalicePreview ? M.createRewardPreview() : bossPreview ? M.create() : M.createMission(), currentMode = "", lastHealth = -1;
+  if (bossPreview) state.rewards = true;
   let animation = "", animationTime = 0, accumulator = 0;
   let messageTime = 0, encounterTime = 0, hitStop = 0;
   let lastDashPercent = -1, lastBossHP = -1;
   const effects = [], ghosts = [];
   const keys = new Set();
-  let jumpPressed = false, jumpReleased = false, dashPressed = false, dropPressed = false;
+  let jumpPressed = false, jumpReleased = false, dashPressed = false, dropPressed = false, shootPressed = false;
   let testBeforeStep = null;
   let tutorialSeen = bossPreview, tutorialStart = false, tutorialResume = false, tutorialReturnFocus = null;
   let menuAudioUnlocked = false, audioObserved = false;
   let opening = null, openingSeen = false, openingPaused = false;
+  let secretState = null, secretLeft = false, secretDigits = "", secretTime = 0;
+
+  function updateSecretLocation() {
+    if (secretState !== state) {
+      secretState = state; secretLeft = false; secretDigits = "";
+    }
+    const eligible = openingSeen && state.campaign && state.journey && state.room === 0 && state.mode === "playing";
+    if (!eligible) { secretLeft = false; secretDigits = ""; return false; }
+    if (state.player.x >= 260) secretLeft = true;
+    if (state.player.x > 195) secretDigits = "";
+    return secretLeft && state.player.x <= 195;
+  }
+
+  function fillTravelRooms() {
+    const chapter = Number($("travel-chapter").value);
+    const rooms = chapter === 1 ? M.ROOMS : M.LAGOON.ROOMS;
+    $("travel-room").replaceChildren(...rooms.map((room, index) => {
+      const option = document.createElement("option");
+      option.value = String(index); option.textContent = `${index + 1} · ${room.name}`;
+      return option;
+    }));
+  }
+
+  function openTravel() {
+    secretDigits = "";
+    clearInput(); M.pause(state); syncMode();
+    $("travel-chapter").value = "1"; fillTravelRooms();
+    $("travel").showModal();
+  }
+
+  $("travel-chapter").addEventListener("change", fillTravelRooms);
+  $("travel-cancel").addEventListener("click", () => $("travel").close());
+  $("travel").addEventListener("close", () => {
+    if (state.mode === "paused") M.start(state);
+    clearInput(); syncMode();
+  });
+  $("travel-form").addEventListener("submit", event => {
+    event.preventDefault();
+    state = M.teleport(Number($("travel-chapter").value), Number($("travel-room").value));
+    M.start(state);
+    accumulator = hitStop = 0; effects.length = 0;
+    for (const ghost of ghosts) ghost.image.destroy();
+    ghosts.length = 0;
+    encounterTime = M.inBossRoom(state) ? 2 : 0;
+    lastHealth = lastBossHP = -1; animation = ""; animationTime = 0;
+    $("travel").close(); clearInput(); syncHUD(); syncMode();
+    toast("Sala carregada.", 2);
+  });
 
   function audioCanPlay() {
     return !document.hidden && !openingPaused && ($("tutorial").open || opening?.active || state.mode === "title" && menuAudioUnlocked || ["playing", "dying"].includes(state.mode));
@@ -103,7 +154,7 @@
 
   function clearInput() {
     keys.clear();
-    jumpPressed = jumpReleased = dashPressed = dropPressed = false;
+    jumpPressed = jumpReleased = dashPressed = dropPressed = shootPressed = false;
     state.player.jumpBuffer = 0;
   }
   function toast(text, seconds = 2.8) {
@@ -120,7 +171,8 @@
     $("overlay").classList.toggle("title-screen", title);
     $("overlay").hidden = active;
     $("hud").hidden = title || M.entranceActive(state);
-    $("boss-hud").hidden = !active || !M.inBossRoom(state) || M.entranceActive(state);
+    const axo = state.lagoon?.axolote;
+    $("boss-hud").hidden = !active || (axo ? axo.action === "intro" || axo.action === "defeated" : !M.inBossRoom(state) || M.entranceActive(state) || !!state.reward);
     $("pause").textContent = state.mode === "paused" ? "▷" : "Ⅱ";
     $("pause").setAttribute("aria-label", state.mode === "paused" ? "Continuar" : "Pausar");
     $("encounter").hidden = !playing || encounterTime <= 0;
@@ -138,7 +190,9 @@
     const data = {
       paused: ["O JARDIM ESPERA", "Uma pausa nas raízes", "O guardião pode esperar.", "Continuar", "P OU ESC PARA VOLTAR"],
       lost: ["NEM TODA LUZ SE APAGA", "Tente mais uma vez.", "Leia os movimentos. Encontre a abertura.", "Tentar novamente", "DICA: O DASH ATRAVESSA ATAQUES. PULE AS ONDAS NO CHÃO."],
-      won: ["O JARDIM VOLTOU A RESPIRAR", "Uma pequena luz.", "O Jardineiro Oco encontrou seu descanso.", "Jogar novamente", "FIM DA DEMO 0.4.0 · OBRIGADO POR JOGAR"],
+      won: state.lagoon
+        ? ["A GRUTA FICOU PARA TRÁS", "O caminho continua.", "Você atravessou o trecho jogável da gruta.", "Jogar novamente", "FIM DO TRECHO DISPONÍVEL · OBRIGADO POR JOGAR"]
+        : ["O JARDIM VOLTOU A RESPIRAR", "Uma pequena luz.", "O Jardineiro Oco encontrou seu descanso.", "Jogar novamente", "FIM DA DEMO 0.4.0 · OBRIGADO POR JOGAR"],
     }[state.mode];
     $("overlay-eyebrow").textContent = data[0];
     $("overlay-title").replaceChildren();
@@ -157,16 +211,25 @@
   function syncHUD() {
     const p = state.player;
     $("hud").hidden = state.mode === "title" || M.entranceActive(state);
-    $("boss-hud").hidden = !["playing", "dying"].includes(state.mode) || !M.inBossRoom(state) || M.entranceActive(state);
-    if (lastHealth !== p.hp) {
-      lastHealth = p.hp;
+    const axo = state.lagoon?.axolote;
+    $("boss-hud").hidden = !["playing", "dying"].includes(state.mode) || (axo ? axo.action === "intro" || axo.action === "defeated" : !M.inBossRoom(state) || M.entranceActive(state) || !!state.reward);
+    const healthKey = `${p.hp}:${p.bloodUnlocked}:${p.extraShield}`;
+    if (lastHealth !== healthKey) {
+      lastHealth = healthKey;
       $("health").replaceChildren(...Array.from({ length: C.playerHP }, (_, i) => {
         const heart = document.createElement("span");
         heart.className = `heart${i >= p.hp ? " empty" : ""}`;
         heart.setAttribute("aria-hidden", "true");
         return heart;
       }));
-      $("health").setAttribute("aria-label", `${p.hp} de ${C.playerHP} pontos de vida`);
+      if (p.bloodUnlocked) {
+        const shield = document.createElement("span");
+        shield.className = `heart extra-shield${p.extraShield ? "" : " empty"}`;
+        shield.title = p.extraShield ? "Escudo regenerável pronto" : "Escudo regenerável recarregando";
+        shield.setAttribute("aria-hidden", "true");
+        $("health").append(shield);
+      }
+      $("health").setAttribute("aria-label", `${p.hp} de ${C.playerHP} pontos de vida${p.bloodUnlocked ? `; escudo regenerável ${p.extraShield ? "pronto" : "recarregando"}` : ""}`);
     }
     const dashPercent = Math.round((1 - p.dashCooldown / C.dashCooldown) * 100);
     if (dashPercent !== lastDashPercent) {
@@ -176,11 +239,13 @@
       }
       lastDashPercent = dashPercent;
     }
-    if (state.boss.hp !== lastBossHP) {
-      lastBossHP = state.boss.hp;
-      $("boss-fill").style.width = `${lastBossHP / C.bossHP * 100}%`;
-      $("boss-hud").setAttribute("aria-label", `O Jardineiro Oco: ${lastBossHP} de ${C.bossHP} pontos de vida`);
-    }
+    const boss = axo || state.boss, maxHP = axo ? axo.maxHP : C.bossHP;
+    const name = axo ? "Axolote Ancestral" : "O Jardineiro Oco";
+    $("boss-hud").querySelector("small").textContent = axo ? "GUARDIÃO DO LAGO" : "GUARDIÃO DA ESTUFA";
+    $("boss-hud").querySelector("strong").textContent = name;
+    $("boss-fill").style.width = `${Math.max(0, boss.hp) / maxHP * 100}%`;
+    $("boss-hud").setAttribute("aria-label", `${name}: ${boss.hp} de ${maxHP} pontos de vida`);
+    lastBossHP = boss.hp;
   }
   function begin() {
     if (!ready) return;
@@ -212,7 +277,7 @@
   function restart() {
     if (!ready) return;
     if (state.mode === "title" && !tutorialSeen) { showTutorial(true); return; }
-    state = M.retry(state);
+    state = lagoonPreview ? M.retry(state) : chalicePreview ? M.createRewardPreview() : M.retry(state);
     M.start(state);
     accumulator = hitStop = 0;
     effects.length = 0;
@@ -302,6 +367,19 @@
       else if (event.code === "Enter") { event.preventDefault(); closeTutorial(); }
       return;
     }
+    if ($("travel").open) return;
+    if (updateSecretLocation() && !event.repeat) {
+      if (/^[0-9]$/.test(event.key)) {
+        const now = performance.now();
+        if (now - secretTime > 2500) secretDigits = "";
+        secretTime = now;
+        secretDigits = (secretDigits + event.key).slice(-4);
+        event.preventDefault();
+        if (secretDigits === "2702") openTravel();
+        return;
+      }
+      secretDigits = "";
+    }
     if (state.mode === "title") {
       if (event.target.closest?.("a,button,input") && !event.target.closest(".game-frame")) return;
       if (event.repeat) { if (["Space", "ArrowUp", "ArrowDown"].includes(event.code)) event.preventDefault(); return; }
@@ -327,6 +405,11 @@
     if (["ArrowDown", "KeyS"].includes(event.code) && state.mode === "playing") {
       event.preventDefault();
       if (!event.repeat) dropPressed = true;
+      return;
+    }
+    if (event.code === "KeyX" && state.mode === "playing") {
+      event.preventDefault();
+      if (!event.repeat) shootPressed = true;
       return;
     }
     if (motionKeys.has(event.code) && state.mode === "playing") {
@@ -372,23 +455,26 @@
   });
 
   function burst(event) {
+    const blood = event.type.startsWith("blood");
     const purple = ["stomp", "phase", "bossDying", "deathBurst", "slam", "guard"].includes(event.type);
     const color = event.type === "deathBurst" ? 0xd3e8c8 : purple ? 0xc4a0ed : event.type === "hurt" ? 0xf0dfce : 0xb8cec0;
     const amount = reduced ? 3 : event.type === "deathBurst" ? 65 : event.type === "stomp" ? 26 : 12;
     for (let i = 0; i < amount; i++) {
       const a = Math.random() * Math.PI * 2, velocity = 35 + Math.random() * (purple ? 260 : 120);
-      effects.push({ x: event.x, y: event.y, vx: Math.cos(a) * velocity, vy: Math.sin(a) * velocity - 50, life: 0.35 + Math.random() * 0.5, max: 0.85, color, size: 1 + Math.random() * 3 });
+      effects.push({ x: event.x, y: event.y, vx: Math.cos(a) * velocity, vy: Math.sin(a) * velocity - 50, life: 0.35 + Math.random() * 0.5, max: 0.85,
+        color: blood ? i % 2 ? 0xb92b4e : 0x9650c5 : color, size: 1 + Math.random() * 3 });
     }
   }
   function processEvent(event) {
     sound.play(event.type);
-    if (event.type === "room") {
+    if (event.type === "room" || event.type === "lagoonRoom") {
       effects.length = 0;
       for (const ghost of ghosts) ghost.image.destroy();
       ghosts.length = 0;
       encounterTime = 0;
       $("encounter").classList.remove("boss-reveal");
-      toast(event.room === M.CHECKPOINT_ROOM ? "Checkpoint ativado. Vida restaurada." : M.ROOMS[event.room].name, 3);
+      toast(event.type === "lagoonRoom" ? M.LAGOON.PLAN[event.room].name :
+        event.room === M.CHECKPOINT_ROOM ? "Checkpoint ativado. Vida restaurada." : M.ROOMS[event.room].name, 3);
     }
     if (event.type === "bossEntrance") {
       clearInput();
@@ -406,6 +492,13 @@
       burst(event);
     }
     if (event.type === "bossReady") clearInput();
+    if (event.type === "axoloteReveal") {
+      encounterTime = 3; $("encounter").classList.add("boss-reveal");
+      $("encounter").firstElementChild.textContent = "CORAÇÃO DO LAGO";
+      $("encounter").lastElementChild.textContent = "Axolote Ancestral";
+      if (!reduced) scene.cameras.main.shake(280, .004, true);
+    }
+    if (event.type === "axoloteReady") clearInput();
     if (event.type === "checkpoint") toast("Checkpoint ativado. Vida restaurada.", 4);
     if (event.type === "rest") { toast("Alento de seiva: checkpoint intermediário ativado. Vida restaurada.", 4); sound.play("checkpoint"); }
     if (event.type === "gate") toast("A comporta se abriu.", 2.5);
@@ -432,6 +525,21 @@
       encounterTime = 0;
       $("message").textContent = "";
     }
+    if (event.type === "chaliceDrop") { clearInput(); toast("O Jardineiro Oco encontrou seu descanso.", 3); }
+    if (event.type === "chalicePickup") { clearInput(); $("message").textContent = ""; }
+    if (event.type === "bloodAwaken") { clearInput(); burst(event); }
+    if (event.type === "bloodLow") toast("O próximo cuspe consumirá um escudo.", 3);
+    if (event.type === "bloodBlocked") {
+      const needsBlood = state.lagoon && state.lagoon.valves.length > 0 && !state.lagoon.valveActive;
+      toast(needsBlood ? "Sem sangue suficiente para o mecanismo. R retorna ao último abrigo." : "Seu último escudo está protegido.", needsBlood ? 4 : 2);
+    }
+    if (event.type === "bloodSacrifice") { toast("Um escudo alimentou o sangue.", 2); burst(event); }
+    if (event.type === "waterValve") toast(event.total > 1 ? `Sifões despertos: ${event.progress}/${event.total}.` : "O reservatório despertou.", 2);
+    if (event.type === "lagoonBubbleProgress") toast(`Bolha ${event.progress} despertou.`, 2);
+    if (event.type === "lagoonCheckpoint") toast("Abrigo ativado. Vida e sangue restaurados.", 3);
+    if (event.type === "waterRescue") { clearInput(); toast("De volta à margem.", 1.5); }
+    if (event.type === "chapterEnter") toast("Capítulo dois · Gruta Fúngica do Lago Submerso", 4);
+    if (event.type === "lagoonPreviewComplete") toast("O guardião do lago foi derrotado.", 7);
   }
 
   // One keyboard-to-simulation path, shared by the live loop and test driver.
@@ -440,10 +548,11 @@
     if (testBeforeStep) testBeforeStep();
     const input = {
       axis: Number(keys.has("KeyD") || keys.has("ArrowRight")) - Number(keys.has("KeyA") || keys.has("ArrowLeft")),
-      jumpPressed, jumpReleased, dashPressed, dropPressed,
+      jumpPressed, jumpReleased, dashPressed, dropPressed, shootPressed,
     };
     M.step(state, input, 1 / 120);
-    jumpPressed = jumpReleased = dashPressed = dropPressed = false;
+    updateSecretLocation();
+    jumpPressed = jumpReleased = dashPressed = dropPressed = shootPressed = false;
     for (const event of state.events) processEvent(event);
   }
 
@@ -459,6 +568,7 @@
       while (frame < 3 && ms >= durations[frame]) { ms -= durations[frame]; frame++; }
     } else if (animation === "jump") frame = p.vy < -280 ? 0 : p.vy < 70 ? 1 : 2;
     else frame = Math.floor(animationTime / (animation === "run" ? 0.07 : 0.11)) % 4;
+    if (NoxBlood.pose(scene, state, reduced)) return;
     scene.nox.setTexture(`nox-${animation}`, frame);
     const feet = animation === "jump" ? [325, 269, 281, 325][frame] : 325;
     scene.nox.setOrigin(0.5, feet / 350).setPosition(p.x, p.y).setFlipX(p.facing < 0);
@@ -485,7 +595,7 @@
     const b = state.boss, p = state.player;
     // Grounded shadows preserve the sense of weight during jumps.
     gfx.fillStyle(0x040b11, 0.35);
-    if (M.inBossRoom(state)) gfx.fillEllipse(b.x, C.ground + 3, 176, 16);
+    if (M.inBossRoom(state) && !state.reward) gfx.fillEllipse(b.x, C.ground + 3, 176, 16);
     gfx.fillEllipse(p.x, p.grounded ? p.y + 3 : C.ground + 3, p.grounded ? 64 : 42, 10);
     if (M.inBossRoom(state) && b.hp > 0) {
       // The flower's shield/opening is communicated visually, not just by text.
@@ -571,11 +681,13 @@
       this.load.on("loaderror", file => fail(`Não foi possível carregar ${file.src}. Verifique se todos os arquivos foram publicados e recarregue.`));
       this.load.on("progress", progress => { $("play-label").textContent = `Preparando o jardim… ${Math.round(progress * 100)}%`; });
       for (const name of ["idle", "walk", "run", "jump"]) {
-        this.load.spritesheet(`nox-${name}`, `assets/nox/nox-${name}.png`, { frameWidth: 320, frameHeight: 350 });
+        this.load.spritesheet(`nox-${name}`, `assets/personagens/nox/atual/nox-${name}.png`, { frameWidth: 320, frameHeight: 350 });
       }
       NoxBoss.preload(this);
+      NoxBlood.preload(this);
       NoxOpening.preload(this);
       NoxJourney.preload(this);
+      NoxLagoon.preload(this);
     }
     create() {
       scene = this;
@@ -593,10 +705,12 @@
         this.bossSprite = NoxBoss.create(this);
         this.nox = this.add.sprite(state.player.x, C.ground, "nox-idle", 0)
           .setOrigin(0.5, 325 / 350).setScale(0.34).setDepth(25);
+        NoxBlood.create(this);
+        NoxLagoon.create(this);
         const fg = this.textures.createCanvas("arena-foreground", C.width, C.height);
         NoxArena.paintForeground(fg.context);
         fg.refresh();
-        this.add.image(0, 0, "arena-foreground").setOrigin(0).setDepth(40);
+        this.arenaForeground = this.add.image(0, 0, "arena-foreground").setOrigin(0).setDepth(40);
         this.worldLayer = this.add.container(0, 0);
         this.worldLayer.add(this.children.list.filter(object => object !== this.worldLayer));
         this.worldLayer.sort("depth");
@@ -610,7 +724,7 @@
         audioReady.then(() => {
           ready = true;
           $("play").disabled = false;
-          $("play-label").textContent = bossPreview ? "Enfrentar Jardineiro" : "Começar jornada";
+          $("play-label").textContent = lagoonPreview ? "Explorar a gruta" : chalicePreview ? "Testar o cálice" : bossPreview ? "Enfrentar Jardineiro" : "Começar jornada";
           $("menu-controls").disabled = false;
           syncSound(); syncHUD(); syncMode();
           $("play").focus({ preventScroll: true });
@@ -669,7 +783,8 @@
       } else accumulator = 0;
       const b = state.boss;
       const entrance = M.entranceActive(state);
-      sound.setMood(state.mode === "title" ? "menu" : entrance && !state.entrance.revealed ? "silence"
+      sound.setMood(state.mode === "title" ? "menu" : state.reward?.stage === "absorbing" ? "silence" : state.reward ? "garden" : entrance && !state.entrance.revealed ? "silence"
+        : state.lagoon?.axolote && !["death", "defeated"].includes(state.lagoon.axolote.action) ? (state.lagoon.axolote.action === "intro" && !state.lagoon.axolote.revealed ? "silence" : "axolote")
         : M.inBossRoom(state) && b.hp > 0 ? "boss"
         : M.corruption(state) > 0.55 ? "corruption" : "garden");
       const dead = b.hp <= 0;
@@ -693,9 +808,11 @@
       else if (b.phase === 2) this.bossSprite.setTint(0xe9c5ff);
       else this.bossSprite.clearTint();
       visualPlayer(dt);
+      NoxLagoon.render(this, state, reduced);
       NoxJourney.render(this, state, reduced);
       NoxTitle.render(this, state, reduced);
       renderEffects(dt);
+      NoxBlood.render(this, state, reduced);
       NoxAtmosphere.update(this, state, reduced);
       syncHUD();
       syncMode();

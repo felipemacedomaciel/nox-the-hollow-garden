@@ -3,8 +3,8 @@
 - `Nox-Inimigos-V2.zip`: arquivo recebido, preservado integralmente.
 - `README.md` e `manifest.json`: documentação original do pacote.
 - `*-source.png` e `conceito-*.png`: fontes e conceitos preservados aqui.
-- Atlas e quadros individuais usados pelo jogo: `assets/enemies/<entidade>/`.
-- Manifesto combinado dos dois pacotes: `assets/enemies/manifest.json`.
+- Atlas e quadros individuais usados pelo jogo: `assets/mobs/fase-1/<entidade>/`.
+- Manifesto combinado dos dois pacotes: `assets/mobs/fase-1/manifest.json`.
 
 As sugestões recebidas foram adaptadas ao combate por salto:
 

@@ -1,0 +1,270 @@
+{
+  "title": "Nox Blood Reactive Mobs V1",
+  "width": 512,
+  "height": 512,
+  "mobs": {
+    "sentinel": {
+      "frames": {
+        "idle-01": {
+          "path": "sentinel/idle-01.png",
+          "sha256": "0bb3172f501065787b67468475098737b0a4a8bfaec9359bd4fad0645f898dc7"
+        },
+        "idle-02": {
+          "path": "sentinel/idle-02.png",
+          "sha256": "d439672ff7dbbd9b46a7e195ef6c0ea29498651a97ed37a2ee568c23c1c4d1f6"
+        },
+        "walk-01": {
+          "path": "sentinel/walk-01.png",
+          "sha256": "9ab633cf8ec9983adcb09ca6d7a70e0002179d7cddbdbcc784c33345bf9cf1f4"
+        },
+        "walk-02": {
+          "path": "sentinel/walk-02.png",
+          "sha256": "35d9b5cf7a0ac64234bcd14829e58c27776038e7907426c844833e1f115d2e5e"
+        },
+        "windup-01": {
+          "path": "sentinel/windup-01.png",
+          "sha256": "831016ec87d68179b0d3d5f70627f01288bb39be7f67452dee01dfb49d7ce350"
+        },
+        "charge-01": {
+          "path": "sentinel/charge-01.png",
+          "sha256": "a20762f0666a92719f6e980af2237c34c52c83c89d9aa7c9e1afe60114221fd2"
+        },
+        "shield-break-01": {
+          "path": "sentinel/shield-break-01.png",
+          "sha256": "72e9f25e63a1065074645c0d0f37c25f06ce5b6d7c02c72d4f4ec8dcc915969b"
+        },
+        "exposed-01": {
+          "path": "sentinel/exposed-01.png",
+          "sha256": "f6b84c684af1835b617c8d4c559ea0b51b331c21fc097c1555f228829d9639b6"
+        },
+        "recovery-01": {
+          "path": "sentinel/recovery-01.png",
+          "sha256": "e084839af8b61d78b501aab29bd0ecea51c8d6327c9a5a87182bee19b56721fd"
+        }
+      },
+      "sequences": {
+        "idle": {
+          "frames": [
+            "idle-01",
+            "idle-02"
+          ],
+          "fps": 3,
+          "repeat": -1
+        },
+        "walk": {
+          "frames": [
+            "walk-01",
+            "walk-02"
+          ],
+          "fps": 5,
+          "repeat": -1
+        },
+        "windup-01": {
+          "frames": [
+            "windup-01"
+          ],
+          "fps": null,
+          "repeat": 0
+        },
+        "charge-01": {
+          "frames": [
+            "charge-01"
+          ],
+          "fps": null,
+          "repeat": 0
+        },
+        "shield-break-01": {
+          "frames": [
+            "shield-break-01"
+          ],
+          "fps": null,
+          "repeat": 0
+        },
+        "exposed-01": {
+          "frames": [
+            "exposed-01"
+          ],
+          "fps": null,
+          "repeat": 0
+        },
+        "recovery-01": {
+          "frames": [
+            "recovery-01"
+          ],
+          "fps": null,
+          "repeat": 0
+        }
+      }
+    },
+    "parasite": {
+      "frames": {
+        "idle-01": {
+          "path": "parasite/idle-01.png",
+          "sha256": "509d9505e9d39521741e075c81a92e9c6043d26cb7c7af80a94e13291671fef8"
+        },
+        "idle-02": {
+          "path": "parasite/idle-02.png",
+          "sha256": "c5954550a4fac11cc50086a97e3efea8ba8eb4320942a87b2b593e1ba7d5671f"
+        },
+        "pulse-01": {
+          "path": "parasite/pulse-01.png",
+          "sha256": "defaada0c02368c760767930b9a3a6455a2f08cee9a34c90e141c2c91e79607d"
+        },
+        "shield-active-01": {
+          "path": "parasite/shield-active-01.png",
+          "sha256": "6d300612e738aa068bd59e8ec43cb8beac55dd2095ed11c3396a086c04828494"
+        },
+        "exposed-01": {
+          "path": "parasite/exposed-01.png",
+          "sha256": "a48bff1612e83879c655752d0c8735173c1245f59000e455393fbdca2965c2a9"
+        },
+        "crystal-break-01": {
+          "path": "parasite/crystal-break-01.png",
+          "sha256": "60273bb10ed1ee8cd8b67b836b776db5004cb08af19f2f31ae9c769b97bd4313"
+        },
+        "disabled-01": {
+          "path": "parasite/disabled-01.png",
+          "sha256": "5bb2aa7b877f4b24a124ce147f6ee38b8c8d720fa7fa7edd5b7406dcffe49702"
+        }
+      },
+      "sequences": {
+        "idle": {
+          "frames": [
+            "idle-01",
+            "idle-02"
+          ],
+          "fps": 3,
+          "repeat": -1
+        },
+        "pulse-01": {
+          "frames": [
+            "pulse-01"
+          ],
+          "fps": null,
+          "repeat": 0
+        },
+        "shield-active-01": {
+          "frames": [
+            "shield-active-01"
+          ],
+          "fps": null,
+          "repeat": 0
+        },
+        "exposed-01": {
+          "frames": [
+            "exposed-01"
+          ],
+          "fps": null,
+          "repeat": 0
+        },
+        "crystal-break-01": {
+          "frames": [
+            "crystal-break-01"
+          ],
+          "fps": null,
+          "repeat": 0
+        },
+        "disabled-01": {
+          "frames": [
+            "disabled-01"
+          ],
+          "fps": null,
+          "repeat": 0
+        }
+      }
+    },
+    "artillery": {
+      "frames": {
+        "idle-01": {
+          "path": "artillery/idle-01.png",
+          "sha256": "350f85f2f52e24e6f77fd8d55332a5fb72bb23c6206ea55a3f2aa3e79fdb48ea"
+        },
+        "idle-02": {
+          "path": "artillery/idle-02.png",
+          "sha256": "f7909c0be90675ce682880e14557100249505ba769e952df50ce1f6e7f9abb1c"
+        },
+        "walk-01": {
+          "path": "artillery/walk-01.png",
+          "sha256": "38ca6d2d354bab9709b988972ead8af691a7c60f9113dbfb6fd62cc47bf75e95"
+        },
+        "walk-02": {
+          "path": "artillery/walk-02.png",
+          "sha256": "4e20ba4d79d916ed7eb55827e0da57277cab886f9c6d10dc463d2fe527dae79b"
+        },
+        "windup-01": {
+          "path": "artillery/windup-01.png",
+          "sha256": "aa2f79449f5c73dd1ac403614c56bc79f1ae9b52551a095b7fc2c1ebdd1645a9"
+        },
+        "inflated-01": {
+          "path": "artillery/inflated-01.png",
+          "sha256": "7dbf7886e25cc57c219c6a83de9c7ecef86e90aa03b060184f79e73b384c6486"
+        },
+        "shoot-01": {
+          "path": "artillery/shoot-01.png",
+          "sha256": "4ab339271acc3707f89a8dd1bbda93124a9edfe027965176e83eaab0d548fb15"
+        },
+        "interrupted-01": {
+          "path": "artillery/interrupted-01.png",
+          "sha256": "d96703864c38a61d8e31f937d5d350522191ad58e004b3acd3d35f711e739828"
+        },
+        "recovery-01": {
+          "path": "artillery/recovery-01.png",
+          "sha256": "0939c7fd95ee4d2fe2c89c666b5fa8fd04ee1d70814b758562b9affc108c22e2"
+        }
+      },
+      "sequences": {
+        "idle": {
+          "frames": [
+            "idle-01",
+            "idle-02"
+          ],
+          "fps": 3,
+          "repeat": -1
+        },
+        "walk": {
+          "frames": [
+            "walk-01",
+            "walk-02"
+          ],
+          "fps": 5,
+          "repeat": -1
+        },
+        "windup-01": {
+          "frames": [
+            "windup-01"
+          ],
+          "fps": null,
+          "repeat": 0
+        },
+        "inflated-01": {
+          "frames": [
+            "inflated-01"
+          ],
+          "fps": null,
+          "repeat": 0
+        },
+        "shoot-01": {
+          "frames": [
+            "shoot-01"
+          ],
+          "fps": null,
+          "repeat": 0
+        },
+        "interrupted-01": {
+          "frames": [
+            "interrupted-01"
+          ],
+          "fps": null,
+          "repeat": 0
+        },
+        "recovery-01": {
+          "frames": [
+            "recovery-01"
+          ],
+          "fps": null,
+          "repeat": 0
+        }
+      }
+    }
+  }
+}

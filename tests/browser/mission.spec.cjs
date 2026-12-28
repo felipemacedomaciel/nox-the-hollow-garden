@@ -54,7 +54,7 @@ test("comporta é alcançável apenas com movimento e saltos normais", async ({ 
   await page.screenshot({ path: "artifacts/10-comporta.png", fullPage: true });
 });
 
-test("checkpoint cura e reinicia junto do boss; vencer começa campanha nova", async ({ page }) => {
+test("checkpoint cura, reinicia junto do boss e a vitória libera o cálice", async ({ page }) => {
   await start(page);
   await reach(page, 8);
   await page.evaluate(() => { window.__NOX_TEST__.state.player.hp = 1; });
@@ -84,7 +84,16 @@ test("checkpoint cura e reinicia junto do boss; vencer começa campanha nova", a
     Object.assign(s.player, { x: s.boss.x, y: s.boss.y - 135, vy: 500, grounded: false });
     t.advance({}, 320);
   });
-  await expect(page.locator("#overlay-title")).toContainText("Uma pequena luz.");
-  await page.locator("#play").click();
-  expect(await page.evaluate(() => window.__NOX_TEST__.state.room)).toBe(0);
+  await expect(page.locator("#overlay")).toBeHidden();
+  expect(await page.evaluate(() => !!window.__NOX_TEST__.state.reward)).toBe(true);
+  const claimed = await page.evaluate(() => {
+    const t = window.__NOX_TEST__, s = t.state;
+    for (let i = 0; i < 1200 && !s.player.bloodUnlocked; i++) t.advance({
+      axis: Math.abs(s.reward.x - s.player.x) > 8 ? Math.sign(s.reward.x - s.player.x) : 0,
+      dropPressed: s.player.grounded && s.player.y < 660,
+    });
+    return s.player.bloodUnlocked;
+  });
+  expect(claimed).toBe(true);
+  await expect(page.locator("#blood-status")).toBeVisible();
 });

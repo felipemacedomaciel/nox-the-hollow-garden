@@ -60,6 +60,7 @@ simulação de inimigos nem avanço do tempo enquanto estiver na tela inicial.
 | Descer de uma plataforma | S ou ↓ |
 | Pular | Espaço, W ou ↑ |
 | Dash | Shift |
+| Cuspir sangue após obter o cálice | X |
 | Pausar / continuar | Esc ou P |
 | Recomeçar do checkpoint (ou do início, antes de ativá-lo) | R |
 | Ativar / desativar som | M |
@@ -76,6 +77,14 @@ O som fica **habilitado por padrão, mas só começa após clicar para entrar**,
 O Jardineiro tem uma voz rouca própria na revelação, investidas, segunda fase e intervalos de combate. Os rugidos usam pulsos vocais, sopro e filtros de ressonância, não samples de outros jogos. Os efeitos estão mais presentes que na 0.3.0, incluindo passos, arrasto da semente, placas e impactos; um compressor na saída controla picos de sons simultâneos.
 
 Há um botão **Reduzir efeitos** para desativar tremores e reduzir partículas; a preferência de movimento reduzido do sistema também é respeitada. Ao trocar de janela, o jogo pausa automaticamente.
+
+## Campanha e atalhos de teste
+
+A entrada normal inicia o capítulo um. Após derrotar o Jardineiro, absorva o cálice e siga pela direita para entrar na Gruta Fúngica do Lago Submerso. A gruta tem 17 salas e termina na arena do Axolote Ancestral.
+
+- `http://localhost:8787/?chalice=1`: aquisição do cálice e teste do sangue.
+- `http://localhost:8787/?lagoon=1`: entrada direta na primeira sala da gruta para testes.
+- Regras e próximos passos em `docs/BLOOD.md` e `docs/LAGOON.md`.
 
 ## O combate
 
@@ -143,10 +152,12 @@ O código-fonte e o site são coisas diferentes: a visibilidade do repositório 
 
 ```text
 assets/
-  boss/                  Arte SVG original: repouso, ataque e ferido
-  enemies/               Atlas, quadros individuais e manifesto dos inimigos
-  nox/                   Variante desgastada: expressão fechada, lente trincada, tecido gasto
-  nox-default/           Cópia exata dos quatro sprites originais, pronta para guardar
+  mobs/                  Inimigos por fase, cada mob em sua pasta
+  bosses/                Chefes organizados por personagem
+  personagens/           Nox e personagens da abertura
+  cenarios/              Kits e decoração dos cenários
+  habilidades/           Sangue corrompido e outros efeitos
+  pacotes/               ZIPs originais recebidos
   ui/                    Emblema / favicon
 src/
   game/model.js          Física, colisões e regras — independente da renderização
@@ -166,7 +177,7 @@ docs/                    Notas de arte, créditos e decisões técnicas
 
 O playground anterior em `../Nox-Assets-v1` foi preservado. Esta pasta é independente: os sprites necessários foram copiados para cá.
 
-O Nox anterior está preservado em **`assets/nox-default/`**. Os testes verificam seus checksums. `tools/style-nox.py` reproduz o retoque a partir dessa cópia sem alterá-la; esse utilitário opcional exige Python/Pillow, mas **o jogo não exige Python**. Silhuetas, quadros e âncoras foram mantidos para não alterar o combate.
+O Nox anterior está preservado em **`assets/personagens/nox/original/`**. Os testes verificam seus checksums. `tools/style-nox.py` reproduz o retoque a partir dessa cópia sem alterá-la; esse utilitário opcional exige Python/Pillow, mas **o jogo não exige Python**. Silhuetas, quadros e âncoras foram mantidos para não alterar o combate.
 
 ## Desenvolvimento e testes
 

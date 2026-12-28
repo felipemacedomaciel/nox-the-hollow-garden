@@ -1,0 +1,1 @@
+Nenhum quadro vazio ou idêntico por hash; inspeção visual continua necessária.

@@ -1,6 +1,6 @@
 # Nox: The Hollow Garden — Inimigos da Estufa das Raízes (V1)
 
-> Documento original do pacote recebido. Na integração 0.2.0, atlas, quadros e `manifest.json` ficam em `assets/enemies/`; as cartelas `source.png` foram preservadas aqui como `<inimigo>-source.png`, junto do conceito. As sugestões abaixo não substituem as regras implementadas no modelo: o Broto só fica vulnerável na recuperação e a Mariposa fixa a mira antes do disparo.
+> Documento original do pacote recebido. Na integração 0.2.0, atlas, quadros e `manifest.json` ficam em `assets/mobs/fase-1/`; as cartelas `source.png` foram preservadas aqui como `<inimigo>-source.png`, junto do conceito. As sugestões abaixo não substituem as regras implementadas no modelo: o Broto só fica vulnerável na recuperação e a Mariposa fixa a mira antes do disparo.
 
 Pacote de arte original, criado a partir do conceito visual aprovado. Arquivos PNG com transparência. Não inclui mudanças no código do jogo.
 
@@ -27,7 +27,7 @@ Carregue o atlas como spritesheet com o tamanho de célula e os números de quad
 Exemplo (adapte o caminho para o diretório publicado):
 
 ```js
-this.load.spritesheet('broto', 'assets/enemies/broto-corrompido/atlas.png', {
+this.load.spritesheet('broto', 'assets/mobs/fase-1/broto-corrompido/atlas.png', {
   frameWidth: 384,
   frameHeight: 320
 });

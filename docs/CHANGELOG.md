@@ -1,5 +1,22 @@
 # Atualizações
 
+## Em desenvolvimento — A gruta submersa
+
+- Revisão das três salas: fundo sem sprites de plataformas, canal sem apoios redundantes na água, leito raso mais legível, ruínas, lanternas, raízes e margens refinadas. Testes de regressão verificam as colisões antigas e o alinhamento dos apoios.
+- Plano de 17 salas para o Capítulo Um; **somente as três primeiras estão jogáveis** nesta etapa.
+- Água rasa, correnteza, balsas que transportam o jogador e resgate com custo de escudo em trechos profundos.
+- Reservatório acionado exclusivamente por um disparo de sangue de Nox que acerte o bulbo; saltar em cima não ativa o mecanismo. A água eleva a balsa e abre a rota alta.
+- Gruta procedural provisória, fungos luminosos, ruínas e reflexos em texturas cacheadas, sem uploads por quadro.
+- Acesso local `?lagoon=1` e conexão pela passagem após o cálice. Plano e regras em `docs/LAGOON.md`.
+
+## Em desenvolvimento — O sangue herdado
+
+- Cálice após derrotar o Jardineiro Oco, com queda, coleta e absorção pausável.
+- Habilidade de cuspir sangue vermelho e roxo em X, com poses, voo e impacto do pacote fornecido.
+- Barra de sangue: quatro disparos consomem um escudo e recompõem a reserva. Avisos antecipados e proteção do último escudo.
+- Saltos que causam dano restauram sangue; tiros não alimentam a própria reserva. Proteções dos inimigos e da flor preservadas.
+- Atalho local `?chalice=1` para testar a aquisição e o ataque em ramos que reaparecem. Regras em `docs/BLOOD.md`.
+
 ## Em desenvolvimento — O que a noite levou
 
 - Otimização medida: plantas e névoa em imagens cacheadas, vento por transformação e mundo oculto sem atualizações no menu. Sem uploads contínuos de Canvas em tela inteira.
@@ -57,7 +74,7 @@
 - Checkpoint intermediário de seiva, além da Última luz antes da arena.
 - Entrada do Jardineiro com silêncio, silhueta, nome, rugido, enquadramento e tema musical próprio. Introdução inofensiva, pausável e encurtada nas novas tentativas.
 - Jardineiro com raízes espinhosas, garras, olhos mais agressivos e mandíbula serrilhada. Âncoras da flor e hitboxes de combate preservadas.
-- Segundo pacote organizado em `assets/enemies/`, com fontes, conceitos, manifesto recebido e arquivo ZIP preservados em `docs/art/enemies-v2/`.
+- Segundo pacote organizado em `assets/mobs/fase-1/`, com fontes, conceitos, manifesto recebido e arquivo ZIP preservados em `docs/art/enemies-v2/`.
 
 ## 0.2.1 — Ferido, não vencido
 
@@ -66,7 +83,7 @@
 - Som habilitado após interação, com opção de desligar antes da fase, botão de mute e tecla M. Pausa/perda de foco silencia a saída.
 - Tutorial modal de movimento, salto/ataque, dash, pausa e checkpoint antes da primeira fase. H ou ? permite rever os controles sem deixar a simulação avançar; novas tentativas não repetem a introdução.
 - Nox com olhar fechado, lente trincada, cores gastas, cicatrizes discretas, cachecol remendado e repouso menos acelerado. Mantidas as poses e a geometria dos sprites.
-- Originais copiados integralmente para `assets/nox-default/`, com checksums de preservação. Retoque reproduzível pelo utilitário opcional `tools/style-nox.py`.
+- Originais copiados integralmente para `assets/personagens/nox/original/`, com checksums de preservação. Retoque reproduzível pelo utilitário opcional `tools/style-nox.py`.
 - Testes da partitura, continuidade/amplitude dos loops, cópia original, tutorial, áudio real, pausa/mute e fallback sem Web Audio.
 
 ## 0.2.0 — O caminho até a estufa
@@ -76,7 +93,7 @@
 - Mariposa de Esporos com mira anunciada/fixa, voo oscilante e gosma com impacto sem dano persistente.
 - Comporta aberta ao saltar sobre um bulbo elevado; plataformas alcançáveis sem dash obrigatório.
 - Última luz: checkpoint automático que recupera vida/dash. Nova tentativa reaparece perto da arena, sem repetir os mobs.
-- Arte recebida reorganizada em `assets/enemies/`; conceitos e cartelas-fonte em `docs/art/enemies/`.
+- Arte recebida reorganizada em `assets/mobs/fase-1/`; conceitos e cartelas-fonte em `docs/art/enemies/`.
 - HUD do boss aparece somente na arena. Salas têm títulos, instruções, indicação de cabeça protegida/aberta, saídas e ambientação própria.
 - Testes da missão, da integração de navegador e da campanha completa usando somente comandos do jogador.
 - Testes de navegador usam servidor dedicado na porta 8788 para não reutilizar acidentalmente outra cópia do projeto.

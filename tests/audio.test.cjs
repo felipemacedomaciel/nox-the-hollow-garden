@@ -3,6 +3,15 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const Sound = require("../src/audio/sound.js");
 
+test("trilha do axolote tem graves e não repete a trilha do jardineiro", () => {
+  const axo = Sound.score("axolote"), gardener = Sound.score("boss");
+  assert.notDeepEqual(axo, gardener);
+  assert.ok(axo.some(n => n.voice === "bass" && n.pitch < 30));
+  const pcm = Sound.renderScore(8000, "axolote");
+  assert.ok(pcm.some(x => Math.abs(x) > .01));
+  assert.ok(pcm.every(Number.isFinite));
+});
+
 test("trilha tem oito compassos, melodia definida e camada de boss distinta", () => {
   assert.ok(Math.abs(Sound.duration - 26.6666667) < 0.001);
   const garden = Sound.score(), boss = Sound.score(true);

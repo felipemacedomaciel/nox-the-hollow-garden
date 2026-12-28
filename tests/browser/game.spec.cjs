@@ -182,7 +182,7 @@ test("som, efeitos reduzidos e escala em notebook", async ({ page }) => {
 });
 
 test("falha de asset mostra erro compreensível sem permitir iniciar", async ({ page }) => {
-  await page.route("**/assets/Nox-Jardineiro-Oco-Assets-V1/idle/idle-01.png", route => route.abort());
+  await page.route("**/assets/bosses/jardineiro-oco/animacoes/idle/idle-01.png", route => route.abort());
   await page.goto("/");
   await expect(page.locator("#loading-error")).toBeVisible();
   await expect(page.locator("#loading-error")).toContainText("Não foi possível carregar");

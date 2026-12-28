@@ -1,0 +1,76 @@
+{
+  "kit": "nox-fungal-decor-v1",
+  "version": 1,
+  "type": "static-decoration",
+  "assets": [
+    {
+      "key": "grotto-fungus-branch",
+      "path": "fungi/fungus-branch.png",
+      "width": 128,
+      "height": 128,
+      "origin": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchorPx": {
+        "x": 64,
+        "y": 116
+      },
+      "collision": false,
+      "sha256": "b8890b22826815176d19a68f41917e787e80eb611b53c55b51a7aea565eb91d8"
+    },
+    {
+      "key": "grotto-fungus-cluster",
+      "path": "fungi/fungus-cluster.png",
+      "width": 128,
+      "height": 128,
+      "origin": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchorPx": {
+        "x": 64,
+        "y": 116
+      },
+      "collision": false,
+      "sha256": "1bcd5190b811585083d99be32104bb5a1fb3d2fad8adb1a95a432b717b866849"
+    },
+    {
+      "key": "grotto-fungus-lantern",
+      "path": "fungi/fungus-lantern.png",
+      "width": 128,
+      "height": 128,
+      "origin": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchorPx": {
+        "x": 64,
+        "y": 116
+      },
+      "collision": false,
+      "sha256": "aff96fac3e45d8ecead08d0df66b0c72c8b2ed3d0f5f83174b8bf8bf25230618"
+    },
+    {
+      "key": "grotto-fungus-pair",
+      "path": "fungi/fungus-pair.png",
+      "width": 128,
+      "height": 128,
+      "origin": {
+        "x": 0.5,
+        "y": 0.90625
+      },
+      "anchorPx": {
+        "x": 64,
+        "y": 116
+      },
+      "collision": false,
+      "sha256": "e21c89d74c2f6a60df509f100da81a4f9f78bdf53328a0574aada1933131af74"
+    }
+  ],
+  "suggestedScale": [
+    0.16,
+    0.3
+  ],
+  "source": "sources/fungi-sheet.png"
+}

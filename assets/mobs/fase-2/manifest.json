@@ -1,0 +1,228 @@
+{
+  "kit": "nox-phase2-mobs-v1",
+  "version": 1,
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "format": "PNG RGBA"
+  },
+  "mobs": {
+    "armored-snail": {
+      "facing": "left",
+      "origin": {
+        "x": 0.5,
+        "y": 0.87890625
+      },
+      "source": "sources/armored-snail-sheet.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            "idle-01",
+            "idle-02"
+          ],
+          "fps": 3,
+          "loop": true
+        },
+        "walk": {
+          "frames": [
+            "walk-01",
+            "walk-02"
+          ],
+          "fps": 5,
+          "loop": true
+        },
+        "windup": {
+          "frames": [
+            "windup-01"
+          ],
+          "fps": null,
+          "loop": false
+        },
+        "attack": {
+          "frames": [
+            "attack-01"
+          ],
+          "fps": null,
+          "loop": false
+        }
+      },
+      "frames": {
+        "idle-01": {
+          "path": "armored-snail/idle-01.png",
+          "key": "armored-snail:idle-01",
+          "sha256": "def9b9d39e10262106c2eb1a64d436e52c370084af40a00b31d093e013816125",
+          "alphaBounds": [
+            68,
+            141,
+            439,
+            453
+          ]
+        },
+        "idle-02": {
+          "path": "armored-snail/idle-02.png",
+          "key": "armored-snail:idle-02",
+          "sha256": "739ca5ef56b4457b40b1f0193e5e92fe8af6aca5b0e7efaa1ad38ee0ce3d117e",
+          "alphaBounds": [
+            64,
+            141,
+            439,
+            453
+          ]
+        },
+        "walk-01": {
+          "path": "armored-snail/walk-01.png",
+          "key": "armored-snail:walk-01",
+          "sha256": "572d067812790088ef424f6692e04f433e412fccf07b9c0744de1c485b53ac42",
+          "alphaBounds": [
+            24,
+            145,
+            468,
+            452
+          ]
+        },
+        "walk-02": {
+          "path": "armored-snail/walk-02.png",
+          "key": "armored-snail:walk-02",
+          "sha256": "2f5879fede77e738b73187e2e13e75cf0ade8a933908346c9a9094ae56d1a99d",
+          "alphaBounds": [
+            55,
+            142,
+            441,
+            452
+          ]
+        },
+        "windup-01": {
+          "path": "armored-snail/windup-01.png",
+          "key": "armored-snail:windup-01",
+          "sha256": "35573bb66f4a22f10948727cfacf0a61d4305ad43c496eeb6bf94d9e218b79a4",
+          "alphaBounds": [
+            125,
+            142,
+            440,
+            451
+          ]
+        },
+        "attack-01": {
+          "path": "armored-snail/attack-01.png",
+          "key": "armored-snail:attack-01",
+          "sha256": "a19e429f583a04b67e81839082b81a2586d6ff84d64b496b793b17682801ab02",
+          "alphaBounds": [
+            136,
+            142,
+            441,
+            450
+          ]
+        }
+      }
+    },
+    "fungal-fish": {
+      "facing": "left",
+      "origin": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "sources/fungal-fish-sheet.png",
+      "animations": {
+        "idle": {
+          "frames": [
+            "idle-01",
+            "idle-02"
+          ],
+          "fps": 3,
+          "loop": true
+        },
+        "swim": {
+          "frames": [
+            "swim-01",
+            "swim-02"
+          ],
+          "fps": 6,
+          "loop": true
+        },
+        "windup": {
+          "frames": [
+            "windup-01"
+          ],
+          "fps": null,
+          "loop": false
+        },
+        "attack": {
+          "frames": [
+            "attack-01"
+          ],
+          "fps": null,
+          "loop": false
+        }
+      },
+      "frames": {
+        "idle-01": {
+          "path": "fungal-fish/idle-01.png",
+          "key": "fungal-fish:idle-01",
+          "sha256": "8911115a07257d615bee3f6644f126ac9976e24899cd4196942477a578416a23",
+          "alphaBounds": [
+            65,
+            81,
+            478,
+            373
+          ]
+        },
+        "idle-02": {
+          "path": "fungal-fish/idle-02.png",
+          "key": "fungal-fish:idle-02",
+          "sha256": "476ab4bcbcafedca89d44e1438b4326898e2dab59c800f02836c3ab977a7d8e9",
+          "alphaBounds": [
+            65,
+            82,
+            487,
+            388
+          ]
+        },
+        "swim-01": {
+          "path": "fungal-fish/swim-01.png",
+          "key": "fungal-fish:swim-01",
+          "sha256": "50220504e01b7100fa4625f636b9081cc68af86db2617eea9486a9ed4d9294a2",
+          "alphaBounds": [
+            69,
+            93,
+            491,
+            385
+          ]
+        },
+        "swim-02": {
+          "path": "fungal-fish/swim-02.png",
+          "key": "fungal-fish:swim-02",
+          "sha256": "bf7bd247159d4e1b39aa9f5d3a8e187ce60f8a7383b63698dd83bd5fc8298bce",
+          "alphaBounds": [
+            64,
+            83,
+            480,
+            399
+          ]
+        },
+        "windup-01": {
+          "path": "fungal-fish/windup-01.png",
+          "key": "fungal-fish:windup-01",
+          "sha256": "3e5087bcdc7ec36f6b647bfb5d5d6412e1cd504d67b2501d11f899aad8166f54",
+          "alphaBounds": [
+            61,
+            83,
+            445,
+            386
+          ]
+        },
+        "attack-01": {
+          "path": "fungal-fish/attack-01.png",
+          "key": "fungal-fish:attack-01",
+          "sha256": "d61395b95cefe68d5bb5bf83354bbde983e61b27243555917aa3afe7179c6701",
+          "alphaBounds": [
+            57,
+            96,
+            482,
+            419
+          ]
+        }
+      }
+    }
+  },
+  "reactiveManifest": "fontes/sangue-v1/manifest.json"
+}

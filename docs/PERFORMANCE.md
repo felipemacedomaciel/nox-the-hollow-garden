@@ -24,7 +24,7 @@
 node tools/perf.cjs "$env:LOCALAPPDATA\Temp\opencode\nox-perf"
 ```
 
-O comando abre Chrome headless, serve o projeto numa porta temporária local e mede menu, arena do boss e sala 9 por cinco segundos cada. Salva JSON e perfis de CPU no diretório informado. É preciso executar antes/depois separadamente, sem outras suítes de navegador competindo por CPU/GPU.
+O comando abre Chrome headless, serve o projeto numa porta temporária local e mede menu, arena do boss, sala 9 e protótipo da gruta por cinco segundos cada. Salva JSON e perfis de CPU no diretório informado. É preciso executar antes/depois separadamente, sem outras suítes de navegador competindo por CPU/GPU.
 
 O relatório distingue intervalos de RAF do navegador e intervalos de atualização efetiva do jogo. `interactionMs` inclui a automação do clique e não é uma medida isolada de latência de input. Leituras de heap não incluem toda a VRAM ou memória nativa de áudio.
 

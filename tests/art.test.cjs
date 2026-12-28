@@ -8,8 +8,8 @@ const originals = require("../docs/nox-default-sha256.json");
 
 test("Nox default é uma cópia byte a byte da arte original; variante mantém dimensões", () => {
   for (const [name, checksum] of Object.entries(originals)) {
-    const backup = fs.readFileSync(path.join(__dirname, "../assets/nox-default", name));
-    const current = fs.readFileSync(path.join(__dirname, "../assets/nox", name));
+    const backup = fs.readFileSync(path.join(__dirname, "../assets/personagens/nox/original", name));
+    const current = fs.readFileSync(path.join(__dirname, "../assets/personagens/nox/atual", name));
     assert.equal(createHash("sha256").update(backup).digest("hex"), checksum, name);
     assert.notDeepEqual(current, backup, `${name} recebeu retoque`);
     for (const data of [backup, current]) {

@@ -1,6 +1,6 @@
 (function (root) {
   "use strict";
-  const base = "assets/Nox-Jardineiro-Oco-Assets-V1/";
+  const base = "assets/bosses/jardineiro-oco/animacoes/";
 
   function preload(scene) {
     scene.load.json("boss-manifest", `${base}manifest.json`);

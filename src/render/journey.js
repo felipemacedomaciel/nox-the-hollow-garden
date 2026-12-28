@@ -94,10 +94,10 @@
   }
 
   function preload(scene) {
-    for (const def of Object.values(M.ENEMIES)) scene.load.spritesheet(def.texture, `assets/enemies/${def.texture}/atlas.png`, {
+    for (const def of Object.values(M.ENEMIES)) scene.load.spritesheet(def.texture, `assets/mobs/fase-1/${def.texture}/atlas.png`, {
       frameWidth: def.width, frameHeight: def.height,
     });
-    for (const name of KINDS) scene.load.spritesheet(name, `assets/enemies/${name}/atlas.png`, {
+    for (const name of KINDS) scene.load.spritesheet(name, `assets/mobs/fase-1/${name}/atlas.png`, {
       frameWidth: name === KINDS[0] ? 416 : 480, frameHeight: name === KINDS[0] ? 272 : 480,
     });
   }
@@ -113,7 +113,7 @@
     scene.exitDoor = scene.add.image(1256, 195, "journey-door-closed").setOrigin(0).setDepth(7);
     scene.roomAtmosphere = scene.add.graphics().setDepth(2);
     scene.corruptionCanvas = scene.textures.createCanvas("corruption-surface", 1440, 810);
-    scene.add.image(0, 0, "corruption-surface").setOrigin(0).setDepth(3);
+    scene.corruptionImage = scene.add.image(0, 0, "corruption-surface").setOrigin(0).setDepth(3);
     scene.entranceGraphics = scene.add.graphics().setDepth(48);
     scene.journeyGraphics = scene.add.graphics().setDepth(8);
     scene.enemyGraphics = scene.add.graphics().setDepth(24);
@@ -186,7 +186,16 @@
   }
 
   function render(scene, s, reduced) {
+    if (s.lagoon) {
+      scene.journeyGraphics.clear(); scene.enemyGraphics.clear(); scene.roomAtmosphere.clear();
+      scene.entranceGraphics.clear();
+      scene.enemyImages.forEach(image => image.setVisible(false));
+      scene.shotImages.forEach(image => image.setVisible(false));
+      scene.bulbLabels.forEach(label => label.setVisible(false));
+      return;
+    }
     const active = s.journey && !M.inBossRoom(s);
+    scene.exitDoor.setPosition(1256, 195);
     scene.exitDoor.setVisible(active);
     const g = scene.journeyGraphics, markers = scene.enemyGraphics;
     g.clear(); markers.clear();
@@ -195,6 +204,8 @@
     const room = active ? s.room : M.BOSS_ROOM;
     if (scene.journeyRoom !== room) {
       scene.journeyRoom = room;
+      if (s.campaign) document.getElementById("chapter-label").textContent =
+        `CAPÍTULO UM · ${room + 1} / ${M.ROOMS.length}`;
       const platforms = scene.platformSurface.context;
       platforms.clearRect(0, 0, 1440, 810);
       M.roomPlatforms(s).forEach((p, i) => root.NoxArena.paintPlatform(platforms, p, 34 + i * 23 + room * 7));
