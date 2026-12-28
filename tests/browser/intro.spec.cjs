@@ -81,13 +81,13 @@ test("trilha produz áudio real, muda no boss, silencia na pausa e não duplica 
   expect(await page.evaluate(() => {
     const s = window.__NOX_TEST__.sound;
     return { running: s.context.state, sources: s.sources.length, loop: s.sources.every(source => source.loop), mood: s.mood };
-  })).toEqual({ running: "running", sources: 4, loop: true, mood: "garden" });
+  })).toEqual({ running: "running", sources: 5, loop: true, mood: "garden" });
   await page.keyboard.press("Escape");
   await expect.poll(() => page.evaluate(() => window.__MUSIC_RMS__())).toBeLessThan(0.0001);
   await page.locator("#play").click();
   await expect.poll(() => page.evaluate(() => window.__MUSIC_RMS__())).toBeGreaterThan(0.002);
   await page.keyboard.press("r");
-  expect(await page.evaluate(() => window.__NOX_TEST__.sound.sources.length)).toBe(4);
+  expect(await page.evaluate(() => window.__NOX_TEST__.sound.sources.length)).toBe(5);
   // Room transition changes the real mix; no additional playback source.
   await page.evaluate(() => { window.__NOX_TEST__.state.room = window.NoxModel.BOSS_ROOM; });
   await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.sound.mood)).toBe("boss");
