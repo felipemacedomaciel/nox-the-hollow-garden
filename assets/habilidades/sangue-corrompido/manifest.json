@@ -1,0 +1,403 @@
+{
+  "name": "Nox: The Hollow Garden — sangue corrompido",
+  "version": 1,
+  "frameCount": 13,
+  "reference": {
+    "sheetDimensions": [
+      1280,
+      350
+    ],
+    "frameDimensions": [
+      320,
+      350
+    ],
+    "framesPerSheet": 4,
+    "idleFootBaselineY": 326
+  },
+  "sequences": {
+    "nox-spit": {
+      "key": "nox-spit",
+      "width": 320,
+      "height": 350,
+      "fps": 10,
+      "repeat": 0,
+      "origin": {
+        "x": 0.575,
+        "y": 0.9314285714285714
+      },
+      "frames": [
+        {
+          "key": "nox-spit.spit-01",
+          "path": "nox-spit/spit-01.png",
+          "alphaBounds": [
+            46,
+            47,
+            287,
+            328
+          ],
+          "sourceCrop": [
+            215,
+            25,
+            379,
+            442
+          ],
+          "sourceScale": 0.64,
+          "sourceAnchor": [
+            432,
+            462
+          ],
+          "anchorPixels": [
+            184,
+            326
+          ]
+        },
+        {
+          "key": "nox-spit.spit-02",
+          "path": "nox-spit/spit-02.png",
+          "alphaBounds": [
+            50,
+            52,
+            295,
+            328
+          ],
+          "sourceCrop": [
+            916,
+            32,
+            386,
+            435
+          ],
+          "sourceScale": 0.64,
+          "sourceAnchor": [
+            359,
+            462
+          ],
+          "anchorPixels": [
+            184,
+            326
+          ]
+        },
+        {
+          "key": "nox-spit.spit-03",
+          "path": "nox-spit/spit-03.png",
+          "alphaBounds": [
+            58,
+            52,
+            313,
+            328
+          ],
+          "sourceCrop": [
+            213,
+            544,
+            402,
+            435
+          ],
+          "sourceScale": 0.64,
+          "sourceAnchor": [
+            412,
+            462
+          ],
+          "anchorPixels": [
+            184,
+            326
+          ]
+        },
+        {
+          "key": "nox-spit.spit-04",
+          "path": "nox-spit/spit-04.png",
+          "alphaBounds": [
+            44,
+            50,
+            287,
+            328
+          ],
+          "sourceCrop": [
+            919,
+            541,
+            383,
+            438
+          ],
+          "sourceScale": 0.64,
+          "sourceAnchor": [
+            372,
+            462
+          ],
+          "anchorPixels": [
+            184,
+            326
+          ]
+        }
+      ],
+      "dischargeFrame": 3,
+      "dischargeMouthPixels": {
+        "x": 267,
+        "y": 228
+      },
+      "notes": "Frame 3 (índice 2): gerar projétil uma vez, usando ponto de boca estimado e considerando flipX/escala. A sequência não contém projétil."
+    },
+    "blood-projectile": {
+      "key": "blood-projectile",
+      "width": 256,
+      "height": 256,
+      "fps": 12,
+      "repeat": -1,
+      "origin": {
+        "x": 0.5859375,
+        "y": 0.5
+      },
+      "frames": [
+        {
+          "key": "blood-projectile.flight-01",
+          "path": "blood-projectile/flight-01.png",
+          "alphaBounds": [
+            30,
+            80,
+            193,
+            172
+          ],
+          "sourceCrop": [
+            117,
+            126,
+            525,
+            298
+          ],
+          "sourceScale": 0.31,
+          "sourceAnchor": [
+            505,
+            280
+          ],
+          "anchorPixels": [
+            150,
+            128
+          ]
+        },
+        {
+          "key": "blood-projectile.flight-02",
+          "path": "blood-projectile/flight-02.png",
+          "alphaBounds": [
+            14,
+            80,
+            192,
+            173
+          ],
+          "sourceCrop": [
+            834,
+            126,
+            575,
+            299
+          ],
+          "sourceScale": 0.31,
+          "sourceAnchor": [
+            505,
+            280
+          ],
+          "anchorPixels": [
+            150,
+            128
+          ]
+        },
+        {
+          "key": "blood-projectile.flight-03",
+          "path": "blood-projectile/flight-03.png",
+          "alphaBounds": [
+            22,
+            82,
+            193,
+            175
+          ],
+          "sourceCrop": [
+            92,
+            643,
+            552,
+            299
+          ],
+          "sourceScale": 0.31,
+          "sourceAnchor": [
+            505,
+            280
+          ],
+          "anchorPixels": [
+            150,
+            128
+          ]
+        },
+        {
+          "key": "blood-projectile.flight-04",
+          "path": "blood-projectile/flight-04.png",
+          "alphaBounds": [
+            15,
+            82,
+            193,
+            174
+          ],
+          "sourceCrop": [
+            839,
+            645,
+            574,
+            298
+          ],
+          "sourceScale": 0.31,
+          "sourceAnchor": [
+            505,
+            280
+          ],
+          "anchorPixels": [
+            150,
+            128
+          ]
+        }
+      ]
+    },
+    "blood-impact": {
+      "key": "blood-impact",
+      "width": 384,
+      "height": 384,
+      "fps": 14,
+      "repeat": 0,
+      "origin": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "frames": [
+        {
+          "key": "blood-impact.impact-01",
+          "path": "blood-impact/impact-01.png",
+          "alphaBounds": [
+            109,
+            107,
+            277,
+            290
+          ],
+          "sourceCrop": [
+            173,
+            167,
+            287,
+            312
+          ],
+          "sourceScale": 0.59,
+          "sourceAnchor": [
+            315,
+            312
+          ],
+          "anchorPixels": [
+            192,
+            192
+          ]
+        },
+        {
+          "key": "blood-impact.impact-02",
+          "path": "blood-impact/impact-02.png",
+          "alphaBounds": [
+            7,
+            31,
+            348,
+            357
+          ],
+          "sourceCrop": [
+            630,
+            38,
+            582,
+            555
+          ],
+          "sourceScale": 0.59,
+          "sourceAnchor": [
+            315,
+            312
+          ],
+          "anchorPixels": [
+            192,
+            192
+          ]
+        },
+        {
+          "key": "blood-impact.impact-03",
+          "path": "blood-impact/impact-03.png",
+          "alphaBounds": [
+            33,
+            29,
+            343,
+            347
+          ],
+          "sourceCrop": [
+            44,
+            657,
+            528,
+            542
+          ],
+          "sourceScale": 0.59,
+          "sourceAnchor": [
+            315,
+            312
+          ],
+          "anchorPixels": [
+            192,
+            192
+          ]
+        }
+      ]
+    }
+  },
+  "props": {
+    "full": {
+      "key": "chalice.full",
+      "path": "chalice/full.png",
+      "alphaBounds": [
+        42,
+        20,
+        213,
+        233
+      ],
+      "sourceCrop": [
+        157,
+        98,
+        569,
+        710
+      ],
+      "sourceScale": 0.3,
+      "sourceAnchor": [
+        442,
+        803
+      ],
+      "anchorPixels": [
+        128,
+        232
+      ],
+      "width": 256,
+      "height": 256,
+      "origin": {
+        "x": 0.5,
+        "y": 0.90625
+      }
+    },
+    "empty": {
+      "key": "chalice.empty",
+      "path": "chalice/empty.png",
+      "alphaBounds": [
+        42,
+        20,
+        213,
+        233
+      ],
+      "sourceCrop": [
+        1045,
+        98,
+        570,
+        709
+      ],
+      "sourceScale": 0.3,
+      "sourceAnchor": [
+        443,
+        805
+      ],
+      "anchorPixels": [
+        128,
+        232
+      ],
+      "width": 256,
+      "height": 256,
+      "origin": {
+        "x": 0.5,
+        "y": 0.90625
+      }
+    }
+  }
+}

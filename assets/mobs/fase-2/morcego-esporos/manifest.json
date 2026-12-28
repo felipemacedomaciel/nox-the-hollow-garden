@@ -1,0 +1,64 @@
+{
+  "name": "spore-bat",
+  "width": 512,
+  "height": 512,
+  "facing": "left",
+  "frames": {
+    "dive-01": {
+      "path": "frames/dive-01.png",
+      "sha256": "0e3670627e7248dc54118894a88960600a1a160e9315b7670a82c334a4952670"
+    },
+    "flight-01": {
+      "path": "frames/flight-01.png",
+      "sha256": "12b5559604254087480c1ef71582890ce5d7858d32f339a34637f757bcf27906"
+    },
+    "flight-02": {
+      "path": "frames/flight-02.png",
+      "sha256": "dff051d31f689876fa52aa15c17ec38d75fae962e5b83ee9b89231f40ec59ccc"
+    },
+    "recovery-01": {
+      "path": "frames/recovery-01.png",
+      "sha256": "1f39552bf0d982936cf4cf9d2b99358966147e31108361f1a350db5a489dd0e2"
+    },
+    "recovery-02": {
+      "path": "frames/recovery-02.png",
+      "sha256": "cf4d48f7ad151dadca0c8f13526d10cb98bfe01ba3aba57517ba6f2b5985a66d"
+    },
+    "windup-01": {
+      "path": "frames/windup-01.png",
+      "sha256": "fdc86149067f434d38bade3f1e931c89baba0f6be260059599f2218abb3ee68a"
+    }
+  },
+  "sequences": {
+    "flight": {
+      "frames": [
+        "flight-01",
+        "flight-02"
+      ],
+      "fps": 5,
+      "repeat": -1
+    },
+    "windup": {
+      "frames": [
+        "windup-01"
+      ],
+      "fps": null,
+      "repeat": 0
+    },
+    "dive": {
+      "frames": [
+        "dive-01"
+      ],
+      "fps": null,
+      "repeat": 0
+    },
+    "recovery": {
+      "frames": [
+        "recovery-01",
+        "recovery-02"
+      ],
+      "fps": 3,
+      "repeat": 0
+    }
+  }
+}

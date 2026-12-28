@@ -308,16 +308,18 @@ test("morrer antes do checkpoint reinicia o caminho; pausa congela mobs e tiros"
   assert.equal(JSON.stringify(s), snapshot);
 });
 
-test("campanha inteira pode ser vencida só com comandos, sem editar estado", () => {
+test("campanha inteira e cálice podem ser vencidos só com comandos, sem editar estado", () => {
   const mission = require("./helpers/mission-controller.cjs");
   const boss = require("./helpers/controller.cjs");
   const s = playing();
   const rooms = new Set([s.room]);
-  for (let i = 0; i < 120 * 300 && ["playing", "dying"].includes(s.mode); i++) {
-    M.step(s, M.inBossRoom(s) ? boss(s) : mission(s));
+  for (let i = 0; i < 120 * 300 && ["playing", "dying"].includes(s.mode) && !s.player.bloodUnlocked; i++) {
+    M.step(s, s.reward ? { axis: Math.abs(s.reward.x - s.player.x) > 8 ? Math.sign(s.reward.x - s.player.x) : 0,
+      dropPressed: s.player.grounded && s.player.y < C.ground } : M.inBossRoom(s) ? boss(s) : mission(s));
     rooms.add(s.room);
   }
-  assert.equal(s.mode, "won", JSON.stringify({ room: s.room, hp: s.player.hp }));
+  assert.equal(s.reward?.stage, "claimed", JSON.stringify({ room: s.room, hp: s.player.hp }));
+  assert.equal(s.player.bloodUnlocked, true);
   assert.equal(rooms.size, M.ROOMS.length);
   assert.equal(s.kills, 9);
   assert.equal(s.stomps, 8);
@@ -525,4 +527,44 @@ test("boss vocaliza sem spammar por frame e pausa congela a cadência", () => {
   let roars = 0;
   for (let i = 0; i < 120; i++) { M.step(s); roars += s.events.filter(e => e.type === "bossGrowl").length; }
   assert.equal(roars, 0);
+});
+
+test("dash em mob sobrevivente protege contra contato imediato na primeira fase", () => {
+  let s, e;
+  for (let room = 0; room < M.BOSS_ROOM && !e; room++) {
+    const candidate = M.teleport(1, room); M.start(candidate);
+    const target = candidate.enemies.find(m => m.hp > 1);
+    if (target) { s = candidate; e = target; }
+  }
+  assert.ok(e); s.enemies = [e];
+  Object.assign(e, { x: 700, y: 400, action: "recover", timer: 3, hurt: 0 });
+  Object.assign(s.player, { x: 650, y: 400, facing: 1, dashCooldown: 0, grounded: false, invulnerable: 0 });
+  const hp = e.hp; M.step(s, { dashPressed: true }); assert.equal(e.hp, hp - 1);
+  Object.assign(s.player, { x: e.x, y: e.y, dashTime: 0, dashActive: false, invulnerable: 0 });
+  M.step(s); assert.equal(s.hits, 0);
+  e.dashContactGrace = 0;
+  Object.assign(s.player, { x: e.x, y: e.y, invulnerable: 0 });
+  M.step(s); assert.equal(s.hits, 1);
+});
+
+test("dash acerta mobs da primeira fase por ambos os lados e perto da cabeça", () => {
+  const seen = new Set();
+  for (let room = 0; room < M.BOSS_ROOM; room++) {
+    const template = M.teleport(1, room);
+    for (const initial of template.enemies) {
+      if (seen.has(initial.kind)) continue;
+      seen.add(initial.kind);
+      for (const direction of [-1, 1]) for (const position of ["body", "head"]) {
+        const s = M.teleport(1, room); M.start(s);
+        const e = s.enemies.find(m => m.kind === initial.kind); s.enemies = [e];
+        Object.assign(e, { x: 700, y: 400, homeX: 700, homeY: 400, hp: 3, action: "recover", timer: 5, hurt: 0 });
+        const y = position === "head" ? e.y - M.ENEMIES[e.kind].head - 12 : e.y - 10;
+        Object.assign(s.player, { x: 700 - direction * 110, y, facing: direction, grounded: false, dashCooldown: 0, invulnerable: 0 });
+        M.step(s, { dashPressed: true }); advance(s, .16);
+        assert.equal(e.hp, 2, `${e.kind} ${direction} ${position}`);
+        assert.equal(s.hits, 0, `${e.kind} ${direction} ${position}: dano no Nox`);
+      }
+    }
+  }
+  assert.equal(seen.size, 5);
 });

@@ -11,11 +11,11 @@
   ];
 
   function preload(scene) {
-    scene.load.json("opening-manifest", "assets/opening/manifest.json");
+    scene.load.json("opening-manifest", "assets/personagens/abertura/manifest.json");
     scene.load.once("filecomplete-json-opening-manifest", (_key, _type, manifest) => {
       for (const group of ["companion", "kidnapper", "abduction"]) {
         for (const sequence of Object.values(manifest.sequences[group])) {
-          for (const frame of sequence.frames) scene.load.image(frame.key, `assets/opening/${frame.path}`);
+          for (const frame of sequence.frames) scene.load.image(frame.key, `assets/personagens/abertura/${frame.path}`);
         }
       }
     });

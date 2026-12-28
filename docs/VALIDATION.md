@@ -1,10 +1,32 @@
 # Validação da entrega
 
+## Revisão da fase 2
+
+Foram executados 133 testes de lógica e a verificação de assets, incluindo
+64 quadros e efeitos do axolote. A verificação de rotas exercita a física
+dos apoios com os combates removidos, e o reservatório móvel é verificado
+separadamente. Ela não representa uma partida completa.
+
+Os 25 cenários selecionados do navegador informaram sucesso, incluindo
+salas, cálice, água, combate e teleporte. O processo do Playwright permaneceu
+aberto depois do último resultado e foi interrompido durante o encerramento.
+Ainda é necessário avaliar a fase e o chefe com uma partida humana completa.
+
+Os limites da patrulha de peixes e caracóis foram corrigidos. A documentação
+das portas e a mensagem final do atalho da gruta também foram atualizadas.
+
+## Registros anteriores
+
 Validação executada no ambiente Windows do projeto, com Node.js 26 e Chrome headless via Playwright.
 
 - `npm run check`: referências HTML, sintaxe dos módulos, PNGs e SVGs verificados.
-- `npm test`: **57 testes**, incluindo física, dash, salto, plataformas por sala, cinco arquétipos de inimigos, patrulha aérea, sequência, ressonância, contrapeso, revelação, checkpoints, vitória/derrota, servidor, voz, temas/loops e preservação do Nox default.
-- `npm run test:browser`: **47 testes aprovados**:
+- `npm test`: **80 testes**, incluindo física, dash, salto, plataformas por sala, cinco arquétipos de inimigos, patrulha aérea, sequência, ressonância, contrapeso, revelação, checkpoints, vitória/derrota, servidor, voz, temas/loops, cálice, sangue corrompido, protótipo da gruta, contenção dos reservatórios, margens externas e preservação do Nox default.
+- `npm run test:browser`: **53 testes aprovados**:
+  - Três salas da gruta atravessadas apenas por comandos, com correnteza, balsas, sangue e reservatório.
+  - Água sem upload de texturas por quadro, pausa e fallback Canvas com efeitos reduzidos.
+  - Aquisição do cálice, absorção pausável e cuspe pelo teclado real.
+  - Consumo e recomposição do sangue, custo de escudo, proteção do último escudo e ausência de repetição ao segurar X.
+  - Aquisição e disparo sem áudio e com efeitos reduzidos.
   - Tela inicial e carregamento sem requisições externas.
   - Movimento, salto e dash pelo teclado.
   - Renderização da arena e das poses do boss.

@@ -1,0 +1,574 @@
+{
+  "name": "Nox: The Hollow Garden — Gruta Fúngica do Lago Submerso",
+  "version": 1,
+  "stage": "kit principal para aprovação",
+  "assetCount": 21,
+  "units": "px; all coordinates local at original PNG size, origin top-left",
+  "assets": {
+    "ground-center": {
+      "path": "terrain/ground-center.png",
+      "width": 256,
+      "height": 256,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "solid geometry, not alpha-derived",
+      "repeat": [
+        "x"
+      ],
+      "landingLines": [
+        [
+          [
+            0,
+            32
+          ],
+          [
+            256,
+            32
+          ]
+        ]
+      ],
+      "join": {
+        "left": "surface y=32",
+        "right": "surface y=32",
+        "bottom": "rock-fill"
+      }
+    },
+    "inside-corner-left": {
+      "path": "terrain/inside-corner-left.png",
+      "width": 256,
+      "height": 256,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "solid geometry, not alpha-derived",
+      "repeat": [],
+      "verticalFaceApprox": 208,
+      "landingLines": [
+        [
+          [
+            235,
+            160
+          ],
+          [
+            256,
+            160
+          ]
+        ]
+      ],
+      "join": {
+        "above": "wall-left",
+        "bed": "offset bed down by 128 px from corner top"
+      }
+    },
+    "inside-corner-right": {
+      "path": "terrain/inside-corner-right.png",
+      "width": 256,
+      "height": 256,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "solid geometry, not alpha-derived",
+      "repeat": [],
+      "verticalFaceApprox": 48,
+      "landingLines": [
+        [
+          [
+            0,
+            160
+          ],
+          [
+            21,
+            160
+          ]
+        ]
+      ],
+      "join": {
+        "above": "wall-right",
+        "bed": "offset bed down by 128 px from corner top"
+      }
+    },
+    "lake-bank-left": {
+      "path": "terrain/lake-bank-left.png",
+      "width": 256,
+      "height": 256,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "solid geometry, not alpha-derived",
+      "repeat": [],
+      "landingLines": [
+        [
+          [
+            0,
+            32
+          ],
+          [
+            208,
+            32
+          ]
+        ]
+      ],
+      "verticalFaceApprox": 208,
+      "join": {
+        "groundSide": "left",
+        "below": "wall-left"
+      }
+    },
+    "lake-bank-right": {
+      "path": "terrain/lake-bank-right.png",
+      "width": 256,
+      "height": 256,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "solid geometry, not alpha-derived",
+      "repeat": [],
+      "landingLines": [
+        [
+          [
+            48,
+            32
+          ],
+          [
+            256,
+            32
+          ]
+        ]
+      ],
+      "verticalFaceApprox": 48,
+      "join": {
+        "groundSide": "right",
+        "below": "wall-right"
+      }
+    },
+    "rock-fill": {
+      "path": "terrain/rock-fill.png",
+      "width": 256,
+      "height": 256,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "solid full rectangle; optional visual fill beneath solid body",
+      "repeat": [
+        "x",
+        "y"
+      ]
+    },
+    "shallow-bed": {
+      "path": "terrain/shallow-bed.png",
+      "width": 256,
+      "height": 256,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "solid geometry, not alpha-derived",
+      "repeat": [
+        "x"
+      ],
+      "landingLines": [
+        [
+          [
+            0,
+            32
+          ],
+          [
+            256,
+            32
+          ]
+        ]
+      ],
+      "join": {
+        "left": "surface y=32",
+        "right": "surface y=32",
+        "bottom": "rock-fill"
+      }
+    },
+    "step-down": {
+      "path": "terrain/step-down.png",
+      "width": 256,
+      "height": 256,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "solid geometry, not alpha-derived",
+      "repeat": [],
+      "landingLines": [
+        [
+          [
+            0,
+            32
+          ],
+          [
+            111,
+            32
+          ]
+        ],
+        [
+          [
+            150,
+            160
+          ],
+          [
+            256,
+            160
+          ]
+        ]
+      ],
+      "stepHeight": 128,
+      "join": {
+        "low": "shift ground-center down by 128 px",
+        "high": "align ground-center to same tile top"
+      }
+    },
+    "step-up": {
+      "path": "terrain/step-up.png",
+      "width": 256,
+      "height": 256,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "solid geometry, not alpha-derived",
+      "repeat": [],
+      "landingLines": [
+        [
+          [
+            0,
+            160
+          ],
+          [
+            106,
+            160
+          ]
+        ],
+        [
+          [
+            145,
+            32
+          ],
+          [
+            256,
+            32
+          ]
+        ]
+      ],
+      "stepHeight": 128,
+      "join": {
+        "low": "shift ground-center down by 128 px",
+        "high": "align ground-center to same tile top"
+      }
+    },
+    "wall-left": {
+      "path": "terrain/wall-left.png",
+      "width": 256,
+      "height": 512,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "solid geometry, not alpha-derived",
+      "repeat": [
+        "y"
+      ],
+      "verticalFaceApprox": 208
+    },
+    "wall-right": {
+      "path": "terrain/wall-right.png",
+      "width": 256,
+      "height": 512,
+      "origin": [
+        0,
+        0
+      ],
+      "collision": "solid geometry, not alpha-derived",
+      "repeat": [
+        "y"
+      ],
+      "verticalFaceApprox": 48
+    },
+    "fungal-shelf-a": {
+      "origin": [
+        0,
+        0
+      ],
+      "path": "platforms/fungal-shelf-a.png",
+      "width": 256,
+      "height": 160,
+      "alphaBounds": [
+        13,
+        27,
+        242,
+        80
+      ],
+      "sourceScale": 0.28,
+      "landingLine": {
+        "x1": 22,
+        "x2": 234,
+        "y": 33
+      },
+      "attachmentPoints": [
+        [
+          128,
+          77
+        ]
+      ],
+      "collision": "one-way"
+    },
+    "fungal-shelf-b": {
+      "origin": [
+        0,
+        0
+      ],
+      "path": "platforms/fungal-shelf-b.png",
+      "width": 256,
+      "height": 160,
+      "alphaBounds": [
+        14,
+        27,
+        242,
+        74
+      ],
+      "sourceScale": 0.28,
+      "landingLine": {
+        "x1": 22,
+        "x2": 234,
+        "y": 33
+      },
+      "attachmentPoints": [
+        [
+          90,
+          70
+        ],
+        [
+          180,
+          70
+        ]
+      ],
+      "collision": "one-way"
+    },
+    "fungal-shelf-c": {
+      "origin": [
+        0,
+        0
+      ],
+      "path": "platforms/fungal-shelf-c.png",
+      "width": 256,
+      "height": 160,
+      "alphaBounds": [
+        15,
+        27,
+        242,
+        80
+      ],
+      "sourceScale": 0.28,
+      "landingLine": {
+        "x1": 22,
+        "x2": 234,
+        "y": 33
+      },
+      "attachmentPoints": [
+        [
+          70,
+          77
+        ]
+      ],
+      "collision": "one-way"
+    },
+    "mycelium-raft": {
+      "origin": [
+        0,
+        0
+      ],
+      "path": "platforms/mycelium-raft.png",
+      "width": 256,
+      "height": 160,
+      "alphaBounds": [
+        12,
+        27,
+        243,
+        82
+      ],
+      "sourceScale": 0.28,
+      "landingLine": {
+        "x1": 22,
+        "x2": 234,
+        "y": 33
+      },
+      "attachmentPoints": [],
+      "collision": "one-way"
+    },
+    "stalk-thin": {
+      "origin": [
+        0,
+        0
+      ],
+      "path": "supports/stalk-thin.png",
+      "width": 256,
+      "height": 320,
+      "alphaBounds": [
+        73,
+        20,
+        164,
+        278
+      ],
+      "sourceScale": 0.47,
+      "attachmentTop": [
+        128,
+        22
+      ],
+      "attachmentBottom": [
+        110,
+        270
+      ],
+      "collision": "none"
+    },
+    "stalk-thick": {
+      "origin": [
+        0,
+        0
+      ],
+      "path": "supports/stalk-thick.png",
+      "width": 256,
+      "height": 320,
+      "alphaBounds": [
+        46,
+        20,
+        188,
+        280
+      ],
+      "sourceScale": 0.47,
+      "attachmentTop": [
+        128,
+        22
+      ],
+      "attachmentBottom": [
+        119,
+        275
+      ],
+      "collision": "none"
+    },
+    "hanging-root": {
+      "origin": [
+        0,
+        0
+      ],
+      "path": "supports/hanging-root.png",
+      "width": 256,
+      "height": 320,
+      "alphaBounds": [
+        79,
+        20,
+        174,
+        250
+      ],
+      "sourceScale": 0.47,
+      "attachmentTop": [
+        128,
+        22
+      ],
+      "attachmentBottom": [
+        120,
+        247
+      ],
+      "collision": "none"
+    },
+    "root-base": {
+      "origin": [
+        0,
+        0
+      ],
+      "path": "supports/root-base.png",
+      "width": 256,
+      "height": 160,
+      "alphaBounds": [
+        21,
+        23,
+        232,
+        107
+      ],
+      "sourceScale": 0.36,
+      "attachmentTop": [
+        128,
+        25
+      ],
+      "attachmentBottom": [
+        128,
+        100
+      ],
+      "collision": "none"
+    },
+    "tunnel-open": {
+      "origin": [
+        0,
+        0
+      ],
+      "path": "passages/tunnel-open.png",
+      "width": 320,
+      "height": 320,
+      "alphaBounds": [
+        13,
+        105,
+        307,
+        301
+      ],
+      "sourceScale": 0.32,
+      "floorLine": {
+        "x1": 20,
+        "x2": 300,
+        "y": 300
+      },
+      "openingBoundsApprox": [
+        95,
+        160,
+        235,
+        300
+      ],
+      "collision": "game-state-dependent"
+    },
+    "tunnel-blocked": {
+      "origin": [
+        0,
+        0
+      ],
+      "path": "passages/tunnel-blocked.png",
+      "width": 320,
+      "height": 320,
+      "alphaBounds": [
+        13,
+        105,
+        307,
+        300
+      ],
+      "sourceScale": 0.32,
+      "floorLine": {
+        "x1": 20,
+        "x2": 300,
+        "y": 300
+      },
+      "openingBoundsApprox": [
+        95,
+        160,
+        235,
+        300
+      ],
+      "collision": "game-state-dependent"
+    }
+  },
+  "preview": "room-preview.png",
+  "guide": "technical-guide.png",
+  "notes": [
+    "PNG RGBA. A água é um objeto/camada independente, não é parte de nenhuma peça.",
+    "Linhas de pouso são aproximações da superfície visual; em Phaser, mantenha o collider simples ou poligonal separado do sprite.",
+    "Apoios decorativos não têm colisão.",
+    "Fundos e decoração complementar são etapas posteriores."
+  ]
+}

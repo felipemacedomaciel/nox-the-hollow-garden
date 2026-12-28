@@ -38,6 +38,8 @@ button:hover{color:#fff}
 .health{display:flex;gap:8px;margin:10px 0 15px;height:20px}
 .heart{width:17px;height:21px;display:inline-block;background:#e0e9de;clip-path:polygon(5% 20%,25% 4%,50% 18%,75% 4%,95% 20%,90% 65%,50% 100%,10% 65%);filter:drop-shadow(0 0 4px #b2d0bf66)}
 .heart.empty{background:#a7bbaf20}
+.heart.extra-shield{background:#c78ddd;filter:drop-shadow(0 0 4px #be76d7);margin-left:4px}
+.heart.extra-shield.empty{background:#8e699540;filter:none}
 .dash-status{display:flex;gap:9px;align-items:center}
 #dash-meter{width:59px;height:2px;background:#acbbaf2b;display:block}
 #dash-meter i{display:block;width:100%;height:100%;background:#abc8c1;box-shadow:0 0 5px #b1dbd25c}
@@ -98,7 +100,7 @@ h1.result>small{font-size:10px;letter-spacing:3px;margin-top:15px}
 .tutorial::backdrop{background:#04090fdb}
 .tutorial-layout{display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center}
 .tutorial-character{text-align:center;align-self:stretch;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line);padding-right:25px}
-.tutorial-nox{background:url("../assets/nox/nox-idle.png") no-repeat 0 0;background-size:768px 210px;width:192px;height:210px;margin:0 auto;filter:drop-shadow(0 12px 12px #0007)}
+.tutorial-nox{background:url("../assets/personagens/nox/atual/nox-idle.png") no-repeat 0 0;background-size:768px 210px;width:192px;height:210px;margin:0 auto;filter:drop-shadow(0 12px 12px #0007)}
 .tutorial-character>span{font:8px Arial,sans-serif;letter-spacing:2px;color:#a1ada3;margin-top:20px}
 .tutorial h2{font-weight:400;font-size:clamp(24px,3vw,39px);margin:12px 0}
 #tutorial-copy{color:#adbbb1;font-size:14px;line-height:1.7}
@@ -136,3 +138,18 @@ kbd{font:8px Arial,sans-serif;min-width:20px;text-align:center;padding:5px 6px;b
 @media(max-width:1150px){.site-frame{padding:0 30px}.controls{gap:12px}.combat-tip{max-width:200px;font-size:8px}.hud{padding:20px}.boss-hud{bottom:18px}.boss-name strong{font-size:16px}}
 @media(max-width:760px){.site-frame{padding:0 13px}.site-header{height:68px}.wordmark{font-size:20px;letter-spacing:3px;gap:8px}.wordmark>span{font-size:7px;padding-left:12px;margin-left:0;letter-spacing:1.4px}.edition{font-size:7px;letter-spacing:.5px}.edition-separator{display:none}.chapter-line{font-size:6px;letter-spacing:1px;padding:20px 0 12px}.chapter-number{font-size:6px}.under-game{flex-wrap:wrap;padding:15px 0;gap:12px}.controls{gap:9px;flex-wrap:wrap}.controls b{font-size:8px}.combat-tip{text-align:left;max-width:none}.site-footer{font-size:6px;letter-spacing:.7px}.mobile-note{display:block}.title-ornament{display:none}.overlay-eyebrow{font-size:5px;letter-spacing:1.5px}h1>span{font-size:47px;letter-spacing:9px}h1>small{font-size:10px;letter-spacing:2px;margin-top:5px}#overlay-copy{font-size:9px;margin:12px 0;line-height:1.6}.primary{padding:9px 14px;font-size:8px;min-width:170px}.overlay-note{font-size:5px;margin-top:10px;letter-spacing:1px}.hud{padding:11px}.health{gap:5px;height:15px;margin:5px 0 8px}.heart{width:12px;height:15px}.hud-eyebrow{font-size:6px}.hud-actions button{min-height:23px;min-width:24px}.boss-hud{bottom:9px;width:52%}.boss-name strong{font-size:12px}.boss-name small{font-size:5px;margin-bottom:3px;letter-spacing:1px}.boss-health{margin:7px 0 4px}#boss-hint{font-size:5px}.encounter-label strong{font-size:21px}.message{font-size:7px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.blood-status{margin-top:12px;width:180px}
+.blood-meter{width:150px;max-width:100%;height:7px;margin:6px 0;border:1px solid #b581b366;background:#160d20}
+.blood-meter i{display:block;height:100%;background:linear-gradient(90deg,#a82447,#ce3652 50%,#974ac2);width:100%}
+.blood-status small{display:block;font-size:10px;letter-spacing:.04em;color:#c7a4bc}
+.blood-low .blood-meter{border-color:#ef8398}
+.blood-low small{color:#ffc0c9}
+.reward-caption{position:absolute;z-index:8;bottom:10%;left:12%;right:12%;text-align:center;font:clamp(14px,2vw,25px) Georgia,serif;color:#e7c6df;text-shadow:0 2px 5px #000;pointer-events:none}
+.travel{color:var(--ink);background:radial-gradient(ellipse at top left,#263b3b,#0b141c 75%);border:1px solid #9fb39b66;padding:28px;width:min(420px,88vw);box-shadow:0 20px 100px #000b}
+.travel::backdrop{background:#04090fdb}
+.travel form{display:grid;gap:12px}
+.travel h2{font:28px Georgia,serif;margin:0 0 8px}
+.travel label{font:11px Arial,sans-serif;letter-spacing:1px;color:#b7c9bd}
+.travel select,.travel button{color:#d4dfcf;background:#132021;border:1px solid #9fb39b66;padding:10px;font:14px Georgia,serif}
+.travel-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+.travel .primary{min-width:0;letter-spacing:0;display:block}

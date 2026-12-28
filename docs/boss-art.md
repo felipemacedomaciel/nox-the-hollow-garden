@@ -2,7 +2,7 @@
 
 Arte vetorial original para **Nox: The Hollow Garden**. Guardião melancólico de casca púrpura, raízes baixas e flor parasitária: sem referências copiadas de Terraria.
 
-| Arquivo em `assets/boss/` | Estado | Dimensão |
+| Arquivo em `assets/bosses/jardineiro-oco/arte-antiga/` | Estado | Dimensão |
 | --- | --- | --- |
 | `boss-idle.svg` | Repouso; olhos violeta/branco | 360 × 300 |
 | `boss-attack.svg` | Carga; pétalas eriçadas e veios acesos | 360 × 300 |

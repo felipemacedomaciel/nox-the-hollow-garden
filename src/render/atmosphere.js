@@ -39,17 +39,20 @@
   }
 
   function build(scene, state) {
-    const data = scene.atmosphere, room = state.journey ? state.room : "arena";
+    const data = scene.atmosphere, room = state.lagoon ? `lagoon:${state.lagoon.room}` : state.journey ? state.room : "arena";
     if (data.room === room) return false;
     data.room = room; data.reduced = null;
     data.wind.removeAll(true); data.plants.length = 0;
     const c = data.atlas.context;
     c.clearRect(0, 0, 2048, 352);
+    // The lagoon paints its own aquatic growth with its cached terrain.
+    // Do not reuse the garden's grass strips and hanging ivy here.
+    if (state.lagoon) { data.atlas.refresh(); return true; }
     c.save(); c.beginPath(); c.rect(0, 0, 1440, 90); c.clip();
     c.translate(0, -600); root.NoxArena.paintVegetation(c, 0, true, true); c.restore();
     c.save(); c.beginPath(); c.rect(0, 90, 1440, 120); c.clip();
     c.translate(0, -610); root.NoxArena.paintVegetation(c, 0, true, false, []); c.restore();
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; !state.lagoon && i < 18; i++) {
       addPlant(scene, data.wind, data.plants, `ground-${i}`, i * 80 + 40, 660, 60 / 90, i * 0.48);
       addPlant(scene, data.wind, data.plants, `lower-${i}`, i * 80 + 40, 790, 90 / 120, i * 0.48 + 1);
     }
@@ -87,7 +90,8 @@
     sway(data.plants, scene.visualTime, reduced);
     const t = reduced ? 0 : scene.visualTime * 0.12;
     data.clouds.forEach((image, i) => image.setPosition(
-      190 + i * 360 + Math.sin(t + i * 2.3) * 65, 624 + Math.sin(t * 0.7 + i) * 10));
+      190 + i * 360 + Math.sin(t + i * 2.3) * 65,
+      (state.lagoon ? root.NoxModel.LAGOON.waterY(state) - 18 : 624) + Math.sin(t * 0.7 + i) * 10));
     data.motes.forEach((image, i) => image.setPosition(
       95 + (i * 137.41 % 1250) + Math.sin(t * 1.5 + i * 7) * 9,
       170 + (i * 81.73 % 450) + Math.cos(t + i * 2) * 12));

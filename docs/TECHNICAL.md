@@ -34,9 +34,9 @@ As constantes de movimento, vida, dash e salto ficam em `src/game/model.js`, obj
 
 Tempos e velocidades dos padrões estão em `updateBoss`. Preserve os avisos para que os ataques continuem legíveis.
 
-Os quadros ativos do boss vêm do manifesto em `assets/Nox-Jardineiro-Oco-Assets-V1`, carregados por `src/render/boss.js`; os SVGs anteriores continuam preservados. O modelo usa a altura da flor como superfície de ataque e a origem da imagem nos pés. A animação do Nox usa os sprites fornecidos (quatro quadros por ação), com correção da âncora dos quadros aéreos.
+Os quadros ativos do boss vêm do manifesto em `assets/bosses/jardineiro-oco/animacoes`, carregados por `src/render/boss.js`; os SVGs anteriores continuam preservados. O modelo usa a altura da flor como superfície de ataque e a origem da imagem nos pés. A animação do Nox usa os sprites fornecidos (quatro quadros por ação), com correção da âncora dos quadros aéreos.
 
-Os originais do Nox ficam em `assets/nox-default/`; os PNGs ativos em `assets/nox/` receberam um retoque determinístico de expressão/desgaste. `tools/style-nox.py` (Python/Pillow opcional) regenera a variante mantendo dimensões e alfa de cada quadro. Os checksums originais estão em `docs/nox-default-sha256.json`.
+Os originais do Nox ficam em `assets/personagens/nox/original/`; os PNGs ativos em `assets/personagens/nox/atual/` receberam um retoque determinístico de expressão/desgaste. `tools/style-nox.py` (Python/Pillow opcional) regenera a variante mantendo dimensões e alfa de cada quadro. Os checksums originais estão em `docs/nox-default-sha256.json`.
 
 A música usa quatro fontes nativas em loop criadas uma vez: exploração, tensão, boss e menu. `setMood("silence")` recua as quatro na entrada, `corruption` acrescenta tensão à exploração, `boss` troca para outra composição e `menu` seleciona um arranjo sem percussão, de notas mais espaçadas.
 

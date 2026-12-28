@@ -9,10 +9,13 @@
   <link rel="icon" href="assets/ui/emblem.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles/main.css">
   <script src="vendor/phaser-3.90.0.min.js" defer></script>
+  <script src="src/game/lagoon.js" defer></script>
   <script src="src/game/model.js" defer></script>
   <script src="src/render/arena.js" defer></script>
   <script src="src/render/atmosphere.js" defer></script>
   <script src="src/render/boss.js" defer></script>
+  <script src="src/render/blood.js" defer></script>
+  <script src="src/render/lagoon.js" defer></script>
   <script src="src/render/journey.js" defer></script>
   <script src="src/render/title.js" defer></script>
   <script src="src/render/opening.js" defer></script>
@@ -26,15 +29,20 @@
       <span class="edition"><i></i> DEMO 0.4.0 <span class="edition-separator">/</span> PC · NAVEGADOR</span>
     </header>
     <main>
-      <div class="chapter-line"><span>UM JARDIM ESQUECIDO. ALGO AINDA RESPIRA.</span><span class="chapter-number">CAPÍTULO ZERO <b>01</b></span></div>
+      <div class="chapter-line"><span>UM JARDIM ESQUECIDO. ALGO AINDA RESPIRA.</span><span class="chapter-number" id="chapter-label">CAPÍTULO UM · 01</span></div>
       <section class="game-frame" aria-label="Nox: The Hollow Garden, caminho até a estufa e batalha contra um boss">
-        <div id="game" role="application" tabindex="0" aria-label="Jogo. A e D ou setas para andar, espaço para pular, Shift para dash, S ou seta para baixo para descer de plataformas."></div>
+        <div id="game" role="application" tabindex="0" aria-label="Jogo. A e D ou setas para andar, espaço para pular, Shift para dash, S ou seta para baixo para descer de plataformas, X para cuspir sangue após obter o cálice."></div>
         <div class="game-vignette" aria-hidden="true"></div>
         <div id="hud" class="hud" hidden>
           <div class="player-status">
             <span class="hud-eyebrow">NOX</span>
             <div id="health" class="health" aria-label="5 de 5 pontos de vida"></div>
             <div class="dash-status"><span id="dash-meter"><i></i></span><span id="dash-label">DASH PRONTO</span></div>
+            <div id="blood-status" class="blood-status" hidden>
+              <span class="hud-eyebrow">SANGUE CORROMPIDO</span>
+              <div id="blood-meter" class="blood-meter" role="progressbar" aria-label="Sangue corrompido" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="blood-fill"></i></div>
+              <small id="blood-warning">X · Cuspir sangue</small>
+            </div>
           </div>
           <div class="hud-actions"><button id="sound" aria-label="Desativar som" title="Ativar/desativar som (M)">SOM ON</button><button id="help" aria-label="Ver controles" title="Ver controles (H)">?</button><button id="pause" aria-label="Pausar" title="Pausar (Esc)">Ⅱ</button><button id="fullscreen" aria-label="Tela cheia" title="Tela cheia (F)">⛶</button></div>
         </div>
@@ -76,7 +84,25 @@
             </div>
           </div>
         </dialog>
+        <dialog id="travel" class="travel" aria-labelledby="travel-title">
+          <form id="travel-form">
+            <span class="overlay-eyebrow">NOX · NAVEGAÇÃO</span>
+            <h2 id="travel-title">Selecionar sala</h2>
+            <label for="travel-chapter">Fase</label>
+            <select id="travel-chapter">
+              <option value="1">1 · Jardim</option>
+              <option value="2">2 · Gruta Fúngica</option>
+            </select>
+            <label for="travel-room">Sala</label>
+            <select id="travel-room"></select>
+            <div class="travel-actions">
+              <button type="button" id="travel-cancel">Cancelar</button>
+              <button type="submit" class="primary">Teleportar</button>
+            </div>
+          </form>
+        </dialog>
         <div id="message" class="message" role="status" aria-live="polite"></div>
+        <div id="reward-caption" class="reward-caption" role="status" hidden></div>
         <div class="loading-error" id="loading-error" hidden role="alert"></div>
         <output id="fps-monitor" class="fps-monitor" aria-label="Taxa de quadros">FPS --</output>
         <section id="opening" class="opening" aria-label="Abertura: o que a noite levou" hidden>
@@ -100,6 +126,7 @@
           <span><kbd>S</kbd><em>/</em><kbd>↓</kbd> <b>Descer plataforma</b></span>
           <span><kbd>Espaço</kbd> <b>Pular</b></span>
           <span><kbd>Shift</kbd> <b>Dash</b></span>
+          <span><kbd>X</kbd> <b>Cuspir · após o cálice</b></span>
           <span><kbd>Esc</kbd> <b>Pausar</b></span>
           <span><kbd>R</kbd> <b>Recomeçar</b></span>
         </div>

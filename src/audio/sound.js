@@ -23,6 +23,19 @@
           at: start + BEAT * (0.5 + i * 4), pitch, length: BEAT * 5, volume: 0.085, voice: "bell",
         }));
         notes.push({ at: start, pitch: chord[0] - 12, length: BEAT * 7.8, volume: 0.035, voice: "bass" });
+      } else if (tension === "axolote") {
+        const root = [38, 41, 36, 43, 39, 34, 41, 33][bar];
+        for (let i = 0; i < 8; i++) notes.push({
+          at: start + i * BEAT / 2, pitch: root + [0, 7, 12, 3, 10, 15, 7, 5][i],
+          length: BEAT * .65, volume: i % 2 ? .055 : .085, voice: "pulse",
+        });
+        for (const pitch of [root + 24, root + 31, root + 39]) notes.push({
+          at: start, pitch, length: BEAT * 4.5, volume: .038, voice: "strings",
+        });
+        for (let i = 0; i < 4; i++) notes.push({
+          at: start + i * BEAT, pitch: 32, length: .65, volume: i === 0 ? .14 : .07, voice: "drum",
+        });
+        notes.push({ at: start, pitch: root - 12, length: BEAT * 3.6, volume: .11, voice: "bass" });
       } else if (tension === "boss") {
         // Separate score, not the exploration tune louder.
         const root = [38, 34, 31, 33][bar % 4];
@@ -146,18 +159,21 @@
           this.music = this.context.createGain();
           this.tension = this.context.createGain();
           this.bossMusic = this.context.createGain();
+          this.axoloteMusic = this.context.createGain();
           this.menuMusic = this.context.createGain();
-          this.music.gain.value = ["boss", "silence", "menu"].includes(this.mood) ? 0 : 0.48;
+          this.music.gain.value = ["boss", "axolote", "silence", "menu"].includes(this.mood) ? 0 : 0.48;
           this.tension.gain.value = this.mood === "corruption" ? 0.16 : 0;
           this.bossMusic.gain.value = this.mood === "boss" ? 0.62 : 0;
+          this.axoloteMusic.gain.value = this.mood === "axolote" ? 0.60 : 0;
           this.menuMusic.gain.value = this.mood === "menu" ? 0.55 : 0;
           this.music.connect(this.master);
           this.tension.connect(this.master);
           this.bossMusic.connect(this.master);
+          this.axoloteMusic.connect(this.master);
           this.menuMusic.connect(this.master);
           const start = this.context.currentTime + 0.08;
           // Render once, then let native buffer sources loop without JS timers.
-          const buffers = [false, true, "boss", "menu"].map((tense, index) => {
+          const buffers = [false, true, "boss", "menu", "axolote"].map((tense, index) => {
             const data = preparedAudio ? preparedAudio.music[index] : renderScore(22050, tense);
             const buffer = this.context.createBuffer(1, data.length, 22050);
             buffer.copyToChannel(data, 0);
@@ -168,7 +184,7 @@
             const source = this.context.createBufferSource();
             source.buffer = buffer;
             source.loop = true;
-            source.connect([this.music, this.tension, this.bossMusic, this.menuMusic][i]);
+            source.connect([this.music, this.tension, this.bossMusic, this.menuMusic, this.axoloteMusic][i]);
             source.start(when);
             this.sources.push(source);
           });
@@ -209,11 +225,12 @@
       if (this.mood === mood) return;
       this.mood = mood;
       if (!this.context || !this.music) return;
-      const boss = mood === "boss", silence = mood === "silence", menu = mood === "menu";
-      const fade = silence ? 0.07 : boss ? 0.22 : 0.8;
-      this.music.gain.setTargetAtTime(boss || silence || menu ? 0 : 0.48, this.context.currentTime, fade);
+      const axolote = mood === "axolote", boss = mood === "boss", silence = mood === "silence", menu = mood === "menu";
+      const fade = silence ? 0.07 : boss || axolote ? 0.22 : 0.8;
+      this.music.gain.setTargetAtTime(boss || axolote || silence || menu ? 0 : 0.48, this.context.currentTime, fade);
       this.tension.gain.setTargetAtTime(mood === "corruption" ? 0.16 : 0, this.context.currentTime, fade);
       this.bossMusic.gain.setTargetAtTime(boss ? 0.62 : 0, this.context.currentTime, fade);
+      this.axoloteMusic.gain.setTargetAtTime(axolote ? 0.60 : 0, this.context.currentTime, fade);
       this.menuMusic.gain.setTargetAtTime(menu ? 0.55 : 0, this.context.currentTime, fade);
     }
     growl(rate = 1, volume = 1) {
@@ -254,7 +271,27 @@
       if (event === "charge") this.growl(1.5, 0.62);
       if (event === "phase") this.growl(0.8, 1);
       if (event === "bossDying") this.growl(0.72, 0.7);
+      if (event === "axoloteReveal") this.growl(0.58, 0.72);
       const notes = {
+        axoloteReveal: [[90, 42, .9, "sawtooth", .24], [430, 155, .65, "sine", .20], [180, 85, 1.1, "triangle", .23]],
+        axoloteEmerge: [[280, 95, .35, "sine", .18], [120, 50, .3, "triangle", .16]],
+        axoloteTail: [[125, 38, .38, "triangle", .25]],
+        axoloteBubbles: [[540, 230, .3, "sine", .16], [310, 125, .35, "triangle", .14]],
+        axoloteEnrage: [[110, 50, .9, "sawtooth", .22], [350, 110, .75, "sine", .2]],
+        waterSplash: [[320, 95, 0.18, "sawtooth", 0.08], [140, 48, 0.24, "triangle", 0.17]],
+        waterStep: [[280, 110, 0.1, "sine", 0.12], [90, 42, 0.13, "triangle", 0.12]],
+        waterValve: [[120, 260, 0.5, "triangle", 0.21]],
+        waterRescue: [[160, 75, 0.25, "sine", 0.2]],
+        bloodSpit: [[165, 52, 0.15, "sawtooth", 0.2], [510, 125, 0.09, "triangle", 0.24]],
+        bloodImpact: [[110, 38, 0.13, "triangle", 0.23], [380, 85, 0.06, "sawtooth", 0.08]],
+        bloodHit: [[340, 90, 0.15, "triangle", 0.3]],
+        bloodLow: [[330, 220, 0.3, "sine", 0.25]],
+        bloodBlocked: [[150, 115, 0.14, "triangle", 0.2]],
+        bloodSacrifice: [[105, 40, 0.32, "triangle", 0.3], [390, 130, 0.18, "sine", 0.18]],
+        bloodRestore: [[240, 380, 0.14, "sine", 0.12]],
+        chaliceDrop: [[420, 610, 0.6, "sine", 0.22]],
+        chalicePickup: [[85, 190, 0.8, "triangle", 0.18], [280, 430, 0.8, "sine", 0.14]],
+        bloodAwaken: [[330, 660, 0.7, "sine", 0.25], [165, 330, 0.7, "triangle", 0.16]],
         jump: [210, 330, 0.11, "sine"],
         footstep: [[105, 48, 0.11, "triangle", 0.24], [720, 210, 0.045, "sawtooth", 0.065]],
         land: [[95, 42, 0.14, "triangle", 0.3], [510, 180, 0.06, "sine", 0.08]],
@@ -313,7 +350,7 @@
     preparingAudio = new Promise(resolve => {
       function fallback() {
         try {
-          preparedAudio = { music: [false, true, "boss", "menu"].map(mood => renderScore(22050, mood)),
+          preparedAudio = { music: [false, true, "boss", "menu", "axolote"].map(mood => renderScore(22050, mood)),
             roar: renderGrowl() };
         } catch { preparedAudio = null; }
         resolve();

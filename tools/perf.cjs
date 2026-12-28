@@ -18,9 +18,9 @@ const { reach } = require("../tests/helpers/browser.cjs");
   });
   const reports = [];
   try {
-    for (const scenario of ["menu", "boss", "room9"]) {
+    for (const scenario of ["menu", "boss", "room9", "lagoon"]) {
       const page = await browser.newPage({ viewport: { width: 1440, height: 1080 } });
-      await page.goto(`http://127.0.0.1:${server.address().port}/?test=1${scenario === "boss" ? "&boss=1" : ""}`);
+      await page.goto(`http://127.0.0.1:${server.address().port}/?test=1${scenario === "boss" ? "&boss=1" : scenario === "lagoon" ? "&lagoon=1" : ""}`);
       await page.locator("#play:enabled").waitFor();
       const clickStart = Date.now();
       if (scenario === "menu") await page.locator("#menu-audio").click();

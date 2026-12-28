@@ -1,0 +1,139 @@
+{
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "format": "PNG RGBA"
+  },
+  "mobs": {
+    "mycelium-spider": {
+      "frames": {
+        "idle-01": {
+          "path": "mycelium-spider/idle-01.png",
+          "sha256": "1ee3f696e1f2c7eea963716d91902be88c16001c1b6a470e91f871971efe39ce",
+          "bounds": [
+            107,
+            16,
+            410,
+            441
+          ]
+        },
+        "idle-02": {
+          "path": "mycelium-spider/idle-02.png",
+          "sha256": "c918458ff0af7935d7c033a2dc88f2f29b411674821be2625cb1a891e8cf422e",
+          "bounds": [
+            100,
+            15,
+            401,
+            445
+          ]
+        },
+        "windup-01": {
+          "path": "mycelium-spider/windup-01.png",
+          "sha256": "21efc118d6b91fa273920dfe09b3b786ce158c7f64e0fd4cbf31d1cdb27a1ba4",
+          "bounds": [
+            130,
+            18,
+            377,
+            417
+          ]
+        },
+        "drop-01": {
+          "path": "mycelium-spider/drop-01.png",
+          "sha256": "d4a202de83728a4442dd6a531d5ce4106ca3cbd1b7419764a68c55fc8c51c165",
+          "bounds": [
+            78,
+            15,
+            442,
+            485
+          ]
+        },
+        "recovery-01": {
+          "path": "mycelium-spider/recovery-01.png",
+          "sha256": "8fd56be5223e6050c4e543274da435ffae27c78a6f0e49a3fb75beb5c8fd978e",
+          "bounds": [
+            38,
+            16,
+            461,
+            446
+          ]
+        },
+        "ascend-01": {
+          "path": "mycelium-spider/ascend-01.png",
+          "sha256": "dea622017c17203d648e5c381daa7cd17fc13471ef0ccd41900d55eeae5d954d",
+          "bounds": [
+            122,
+            11,
+            402,
+            390
+          ]
+        }
+      },
+      "suggested_idle_fps": 3
+    },
+    "fungal-toad": {
+      "frames": {
+        "idle-01": {
+          "path": "fungal-toad/idle-01.png",
+          "sha256": "59c9dfc40eb8371a09eab807fb87686d0a4d3b2a994616eeb70a7c610a0c341c",
+          "bounds": [
+            74,
+            160,
+            444,
+            424
+          ]
+        },
+        "idle-02": {
+          "path": "fungal-toad/idle-02.png",
+          "sha256": "7ecdf390899f3474499f32028ae7fffbba751f958b041e1bcbdc3af2fc207a12",
+          "bounds": [
+            71,
+            139,
+            434,
+            429
+          ]
+        },
+        "windup-01": {
+          "path": "fungal-toad/windup-01.png",
+          "sha256": "afaaaeb3ef9c7f00d84350a93fd0226dd576e1ae8eb1d20d6d07a794d6b8ebb6",
+          "bounds": [
+            62,
+            166,
+            438,
+            429
+          ]
+        },
+        "jump-01": {
+          "path": "fungal-toad/jump-01.png",
+          "sha256": "8bc906f21d8cf62082e42eec570cec4c44dc669ce977b7ac9472015960a5ff95",
+          "bounds": [
+            36,
+            38,
+            487,
+            378
+          ]
+        },
+        "landing-01": {
+          "path": "fungal-toad/landing-01.png",
+          "sha256": "c9f4dc95eaabf2c90096a5182af1603e4e66be6b169ba47c759d32c9ff508cb4",
+          "bounds": [
+            55,
+            137,
+            441,
+            424
+          ]
+        },
+        "recovery-01": {
+          "path": "fungal-toad/recovery-01.png",
+          "sha256": "f9e57513845ad671c8973df36ce734e54461f676b7a1cbf0b18e93dcbcc4da47",
+          "bounds": [
+            52,
+            158,
+            443,
+            419
+          ]
+        }
+      },
+      "suggested_idle_fps": 3
+    }
+  }
+}

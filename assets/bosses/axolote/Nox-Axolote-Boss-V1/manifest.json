@@ -1,0 +1,480 @@
+{
+  "boss": "axolote",
+  "status": "rascunho para revisão",
+  "canvas": [
+    1024,
+    512
+  ],
+  "suggested_origin": [
+    0.5,
+    0.5
+  ],
+  "animations": {
+    "idle": {
+      "fps_suggested": 5,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "bosses/axolote/idle/idle_01.png",
+          "duration_ms": 200,
+          "sha256": "d259b97f368c47b2b7f0983bfc0716b233cdcf7e23d8f5a12d59e2bd5a14f906"
+        },
+        {
+          "path": "bosses/axolote/idle/idle_02.png",
+          "duration_ms": 200,
+          "sha256": "b923952766d480eca0ece6c1a9193a1f10fb5e5089461dc3092ae7b34680f22e"
+        },
+        {
+          "path": "bosses/axolote/idle/idle_03.png",
+          "duration_ms": 200,
+          "sha256": "61fb2ca3d1da5ae0edef38c6593e0d4eaf602aa7de8db36f8663fdab878fd9be"
+        },
+        {
+          "path": "bosses/axolote/idle/idle_04.png",
+          "duration_ms": 200,
+          "sha256": "2b3027a518a25ab96c548b156d6cff4536f9021c16c6e31c29870000fe6bcb71"
+        }
+      ]
+    },
+    "swim": {
+      "fps_suggested": 8,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "bosses/axolote/swim/swim_01.png",
+          "duration_ms": 125,
+          "sha256": "8ea260782e33aab4b0f89ff124c01460843ebc1bd7d10cee9aacc7c08def6ada"
+        },
+        {
+          "path": "bosses/axolote/swim/swim_02.png",
+          "duration_ms": 125,
+          "sha256": "f05cf7519109036f7cf7a1b5e9aecd8d46a1c39af3c54c387051cb26735932c3"
+        },
+        {
+          "path": "bosses/axolote/swim/swim_03.png",
+          "duration_ms": 125,
+          "sha256": "13c2361842fec60f16ac8e919370a2e1d1db7eedde6c005de275a2b7d8eac902"
+        },
+        {
+          "path": "bosses/axolote/swim/swim_04.png",
+          "duration_ms": 125,
+          "sha256": "d016504b1fa9e352a2195facc63ed3331fc7da6b2d2758fabb11833856546978"
+        },
+        {
+          "path": "bosses/axolote/swim/swim_05.png",
+          "duration_ms": 125,
+          "sha256": "140ce5a8080149c8ced25a548a08d95920c46e3511d45a645bf5c270fb670a7a"
+        },
+        {
+          "path": "bosses/axolote/swim/swim_06.png",
+          "duration_ms": 125,
+          "sha256": "364a73bc3faa0bec01f54405311260426b430d7f7803c48cf0e42c9edd5013ee"
+        }
+      ]
+    },
+    "dive": {
+      "fps_suggested": 6,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "bosses/axolote/dive/dive_01.png",
+          "duration_ms": 167,
+          "sha256": "4aa31dd517aafcca2146d24d85a4ba79b655f264b191cdaa3d13274331003479"
+        },
+        {
+          "path": "bosses/axolote/dive/dive_02.png",
+          "duration_ms": 167,
+          "sha256": "c8858e52a1002c5c2111a36fadf5024980db70dd66774573150dba1425b114b3"
+        },
+        {
+          "path": "bosses/axolote/dive/dive_03.png",
+          "duration_ms": 167,
+          "sha256": "99cf0aea82b4242a3f2e60974aa8a22e09980173d66c1578079924d718156f98"
+        },
+        {
+          "path": "bosses/axolote/dive/dive_04.png",
+          "duration_ms": 167,
+          "sha256": "786a8aac50336d3e8b068c28f6b940c3a2db68e5c822964326baee2da48c9e1c"
+        }
+      ]
+    },
+    "emerge": {
+      "fps_suggested": 6,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "bosses/axolote/emerge/emerge_01.png",
+          "duration_ms": 167,
+          "sha256": "499aadde7cfcda7fab224ba0f98a4c815f0747f869f2a6965fc593c673a949f1"
+        },
+        {
+          "path": "bosses/axolote/emerge/emerge_02.png",
+          "duration_ms": 167,
+          "sha256": "d9bc06eea674f1d943356008be2bcf55bc4909d3f65e3023a3bf7bccbf322823"
+        },
+        {
+          "path": "bosses/axolote/emerge/emerge_03.png",
+          "duration_ms": 167,
+          "sha256": "69f6e3aac6e9ff86438ab7e57222b4842afac6312d7553a069c2dd426de29685"
+        },
+        {
+          "path": "bosses/axolote/emerge/emerge_04.png",
+          "duration_ms": 167,
+          "sha256": "b13f5ad1c58e6cf678f9fa4cfb2a8dc5cabe156fa5ce8ca02ab48ab704e6be66"
+        },
+        {
+          "path": "bosses/axolote/emerge/emerge_05.png",
+          "duration_ms": 167,
+          "sha256": "12e74432f85f20084dc0e0e29e212c6e173315ce2175eb5ce180ee258227f995"
+        }
+      ]
+    },
+    "tail-windup": {
+      "fps_suggested": 5,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "bosses/axolote/tail-windup/tail-windup_01.png",
+          "duration_ms": 200,
+          "sha256": "1cf43f12691137b9fa914c0b87e80ed35a921a6e73c756634430604598c2523d"
+        },
+        {
+          "path": "bosses/axolote/tail-windup/tail-windup_02.png",
+          "duration_ms": 200,
+          "sha256": "2ed9f002eeadfeb04e045c53e45d00b2c812bca6e868036a76fc1c25521abbc1"
+        },
+        {
+          "path": "bosses/axolote/tail-windup/tail-windup_03.png",
+          "duration_ms": 200,
+          "sha256": "35042f2526ec83d4f2e7263f41ac4197e429e5b27c22997d4a30d7fc6cbb8d9f"
+        }
+      ]
+    },
+    "tail-strike": {
+      "fps_suggested": 9,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "bosses/axolote/tail-strike/tail-strike_01.png",
+          "duration_ms": 111,
+          "sha256": "556a6f35c7a41d030b178e957ad5c5130f0f6ce78e15f1e201f52c86a75d01d9"
+        },
+        {
+          "path": "bosses/axolote/tail-strike/tail-strike_02.png",
+          "duration_ms": 111,
+          "sha256": "ab09c9a33f980fb86b0c2232f52091e25789ef3d822df593bc6b185884187e9a"
+        },
+        {
+          "path": "bosses/axolote/tail-strike/tail-strike_03.png",
+          "duration_ms": 111,
+          "sha256": "cedb60aa95b2fb310a50d8d314c9cb47913705a186d3d34ba8a73242ef848b6d"
+        },
+        {
+          "path": "bosses/axolote/tail-strike/tail-strike_04.png",
+          "duration_ms": 111,
+          "sha256": "154c5a09a91c9aad3093fe5ca21b15ba2f55e4959bd5705bfff245a7f7726464"
+        },
+        {
+          "path": "bosses/axolote/tail-strike/tail-strike_05.png",
+          "duration_ms": 111,
+          "sha256": "756749d210aa5969c279dac6c083fcd9315c0f03544d5e5cf528f2b4e075b71c"
+        }
+      ]
+    },
+    "recovery": {
+      "fps_suggested": 5,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "bosses/axolote/recovery/recovery_01.png",
+          "duration_ms": 200,
+          "sha256": "134c9127b3b7d2ef27c7e8b5213808a94e213e8755d0a26a74f990dc45b01465"
+        },
+        {
+          "path": "bosses/axolote/recovery/recovery_02.png",
+          "duration_ms": 200,
+          "sha256": "2bd438bc55908e424756d8d73776557c559443224610b800486141a906375019"
+        },
+        {
+          "path": "bosses/axolote/recovery/recovery_03.png",
+          "duration_ms": 200,
+          "sha256": "4611f39e82e4d00c9931b0a76cc233de5aab2282b4d15f475d1840452e046788"
+        },
+        {
+          "path": "bosses/axolote/recovery/recovery_04.png",
+          "duration_ms": 200,
+          "sha256": "0d466564847ad7c51fa270b98fe7c040275ecc7c3ff5649e8a453b699285d063"
+        }
+      ]
+    },
+    "bubble-attack": {
+      "fps_suggested": 6,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "bosses/axolote/bubble-attack/bubble-attack_01.png",
+          "duration_ms": 167,
+          "sha256": "8eac58649d76a54985b01799d68d8f2aac0d270540a26261b67d4dc3c1c79b36"
+        },
+        {
+          "path": "bosses/axolote/bubble-attack/bubble-attack_02.png",
+          "duration_ms": 167,
+          "sha256": "6d897927a60da774d67d60b6ed2112ebb7bdcc8e6682f287412189d58936e65b"
+        },
+        {
+          "path": "bosses/axolote/bubble-attack/bubble-attack_03.png",
+          "duration_ms": 167,
+          "sha256": "eda938ab88d62ad0c04817ea3c2b339fccf0c3b5475af5810f85523ce3d0d421"
+        },
+        {
+          "path": "bosses/axolote/bubble-attack/bubble-attack_04.png",
+          "duration_ms": 167,
+          "sha256": "a14db3b37baba3336662a35b7878cd4dd1417ea95f20a4f60f00386000cec6be"
+        }
+      ]
+    },
+    "shield-form": {
+      "fps_suggested": 5,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "bosses/axolote/shield-form/shield-form_01.png",
+          "duration_ms": 200,
+          "sha256": "748726fa4a6b10742c692c9280ddb3235e0ebdb82039cf2ae6d0bf2aa6e093eb"
+        },
+        {
+          "path": "bosses/axolote/shield-form/shield-form_02.png",
+          "duration_ms": 200,
+          "sha256": "da8bdade891a4160c923a521d9f8187b20385251740d6a8de3c8ff94417a61c8"
+        },
+        {
+          "path": "bosses/axolote/shield-form/shield-form_03.png",
+          "duration_ms": 200,
+          "sha256": "9846bf7df6bf7b7d190a7478e3b20750cc1c9d72ee6cd361afe12a8a9e88c0b6"
+        }
+      ]
+    },
+    "shield-break": {
+      "fps_suggested": 6,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "bosses/axolote/shield-break/shield-break_01.png",
+          "duration_ms": 167,
+          "sha256": "f8b98bc6034b02e527f1f5fb6ffa50301d0ca4d576ea2951f1cb86f6a70e3ad9"
+        },
+        {
+          "path": "bosses/axolote/shield-break/shield-break_02.png",
+          "duration_ms": 167,
+          "sha256": "2da9e0fb1d2fa337f704c283183933e9325f85fc1c5a1687660d8e3e141333b0"
+        },
+        {
+          "path": "bosses/axolote/shield-break/shield-break_03.png",
+          "duration_ms": 167,
+          "sha256": "3fc8ff896a9224d450ec6ad4d97e816a43c68441a7be58bd3d20b79cb5031f1c"
+        }
+      ]
+    },
+    "hurt": {
+      "fps_suggested": 6,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "bosses/axolote/hurt/hurt_01.png",
+          "duration_ms": 167,
+          "sha256": "01cfcd5d70fdb9a512981c14b38cd1e039d2fcd79d8780a12c4fd2a4c852b34c"
+        },
+        {
+          "path": "bosses/axolote/hurt/hurt_02.png",
+          "duration_ms": 167,
+          "sha256": "5fbcabb5d086c8b74a26773ef0b54f1e6b8651182e24cddf5ebbd09cd4c9a593"
+        }
+      ]
+    },
+    "enrage": {
+      "fps_suggested": 5,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "bosses/axolote/enrage/enrage_01.png",
+          "duration_ms": 200,
+          "sha256": "3ed9c9bf3271f7b0f69013d503cc0ec932cb0de190fe8d5beaddaa99af8404e8"
+        },
+        {
+          "path": "bosses/axolote/enrage/enrage_02.png",
+          "duration_ms": 200,
+          "sha256": "65604f9c83c97424e0d5331a420f2cee4160453cd7f5335060e23392f99f35de"
+        },
+        {
+          "path": "bosses/axolote/enrage/enrage_03.png",
+          "duration_ms": 200,
+          "sha256": "68d7f8089795e4150a9cce0640305e971970aa5a0ba0e04435ec793047a93e87"
+        },
+        {
+          "path": "bosses/axolote/enrage/enrage_04.png",
+          "duration_ms": 200,
+          "sha256": "1f5e45750d5d634b8c5c8ff28c0c1d176879e77626231af475b6e5305f6326fe"
+        }
+      ]
+    },
+    "death": {
+      "fps_suggested": 5,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "bosses/axolote/death/death_01.png",
+          "duration_ms": 200,
+          "sha256": "c8ab445757058ba05e4730076a3a4996f039a94cd80b6c584a7761e0e136b98e"
+        },
+        {
+          "path": "bosses/axolote/death/death_02.png",
+          "duration_ms": 200,
+          "sha256": "d5ec6add1e8f59a66d1bab3d6a828fd0570435fd6696a5c276dc7dd5a827a218"
+        },
+        {
+          "path": "bosses/axolote/death/death_03.png",
+          "duration_ms": 200,
+          "sha256": "00d20c3b3826b8cb614439d9b72d1e8a0d08346a98cea44959bb7e84729902fe"
+        },
+        {
+          "path": "bosses/axolote/death/death_04.png",
+          "duration_ms": 200,
+          "sha256": "b0c95181c13bde6422824a4612e8d34fdbd63b8efab94cfb12d26bdf7e49c734"
+        },
+        {
+          "path": "bosses/axolote/death/death_05.png",
+          "duration_ms": 200,
+          "sha256": "382a890010b1c698ac433da0f74efaade7ee1a0c7a895a295c5282bf86af70d6"
+        },
+        {
+          "path": "bosses/axolote/death/death_06.png",
+          "duration_ms": 200,
+          "sha256": "387353201fde7c8ec35ab3c7dd0a4990fa590f840f9df0fac68021b9b960ff94"
+        },
+        {
+          "path": "bosses/axolote/death/death_07.png",
+          "duration_ms": 200,
+          "sha256": "c728a85b57fce50d8fd22e8e896f14df51e5ffc2bd1df11d521a00333738e3a7"
+        }
+      ]
+    }
+  },
+  "effects": {
+    "wave": {
+      "fps_suggested": 8,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "effects/wave/wave_01.png",
+          "duration_ms": 125,
+          "sha256": "c4e0a5ea2ef7cf55d63220043abcab2d6b4d2473970814d6c86cac5c978a4f86"
+        },
+        {
+          "path": "effects/wave/wave_02.png",
+          "duration_ms": 125,
+          "sha256": "be1c42d4bd2b3d98d3d9d50a8d98cc65da3695b671fc59657ab82d7cc4df2881"
+        },
+        {
+          "path": "effects/wave/wave_03.png",
+          "duration_ms": 125,
+          "sha256": "001091a504b2269200504725bbc5b38d9994500353e7dd4b63e326e4c263eb78"
+        },
+        {
+          "path": "effects/wave/wave_04.png",
+          "duration_ms": 125,
+          "sha256": "2acd414378b9aa231ddd8581c143ba0d1990ebdb70b8ed94629d6e037211bf07"
+        }
+      ]
+    },
+    "hostile-bubble": {
+      "fps_suggested": 6,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "effects/hostile-bubble/hostile-bubble_01.png",
+          "duration_ms": 167,
+          "sha256": "aafb0feba6ac3d7c85d22bf15b0921f1f6df2cf25f45d9a05fe611c4c527d245"
+        },
+        {
+          "path": "effects/hostile-bubble/hostile-bubble_02.png",
+          "duration_ms": 167,
+          "sha256": "2d0a80ee61e210fb0b8ca2e7036a823d8dc2ab511f8b98e9ff8b832bd81e96db"
+        },
+        {
+          "path": "effects/hostile-bubble/hostile-bubble_03.png",
+          "duration_ms": 167,
+          "sha256": "33d82910efc0941bf597e6edd8258f0a74e988dbfeb9995cab465448eea8832e"
+        }
+      ]
+    },
+    "bubble-burst": {
+      "fps_suggested": 8,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "path": "effects/bubble-burst/bubble-burst_01.png",
+          "duration_ms": 125,
+          "sha256": "d5266f723ba825d51ed99fcb8b570761e237bcc7cf5ca25dfdc50a504cf3550c"
+        },
+        {
+          "path": "effects/bubble-burst/bubble-burst_02.png",
+          "duration_ms": 125,
+          "sha256": "019fc11092119ada00c1ccffa622d650eed67e0eeaca038031697f4c874bd609"
+        },
+        {
+          "path": "effects/bubble-burst/bubble-burst_03.png",
+          "duration_ms": 125,
+          "sha256": "d983b2f20f93b501608e4d587c9c1bb262f6ea33c365358d90f9463bf40005a8"
+        }
+      ]
+    }
+  }
+}

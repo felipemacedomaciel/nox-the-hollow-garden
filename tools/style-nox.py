@@ -103,7 +103,7 @@ def worn(frame, pose, blink=False):
 
 def main():
     for name, poses in POSES.items():
-        source = Image.open(ROOT / "assets/nox-default" / f"nox-{name}.png").convert("RGBA")
+        source = Image.open(ROOT / "assets/personagens/nox/original" / f"nox-{name}.png").convert("RGBA")
         assert source.size == (1280, 350)
         output = Image.new("RGBA", source.size)
         for i, pose in enumerate(poses):
@@ -113,10 +113,10 @@ def main():
             retouched = worn(frame, pose, name == "idle" and i == 2)
             retouched.putalpha(source.crop((i * 320, 0, (i+1) * 320, 350)).getchannel("A"))
             output.paste(retouched, (i * 320, 0))
-        output.save(ROOT / "assets/nox" / f"nox-{name}.png", optimize=True)
+        output.save(ROOT / "assets/personagens/nox/atual" / f"nox-{name}.png", optimize=True)
     preview = Image.new("RGBA", (640, 350), "#14232a")
-    preview.alpha_composite(Image.open(ROOT / "assets/nox-default/nox-idle.png").crop((0, 0, 320, 350)), (0, 0))
-    preview.alpha_composite(Image.open(ROOT / "assets/nox/nox-idle.png").crop((0, 0, 320, 350)), (320, 0))
+    preview.alpha_composite(Image.open(ROOT / "assets/personagens/nox/original/nox-idle.png").crop((0, 0, 320, 350)), (0, 0))
+    preview.alpha_composite(Image.open(ROOT / "assets/personagens/nox/atual/nox-idle.png").crop((0, 0, 320, 350)), (320, 0))
     preview.convert("RGB").save(ROOT / "artifacts/nox-before-after.png")
 
 

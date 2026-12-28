@@ -1,5 +1,6 @@
 (function (root) {
   "use strict";
+  const Lagoon = root.NoxLagoonModel || (typeof module !== "undefined" && module.exports ? require("./lagoon.js") : null);
 
   const C = Object.freeze({
     width: 1440, height: 810, ground: 660, left: 62, right: 1378,
@@ -7,6 +8,8 @@
     dashSpeed: 1100, dashDuration: 0.2, dashCooldown: 0.8,
     playerHP: 5, bossHP: 8, bossHead: 132, deathDuration: 2.3,
   });
+  const BLOOD = Object.freeze({ max: 100, cost: 25, restore: 10, cast: 0.4, discharge: 0.2,
+    cooldown: 0.55, speed: 720, life: 0.85, absorption: 2.4 });
   const PLATFORMS = Object.freeze([
     Object.freeze({ x: 250, y: 552, width: 190 }),
     Object.freeze({ x: 1000, y: 552, width: 190 }),
@@ -71,11 +74,12 @@
   function create() {
     return {
       mode: "title", previousMode: "playing", time: 0, elapsed: 0,
-      events: [], stomps: 0, hits: 0, waves: [], intro: 1.5,
+      events: [], stomps: 0, hits: 0, waves: [], bloodShots: [], reward: null, rewards: false, intro: 1.5,
       player: {
         x: 320, y: C.ground, previousY: C.ground, vx: 0, vy: 0, facing: 1,
         hp: C.playerHP, grounded: true, coyote: 0.11, jumpBuffer: 0, dropThroughY: null,
-        dashTime: 0, dashCooldown: 0, dashActive: false, invulnerable: 0, knockback: 0, stepDistance: 0,
+        bloodUnlocked: false, extraShield: false, extraShieldCooldown: 0, blood: BLOOD.max, spitTime: 0, spitCooldown: 0, spitFired: false, spitFacing: 1,
+        dashTime: 0, dashCooldown: 0, dashActive: false, dashSerial: 0, dashPreviousX: 320, invulnerable: 0, knockback: 0, stepDistance: 0,
       },
       boss: {
         x: 1060, y: C.ground, previousY: C.ground, vx: 0, vy: 0,
@@ -95,7 +99,9 @@
   // createMission(). Room-local coordinates keep physics and art at native size.
   function createMission(checkpoint = false, rest = false) {
     const s = create();
+    s.campaign = true;
     s.journey = true;
+    s.rewards = true;
     s.checkpoint = checkpoint;
     s.restReached = rest;
     s.kills = 0;
@@ -107,7 +113,59 @@
   }
 
   function retry(s) {
-    return s.journey ? createMission(s.mode !== "won" && s.checkpoint, s.mode !== "won" && s.restReached) : create();
+    if (s.campaign && s.mode === "won") return createMission();
+    if (s.lagoon) {
+      const next = createLagoonPreview(s.lagoonCheckpoint || 0);
+      next.campaign = !!s.campaign;
+      return next;
+    }
+    const next = s.journey ? createMission(s.mode !== "won" && s.checkpoint, s.mode !== "won" && s.restReached) : create();
+    next.rewards = s.rewards;
+    next.player.bloodUnlocked = s.mode !== "won" && s.player.bloodUnlocked;
+    next.player.extraShield = next.player.bloodUnlocked;
+    return next;
+  }
+
+  function dropChalice(s, x) {
+    s.reward = { stage: "falling", x: clamp(x, 180, 1240), y: C.ground - 60, vy: -150, time: 0, targets: [] };
+    s.waves = []; s.bloodShots = [];
+    emit(s, "chaliceDrop", x, C.ground - 60);
+  }
+
+  function createRewardPreview() {
+    const s = create();
+    s.rewards = true;
+    s.boss.hp = 0; s.boss.action = "dying"; s.boss.deathTime = C.deathDuration;
+    s.player.x = 550; s.intro = 0;
+    dropChalice(s, 810);
+    s.events = [];
+    return s;
+  }
+
+  function createLagoonPreview(room = 0) {
+    const s = create();
+    Lagoon.enter(s, room);
+    s.events = [];
+    return s;
+  }
+
+  // Build a clean playable state for a selected campaign room.
+  function teleport(chapter, room) {
+    const rooms = chapter === 1 ? ROOMS : chapter === 2 ? Lagoon.ROOMS : null;
+    if (!rooms || !Number.isInteger(room) || room < 0 || room >= rooms.length)
+      throw new RangeError("Sala indisponível.");
+    const s = createMission();
+    s.shortEntrance = true;
+    if (chapter === 1) {
+      s.checkpoint = room >= CHECKPOINT_ROOM;
+      s.restReached = room >= REST_ROOM;
+      enterRoom(s, room);
+    } else {
+      for (let i = 0; i <= room; i++) if (rooms[i].checkpoint) s.lagoonCheckpoint = i;
+      Lagoon.enter(s, room);
+    }
+    s.events = [];
+    return s;
   }
 
   function enterRoom(s, room) {
@@ -125,6 +183,8 @@
     } : null;
     s.entrance = null;
     s.projectiles = [];
+    s.bloodShots = [];
+    s.player.spitTime = 0;
     s.waves = [];
     s.enemies = ROOMS[room].enemies.map(([kind, x, y], id) => ({
       id, kind, x, y, previousY: y, homeX: x, homeY: y,
@@ -157,13 +217,13 @@
     }
   }
 
-  const inBossRoom = s => !s.journey || s.room === BOSS_ROOM;
+  const inBossRoom = s => !s.lagoon && (!s.journey || s.room === BOSS_ROOM);
   const entranceActive = s => !!s.entrance && s.entrance.time < s.entrance.duration;
-  const corruption = s => s.journey ? ROOMS[s.room].corruption : 1;
-  const exitOpen = s => s.journey && s.room < BOSS_ROOM &&
+  const corruption = s => s.lagoon ? 0.08 : s.journey ? ROOMS[s.room].corruption : 1;
+  const exitOpen = s => s.lagoon ? Lagoon.exitOpen(s) : s.journey && s.room < BOSS_ROOM &&
     s.enemies.every(e => e.hp <= 0) && (!s.puzzle || s.gateOpen);
-  const roomPlatforms = s => s.journey ? ROOM_FLOORS[s.room] : PLATFORMS;
-  const platforms = s => s.puzzle?.type === "counterweight" ? [
+  const roomPlatforms = s => s.lagoon ? Lagoon.roomPlatforms(s) : s.journey ? ROOM_FLOORS[s.room] : PLATFORMS;
+  const platforms = s => s.lagoon ? Lagoon.platforms(s) : s.puzzle?.type === "counterweight" ? [
     ...roomPlatforms(s),
     { x: s.puzzle.crateX - 32, y: COUNTERWEIGHT.crateTop, width: 64 },
     { x: COUNTERWEIGHT.liftX, y: s.puzzle.liftY, width: COUNTERWEIGHT.liftWidth },
@@ -213,6 +273,15 @@
     const p = s.player;
     s.roomTime += dt;
     for (const e of s.enemies) {
+      if (enemyOpen(e) && Lagoon.dashTouches(p, e, 42, ENEMIES[e.kind].head)) {
+        e.lastDashHit = p.dashSerial;
+        e.dashContactGrace = p.dashTime + 0.55;
+        e.hp--; e.hurt = 0.45;
+        emit(s, "enemyStomp", e.x, e.y - ENEMIES[e.kind].head);
+        if (e.hp === 0) { s.kills++; emit(s, "enemyDeath", e.x, e.y); }
+        else enemyRecoil(s, e);
+      }
+      e.dashContactGrace = Math.max(0, (e.dashContactGrace || 0) - dt);
       e.previousY = e.y;
       e.age += dt;
       if (e.hp <= 0) { e.deathTime += dt; continue; }
@@ -330,8 +399,9 @@
         p.grounded = false;
         p.coyote = p.jumpBuffer = p.dashTime = 0;
         p.invulnerable = Math.max(p.invulnerable, 0.22);
-        if (open) {
-          e.hp--; e.hurt = 0.45;
+          if (open) {
+            restoreBlood(s);
+            e.hp--; e.hurt = 0.45;
           emit(s, "enemyStomp", e.x, head);
           if (e.hp === 0) { s.kills++; emit(s, "enemyDeath", e.x, head); }
           else enemyRecoil(s, e);
@@ -340,7 +410,7 @@
           p.knockback = 0.2;
           emit(s, "enemyGuard", e.x, head);
         }
-      } else if (Math.abs(p.x - e.x) < 49 && p.y > head + 12 && p.y - 88 < e.y - 5) {
+      } else if (e.dashContactGrace <= 0 && Math.abs(p.x - e.x) < 49 && p.y > head + 12 && p.y - 88 < e.y - 5) {
         damagePlayer(s, e.x);
       }
       if (s.mode !== "playing") return;
@@ -467,7 +537,7 @@
   function damagePlayer(s, sourceX) {
     const p = s.player;
     if (p.invulnerable > 0 || p.dashActive || s.mode !== "playing") return false;
-    p.hp--;
+    Lagoon.consumeShield(p);
     s.hits++;
     p.invulnerable = 1.45;
     p.knockback = 0.24;
@@ -483,23 +553,24 @@
     return true;
   }
 
-  function stomp(s) {
+  function stomp(s, ranged = false) {
     const p = s.player, b = s.boss;
     if (!headOpen(s)) return false;
     b.hp--;
     b.hurt = 0.58;
-    p.y = b.y - C.bossHead;
-    p.vy = -C.bounce;
-    p.grounded = false;
-    p.coyote = 0;
-    p.dashTime = 0;
-    p.dashCooldown = Math.min(p.dashCooldown, 0.15);
-    p.invulnerable = Math.max(p.invulnerable, 0.26);
-    s.stomps++;
-    emit(s, "stomp", b.x, b.y - C.bossHead);
+    if (!ranged) {
+      p.y = b.y - C.bossHead;
+      p.vy = -C.bounce;
+      p.grounded = false; p.coyote = 0; p.dashTime = 0;
+      p.dashCooldown = Math.min(p.dashCooldown, 0.15);
+      p.invulnerable = Math.max(p.invulnerable, 0.26);
+      s.stomps++; restoreBlood(s);
+    }
+    emit(s, ranged ? "bloodHit" : "stomp", b.x, b.y - C.bossHead);
     if (b.hp <= 0) {
       s.mode = "dying";
       s.waves = [];
+      s.bloodShots = []; p.spitTime = 0;
       b.vx = b.vy = 0;
       b.deathTime = 0;
       b.deathBurst = false;
@@ -608,15 +679,17 @@
 
   function updatePlayer(s, input, dt) {
     const p = s.player;
+    const water = s.lagoon ? Lagoon.contact(s, p) : null;
     const wasGrounded = p.grounded;
     const previousX = p.x;
     p.previousY = p.y;
+    p.dashPreviousX = p.x;
     p.invulnerable = Math.max(0, p.invulnerable - dt);
     p.knockback = Math.max(0, p.knockback - dt);
     p.dashCooldown = Math.max(0, p.dashCooldown - dt);
     p.coyote = p.grounded ? 0.11 : Math.max(0, p.coyote - dt);
     if (input.dropPressed && p.grounded && p.y < C.ground - 0.1 &&
-        platforms(s).some(floor => floor.y === p.y && p.x + 19 > floor.x && p.x - 19 < floor.x + floor.width)) {
+        platforms(s).some(floor => !floor.solid && floor.y === p.y && p.x + 19 > floor.x && p.x - 19 < floor.x + floor.width)) {
       p.dropThroughY = p.y;
       p.grounded = false;
       p.coyote = 0;
@@ -626,6 +699,7 @@
     if (input.axis && p.knockback <= 0 && p.dashTime <= 0) p.facing = Math.sign(input.axis);
 
     if (input.dashPressed && p.dashCooldown <= 0 && p.knockback <= 0) {
+      p.dashSerial++;
       p.dashTime = C.dashDuration;
       p.dashCooldown = C.dashCooldown;
       p.vy = 0;
@@ -639,9 +713,10 @@
       p.grounded = false;
       p.coyote = 0;
     } else {
-      if (p.knockback <= 0) p.vx = approach(p.vx, (input.axis || 0) * C.speed, (p.grounded ? 3400 : 2400) * dt);
+      if (p.knockback <= 0) p.vx = approach(p.vx, (input.axis || 0) * C.speed * (water ? 0.72 : 1) +
+        (water ? water.current : 0), (p.grounded ? 3400 : 2400) * dt);
       if (p.jumpBuffer > 0 && p.coyote > 0 && p.knockback <= 0) {
-        p.vy = -C.jump;
+        p.vy = -C.jump * (water ? 0.9 : 1);
         p.grounded = false;
         p.coyote = 0;
         p.jumpBuffer = 0;
@@ -652,6 +727,19 @@
     }
     p.x = clamp(p.x + p.vx * dt, C.left, C.right);
     p.y += p.vy * dt;
+    if (s.lagoon) for (const floor of platforms(s)) {
+      if (!floor.solid || p.previousY <= floor.y + 0.1 || p.y <= floor.y + 0.1) continue;
+      // Solid walls need enough clearance for the artwork's head/shoulders;
+      // the narrower foot span remains appropriate for landing on ledges.
+      const half = 28;
+      if (p.x + half <= floor.x || p.x - half >= floor.x + floor.width) continue;
+      // Resolve overlap as well as crossing: the former 2px top tolerance let
+      // a grazing jump/dash enter a bank, then miss both its wall and landing.
+      const fromLeft = previousX + half <= floor.x ||
+        previousX - half < floor.x + floor.width && previousX < floor.x + floor.width / 2;
+      p.x = fromLeft ? floor.x - half : floor.x + floor.width + half;
+      p.vx = 0;
+    }
     if (s.puzzle?.type === "counterweight") {
       const q = s.puzzle, half = COUNTERWEIGHT.crateWidth / 2;
       if (p.y > COUNTERWEIGHT.crateTop + 2 && p.y - 88 < C.ground &&
@@ -666,7 +754,8 @@
     }
     p.grounded = false;
     let surface = null;
-    for (const floor of [{ x: 0, y: C.ground, width: C.width }, ...platforms(s)]) {
+    const floors = s.lagoon ? platforms(s) : [{ x: 0, y: C.ground, width: C.width }, ...platforms(s)];
+    for (const floor of floors) {
       if (floor.y === p.dropThroughY && p.previousY < floor.y + 20) continue;
       if (p.vy >= 0 && p.previousY <= floor.y + 0.1 && p.y >= floor.y &&
           p.x + 19 > floor.x && p.x - 19 < floor.x + floor.width &&
@@ -681,7 +770,7 @@
     if (p.dropThroughY !== null && p.y >= p.dropThroughY + 20) p.dropThroughY = null;
     if (p.grounded && !p.dashActive && Math.abs(p.vx) > 50) {
       p.stepDistance += Math.abs(p.x - previousX);
-      if (p.stepDistance >= 94) { p.stepDistance = 0; emit(s, "footstep", p.x, p.y); }
+      if (p.stepDistance >= 94) { p.stepDistance = 0; emit(s, water ? "waterStep" : "footstep", p.x, p.y); }
     } else p.stepDistance = 0;
   }
 
@@ -708,6 +797,123 @@
     s.waves = s.waves.filter(w => w.life > 0 && w.x > 30 && w.x < C.width - 30);
   }
 
+  function restoreBlood(s) {
+    const p = s.player;
+    if (!p.bloodUnlocked || p.blood >= BLOOD.max) return;
+    p.blood = Math.min(BLOOD.max, p.blood + BLOOD.restore);
+    emit(s, "bloodRestore", p.x, p.y - 45);
+  }
+
+  function updateReward(s, dt) {
+    const q = s.reward, p = s.player;
+    q.time += dt;
+    if (q.stage === "falling") {
+      q.vy += 900 * dt; q.y += q.vy * dt;
+      if (q.y >= C.ground) { q.y = C.ground; q.vy = 0; q.stage = "available"; q.time = 0; }
+    }
+    if (q.stage === "available" && Math.abs(p.x - q.x) < 55 && Math.abs(p.y - q.y) < 75) {
+      q.stage = "absorbing"; q.time = 0;
+      p.vx = p.dashTime = p.spitTime = p.jumpBuffer = 0;
+      p.dashActive = false;
+      emit(s, "chalicePickup", q.x, q.y - 45);
+    } else if (q.stage === "absorbing" && q.time >= BLOOD.absorption) {
+      q.stage = "claimed"; q.time = 0;
+      p.bloodUnlocked = true; p.blood = BLOOD.max; p.extraShield = true; p.extraShieldCooldown = 0;
+      s.bloodLessonStart = s.time;
+      q.targets = [330, 1010, 1220].map(x => ({ x, y: C.ground - 60, hp: 3, respawn: 0, hurt: 0 }));
+      emit(s, "bloodAwaken", p.x, p.y - 50);
+    }
+    for (const target of q.targets) {
+      target.hurt = Math.max(0, target.hurt - dt);
+      if (target.hp <= 0) {
+        target.respawn -= dt;
+        if (target.respawn <= 0) target.hp = 3;
+      } else if (p.vy > 0 && Math.abs(p.x - target.x) < 32 &&
+          p.previousY <= target.y - 32 + 2 && p.y >= target.y - 32) {
+        p.y = target.y - 32; p.vy = -C.bounce; p.grounded = false; p.coyote = 0;
+        target.hp--; target.hurt = 0.2; target.respawn = 2;
+        restoreBlood(s); emit(s, "enemyStomp", target.x, target.y - 32);
+      }
+    }
+  }
+
+  function updateBlood(s, input, dt) {
+    const p = s.player;
+    p.spitCooldown = Math.max(0, p.spitCooldown - dt);
+    if (p.knockback > 0 || p.dashActive) p.spitTime = 0;
+    if (input.shootPressed && p.bloodUnlocked && p.spitCooldown <= 0 && p.spitTime <= 0 &&
+        p.knockback <= 0 && !p.dashActive) {
+      if (p.hp <= 1 && !p.extraShield && p.blood <= BLOOD.cost) {
+        p.spitCooldown = 0.2; emit(s, "bloodBlocked", p.x, p.y - 45);
+      } else {
+        p.spitTime = BLOOD.cast; p.spitCooldown = BLOOD.cooldown;
+        p.spitFired = false; p.spitFacing = p.facing;
+      }
+    }
+    if (p.spitTime <= 0) return;
+    p.spitTime = Math.max(0, p.spitTime - dt);
+    if (!p.spitFired && BLOOD.cast - p.spitTime + 1e-8 >= BLOOD.discharge) {
+      p.spitFired = true;
+      // Recheck at discharge: a hit received during preparation may leave one shield.
+      if (p.hp <= 1 && !p.extraShield && p.blood <= BLOOD.cost) {
+        p.spitTime = 0; emit(s, "bloodBlocked", p.x, p.y - 45); return;
+      }
+      const before = p.blood;
+      p.blood = Math.max(0, p.blood - BLOOD.cost);
+      if (p.blood === 0) {
+        Lagoon.consumeShield(p); p.blood = BLOOD.max;
+        emit(s, "bloodSacrifice", p.x, p.y - 45);
+      } else if (before > BLOOD.cost && p.blood <= BLOOD.cost) emit(s, "bloodLow", p.x, p.y - 45);
+      const x = p.x + p.spitFacing * 28.22, y = p.y - 33.32;
+      s.bloodShots.push({ x, y, vx: p.spitFacing * BLOOD.speed, vy: -15,
+        facing: p.spitFacing, age: 0, life: BLOOD.life, impact: 0 });
+      emit(s, "bloodSpit", x, y);
+    }
+  }
+
+  function updateBloodShots(s, dt) {
+    if (s.mode !== "playing") return;
+    for (const shot of s.bloodShots) {
+      shot.age += dt;
+      if (shot.impact > 0) { shot.impact += dt; continue; }
+      shot.life -= dt;
+      const previousX = shot.x;
+      shot.vy += 80 * dt; shot.x += shot.vx * dt; shot.y += shot.vy * dt;
+      const overlaps = (x, y, width, height) =>
+        Math.max(previousX, shot.x) + 10 >= x && Math.min(previousX, shot.x) - 10 <= x + width &&
+        shot.y + 10 >= y && shot.y - 10 <= y + height;
+      let hit = s.lagoon ? Lagoon.shootValve(s, shot, previousX) || Lagoon.shootMob(s, overlaps, shot) : false;
+      for (const e of s.enemies || []) {
+        if (hit || e.hp <= 0 || !overlaps(e.x - 42, e.y - ENEMIES[e.kind].head, 84, ENEMIES[e.kind].head)) continue;
+        hit = true;
+        if (enemyOpen(e)) {
+          e.hp--; e.hurt = 0.45;
+          emit(s, "bloodHit", e.x, e.y - 40);
+          if (e.hp <= 0) { s.kills++; emit(s, "enemyDeath", e.x, e.y - 40); }
+          else enemyRecoil(s, e);
+        } else emit(s, "enemyGuard", e.x, e.y - 40);
+        break;
+      }
+      if (!hit && inBossRoom(s) && s.boss.hp > 0 &&
+          overlaps(s.boss.x - 100, s.boss.y - 155, 200, 150)) {
+        hit = true;
+        if (Math.abs(shot.y - (s.boss.y - C.bossHead)) < 30 && headOpen(s)) stomp(s, true);
+        else emit(s, "guard", shot.x, shot.y);
+      }
+      for (const target of s.reward?.targets || []) {
+        if (hit || target.hp <= 0 || !overlaps(target.x - 26, target.y - 32, 52, 70)) continue;
+        target.hp--; target.hurt = 0.2; target.respawn = 2; hit = true;
+        emit(s, "bloodHit", target.x, target.y);
+      }
+      if (!hit) hit = shot.y >= (s.lagoon ? Lagoon.waterY(s) : C.ground - 5) ||
+        platforms(s).some(p => overlaps(p.x, p.y, p.width, 18));
+      if (hit || shot.life <= 0 || shot.x < C.left || shot.x > C.right) {
+        shot.impact = dt; emit(s, "bloodImpact", shot.x, shot.y);
+      }
+    }
+    s.bloodShots = s.bloodShots.filter(shot => shot.impact < 3 / 14);
+  }
+
   function step(s, input = {}, dt = 1 / 120) {
     s.events = [];
     if (!["playing", "dying"].includes(s.mode) || !Number.isFinite(dt) || dt <= 0) return;
@@ -724,12 +930,41 @@
         emit(s, "deathBurst", b.x, b.y - 80);
       }
       if (b.deathTime >= C.deathDuration) {
-        s.mode = "won";
-        emit(s, "won", b.x, b.y - 80);
+        if (s.rewards) { s.mode = "playing"; dropChalice(s, b.x); }
+        else { s.mode = "won"; emit(s, "won", b.x, b.y - 80); }
+      }
+      return;
+    }
+    if (s.player.bloodUnlocked && !s.player.extraShield) {
+      s.player.extraShieldCooldown = Math.max(0, s.player.extraShieldCooldown - dt);
+      if (s.player.extraShieldCooldown <= 0) {
+        s.player.extraShield = true;
+        emit(s, "extraShieldReady", s.player.x, s.player.y - 45);
+      }
+    }
+    if (s.reward) {
+      const absorbing = s.reward.stage === "absorbing";
+      updatePlayer(s, absorbing ? {} : input, dt);
+      updateReward(s, dt);
+      if (s.reward.stage === "absorbing") s.player.spitTime = 0;
+      updateBlood(s, s.reward.stage === "absorbing" ? {} : input, dt);
+      updateBloodShots(s, dt);
+      if (s.reward.stage === "claimed" && s.player.x >= C.right - 4) {
+        s.player.hp = C.playerHP; s.player.blood = BLOOD.max;
+        Lagoon.enter(s, 0);
+        if (s.campaign) emit(s, "chapterEnter", s.player.x, s.player.y, { chapter: 2 });
       }
       return;
     }
     s.elapsed += dt;
+    if (s.lagoon) {
+      Lagoon.before(s, dt);
+      const introducing = s.lagoon.axolote?.action === "intro";
+      if (introducing) { s.player.vx = 0; s.player.dashTime = 0; s.player.dashActive = false; }
+      updatePlayer(s, introducing ? {} : input, dt); updateBlood(s, introducing ? {} : input, dt);
+      updateBloodShots(s, dt); Lagoon.updateMobs(s, dt, damagePlayer, restoreBlood); Lagoon.after(s);
+      return;
+    }
     if (inBossRoom(s) && entranceActive(s)) {
       const e = s.entrance;
       e.time = Math.min(e.duration, e.time + dt);
@@ -748,16 +983,19 @@
     }
     s.intro = Math.max(0, s.intro - dt);
     updatePlayer(s, input, dt);
+    updateBlood(s, input, dt);
     if (!inBossRoom(s)) {
       updateMission(s, dt);
+      updateBloodShots(s, dt);
       return;
     }
     if (s.intro <= 0) updateBoss(s, dt);
     else s.boss.previousY = s.boss.y;
     collisions(s, dt);
+    updateBloodShots(s, dt);
   }
 
-  const api = Object.freeze({ C, PLATFORMS, ROOM_PLATFORMS, ROOMS, ENEMIES, BOSS_ROOM, CHECKPOINT_ROOM, REST_ROOM, BULB, BULBS, PUZZLE_PLATFORM, COUNTERWEIGHT, create, createMission, retry, start, pause, step, headOpen, inBossRoom, entranceActive, corruption, exitOpen, platforms, roomPlatforms, enemyOpen });
+  const api = Object.freeze({ C, BLOOD, LAGOON: Lagoon, PLATFORMS, ROOM_PLATFORMS, ROOMS, ENEMIES, BOSS_ROOM, CHECKPOINT_ROOM, REST_ROOM, BULB, BULBS, PUZZLE_PLATFORM, COUNTERWEIGHT, create, createMission, createRewardPreview, createLagoonPreview, teleport, retry, start, pause, step, headOpen, inBossRoom, entranceActive, corruption, exitOpen, platforms, roomPlatforms, enemyOpen });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.NoxModel = api;
 })(globalThis);
