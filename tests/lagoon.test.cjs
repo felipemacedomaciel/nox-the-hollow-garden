@@ -982,3 +982,15 @@ test("dash acerta cada mob da gruta dos dois lados, pelo corpo e perto da cabeç
   }
   assert.equal(seen.size, 8);
 });
+
+test("primeiro sifão da Bacia Rubra recebe sangue da margem sem cair na água", () => {
+  for (const x of [210, 250, 285, 305]) {
+    const s = start(14);
+    Object.assign(s.player, { x, y: 660, previousY: 660, facing: 1, grounded: true, vx: 0, vy: 0, invulnerable: 3 });
+    M.step(s, { shootPressed: true }); advance(s, .65);
+    assert.equal(s.lagoon.valves[0].active, true, `margem x=${x}`);
+    assert.equal(s.lagoon.valves[1].active, false);
+    assert.equal(s.hits, 0);
+    assert.ok(s.player.x < 315);
+  }
+});
