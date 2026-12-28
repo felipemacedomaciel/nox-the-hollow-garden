@@ -72,5 +72,5 @@ test("áudio tem fallback quando Web Worker não está disponível", async ({ pa
   await page.goto("/?test=1");
   await expect(page.locator("#play")).toBeEnabled();
   await page.locator("#menu-audio").click();
-  expect(await page.evaluate(() => window.__NOX_TEST__.sound.sources.length)).toBe(4);
+  expect(await page.evaluate(() => window.__NOX_TEST__.sound.sources.length)).toBe(5);
 });
