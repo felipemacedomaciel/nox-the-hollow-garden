@@ -69,3 +69,28 @@ test('jump telegraphs its destination, lands and produces avoidable waves',()=>{
  const s=start(15),b=s.tower.crab;b.action='idle';b.timer=0;b.attack='slam';s.player.x=250;const random=Math.random;Math.random=()=>.999;
  try{step(s);assert.equal(b.attack,'leap');assert.equal(b.action,'windup');const x=b.leapTo;step(s,{},80);assert.equal(b.action,'windup');step(s,{},35);assert.equal(b.action,'leap');step(s,{},100);assert.ok(['landing','recover'].includes(b.action));assert.ok(Math.abs(b.x-x)<1);assert.ok(b.shots.some(z=>z.kind==='wave'));}finally{Math.random=random;}
 });
+
+test('jump starts at the end of the moving windup, not at target selection', () => {
+  const s=start(15), b=s.tower.crab;
+  Object.assign(b,{action:'windup',attack:'leap',timer:.3,leapFrom:b.x,leapTo:430,arrived:true,target:'front-left'});
+  step(s,{},36);
+  const takeoff=b.x;
+  step(s,{},2);
+  assert.equal(b.action,'leap');
+  assert.ok(Math.abs(b.x-takeoff)<2);
+});
+test('bell rows stay separated at both walls in each arena', t => {
+  t.mock.method(Math,'random',()=>.65);
+  for(const room of [15,17]) for(const x of [70,1370]){
+    const s=start(room), b=s.tower.crab;
+    Object.assign(b,{action:'idle',attack:room===15?'slam':'chain',timer:0,arrived:true});
+    s.player.x=x;
+    step(s);
+    assert.equal(b.attack,'bells');
+    assert.equal(b.shots.length,room===15?4:5);
+    b.shots.forEach((z,i)=>{
+      assert.ok(z.x>=95 && z.x<=1345);
+      if(i)assert.ok(z.x-b.shots[i-1].x>=140);
+    });
+  }
+});

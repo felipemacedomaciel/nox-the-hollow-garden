@@ -30,7 +30,7 @@
   if (bossPreview) state.rewards = true;
   let animation = "", animationTime = 0, accumulator = 0;
   let messageTime = 0, encounterTime = 0, hitStop = 0;
-  let lastDashPercent = -1, lastBossHP = -1;
+  let lastDashPercent = -1, lastBossHP = -1, lastBossName = "", lastBossMax = -1;
   const effects = [], ghosts = [];
   const keys = new Set();
   let jumpPressed = false, jumpReleased = false, dashPressed = false, dropPressed = false, shootPressed = false;
@@ -195,7 +195,7 @@
         `Você voltará a ${M.TOWER.ROOMS[state.towerCheckpoint ?? 0].name}, com os escudos e o sangue restaurados.`,
         "Voltar ao checkpoint", "ENTER OU R PARA RECOMEÇAR"] :
         ["NEM TODA LUZ SE APAGA", "Tente mais uma vez.", "Leia os movimentos. Encontre a abertura.", "Tentar novamente", "DICA: O DASH ATRAVESSA ATAQUES. PULE AS ONDAS NO CHÃO."],
-      won: state.tower ? ["O CAMPANÁRIO DOS ECOS", "O sino silenciou.", "Você derrotou o Caranguejo do Sino Partido.", "Jogar novamente", "FIM DO TRECHO DE TESTE"] : state.lagoon
+      won: state.tower ? ["O CAMPANÁRIO DOS ECOS", "O sino silenciou.", "Você derrotou o Caranguejo do Sino Partido.", "Jogar novamente", "FIM DO CAPÍTULO TRÊS · OBRIGADO POR JOGAR"] : state.lagoon
         ? ["A GRUTA FICOU PARA TRÁS", "O caminho continua.", "Você atravessou o trecho jogável da gruta.", "Jogar novamente", "FIM DO TRECHO DISPONÍVEL · OBRIGADO POR JOGAR"]
         : ["O JARDIM VOLTOU A RESPIRAR", "Uma pequena luz.", "O Jardineiro Oco encontrou seu descanso.", "Jogar novamente", "FIM DA DEMO 0.4.0 · OBRIGADO POR JOGAR"],
     }[state.mode];
@@ -213,11 +213,15 @@
     $("overlay-note").textContent = data[4];
     $("play").focus({ preventScroll: true });
   }
+  function visibility(id, hidden) {
+    const element = $(id);
+    if (element.hidden !== hidden) element.hidden = hidden;
+  }
   function syncHUD() {
     const p = state.player;
-    $("hud").hidden = state.mode === "title" || M.entranceActive(state);
+    visibility("hud", state.mode === "title" || M.entranceActive(state));
     const axo = state.lagoon?.axolote, mini = M.TOWER.miniBoss(state);
-    $("boss-hud").hidden = !["playing", "dying"].includes(state.mode) || (mini ? mini.action === "intro" || mini.action === "chase" || (mini.hp<=0&&mini.deathTime>=.8) : axo ? axo.action === "intro" || axo.action === "defeated" : !M.inBossRoom(state) || M.entranceActive(state) || !!state.reward);
+    visibility("boss-hud", !["playing", "dying"].includes(state.mode) || (mini ? mini.action === "intro" || mini.action === "chase" || (mini.hp<=0&&mini.deathTime>=.8) : axo ? axo.action === "intro" || axo.action === "defeated" : !M.inBossRoom(state) || M.entranceActive(state) || !!state.reward));
     const healthKey = `${p.hp}:${p.bloodUnlocked}:${p.extraShield}`;
     if (lastHealth !== healthKey) {
       lastHealth = healthKey;
@@ -246,6 +250,9 @@
     }
     const boss = mini || axo || state.boss, maxHP = mini ? mini.maxHP : axo ? axo.maxHP : C.bossHP;
     const name = mini ? mini.name : axo ? "Axolote Ancestral" : "O Jardineiro Oco";
+    if (lastBossHP === boss.hp && lastBossName === name && lastBossMax === maxHP) return;
+    lastBossName = name;
+    lastBossMax = maxHP;
     $("boss-hud").querySelector("small").textContent = mini ? "GUARDIÃO DO CAMPANÁRIO" : axo ? "GUARDIÃO DO LAGO" : "GUARDIÃO DA ESTUFA";
     $("boss-hud").querySelector("strong").textContent = name;
     $("boss-fill").style.width = `${Math.max(0, boss.hp) / maxHP * 100}%`;
@@ -479,7 +486,7 @@
   function processEvent(event) {
     sound.play(event.type);
     if (event.type === "towerRoom") { effects.length = 0; for (const ghost of ghosts) ghost.image.destroy(); ghosts.length = 0; encounterTime = 0; const room=M.TOWER.ROOMS[event.room];toast(room.name, 2);
-      const mini=M.TOWER.miniBoss(state);if(mini){encounterTime=2; $("encounter").classList.add("boss-reveal");$("encounter").firstElementChild.textContent="GUARDIÃO DO CAMPANÁRIO";$("encounter").lastElementChild.textContent=mini.name;} }
+      const mini=M.TOWER.miniBoss(state);if(mini && room.crab !== 'chase'){encounterTime=2; $("encounter").classList.add("boss-reveal");$("encounter").firstElementChild.textContent="GUARDIÃO DO CAMPANÁRIO";$("encounter").lastElementChild.textContent=mini.name;} }
     if (event.type === "towerCheckpoint") { toast("Checkpoint ativado. Escudos e sangue restaurados.", 3); sound.play("checkpoint"); burst(event); }
     if (event.type === "towerWeightOn") toast("Contrapeso energizado. Suba!", 2);
     if (event.type === "towerWeightSolved") toast("Contrapeso superado.", 2);
@@ -812,7 +819,7 @@
         messageTime = Math.max(0, messageTime - dt);
         if (messageTime <= 0 && $("message").textContent) $("message").textContent = "";
         encounterTime = Math.max(0, encounterTime - dt);
-        $("encounter").hidden = encounterTime <= 0;
+        visibility("encounter", encounterTime <= 0);
       } else accumulator = 0;
       if (state.tower) {
         if (!this.towerActive) { this.towerActive = true; this.towerArt.serial=-1; this.oldWorldObjects = this.worldLayer.list.filter(o => ![this.nox,this.bloodGraphics,this.effectsGraphics,this.headGraphics,this.towerArt.floor,this.towerArt.dust,...this.towerArt.tiles,...this.bloodImages,...ghosts.map(g=>g.image)].includes(o)); this.oldVisibility = this.oldWorldObjects.map(o=>o.visible); this.oldWorldObjects.forEach(o=>o.setVisible(false)); }
@@ -821,7 +828,11 @@
         renderEffects(dt); NoxTower.render(this,state,dt,reduced); syncHUD(); syncMode(); return;
       }
       if (this.towerActive) {
-        this.towerActive = false; this.worldLayer.y=0; this.oldWorldObjects.forEach((o,i)=>{ if(o.scene) o.setVisible(this.oldVisibility[i]); });
+        this.towerActive = false;
+        this.towerArt.key = -1;
+        this.journeyRoom = null;
+        if (state.lagoon) this.lagoonArt.key = null;
+        this.worldLayer.y=0; this.oldWorldObjects.forEach((o,i)=>{ if(o.scene) o.setVisible(this.oldVisibility[i]); });
         this.towerArt.tiles.forEach(o=>o.setVisible(false)); this.towerArt.floor.setVisible(false); this.towerArt.dust.setVisible(false); this.towerArt.label?.setVisible(false);
       }
       const b = state.boss;
@@ -869,9 +880,8 @@
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     render: { roundPixels: false, pixelArt: false },
     input: { keyboard: false, mouse: false, touch: false, gamepad: false },
-    // Physics stays at 120 Hz. A 61 Hz ceiling tolerates RAF rounding around
-    // 16.67 ms; Phaser's strict 60 Hz limiter otherwise drops valid 60 Hz frames.
-    fps: { target: 60, limit: 61, smoothStep: false },
+    // Render on the display clock. The fixed 120 Hz simulation above owns gameplay time.
+    fps: { target: 120, limit: 0, smoothStep: false },
     scene: GardenScene,
   });
   // Test hooks exist only when explicitly requested, never on the public page.

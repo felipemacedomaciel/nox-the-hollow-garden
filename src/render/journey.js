@@ -290,9 +290,10 @@
       if (dead) return;
       const headY = e.y - def.head;
       const open = M.enemyOpen(e);
-      markers.lineStyle(2, open ? 0xe3edbc : 0xa27abd, 0.9);
-      markers.strokeEllipse(e.x, headY, 57, open ? 10 : 24);
-      if (!open) {
+      if (open) root.NoxArena.openingRing(markers, e.x, headY, 56);
+      else {
+        markers.lineStyle(2, 0xa27abd, 0.9);
+        markers.strokeEllipse(e.x, headY, 57, 24);
         markers.lineBetween(e.x - 16, headY - 9, e.x + 16, headY + 8);
         markers.lineBetween(e.x + 16, headY - 9, e.x - 16, headY + 8);
       }

@@ -85,11 +85,11 @@
       image.setTexture(seq.frames[frame].key).setPosition(shot.x, shot.y).setScale(0.32)
         .setOrigin(shot.facing > 0 ? seq.origin.x : 1 - seq.origin.x, seq.origin.y).setFlipX(shot.facing < 0);
     });
-    const meter = document.getElementById("blood-status");
-    meter.hidden = !p.bloodUnlocked;
     const value = `${p.blood}:${p.hp}:${p.bloodUnlocked}:${p.extraShield}`;
     if (scene.bloodHudValue !== value) {
       scene.bloodHudValue = value;
+      const meter = document.getElementById("blood-status");
+      meter.hidden = !p.bloodUnlocked;
       document.getElementById("blood-fill").style.width = `${p.blood}%`;
       const low = p.blood <= root.NoxModel.BLOOD.cost;
       meter.classList.toggle("blood-low", low);

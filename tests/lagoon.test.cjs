@@ -1015,3 +1015,24 @@ test("axolote enfurecido combina cauda e rajada antes da abertura", () => {
   b.timer = 0; L.updateMobs(s, .01, () => {}, () => {});
   assert.equal(b.action, "recover"); assert.equal(b.timer, 1.65);
 });
+
+test("a balsa em subida encontra o pé de Nox entre dois passos de física", () => {
+  const s = start(2), q = s.lagoon, raft = q.floats[0];
+  q.target = 590;
+  Object.assign(s.player, { x: raft.x + 90, y: raft.y - .2, grounded: false, vy: 190 });
+  M.step(s);
+  assert.equal(s.player.grounded, true);
+  assert.equal(s.player.y, raft.y);
+  advance(s, .5);
+  assert.equal(s.player.y, raft.y);
+});
+
+test("uma onda que já saiu do apoio não acerta Nox", () => {
+  const s = start(0);
+  s.lagoon.mobs = [];
+  const p = s.player;
+  const wave = { x: p.x, y: p.y, vx: 340, life: 1, minX: 0, maxX: p.x + 1 };
+  s.lagoon.groundWaves.push(wave);
+  L.updateMobs(s, 1/120, () => assert.fail("onda fora do apoio"), () => {});
+  assert.equal(s.lagoon.groundWaves.length, 0);
+});

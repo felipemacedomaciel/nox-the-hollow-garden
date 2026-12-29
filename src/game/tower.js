@@ -114,7 +114,7 @@
     s.events.push({type:'towerRoom',room:index,x:r.spawn.x,y:r.spawn.y});
     if(r.checkpoint)emit(s,'towerCheckpoint',r.shrine.x,r.shrine.y-60);
   }
-  const platforms=s=>s.tower.floors.filter(f=>!f.collapsed);
+  const platforms=s=>s.tower.crab?.stage==='chase' ? s.tower.floors.filter(f=>!f.collapsed) : s.tower.floors;
   const exitOpen=s=>(!s.tower.crab||s.tower.crab.stage==='chase'||s.tower.crab.complete)&&s.tower.mobs.every(m=>m.hp<=0&&(!m.miniboss||m.deathTime>=.8))&&s.tower.puzzles.every(p=>p.complete);
   function before(s,dt){
     const q=s.tower,p=s.player,w=q.weight;q.time+=dt;
@@ -272,6 +272,7 @@
       if(e.action==='dismantle'){if(e.timer<=0)action(e,'down',2.8);continue;}
       if(e.action==='down'){if(e.timer<=0)action(e,'reassemble',4/7);continue;}
       if(e.action==='reassemble'){if(e.timer<=0){action(e,'patrol',.8);e.dashContactGrace=.4;}continue;}
+      const previousHead=e.y-height(e);
       if(advanced(e))advancedMob(s,e,dt);else if(e.kind!=='guardiao-desmontado')newMob(s,e,dt);
       else if(e.action==='patrol'){
         e.x=clamp(e.x+e.facing*38*dt,e.minX,e.maxX);
@@ -287,7 +288,7 @@
       }
       if(!active(e))continue;
       const head=e.y-height(e);
-      if(Math.abs(p.x-e.x)<=half(e)+15&&p.vy>0&&p.previousY<=head+8&&p.y>=head-2&&p.y<head+32){
+      if(Math.abs(p.x-e.x)<=half(e)+15&&p.vy>0&&p.previousY<=previousHead+8&&p.y>=head-2&&p.y<head+32){
         const open=mobOpen(e);p.y=head-2;p.vy=open?-570:-440;p.grounded=false;p.coyote=p.jumpBuffer=p.dashTime=0;p.invulnerable=Math.max(p.invulnerable,.25);
         if(open)wound(s,e,'enemyStomp',restore);else{p.vx=(p.x<e.x?-1:1)*300;p.knockback=.2;emit(s,'enemyGuard',e.x,head);}
       }else if(e.dashContactGrace<=0&&Math.abs(p.x-e.x)<half(e)+9&&p.y>head+10&&p.y-75<e.y)damage(s,e.x);

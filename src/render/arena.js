@@ -574,7 +574,17 @@
     c.restore();
   }
 
+  // The ring follows the enemy surface. Collision also allows for Nox's feet.
+  function openingRing(g, x, y, width, height = 13) {
+    g.fillStyle(0xffdb70, .18);
+    g.fillEllipse(x, y, width + 10, height + 9);
+    g.lineStyle(6, 0x17121c, .94);
+    g.strokeEllipse(x, y, width, height);
+    g.lineStyle(3, 0xffd65e, 1);
+    g.strokeEllipse(x, y, width, height);
+  }
   global.NoxArena = {
+    openingRing,
     paintBackground: paintBackground,
     paintForeground: paintForeground,
     paintMist: paintMist,

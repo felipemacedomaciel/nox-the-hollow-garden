@@ -568,3 +568,15 @@ test("dash acerta mobs da primeira fase por ambos os lados e perto da cabeça", 
   }
   assert.equal(seen.size, 5);
 });
+
+test("broto aceita as duas bordas do pisão e rejeita o espaço ao lado", () => {
+  for (const dx of [-44, -43, 43, 44]) {
+    const s = playing(), e = s.enemies[0];
+    e.action = "recover"; e.timer = 2;
+    fall(s, e.x + dx, e.y - 63);
+    M.step(s);
+    const touches = Math.abs(dx) === 43;
+    assert.equal(e.hp, touches ? 1 : 2);
+    assert.equal(s.player.vy < 0, touches);
+  }
+});

@@ -66,7 +66,11 @@
   function stompSurface(p,surfaces){
     if(p.vy<=0||p.dashActive)return null;
     // Swept downward foot contact. Use the foot span, never the sprite canvas.
-    return surfaces.filter(a=>p.x+14>a.x&&p.x-14<a.x+a.w&&p.previousY<=a.y+2&&p.y>=a.y-1).sort((a,b)=>a.y-b.y)[0]||null;
+    let first=null;
+    for(const a of surfaces){
+      if(p.x+14>a.x&&p.x-14<a.x+a.w&&p.previousY<=a.y+2&&p.y>=a.y-1&&(!first||a.y<first.y))first=a;
+    }
+    return first;
   }
   function targetFor(b){const eligible=b.legs.filter((l,i)=>l.hp>0&&(b.stage==='lower'?i<2:i>=2));return eligible[b.cycle%eligible.length]?.id;}
   function launch(s,b){
@@ -127,14 +131,22 @@
     if(b.action==='idle'&&b.timer<=0){
       b.target=targetFor(b);
       const sequence=b.stage==='lower'?['slam','sweep','wave','double','bells','leap']:['chain','waveImpact','double','sweep','bells','leap'];
-      const choices=sequence.filter(a=>a!==b.attack);b.attack=choices[Math.floor(Math.random()*choices.length)];b.cycle++;b.waveSent=false;if(b.attack==='bells'){const x=clamp(p.x,120,1320);for(const off of (b.stage==='upper'?[-300,-150,0,150,300]:[-210,-70,70,210]))b.shots.push({kind:'bell',x:clamp(x+off,95,1345),y:105,vy:0,vx:0,delay:.95,life:3.3});}
-      if(b.attack==='leap'){b.leapFrom=b.x;b.leapTo=clamp(p.x,430,1010);}state(b,'windup',b.attack==='leap'?.85:(b.stage==='upper'?.56:.7));emit(s,'enemyWarning',b.x,FLOOR-100);
+      const choices=sequence.filter(a=>a!==b.attack);
+      b.attack=choices[Math.floor(Math.random()*choices.length)];b.cycle++;b.waveSent=false;
+      if(b.attack==='bells'){
+        // Shift the entire pattern at walls so each warning maps to just one bell.
+        const offsets=b.stage==='upper'?[-300,-150,0,150,300]:[-210,-70,70,210];
+        const center=clamp(p.x,95-offsets[0],1345+offsets[0]);
+        for(const off of offsets)b.shots.push({kind:'bell',x:center+off,y:105,vy:0,vx:0,delay:.95,life:3.3});
+      }
+      if(b.attack==='leap')b.leapTo=clamp(p.x,430,1010);
+      state(b,'windup',b.attack==='leap'?.85:(b.stage==='upper'?.56:.7));emit(s,'enemyWarning',b.x,FLOOR-100);
     }
     if(b.action==='windup'&&b.attack==='waveImpact'&&b.age>=.38&&!b.waveSent){
       b.waveSent=true;for(const dx of [-1,1])b.shots.push({kind:'wave',x:b.x+dx*100,y:FLOOR-24,vx:dx*500,life:2});
       emit(s,'towerImpact',b.x,FLOOR);
     }
-    if(b.action==='windup'&&b.timer<=0){if(b.attack==='leap'){state(b,'leap',.8);emit(s,'bossJump',b.x,FLOOR);}else{state(b,'active',b.attack==='sweep'?.46:.34);launch(s,b);}}
+    if(b.action==='windup'&&b.timer<=0){if(b.attack==='leap'){b.leapFrom=b.x;state(b,'leap',.8);emit(s,'bossJump',b.x,FLOOR);}else{state(b,'active',b.attack==='sweep'?.46:.34);launch(s,b);}}
     else if(b.action==='leap'){
       const t=Math.min(1,b.age/.8);b.x=b.leapFrom+(b.leapTo-b.leapFrom)*(t*t*(3-2*t));
       if(b.timer<=0){b.x=b.leapTo;emit(s,'towerImpact',b.x,FLOOR);for(const dx of [-1,1])b.shots.push({kind:'wave',x:b.x+dx*190,y:FLOOR-24,vx:dx*530,life:1.8});state(b,'landing',.24);}

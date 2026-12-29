@@ -720,28 +720,28 @@
       if (L.bloodShield(boss) && !["submerged", "ripple"].includes(boss.action)) {
         bloodAura(bubbles, boss.x, boss.y - 62, 270, 152, q.time, reduced);
       }
-      if (boss.action === "recover" && !boss.shield) {
-        bubbles.lineStyle(5, 0xffd65e, 1); bubbles.strokeEllipse(boss.x, boss.y - L.AXO_HEAD, 110, 20);
+      if (boss.action === "recover" && !boss.shield && boss.hurt <= 0) {
+        root.NoxArena.openingRing(bubbles, boss.x, boss.y - L.AXO_HEAD, 180, 20);
       }
     }
-    // Same head rings and health dots as the first chapter: cream means open,
+    // Same head rings and health dots as the first chapter: gold means open,
     // purple with a cross means protected. Warning lines show the locked attack.
     for (const e of q.mobs) {
       if (e.hp <= 0) continue;
       const fish = e.kind === "fungal-fish", bat = e.kind === "spore-bat",
         spider = e.kind === "mycelium-spider", toad = e.kind === "fungal-toad",
         head = L.mobHead(e), open = L.mobOpen(e);
+      if (open) root.NoxArena.openingRing(bubbles, e.x, head, (L.stompHalf(e) - 15) * 2);
+      else {
+        bubbles.lineStyle(2, 0xa27abd, .95);
+        bubbles.strokeEllipse(e.x, head, 57, 24);
+        bubbles.lineBetween(e.x - 16, head - 9, e.x + 16, head + 8);
+        bubbles.lineBetween(e.x + 16, head - 9, e.x - 16, head + 8);
+      }
       if (["sentinel", "parasite", "artillery"].includes(e.kind)) {
         const core = L.reactiveCore(e);
         if (e.kind === "sentinel") {
           if (L.bloodShield(e)) bloodAura(bubbles, e.x, e.y - 59, 153, 115, q.time, reduced);
-        }
-        // Every reactive mob uses the same opening marker as its collision.
-        bubbles.lineStyle(open ? 3 : 2, open ? 0xffdc70 : 0xa27abd, .95);
-        bubbles.strokeEllipse(e.x, head, 57, open ? 10 : 24);
-        if (!open) {
-          bubbles.lineBetween(e.x - 16, head - 9, e.x + 16, head + 8);
-          bubbles.lineBetween(e.x + 16, head - 9, e.x - 16, head + 8);
         }
         if (e.kind === "parasite" && !open && e.breakTime <= 0 && e.action !== "recoil") {
           for (const ally of q.mobs.filter(a => a.shielded && a.hp > 0)) {
@@ -764,12 +764,7 @@
         bubbles.lineStyle(2, 0x99c8b6, .65);
         bubbles.lineBetween(e.x, 65, e.x, e.y - 67);
       }
-      bubbles.lineStyle(open ? 3 : 2, open ? 0xffdc70 : 0xa27abd, .95);
-      bubbles.strokeEllipse(e.x, head, 57, open ? 10 : 24);
-      if (!open) {
-        bubbles.lineBetween(e.x - 16, head - 9, e.x + 16, head + 8);
-        bubbles.lineBetween(e.x + 16, head - 9, e.x - 16, head + 8);
-      }
+
       for (let h = 0; h < e.maxHP; h++) {
         bubbles.fillStyle(h < e.hp ? 0xc6adcf : 0x3b3448, .9);
         bubbles.fillCircle(e.x - (e.maxHP - 1) * 5 + h * 10, head - 23, 3);

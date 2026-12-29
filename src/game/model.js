@@ -115,6 +115,7 @@
   }
 
   function retry(s) {
+    if (s.campaign && s.mode === "won") return createMission();
     if (s.tower) {
       const next = createMission(s.checkpoint, s.restReached);
       next.lagoonCheckpoint = s.lagoonCheckpoint;
@@ -127,7 +128,6 @@
       next.events = [];
       return next;
     }
-    if (s.campaign && s.mode === "won") return createMission();
     if (s.lagoon) {
       const next = createLagoonPreview(s.lagoonCheckpoint || 0);
       next.campaign = !!s.campaign;
@@ -408,7 +408,7 @@
       }
       const head = e.y - ENEMIES[e.kind].head;
       const previousHead = e.previousY - ENEMIES[e.kind].head;
-      if (Math.abs(p.x - e.x) < 39 && p.vy > 0 && p.vy - e.vy > 0 &&
+      if (Math.abs(p.x - e.x) <= 43 && p.vy > 0 && p.vy - e.vy > 0 &&
           p.previousY <= previousHead + 10 && p.y >= head - 2 && p.y < head + 30) {
         const open = enemyOpen(e);
         p.y = head - 2;
@@ -775,7 +775,7 @@
     const floors = (s.lagoon || s.tower) ? platforms(s) : [{ x: 0, y: C.ground, width: C.width }, ...platforms(s)];
     for (const floor of floors) {
       if ((floor.y === p.dropThroughY || (s.tower && floor.id === p.dropThroughId)) && p.previousY < floor.y + 20) continue;
-      if (p.vy >= 0 && p.previousY <= (s.tower ? Math.max(floor.y, floor.previousY ?? floor.y) : floor.y) + 0.1 && p.y >= floor.y &&
+      if (p.vy >= 0 && p.previousY <= Math.max(floor.y, floor.previousY ?? floor.y) + 0.1 && p.y >= floor.y &&
           p.x + 19 > floor.x && p.x - 19 < floor.x + floor.width &&
           (!surface || floor.y < surface.y)) surface = floor;
     }

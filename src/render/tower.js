@@ -184,7 +184,7 @@ for(const [name,file] of Object.entries(ASSETS))scene.load.image(key(name),ASSET
     return m;
   }
   function build(scene,a,r,room){
-    a.tiles.forEach(t=>t.destroy());a.tiles=[];a.background=[];a.platformImages.clear();a.mechanisms.clear();a.weight=null;a.hints=[];a.guardian=null;a.door=null;a.mobImages=[];a.mobChains=[];a.mobParts=[];a.refills=[];a.objectives=[];a.shotImages=[];a.crabArt=r.crab?root.NoxCrabArt.create(scene,a):null;
+    a.tiles.forEach(t=>t.destroy());a.tiles=[];a.background=[];a.platformImages.clear();a.mechanisms.clear();a.weight=null;a.hints=[];a.guardian=null;a.door=null;a.mobImages=[];a.mobChains=[];a.mobParts=[];a.refills=[];a.objectives=[];a.shotImages=[];a.crabArt=r.crab?root.NoxCrabArt.create(scene,a,r.crab):null;
     const art=Object.fromEntries(['link','bellSmall','bellLarge'].map(n=>[n,source(scene,n)]));
     const layerDefs=[[.55,0,paintFar],[.82,1,paintMiddle],[1,2,paintNear]];
     for(const [factor,depth,paint] of layerDefs){for(let y=Math.floor(r.minY/H)*H;y<810;y+=H){let name=`tower-v1-bg-${r.minY<0?'vertical':'hall'}-${depth}-${y}`;if(!scene.textures.exists(name)){const tex=scene.textures.createCanvas(name,W,H);paint(tex.context,r,y,art);tex.refresh();}const img=scene.add.image(0,y,name).setOrigin(0).setDepth(depth);scene.worldLayer.add(img);a.tiles.push(img);a.background.push({img,y,factor});}}
@@ -290,7 +290,7 @@ for(const [name,file] of Object.entries(ASSETS))scene.load.image(key(name),ASSET
     }
     if(e.shielded&&e.action!=='disguise'&&e.action!=='transform')root.NoxLagoon.bloodAura(mark,e.x,e.y-h/2,hw*2+38,h+28,q.time,reduced);
     if(e.action!=='disguise'&&e.action!=='intro'&&!e.miniboss){for(let j=0;j<e.hp;j++){mark.fillStyle(0xc4a3c2,.95);mark.fillCircle(e.x+(j-(e.hp-1)/2)*10,e.y-h-22,3);}}
-    if(T.mobOpen(e)){mark.fillStyle(0xffdb70,.18);mark.fillEllipse(e.x,e.y-h,hw*2+10,24);mark.lineStyle(5,0x17121c,.95);mark.strokeEllipse(e.x,e.y-h,hw*2+6,16);mark.lineStyle(3,0xffd65e,1);mark.strokeEllipse(e.x,e.y-h,hw*2+6,16);}
+    if(T.mobOpen(e))root.NoxArena.openingRing(mark,e.x,e.y-h,hw*2,16);
     if(['windup','hammer_prepare','jump_prepare'].includes(e.action)){
       const alpha=.55+Math.sin(e.age*17)*.18;mark.lineStyle(2.5,0xe4ad8a,alpha);
       if(ghost||e.action==='hammer_prepare'){mark.lineBetween(Math.max(65,e.x-310),e.y-(ghost?35:22),Math.min(1375,e.x+310),e.y-(ghost?35:22));}
@@ -327,7 +327,7 @@ for(const [name,file] of Object.entries(ASSETS))scene.load.image(key(name),ASSET
         img.setTexture(guardianKey(name,frame)).setPosition(e.x,e.y).setFlipX(e.facing<0).setVisible(visible);
         if(visible&&e.hp>0){
           for(let j=0;j<e.hp;j++){mark.fillStyle(0xc4a3c2,.95);mark.fillCircle(e.x+(j-(e.hp-1)/2)*10,e.y-106,3);}
-          if(T.mobOpen(e)){mark.fillStyle(0xffdb70,.22);mark.fillEllipse(e.x,e.y-80,78,26);mark.lineStyle(6,0x17121c,.95);mark.strokeEllipse(e.x,e.y-80,70,16);mark.lineStyle(3,0xffd65e,1);mark.strokeEllipse(e.x,e.y-80,70,16);}
+          if(T.mobOpen(e))root.NoxArena.openingRing(mark,e.x,e.y-h,hw*2,16);
         }
         continue;
       }
@@ -351,7 +351,7 @@ for(const [name,file] of Object.entries(ASSETS))scene.load.image(key(name),ASSET
         if(kind==='chain-weaver'){g.lineStyle(5,0x51424d,.9);g.lineBetween(e.minX,anchorY,e.maxX,anchorY);const count=Math.min(10,Math.ceil((e.y-h-anchorY)/16));for(let j=0;j<count;j++){const t=(j+.5)/count;a.mobChains[i][j].setPosition(e.x,anchorY+(e.y-h-anchorY)*t).setDisplaySize(12,21).setVisible(true);}}
       }
       for(let j=0;j<e.hp;j++){mark.fillStyle(0xc4a3c2,.95);mark.fillCircle(e.x+(j-(e.hp-1)/2)*10,e.y-h-24,3);}
-      if(e.action==='recover'&&!(e.hurt>0)){mark.fillStyle(0xffdb70,.18);mark.fillEllipse(e.x,e.y-h,hw*2+10,24);mark.lineStyle(5,0x17121c,.95);mark.strokeEllipse(e.x,e.y-h,hw*2+6,16);mark.lineStyle(2.5,0xffd65e,1);mark.strokeEllipse(e.x,e.y-h,hw*2+6,16);}
+      if(T.mobOpen(e))root.NoxArena.openingRing(mark,e.x,e.y-h,hw*2,16);
       if(e.action==='windup'){
         const alpha=.45+Math.sin(e.age*17)*.18;mark.lineStyle(2,0xe4ad8a,alpha);
         if(kind==='walking-bell'){mark.lineBetween(Math.max(65,e.x-220),e.y-20,Math.min(1375,e.x+220),e.y-20);}
@@ -375,7 +375,7 @@ for(const [name,file] of Object.entries(ASSETS))scene.load.image(key(name),ASSET
     if(!a.label)a.label=scene.add.text(720,65,'',{fontFamily:'Georgia',fontSize:'24px',align:'center',color:'#dfd1b0',stroke:'#1d1725',strokeThickness:4}).setOrigin(.5).setDepth(50);
     const mobs=q.mobs.filter(e=>e.hp<=0).length,done=q.puzzles.filter(o=>o.complete).length;
     const objective=[q.mobs.length?`INIMIGOS ${mobs}/${q.mobs.length}`:'',q.puzzles.length?`MECANISMOS ${done}/${q.puzzles.length}`:''].filter(Boolean).join('  ·  ');
-    a.label.setVisible(true).setText(r.name.toUpperCase()+(r.checkpoint?'\nCHECKPOINT ATIVADO':r.crab==='chase'?'\nSUBA!':r.arena?'':objective?'\n'+objective:''));const chapter=document.getElementById('chapter-label'),title=`CAPÍTULO TRÊS · ${q.room+1} / ${T.ROOMS.length}`;if(chapter.textContent!==title)chapter.textContent=title;document.getElementById('reward-caption').hidden=true;
+    a.label.setVisible(true).setText(r.name.toUpperCase()+(r.checkpoint?'\nCHECKPOINT ATIVADO':r.crab==='chase'?'\nSUBA!':r.arena?'':objective?'\n'+objective:''));const chapter=document.getElementById('chapter-label'),title=`CAPÍTULO TRÊS · ${q.room+1} / ${T.ROOMS.length}`;if(chapter.textContent!==title)chapter.textContent=title;const caption=document.getElementById('reward-caption');if(!caption.hidden)caption.hidden=true;
   }
   root.NoxTower={preload,create,render};
 })(globalThis);

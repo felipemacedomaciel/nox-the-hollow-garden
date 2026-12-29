@@ -21,7 +21,7 @@ test("vento e névoa não repintam nem reenviam texturas durante o combate", asy
   expect(result.paint).toBe(0);
   expect(result.moves).toBe(true);
   expect(result.physicsTime).toBeGreaterThan(1.9);
-  expect(result.limit).toBe(61);
+  expect(result.limit).toBe(0);
   expect(result.world).toBe(true);
 });
 

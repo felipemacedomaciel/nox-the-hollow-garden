@@ -24,7 +24,21 @@ test("campanha muda do jardim para a gruta e reinicia pelo inicio", async ({ pag
   });
   await page.evaluate(() => window.__NOX_TEST__.advanceKeyboard(2));
   await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.tower?.room)).toBe(0);
-  await expect(page.locator("#chapter-label")).toContainText("CAP");
+  await expect(page.locator("#chapter-label")).toContainText("CAPÍTULO TRÊS");
   expect(await page.evaluate(() => window.__NOX_TEST__.state.player.bloodUnlocked)).toBe(true);
+  await page.evaluate(() => {
+    const t = window.__NOX_TEST__, s = t.state;
+    window.NoxModel.TOWER.enter(s, 17);
+    Object.assign(s.tower.crab, { complete: true, action: "defeated", hp: 0 });
+    s.player.x = 1378;
+    t.advanceKeyboard(2);
+  });
+  await expect(page.locator("#play")).toBeVisible();
+  await page.locator("#play").click();
+  await expect.poll(() => page.evaluate(() => {
+    const s = window.__NOX_TEST__.state;
+    return [s.mode, !!s.tower, s.room, s.player.bloodUnlocked];
+  })).toEqual(["playing", false, 0, false]);
+  await expect(page.locator("#chapter-label")).toContainText("CAPÍTULO UM");
   expect(errors).toEqual([]);
 });

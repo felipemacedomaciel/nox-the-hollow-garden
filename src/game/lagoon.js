@@ -235,10 +235,12 @@
     for (const b of q.bubbles) b.cooldown = Math.max(0, b.cooldown - dt);
     q.floats.forEach((f, i) => {
       const x = f.x, y = f.y;
+      f.previousY = y;
       f.x = f.homeX + Math.sin(q.time * 0.7 + i * 1.4) * f.drift;
       f.y = q.level - f.offset + Math.sin(q.time * 1.1 + i) * 2;
       if (p.grounded && Math.abs(p.y - y) < 0.25 && p.x + 19 > x && p.x - 19 < x + f.width) {
         p.x += f.x - x; p.y += f.y - y;
+        f.previousY = f.y; // rider is already in the new reference frame
       }
     });
   }
@@ -246,6 +248,9 @@
   const REACTIVE = ["sentinel", "parasite", "artillery"];
   const mobOpen = e => e.hp > 0 && e.hurt <= 0 && !e.shielded &&
     (e.kind !== "sentinel" || e.armorBroken) && e.action === "recover";
+  const stompReach = { sentinel: 80, parasite: 56, artillery: 56, "spore-bat": 55,
+    "mycelium-spider": 44, "fungal-toad": 53, "fungal-fish": 51, "armored-snail": 58 };
+  const stompHalf = e => stompReach[e.kind] ?? 43;
   const mobHead = e => e.y - ({ sentinel: 115, parasite: 90, artillery: 78,
     "fungal-fish": 48, "armored-snail": 62 }[e.kind] || 55);
   // This visual marks protection that needs a direct blood shot.
@@ -456,7 +461,7 @@
       if (Math.abs(e.x - e.home) < 1 && Math.abs(e.y - e.homeY) < 1) mobAction(e, "patrol", .65);
     }
     const head = e.y - 55, previousHead = previousY - 55;
-    if (Math.abs(p.x - e.x) <= 55 && p.vy > 0 && p.previousY <= previousHead + 8 &&
+    if (Math.abs(p.x - e.x) <= stompHalf(e) && p.vy > 0 && p.previousY <= previousHead + 8 &&
         p.y >= head - 2 && p.y < head + 32) {
       const open = mobOpen(e);
       p.y = head - 2; p.vy = open ? -570 : -440; p.grounded = false;
@@ -518,8 +523,7 @@
   }
   function contactNewMob(s, e, previousY, damage, restore) {
     const p = s.player, head = e.y - 55, previousHead = previousY - 55;
-    const stompWidth = e.kind === "mycelium-spider" ? 44 : 53;
-    if (Math.abs(p.x - e.x) <= stompWidth && p.vy > 0 && p.previousY <= previousHead + 8 &&
+    if (Math.abs(p.x - e.x) <= stompHalf(e) && p.vy > 0 && p.previousY <= previousHead + 8 &&
         p.y >= head - 2 && p.y < head + 32) {
       const open = mobOpen(e);
       p.y = head - 2; p.vy = open ? -570 : -440; p.grounded = false;
@@ -564,7 +568,7 @@
         const height = e.kind === "sentinel" ? 115 : e.kind === "parasite" ? 90 : 78;
         const half = e.kind === "sentinel" ? 68 : 44;
         const head = e.y - height, oldHead = previousY - height;
-        if (Math.abs(p.x - e.x) <= half + 12 && p.vy > 0 && p.previousY <= oldHead + 8 &&
+        if (Math.abs(p.x - e.x) <= stompHalf(e) && p.vy > 0 && p.previousY <= oldHead + 8 &&
             p.y >= head - 2 && p.y < head + 32) {
           const open = mobOpen(e);
           p.y = head - 2; p.vy = open ? -570 : -440; p.grounded = false;
@@ -629,8 +633,7 @@
       // Use the player's foot span against the visible sprite width, not only
       // its centre. Swept vertical contact also covers the fish's bobbing.
       const previousHead = previousY - (fish ? 48 : 62);
-      const stompWidth = (fish ? 36 : 43) + 15;
-      if (Math.abs(p.x - e.x) <= stompWidth && p.vy > 0 &&
+      if (Math.abs(p.x - e.x) <= stompHalf(e) && p.vy > 0 &&
           p.previousY <= previousHead + 8 && p.y >= head - 2 && p.y < head + 32) {
         const open = mobOpen(e);
         p.y = head - 2; p.vy = open ? (fish ? -760 : -570) : fish ? -600 : -440; p.grounded = false;
@@ -661,6 +664,7 @@
     q.shots = q.shots.filter(shot => shot.life > 0 && shot.x > 0 && shot.x < 1440 && shot.y > 0 && shot.y < 810);
     for (const wave of q.groundWaves) {
       wave.x += wave.vx * dt; wave.life -= dt;
+      if (wave.life <= 0 || wave.x < wave.minX || wave.x > wave.maxX) continue;
       if (Math.abs(p.x - wave.x) < 28 && p.y > wave.y - 22 && p.y <= wave.y + 8) {
         damage(s, wave.x); wave.life = 0;
       }
@@ -877,7 +881,7 @@
       }
     }
   }
-  const api = { EXTRA_SHIELD_DELAY, consumeShield, dashTouches, PLAN, ROOMS, AXO_HEAD, AXO_WIDTH, enter, room, platforms, roomPlatforms, waterY, exitOpen, contact, before, after, shootValve, shootMob, updateMobs, mobOpen, mobHead, bloodShield, reactiveCore };
+  const api = { EXTRA_SHIELD_DELAY, consumeShield, dashTouches, PLAN, ROOMS, AXO_HEAD, AXO_WIDTH, enter, room, platforms, roomPlatforms, waterY, exitOpen, contact, before, after, shootValve, shootMob, updateMobs, mobOpen, mobHead, stompHalf, bloodShield, reactiveCore };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.NoxLagoonModel = api;
 })(globalThis);
