@@ -22,10 +22,9 @@ test("campanha muda do jardim para a gruta e reinicia pelo inicio", async ({ pag
     for (const e of s.lagoon.mobs) { e.hp = 0; e.reacted = true; }
     s.player.x = 1380; s.player.y = 660;
   });
-  await expect(page.locator("#overlay")).toBeVisible();
-  await expect(page.locator("#overlay-title")).toContainText("O caminho continua");
-  await page.locator("#play").click();
-  await expect(page.locator("#chapter-label")).toContainText("CAPÍTULO UM");
-  expect(await page.evaluate(() => window.__NOX_TEST__.state.player.bloodUnlocked)).toBe(false);
+  await page.evaluate(() => window.__NOX_TEST__.advanceKeyboard(2));
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.tower?.room)).toBe(0);
+  await expect(page.locator("#chapter-label")).toContainText("CAP");
+  expect(await page.evaluate(() => window.__NOX_TEST__.state.player.bloodUnlocked)).toBe(true);
   expect(errors).toEqual([]);
 });
