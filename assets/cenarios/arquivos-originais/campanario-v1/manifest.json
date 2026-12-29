@@ -1,0 +1,323 @@
+{
+  "version": "V1",
+  "scale": 2,
+  "note": "PNG transparente. As dimensões são canvases; usar os pontos de superfície como referência visual e validar no jogo, preservando as colisões atuais.",
+  "assets": [
+    {
+      "file": "plataformas/stone-edge.png",
+      "png_size": [
+        64,
+        96
+      ],
+      "display_size": [
+        32,
+        48
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        64,
+        95
+      ],
+      "surface_y_px": 1
+    },
+    {
+      "file": "plataformas/stone-middle-01.png",
+      "png_size": [
+        128,
+        96
+      ],
+      "display_size": [
+        64,
+        48
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        128,
+        95
+      ],
+      "surface_y_px": 1
+    },
+    {
+      "file": "plataformas/stone-middle-02.png",
+      "png_size": [
+        128,
+        96
+      ],
+      "display_size": [
+        64,
+        48
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        128,
+        95
+      ],
+      "surface_y_px": 1
+    },
+    {
+      "file": "plataformas/pendulum-small.png",
+      "png_size": [
+        288,
+        80
+      ],
+      "display_size": [
+        144,
+        40
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        288,
+        79
+      ],
+      "surface_y_px": 17
+    },
+    {
+      "file": "plataformas/pendulum-large.png",
+      "png_size": [
+        448,
+        80
+      ],
+      "display_size": [
+        224,
+        40
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        448,
+        79
+      ],
+      "surface_y_px": 20
+    },
+    {
+      "file": "plataformas/piston-platform.png",
+      "png_size": [
+        340,
+        80
+      ],
+      "display_size": [
+        170,
+        40
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        340,
+        79
+      ],
+      "surface_y_px": 2
+    },
+    {
+      "file": "mecanismos/chain-link.png",
+      "png_size": [
+        20,
+        32
+      ],
+      "display_size": [
+        10,
+        16
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        19,
+        31
+      ]
+    },
+    {
+      "file": "mecanismos/pendulum-anchor.png",
+      "png_size": [
+        80,
+        80
+      ],
+      "display_size": [
+        40,
+        40
+      ],
+      "alpha_bbox": [
+        12,
+        1,
+        67,
+        79
+      ]
+    },
+    {
+      "file": "mecanismos/piston-wall-mount.png",
+      "png_size": [
+        60,
+        116
+      ],
+      "display_size": [
+        30,
+        58
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        59,
+        115
+      ]
+    },
+    {
+      "file": "mecanismos/piston-rod.png",
+      "png_size": [
+        96,
+        32
+      ],
+      "display_size": [
+        48,
+        16
+      ],
+      "alpha_bbox": [
+        1,
+        4,
+        95,
+        29
+      ]
+    },
+    {
+      "file": "mecanismos/bronze-gear.png",
+      "png_size": [
+        104,
+        104
+      ],
+      "display_size": [
+        52,
+        52
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        103,
+        102
+      ]
+    },
+    {
+      "file": "mecanismos/elevator-rail.png",
+      "png_size": [
+        92,
+        530
+      ],
+      "display_size": [
+        46,
+        265
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        91,
+        529
+      ]
+    },
+    {
+      "file": "mecanismos/blood-receiver-base.png",
+      "png_size": [
+        100,
+        116
+      ],
+      "display_size": [
+        50,
+        58
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        99,
+        115
+      ],
+      "socket_center_px": [
+        50,
+        47
+      ]
+    },
+    {
+      "file": "mecanismos/blood-receiver-core.png",
+      "png_size": [
+        56,
+        56
+      ],
+      "display_size": [
+        28,
+        28
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        55,
+        55
+      ]
+    },
+    {
+      "file": "mecanismos/blood-refill-seal.png",
+      "png_size": [
+        228,
+        28
+      ],
+      "display_size": [
+        114,
+        14
+      ],
+      "alpha_bbox": [
+        1,
+        1,
+        227,
+        27
+      ]
+    },
+    {
+      "file": "decoracao/bell-small.png",
+      "png_size": [
+        328,
+        236
+      ],
+      "display_size": [
+        164,
+        118
+      ],
+      "alpha_bbox": [
+        1,
+        2,
+        327,
+        234
+      ]
+    },
+    {
+      "file": "decoracao/bell-large.png",
+      "png_size": [
+        440,
+        320
+      ],
+      "display_size": [
+        220,
+        160
+      ],
+      "alpha_bbox": [
+        69,
+        1,
+        370,
+        319
+      ]
+    },
+    {
+      "file": "decoracao/rest-lantern.png",
+      "png_size": [
+        44,
+        80
+      ],
+      "display_size": [
+        22,
+        40
+      ],
+      "alpha_bbox": [
+        7,
+        1,
+        36,
+        79
+      ]
+    }
+  ]
+}

@@ -1,0 +1,632 @@
+{
+  "name": "Nox-Campanario-Mobs-V1",
+  "frame_size": [
+    512,
+    512
+  ],
+  "mobs": {
+    "bell-bat": {
+      "frames": {
+        "hang-01": {
+          "path": "mobs/bell-bat/hang-01.png",
+          "sha256": "a2d2d7a6701c05166af13796cc69ef54b3f1d0a7bc2838f94b5de8e585859a1c",
+          "bounds": [
+            185,
+            131,
+            328,
+            380
+          ]
+        },
+        "hang-02": {
+          "path": "mobs/bell-bat/hang-02.png",
+          "sha256": "bf70d36f26d28c6d03e0aceb998a24eec4a9da03ecf035b55943debd23a30a0a",
+          "bounds": [
+            178,
+            129,
+            335,
+            382
+          ]
+        },
+        "takeoff-01": {
+          "path": "mobs/bell-bat/takeoff-01.png",
+          "sha256": "10759361004949f974383d198bcebe1af88cf58b14b50a2d9d9cba61058fd6d6",
+          "bounds": [
+            100,
+            142,
+            412,
+            371
+          ]
+        },
+        "fly-01": {
+          "path": "mobs/bell-bat/fly-01.png",
+          "sha256": "e41092f1580186151ec932873914827c62c7a285b3bc87afd9b90202a624d79c",
+          "bounds": [
+            103,
+            143,
+            410,
+            369
+          ]
+        },
+        "fly-02": {
+          "path": "mobs/bell-bat/fly-02.png",
+          "sha256": "7c6b12d28b7309791c532966d20213462a3a5de5cb6f755ee8a950c2304b92d7",
+          "bounds": [
+            50,
+            164,
+            462,
+            348
+          ]
+        },
+        "windup-01": {
+          "path": "mobs/bell-bat/windup-01.png",
+          "sha256": "bfe0517eac4d956ff4ca7d09173b148bd8d668800c14fbc794cbca3387b33f8f",
+          "bounds": [
+            134,
+            151,
+            378,
+            361
+          ]
+        },
+        "dive-01": {
+          "path": "mobs/bell-bat/dive-01.png",
+          "sha256": "54a5100e791352c106e7d6c07fe1a5a593303eea5165546ce347d743e98cea94",
+          "bounds": [
+            111,
+            141,
+            401,
+            371
+          ]
+        },
+        "recovery-01": {
+          "path": "mobs/bell-bat/recovery-01.png",
+          "sha256": "b2ea22c0e9a25ee876312f56efbbf9a5701e1d7f4198c4790e69c470a60337f7",
+          "bounds": [
+            83,
+            147,
+            428,
+            363
+          ]
+        },
+        "recovery-02": {
+          "path": "mobs/bell-bat/recovery-02.png",
+          "sha256": "4552dccddb5a24e4b74943baaa81c3427c4879d9ed062ea0ec13501eb3505353",
+          "bounds": [
+            75,
+            164,
+            436,
+            348
+          ]
+        }
+      },
+      "fps_sugerido": {
+        "idle": 3,
+        "walk": 5,
+        "fly": 6
+      },
+      "origem_sugerida": [
+        0.5,
+        0.5
+      ],
+      "sequences": {
+        "hang": {
+          "frames": [
+            "hang-01",
+            "hang-02"
+          ],
+          "fps": 3,
+          "repeat": true
+        },
+        "takeoff": {
+          "frames": [
+            "takeoff-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        },
+        "fly": {
+          "frames": [
+            "fly-01",
+            "fly-02"
+          ],
+          "fps": 5,
+          "repeat": true
+        },
+        "windup": {
+          "frames": [
+            "windup-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        },
+        "dive": {
+          "frames": [
+            "dive-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        },
+        "recovery": {
+          "frames": [
+            "recovery-01",
+            "recovery-02"
+          ],
+          "fps": 3,
+          "repeat": false
+        }
+      }
+    },
+    "glass-watcher": {
+      "frames": {
+        "idle-01": {
+          "path": "mobs/glass-watcher/idle-01.png",
+          "sha256": "8de65678f401e33638df7afcd9bf94849d0f6e9ed91419666ecde55e8dde521e",
+          "bounds": [
+            107,
+            98,
+            404,
+            456
+          ]
+        },
+        "idle-02": {
+          "path": "mobs/glass-watcher/idle-02.png",
+          "sha256": "1aca978e9c124b7fd8ef35384f54397e267eeb97703cb7d4ef37c8d8e020e819",
+          "bounds": [
+            109,
+            98,
+            404,
+            456
+          ]
+        },
+        "track-01": {
+          "path": "mobs/glass-watcher/track-01.png",
+          "sha256": "0409824f4f99df6949c9b2f27892ddbc698395c9ab20bf4b6c5a85ffbaf4f54b",
+          "bounds": [
+            109,
+            98,
+            404,
+            456
+          ]
+        },
+        "windup-01": {
+          "path": "mobs/glass-watcher/windup-01.png",
+          "sha256": "c5817593f11502221238193a1bff76841708feb91e4569e244b33bcde003a591",
+          "bounds": [
+            106,
+            96,
+            407,
+            457
+          ]
+        },
+        "charge-01": {
+          "path": "mobs/glass-watcher/charge-01.png",
+          "sha256": "9f89db45f3e69fae1b8eb94901d957c8a6c1a93e3175c5c5dd11c298e6b0ceaa",
+          "bounds": [
+            107,
+            95,
+            405,
+            456
+          ]
+        },
+        "fire-01": {
+          "path": "mobs/glass-watcher/fire-01.png",
+          "sha256": "ded17d338318533cb61f1e91b1a4080e41091c18f1550b0dafda1064d3733b58",
+          "bounds": [
+            106,
+            95,
+            406,
+            456
+          ]
+        },
+        "exposed-01": {
+          "path": "mobs/glass-watcher/exposed-01.png",
+          "sha256": "ee17045798fc6db977bc6953528508c08c80e7c679590d9bc18b5b5225186534",
+          "bounds": [
+            105,
+            96,
+            406,
+            456
+          ]
+        },
+        "recovery-01": {
+          "path": "mobs/glass-watcher/recovery-01.png",
+          "sha256": "e3aff29863d270e79f4c12cfab626a3aac3bdf8061358415a8f3708b127ef68c",
+          "bounds": [
+            107,
+            96,
+            403,
+            456
+          ]
+        },
+        "close-01": {
+          "path": "mobs/glass-watcher/close-01.png",
+          "sha256": "6ee142897d3214aa15757f4e75cfa2edb677cbf24584548222eb8c31f6f19a5d",
+          "bounds": [
+            106,
+            96,
+            406,
+            456
+          ]
+        }
+      },
+      "fps_sugerido": {
+        "idle": 3,
+        "walk": 5,
+        "fly": 6
+      },
+      "origem_sugerida": [
+        0.5,
+        0.9
+      ],
+      "sequences": {
+        "idle": {
+          "frames": [
+            "idle-01",
+            "idle-02"
+          ],
+          "fps": 3,
+          "repeat": true
+        },
+        "track": {
+          "frames": [
+            "track-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        },
+        "windup": {
+          "frames": [
+            "windup-01",
+            "charge-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        },
+        "fire": {
+          "frames": [
+            "fire-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        },
+        "exposed": {
+          "frames": [
+            "exposed-01",
+            "recovery-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        },
+        "close": {
+          "frames": [
+            "close-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        }
+      }
+    },
+    "walking-bell": {
+      "frames": {
+        "idle-01": {
+          "path": "mobs/walking-bell/idle-01.png",
+          "sha256": "75ca3cad085f207bc46a4cd08e35102e30ba282ea53ee5b78e7dee32fb1320b4",
+          "bounds": [
+            124,
+            109,
+            389,
+            456
+          ]
+        },
+        "idle-02": {
+          "path": "mobs/walking-bell/idle-02.png",
+          "sha256": "34beb18ae4a7675331d2291ec6cc4e3610723e668ca2113929053b809cc293ad",
+          "bounds": [
+            127,
+            110,
+            385,
+            457
+          ]
+        },
+        "walk-01": {
+          "path": "mobs/walking-bell/walk-01.png",
+          "sha256": "09c6345003fb5c4b06ba8667e155e19be3b210dfb7ee3ae7766f958901f34f17",
+          "bounds": [
+            130,
+            110,
+            382,
+            456
+          ]
+        },
+        "walk-02": {
+          "path": "mobs/walking-bell/walk-02.png",
+          "sha256": "712d879542f643f75b3aff5c78f5da4895d23e87810473ef6803072cff636c7f",
+          "bounds": [
+            127,
+            106,
+            385,
+            456
+          ]
+        },
+        "windup-01": {
+          "path": "mobs/walking-bell/windup-01.png",
+          "sha256": "445aac991dc9b27969519076223b047947117213d83357e267b7313a8d2a9e40",
+          "bounds": [
+            113,
+            115,
+            399,
+            456
+          ]
+        },
+        "ring-01": {
+          "path": "mobs/walking-bell/ring-01.png",
+          "sha256": "16748d82c0d9caa491430efe3b7f8a5d5f95e42cac9aa04c237cda33fab96440",
+          "bounds": [
+            106,
+            101,
+            406,
+            456
+          ]
+        },
+        "stunned-01": {
+          "path": "mobs/walking-bell/stunned-01.png",
+          "sha256": "cc7d7c0559d34b3ff45eafd65e05a4d8dd0da09d2f7438669a3e94fdd1cc7e35",
+          "bounds": [
+            117,
+            117,
+            395,
+            457
+          ]
+        },
+        "recovery-01": {
+          "path": "mobs/walking-bell/recovery-01.png",
+          "sha256": "fa8c876b674b596c2b5699d4869ad6602b1e036084d31a3426a888c4920e4a26",
+          "bounds": [
+            118,
+            108,
+            394,
+            456
+          ]
+        },
+        "return-01": {
+          "path": "mobs/walking-bell/return-01.png",
+          "sha256": "10960d3fb7a7a6289118946b2401586c23af7d5b494153cd2bfe969c1fd7063b",
+          "bounds": [
+            121,
+            109,
+            391,
+            457
+          ]
+        }
+      },
+      "fps_sugerido": {
+        "idle": 3,
+        "walk": 5,
+        "fly": 6
+      },
+      "origem_sugerida": [
+        0.5,
+        0.9
+      ],
+      "sequences": {
+        "idle": {
+          "frames": [
+            "idle-01",
+            "idle-02"
+          ],
+          "fps": 3,
+          "repeat": true
+        },
+        "walk": {
+          "frames": [
+            "walk-01",
+            "walk-02"
+          ],
+          "fps": 5,
+          "repeat": true
+        },
+        "windup": {
+          "frames": [
+            "windup-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        },
+        "ring": {
+          "frames": [
+            "ring-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        },
+        "stunned": {
+          "frames": [
+            "stunned-01",
+            "recovery-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        },
+        "return": {
+          "frames": [
+            "return-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        }
+      }
+    },
+    "chain-weaver": {
+      "frames": {
+        "idle-01": {
+          "path": "mobs/chain-weaver/idle-01.png",
+          "sha256": "9860538a669dfed49cadcdca315f08a4763b963a126eed019451c91960548c15",
+          "bounds": [
+            134,
+            82,
+            376,
+            429
+          ]
+        },
+        "idle-02": {
+          "path": "mobs/chain-weaver/idle-02.png",
+          "sha256": "8a44eec2e48500f2f8616149205ed7634f94288748dec5b05870e9cbcd620bd9",
+          "bounds": [
+            133,
+            84,
+            379,
+            427
+          ]
+        },
+        "move-01": {
+          "path": "mobs/chain-weaver/move-01.png",
+          "sha256": "615942fdacea78de4c717cc00409c80e735d7ef2bad5edf0044216522c0e5199",
+          "bounds": [
+            124,
+            88,
+            391,
+            424
+          ]
+        },
+        "windup-01": {
+          "path": "mobs/chain-weaver/windup-01.png",
+          "sha256": "4fed0046ae50c172e004fe4927cc5830121f874f6587d5152b69045cdf95444e",
+          "bounds": [
+            127,
+            91,
+            385,
+            421
+          ]
+        },
+        "descend-01": {
+          "path": "mobs/chain-weaver/descend-01.png",
+          "sha256": "b4cf401bb4581aadb7d6641ed6618cd34e559d8b914ab130fef1a6c819520ac2",
+          "bounds": [
+            126,
+            72,
+            386,
+            441
+          ]
+        },
+        "lunge-01": {
+          "path": "mobs/chain-weaver/lunge-01.png",
+          "sha256": "90cf9f1be65ee9a69b892f2cdf3afdff899dfd4cb4d01fc988acbd020e509793",
+          "bounds": [
+            97,
+            64,
+            415,
+            447
+          ]
+        },
+        "recovery-01": {
+          "path": "mobs/chain-weaver/recovery-01.png",
+          "sha256": "60af7b93eb83b04d9fc6f5ff64f9446b8c3377ad7a18a8bcc7ea7881376c254b",
+          "bounds": [
+            125,
+            80,
+            388,
+            433
+          ]
+        },
+        "recovery-02": {
+          "path": "mobs/chain-weaver/recovery-02.png",
+          "sha256": "c6908a8a9a4895f9af35396b67f4105788ed2067cf4d07110f997d562feafa2f",
+          "bounds": [
+            131,
+            83,
+            381,
+            430
+          ]
+        },
+        "ascend-01": {
+          "path": "mobs/chain-weaver/ascend-01.png",
+          "sha256": "8dc97458fabd94414c295fcebbd4c7a850d0a407ee12b237802c23ab2397160f",
+          "bounds": [
+            131,
+            82,
+            381,
+            430
+          ]
+        }
+      },
+      "fps_sugerido": {
+        "idle": 3,
+        "walk": 5,
+        "fly": 6
+      },
+      "origem_sugerida": [
+        0.5,
+        0.5
+      ],
+      "sequences": {
+        "idle": {
+          "frames": [
+            "idle-01",
+            "idle-02"
+          ],
+          "fps": 3,
+          "repeat": true
+        },
+        "move": {
+          "frames": [
+            "move-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        },
+        "windup": {
+          "frames": [
+            "windup-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        },
+        "descend": {
+          "frames": [
+            "descend-01",
+            "lunge-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        },
+        "recovery": {
+          "frames": [
+            "recovery-01",
+            "recovery-02"
+          ],
+          "fps": 3,
+          "repeat": false
+        },
+        "ascend": {
+          "frames": [
+            "ascend-01"
+          ],
+          "fps": 3,
+          "repeat": false
+        }
+      }
+    }
+  },
+  "effects": {
+    "glass-shard": {
+      "path": "effects/glass-shard.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "sound-wave": {
+      "path": "effects/sound-wave.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "chain-link": {
+      "path": "effects/chain-link.png",
+      "size": [
+        256,
+        256
+      ]
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "character": "Guardião Desmontado",
+  "version": "V1",
+  "frame_size": [
+    512,
+    512
+  ],
+  "facing": "right",
+  "origin_px": [
+    256,
+    460
+  ],
+  "origin_normalized": [
+    0.5,
+    0.8984375
+  ],
+  "animations": {
+    "idle": {
+      "frame_count": 3,
+      "suggested_fps": 4,
+      "loop": true,
+      "files": [
+        "idle/idle-01.png",
+        "idle/idle-02.png",
+        "idle/idle-03.png"
+      ]
+    },
+    "walk": {
+      "frame_count": 4,
+      "suggested_fps": 7,
+      "loop": true,
+      "files": [
+        "walk/walk-01.png",
+        "walk/walk-02.png",
+        "walk/walk-03.png",
+        "walk/walk-04.png"
+      ]
+    },
+    "charge-windup": {
+      "frame_count": 3,
+      "suggested_fps": 8,
+      "loop": false,
+      "files": [
+        "charge-windup/charge-windup-01.png",
+        "charge-windup/charge-windup-02.png",
+        "charge-windup/charge-windup-03.png"
+      ]
+    },
+    "charge": {
+      "frame_count": 3,
+      "suggested_fps": 12,
+      "loop": false,
+      "files": [
+        "charge/charge-01.png",
+        "charge/charge-02.png",
+        "charge/charge-03.png"
+      ]
+    },
+    "recover": {
+      "frame_count": 3,
+      "suggested_fps": 5,
+      "loop": false,
+      "files": [
+        "recover/recover-01.png",
+        "recover/recover-02.png",
+        "recover/recover-03.png"
+      ]
+    },
+    "dismantle": {
+      "frame_count": 4,
+      "suggested_fps": 9,
+      "loop": false,
+      "files": [
+        "dismantle/dismantle-01.png",
+        "dismantle/dismantle-02.png",
+        "dismantle/dismantle-03.png",
+        "dismantle/dismantle-04.png"
+      ]
+    },
+    "down": {
+      "frame_count": 1,
+      "suggested_fps": 1,
+      "loop": true,
+      "files": [
+        "down/down-01.png"
+      ]
+    },
+    "reassemble": {
+      "frame_count": 4,
+      "suggested_fps": 7,
+      "loop": false,
+      "files": [
+        "reassemble/reassemble-01.png",
+        "reassemble/reassemble-02.png",
+        "reassemble/reassemble-03.png",
+        "reassemble/reassemble-04.png"
+      ]
+    },
+    "death": {
+      "frame_count": 4,
+      "suggested_fps": 8,
+      "loop": false,
+      "files": [
+        "death/death-01.png",
+        "death/death-02.png",
+        "death/death-03.png",
+        "death/death-04.png"
+      ]
+    }
+  }
+}

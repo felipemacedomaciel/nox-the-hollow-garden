@@ -1,0 +1,469 @@
+{
+  "status": "parcial para revisão",
+  "fps_default": 5,
+  "characters": {
+    "mobs/sino-fantasma": {
+      "size": [
+        512,
+        512
+      ],
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "sequences": {
+        "idle": [
+          {
+            "path": "mobs/sino-fantasma/idle/idle_01.png",
+            "sha256": "ac0e33ca499e7a3fb6f80d17325cd3a2aabab068873167990d10f39d3f3816bf"
+          },
+          {
+            "path": "mobs/sino-fantasma/idle/idle_02.png",
+            "sha256": "8b51657549cbeb8d34d78d0d38984b3e739153cdabda765c2344ed4eeea3ba60"
+          },
+          {
+            "path": "mobs/sino-fantasma/idle/idle_03.png",
+            "sha256": "1effe65bc99270bba65b147cb9edc5acc9373e065f1ec9284242a6dcb3014b7b"
+          }
+        ],
+        "move": [
+          {
+            "path": "mobs/sino-fantasma/move/move_01.png",
+            "sha256": "13157b2b98651ce7f074da7abf9d9c2ab0ebe70db27a6ddefa3e4e9af10853e2"
+          },
+          {
+            "path": "mobs/sino-fantasma/move/move_02.png",
+            "sha256": "3baad967373d021d2fc9ad8f72d701f3dfab13c87880655f3a763484e2f51c25"
+          },
+          {
+            "path": "mobs/sino-fantasma/move/move_03.png",
+            "sha256": "e41d150159789216edfedc931e0f9fe00f62b5f7b881fcf105ccfb3054405c71"
+          },
+          {
+            "path": "mobs/sino-fantasma/move/move_04.png",
+            "sha256": "0385709915275bdc4953aa151e4344ee78de49e45c0858513886b48d9c287e70"
+          }
+        ],
+        "windup": [
+          {
+            "path": "mobs/sino-fantasma/windup/windup_01.png",
+            "sha256": "85ff3a117ee3cc8ba331fba28693f2341e3ace911d8dcfe258be756066b004b1"
+          },
+          {
+            "path": "mobs/sino-fantasma/windup/windup_02.png",
+            "sha256": "462d7430eef43c8f8e743f1f09497c59884e6ee3b9179c03ef01dcd4479824f0"
+          }
+        ],
+        "emit": [
+          {
+            "path": "mobs/sino-fantasma/emit/emit_01.png",
+            "sha256": "53fc5d07d316d3b2cc4ac53c5d86f7afce319138f83cddb4ea0ec88c489dd165"
+          }
+        ],
+        "recover": [
+          {
+            "path": "mobs/sino-fantasma/recover/recover_01.png",
+            "sha256": "d41d576dfa4a8eb63b08134b78d5c8c02abb52e2be4cb898ffbfe23605ef99b1"
+          },
+          {
+            "path": "mobs/sino-fantasma/recover/recover_02.png",
+            "sha256": "a8ced8364a2189a11bbdc725b233cef4ee18f708d5d6cf346d2b569d47dde20a"
+          }
+        ],
+        "hurt": [
+          {
+            "path": "mobs/sino-fantasma/hurt/hurt_01.png",
+            "sha256": "5d5e045672c139da9c59068a2e055d0ffe5f5987f1bbc0d6e96f628b0a493ef9"
+          },
+          {
+            "path": "mobs/sino-fantasma/hurt/hurt_02.png",
+            "sha256": "081ba94b1630f8fadde898286e2956cc1d99994faf57798fe6c8360ed6b22cd6"
+          }
+        ],
+        "dissipate": [
+          {
+            "path": "mobs/sino-fantasma/dissipate/dissipate_01.png",
+            "sha256": "cc3950c41cb98ce1a756c34f05cbc4a0185071f5bde497783839081a8073d2b4"
+          },
+          {
+            "path": "mobs/sino-fantasma/dissipate/dissipate_02.png",
+            "sha256": "27ad1c2eda554ba1bd51e5272166e2d835e33271ab731859accef50248232bb6"
+          },
+          {
+            "path": "mobs/sino-fantasma/dissipate/dissipate_03.png",
+            "sha256": "15c1949c5575174b8768cb5a87faafd04026c85be43ec581de7c36f866726aee"
+          },
+          {
+            "path": "mobs/sino-fantasma/dissipate/dissipate_04.png",
+            "sha256": "52be94c131c70a95f62291cee51280fb29ca2b3f3f2b34ff9e733e6a81191226"
+          }
+        ]
+      }
+    },
+    "mobs/mimico-do-campanario": {
+      "size": [
+        512,
+        512
+      ],
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "sequences": {
+        "disguise": [
+          {
+            "path": "mobs/mimico-do-campanario/disguise/disguise_01.png",
+            "sha256": "bc036164c8fc808c25418ef3230329979857d9eefd277a48057309950d26e616"
+          }
+        ],
+        "transform": [
+          {
+            "path": "mobs/mimico-do-campanario/transform/transform_01.png",
+            "sha256": "dcf2f7f89dee45ab28d09654699486f4a988e071e2add6186d1ee566c32c50c7"
+          },
+          {
+            "path": "mobs/mimico-do-campanario/transform/transform_02.png",
+            "sha256": "0e6179683769fd937fe24172efae0fbe40241f579039e21db5419ca96d7d77e0"
+          },
+          {
+            "path": "mobs/mimico-do-campanario/transform/transform_03.png",
+            "sha256": "4e66467bedec41e72e3ab38bae6c37f6e0ce935abdcaa94724fbc023472fd546"
+          },
+          {
+            "path": "mobs/mimico-do-campanario/transform/transform_04.png",
+            "sha256": "f007c3572e92b1ce7a6a7efb802963e6d6351097561bdf03306d6e7464d6127b"
+          }
+        ],
+        "idle": [
+          {
+            "path": "mobs/mimico-do-campanario/idle/idle_01.png",
+            "sha256": "e71b46f1ad9f0092f0fe16075da1fa32cac0aab28741463bdbe7bf25c17ed3b4"
+          },
+          {
+            "path": "mobs/mimico-do-campanario/idle/idle_02.png",
+            "sha256": "fbe35ea3391942fe4c8b64f6809897770a507117ca35d8489330329712deeaa4"
+          }
+        ],
+        "walk": [
+          {
+            "path": "mobs/mimico-do-campanario/walk/walk_01.png",
+            "sha256": "eec814667419dc6c83e3fd22f6f46a82b27e6be3e1112c8016035da8e8548a69"
+          },
+          {
+            "path": "mobs/mimico-do-campanario/walk/walk_02.png",
+            "sha256": "cc3c52ee77e1a333aa81345a0d504b851d94c2e8e48a997a5fbfd7e1f48fc2b3"
+          },
+          {
+            "path": "mobs/mimico-do-campanario/walk/walk_03.png",
+            "sha256": "a0d0643fab26ba765e82ab7e6f25475d6672f06290ac36403665ab030f43f9ae"
+          }
+        ],
+        "windup": [
+          {
+            "path": "mobs/mimico-do-campanario/windup/windup_01.png",
+            "sha256": "5ebc3173e382dc8f22feaf21798a3135b3e45307cd29753c23b6cc43d314795d"
+          }
+        ],
+        "charge": [
+          {
+            "path": "mobs/mimico-do-campanario/charge/charge_01.png",
+            "sha256": "a632eb7d5ef07063bbe5f18fd16e65cd370265bf14ae12c13c141daed09abf94"
+          }
+        ],
+        "bite": [
+          {
+            "path": "mobs/mimico-do-campanario/bite/bite_01.png",
+            "sha256": "c99f3ad28eef69f9ce2099f7e80306c2f135f2d40b08a680a7f074754791150f"
+          },
+          {
+            "path": "mobs/mimico-do-campanario/bite/bite_02.png",
+            "sha256": "986c51f78f2b53e279e8abccbefc29acc6c61e19d19ea9af5cb7700e69cf2200"
+          }
+        ],
+        "recover": [
+          {
+            "path": "mobs/mimico-do-campanario/recover/recover_01.png",
+            "sha256": "f47814b0bf3d76ad8e99e5bd29735263e17399f0c182aed777804f734b18c991"
+          }
+        ],
+        "hurt": [
+          {
+            "path": "mobs/mimico-do-campanario/hurt/hurt_01.png",
+            "sha256": "2caa07cb3ee38c2d5db2ec2360714434a1c52acac33dce50dd3e7cc207c64468"
+          }
+        ],
+        "death": [
+          {
+            "path": "mobs/mimico-do-campanario/death/death_01.png",
+            "sha256": "5f2efe67b08d034f977af8914ca7e3350909108e8f6064f95ed58abd28ec2d5c"
+          },
+          {
+            "path": "mobs/mimico-do-campanario/death/death_02.png",
+            "sha256": "08b7433d0f982b9665a8036a1a86549699232654927d60af2ad5f52935c782bc"
+          }
+        ]
+      }
+    },
+    "minibosses/cavaleiro-do-bronze": {
+      "size": [
+        1024,
+        1024
+      ],
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "sequences": {
+        "idle": [
+          {
+            "path": "minibosses/cavaleiro-do-bronze/idle/idle_01.png",
+            "sha256": "9a5d2d607e318f54ba8d9fd002ec1679c75bf4f22e84e881115e9ba5fa280951"
+          },
+          {
+            "path": "minibosses/cavaleiro-do-bronze/idle/idle_02.png",
+            "sha256": "f8527db57e40ea89bc6686418fcb7e641b8972381b11fb9be10a8a6ed917107f"
+          },
+          {
+            "path": "minibosses/cavaleiro-do-bronze/idle/idle_03.png",
+            "sha256": "446c2bd5361eb5c0e2ea127bff498088736c4b7465628c183e1c07ad05cf19ce"
+          }
+        ],
+        "walk": [
+          {
+            "path": "minibosses/cavaleiro-do-bronze/walk/walk_01.png",
+            "sha256": "b5ba359804f08b6e0e4a4e71d772d84046fd5743c99102cb782dce488e4da506"
+          },
+          {
+            "path": "minibosses/cavaleiro-do-bronze/walk/walk_02.png",
+            "sha256": "8ef58a1808ae002de819838c28d4f15fc56e274a188bb4f0ebe1f65971f99bd7"
+          }
+        ],
+        "windup": [
+          {
+            "path": "minibosses/cavaleiro-do-bronze/windup/windup_01.png",
+            "sha256": "178e900743a8908a3145096e29bc8f375175609a80632113394cf1185ac1f22c"
+          }
+        ],
+        "charge": [
+          {
+            "path": "minibosses/cavaleiro-do-bronze/charge/charge_01.png",
+            "sha256": "25514fdea61facb65e068b1c74642a0eae833db454a20fbd1b04cb150f0ab275"
+          }
+        ],
+        "jump_prepare": [
+          {
+            "path": "minibosses/cavaleiro-do-bronze/jump_prepare/jump_prepare_01.png",
+            "sha256": "66644baf452558c26b77351e79c78b8fbdfeeb8ba4fb3c130a77ca2a0ed70f1d"
+          }
+        ],
+        "jump": [
+          {
+            "path": "minibosses/cavaleiro-do-bronze/jump/jump_01.png",
+            "sha256": "ba34c56695b510e290cb9da54efac5485e356a7fd3b9337ee91ea586b3f496b9"
+          }
+        ],
+        "landing": [
+          {
+            "path": "minibosses/cavaleiro-do-bronze/landing/landing_01.png",
+            "sha256": "556312d2b0acb8324108efb194adca96f92805c43de7e96a3e4dba5e7c35b950"
+          }
+        ],
+        "hammer_prepare": [
+          {
+            "path": "minibosses/cavaleiro-do-bronze/hammer_prepare/hammer_prepare_01.png",
+            "sha256": "eae7decf9a3867659de55b7fbde0e8214e2f675bdb4ebb5a8ae490bd88f5a7d3"
+          }
+        ],
+        "hammer": [
+          {
+            "path": "minibosses/cavaleiro-do-bronze/hammer/hammer_01.png",
+            "sha256": "a683fc33f2ad967dbd286f00caf49cc0fc76c2a1b5b0a59bb84a1ab9ab84d659"
+          },
+          {
+            "path": "minibosses/cavaleiro-do-bronze/hammer/hammer_02.png",
+            "sha256": "cbdf6cc821a5274f10ebe308d558f63458648f3abadeb9a7e5ada6ab14b78e3b"
+          }
+        ],
+        "recover": [
+          {
+            "path": "minibosses/cavaleiro-do-bronze/recover/recover_01.png",
+            "sha256": "2079f62ce86e10dfd9e119c75553b4ddbd00be4b2493babf3fbe6feb94b71954"
+          }
+        ],
+        "hurt": [
+          {
+            "path": "minibosses/cavaleiro-do-bronze/hurt/hurt_01.png",
+            "sha256": "9748248cc184cbb5250620d9a60aba1fcf31a6a6fc35b3171d60ec43e88a91a3"
+          },
+          {
+            "path": "minibosses/cavaleiro-do-bronze/hurt/hurt_02.png",
+            "sha256": "723ac5d17f3bb281840b1f3ae88d0ed99124c6b3644864fb74d5ad5f60ccde60"
+          }
+        ],
+        "death": [
+          {
+            "path": "minibosses/cavaleiro-do-bronze/death/death_01.png",
+            "sha256": "24e1c9a4e5f9330899b35470752767e5aafb91cd7d45342625a9f9befae1a0af"
+          },
+          {
+            "path": "minibosses/cavaleiro-do-bronze/death/death_02.png",
+            "sha256": "2eeb384f78d0b88678a9eb7c8c52ae95abb9d71ba6f85328a0abdae0b99c0f53"
+          }
+        ]
+      }
+    },
+    "minibosses/carrasco-das-correntes": {
+      "size": [
+        1024,
+        1024
+      ],
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "sequences": {
+        "idle": [
+          {
+            "path": "minibosses/carrasco-das-correntes/idle/idle_01.png",
+            "sha256": "3608e4188d804e1fe31373dfea769a5e8ea91fecb5c65f3ee5c749ef36e388cf"
+          },
+          {
+            "path": "minibosses/carrasco-das-correntes/idle/idle_02.png",
+            "sha256": "742b7e6c776b4e041bad7f0d97d302f1440956b429e39d47f7b668226591bdf6"
+          }
+        ],
+        "move": [
+          {
+            "path": "minibosses/carrasco-das-correntes/move/move_01.png",
+            "sha256": "dd8841a6bb5a9b560cf1460f16802ffad69254448fae127e31a8c6e8d1b36a91"
+          },
+          {
+            "path": "minibosses/carrasco-das-correntes/move/move_02.png",
+            "sha256": "82f3c073555726bfd532b4dae0e4691755c3a6c54193cb022ab9c68ecc09cd44"
+          }
+        ],
+        "up": [
+          {
+            "path": "minibosses/carrasco-das-correntes/up/up_01.png",
+            "sha256": "379db8842c279f08dc6e0831eed595f3887b39556ca71139a54c205e4c0d4cc2"
+          }
+        ],
+        "down": [
+          {
+            "path": "minibosses/carrasco-das-correntes/down/down_01.png",
+            "sha256": "d7b4b74d0dbca374000b1f0a7323c0bc63a4fe9963547b78e4498a52580a83ce"
+          }
+        ],
+        "windup": [
+          {
+            "path": "minibosses/carrasco-das-correntes/windup/windup_01.png",
+            "sha256": "74fe43c307a905f31dbd4d3a8c1e5dca1b607ef37543bf5ee81206909a4d7bc3"
+          },
+          {
+            "path": "minibosses/carrasco-das-correntes/windup/windup_02.png",
+            "sha256": "5cb197fe35d71e084ca14e2c991f64c4868593dd61cff0ed7a5835ecfda6c3c2"
+          }
+        ],
+        "dive": [
+          {
+            "path": "minibosses/carrasco-das-correntes/dive/dive_01.png",
+            "sha256": "375956cfaa7d911293452d85f75eaaf8d787cc1223f7fac16ac14a3a2fb40333"
+          }
+        ],
+        "recover": [
+          {
+            "path": "minibosses/carrasco-das-correntes/recover/recover_01.png",
+            "sha256": "1ce3e31da5eb9f06dcbd5dc8932a60dd27c6f34599683564d79c893e37d731e4"
+          },
+          {
+            "path": "minibosses/carrasco-das-correntes/recover/recover_02.png",
+            "sha256": "0afcf6839b572787afd4b9cbf3bd74ed442d8e3831a61dfc0fc72ed806206726"
+          }
+        ],
+        "whip": [
+          {
+            "path": "minibosses/carrasco-das-correntes/whip/whip_01.png",
+            "sha256": "1175deab7bf40f3f755ff55f75b66334ba07d89aabb047cb9c2ffa449ac47946"
+          }
+        ],
+        "vertical": [
+          {
+            "path": "minibosses/carrasco-das-correntes/vertical/vertical_01.png",
+            "sha256": "a35781166a30c6c74b88ce3dc035dd7915f2486a882ddbb14ec1f85fced43577"
+          }
+        ],
+        "caught": [
+          {
+            "path": "minibosses/carrasco-das-correntes/caught/caught_01.png",
+            "sha256": "682a9dfedb5242f05521f9becab5ef7c725a6bac92be487cdaadea955e0fde7d"
+          },
+          {
+            "path": "minibosses/carrasco-das-correntes/caught/caught_02.png",
+            "sha256": "8c48866c3edec74fc283b27df21d8a1d5275506856081e36480bf912321b8eae"
+          }
+        ],
+        "hurt": [
+          {
+            "path": "minibosses/carrasco-das-correntes/hurt/hurt_01.png",
+            "sha256": "e39b7d423111611abd713081646a80bc4c0888604290d843fcc35581fecd8cc2"
+          }
+        ],
+        "death": [
+          {
+            "path": "minibosses/carrasco-das-correntes/death/death_01.png",
+            "sha256": "f692f7993e07d8f5cdd4f5fb017c64ca12e3afa92a9c5cd6f891464a86d18565"
+          },
+          {
+            "path": "minibosses/carrasco-das-correntes/death/death_02.png",
+            "sha256": "72022660986138fe9bf3c4878acb0f1c1858c0640c9c1603868c84d3ff074df0"
+          }
+        ]
+      }
+    }
+  },
+  "effects": {
+    "chain-link": {
+      "path": "minibosses/carrasco-das-correntes/parts/chain-link.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "hook": {
+      "path": "minibosses/carrasco-das-correntes/parts/hook.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "mount": {
+      "path": "minibosses/carrasco-das-correntes/parts/mount.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "spectral-wave": {
+      "path": "effects/spectral-wave.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "dust": {
+      "path": "effects/dust.png",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "stone-fragments": {
+      "path": "effects/stone-fragments.png",
+      "size": [
+        256,
+        256
+      ]
+    }
+  },
+  "issues": []
+}

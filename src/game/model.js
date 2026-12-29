@@ -2,6 +2,8 @@
   "use strict";
   const Lagoon = root.NoxLagoonModel || (typeof module !== "undefined" && module.exports ? require("./lagoon.js") : null);
 
+  const Tower = root.NoxTowerModel || (typeof module !== "undefined" && module.exports ? require("./tower.js") : null);
+
   const C = Object.freeze({
     width: 1440, height: 810, ground: 660, left: 62, right: 1378,
     speed: 340, gravity: 2200, jump: 830, bounce: 760,
@@ -113,6 +115,18 @@
   }
 
   function retry(s) {
+    if (s.tower) {
+      const next = createMission(s.checkpoint, s.restReached);
+      next.lagoonCheckpoint = s.lagoonCheckpoint;
+      next.campaign = s.campaign;
+      // A normal retry restores the last refuge (or the tower entrance).
+      // Room-local death/fall never changes that saved point.
+      next.towerCheckpoint = s.towerCheckpoint ?? 0;
+      Tower.enter(next, next.towerCheckpoint);
+      next.tower.resetSerial = s.tower.resetSerial + 1;
+      next.events = [];
+      return next;
+    }
     if (s.campaign && s.mode === "won") return createMission();
     if (s.lagoon) {
       const next = createLagoonPreview(s.lagoonCheckpoint || 0);
@@ -151,7 +165,7 @@
 
   // Build a clean playable state for a selected campaign room.
   function teleport(chapter, room) {
-    const rooms = chapter === 1 ? ROOMS : chapter === 2 ? Lagoon.ROOMS : null;
+    const rooms = chapter === 1 ? ROOMS : chapter === 2 ? Lagoon.ROOMS : chapter === 3 ? Tower.ROOMS : null;
     if (!rooms || !Number.isInteger(room) || room < 0 || room >= rooms.length)
       throw new RangeError("Sala indisponível.");
     const s = createMission();
@@ -160,7 +174,7 @@
       s.checkpoint = room >= CHECKPOINT_ROOM;
       s.restReached = room >= REST_ROOM;
       enterRoom(s, room);
-    } else {
+    } else if (chapter === 3) { s.towerCheckpoint = Tower.checkpointFor(room); Tower.enter(s, room); } else {
       for (let i = 0; i <= room; i++) if (rooms[i].checkpoint) s.lagoonCheckpoint = i;
       Lagoon.enter(s, room);
     }
@@ -217,13 +231,16 @@
     }
   }
 
-  const inBossRoom = s => !s.lagoon && (!s.journey || s.room === BOSS_ROOM);
+  const inBossRoom = s => !s.tower && !s.lagoon && (!s.journey || s.room === BOSS_ROOM);
+  // The first battle leaves permanent visual scars, independent of HP or the chalice.
+  const noxWorn = s => !!(s.lagoon || s.tower || s.reward ||
+    (inBossRoom(s) && s.boss.hp <= 0 && s.boss.deathTime >= C.deathDuration));
   const entranceActive = s => !!s.entrance && s.entrance.time < s.entrance.duration;
-  const corruption = s => s.lagoon ? 0.08 : s.journey ? ROOMS[s.room].corruption : 1;
-  const exitOpen = s => s.lagoon ? Lagoon.exitOpen(s) : s.journey && s.room < BOSS_ROOM &&
+  const corruption = s => s.tower ? 0.65 : s.lagoon ? 0.08 : s.journey ? ROOMS[s.room].corruption : 1;
+  const exitOpen = s => s.tower ? Tower.exitOpen(s) : s.lagoon ? Lagoon.exitOpen(s) : s.journey && s.room < BOSS_ROOM &&
     s.enemies.every(e => e.hp <= 0) && (!s.puzzle || s.gateOpen);
-  const roomPlatforms = s => s.lagoon ? Lagoon.roomPlatforms(s) : s.journey ? ROOM_FLOORS[s.room] : PLATFORMS;
-  const platforms = s => s.lagoon ? Lagoon.platforms(s) : s.puzzle?.type === "counterweight" ? [
+  const roomPlatforms = s => s.tower ? Tower.ROOMS[s.tower.room].floors : s.lagoon ? Lagoon.roomPlatforms(s) : s.journey ? ROOM_FLOORS[s.room] : PLATFORMS;
+  const platforms = s => s.tower ? Tower.platforms(s) : s.lagoon ? Lagoon.platforms(s) : s.puzzle?.type === "counterweight" ? [
     ...roomPlatforms(s),
     { x: s.puzzle.crateX - 32, y: COUNTERWEIGHT.crateTop, width: 64 },
     { x: COUNTERWEIGHT.liftX, y: s.puzzle.liftY, width: COUNTERWEIGHT.liftWidth },
@@ -691,6 +708,7 @@
     if (input.dropPressed && p.grounded && p.y < C.ground - 0.1 &&
         platforms(s).some(floor => !floor.solid && floor.y === p.y && p.x + 19 > floor.x && p.x - 19 < floor.x + floor.width)) {
       p.dropThroughY = p.y;
+      if (s.tower) p.dropThroughId = p.towerSupport || platforms(s).find(f => f.y === p.y && p.x + 19 > f.x && p.x - 19 < f.x + f.width)?.id;
       p.grounded = false;
       p.coyote = 0;
       p.vy = 60;
@@ -754,20 +772,21 @@
     }
     p.grounded = false;
     let surface = null;
-    const floors = s.lagoon ? platforms(s) : [{ x: 0, y: C.ground, width: C.width }, ...platforms(s)];
+    const floors = (s.lagoon || s.tower) ? platforms(s) : [{ x: 0, y: C.ground, width: C.width }, ...platforms(s)];
     for (const floor of floors) {
-      if (floor.y === p.dropThroughY && p.previousY < floor.y + 20) continue;
-      if (p.vy >= 0 && p.previousY <= floor.y + 0.1 && p.y >= floor.y &&
+      if ((floor.y === p.dropThroughY || (s.tower && floor.id === p.dropThroughId)) && p.previousY < floor.y + 20) continue;
+      if (p.vy >= 0 && p.previousY <= (s.tower ? Math.max(floor.y, floor.previousY ?? floor.y) : floor.y) + 0.1 && p.y >= floor.y &&
           p.x + 19 > floor.x && p.x - 19 < floor.x + floor.width &&
           (!surface || floor.y < surface.y)) surface = floor;
     }
+    if (s.tower) p.towerSupport = surface?.id || null;
     if (surface) {
       p.y = surface.y;
       p.vy = 0;
       p.grounded = true;
       if (!wasGrounded) emit(s, "land", p.x, p.y);
     }
-    if (p.dropThroughY !== null && p.y >= p.dropThroughY + 20) p.dropThroughY = null;
+    if (p.dropThroughY !== null && p.y >= p.dropThroughY + (s.tower ? 25 : 20)) { p.dropThroughY = null; p.dropThroughId = null; }
     if (p.grounded && !p.dashActive && Math.abs(p.vx) > 50) {
       p.stepDistance += Math.abs(p.x - previousX);
       if (p.stepDistance >= 94) { p.stepDistance = 0; emit(s, water ? "waterStep" : "footstep", p.x, p.y); }
@@ -882,7 +901,7 @@
       const overlaps = (x, y, width, height) =>
         Math.max(previousX, shot.x) + 10 >= x && Math.min(previousX, shot.x) - 10 <= x + width &&
         shot.y + 10 >= y && shot.y - 10 <= y + height;
-      let hit = s.lagoon ? Lagoon.shootValve(s, shot, previousX) || Lagoon.shootMob(s, overlaps, shot) : false;
+      let hit = s.lagoon ? Lagoon.shootValve(s, shot, previousX) || Lagoon.shootMob(s, overlaps, shot) : s.tower ? Tower.shoot(s, overlaps) || Tower.shootMob(s, overlaps) : false;
       for (const e of s.enemies || []) {
         if (hit || e.hp <= 0 || !overlaps(e.x - 42, e.y - ENEMIES[e.kind].head, 84, ENEMIES[e.kind].head)) continue;
         hit = true;
@@ -905,7 +924,7 @@
         target.hp--; target.hurt = 0.2; target.respawn = 2; hit = true;
         emit(s, "bloodHit", target.x, target.y);
       }
-      if (!hit) hit = shot.y >= (s.lagoon ? Lagoon.waterY(s) : C.ground - 5) ||
+      if (!hit) hit = shot.y >= (s.tower ? 830 : s.lagoon ? Lagoon.waterY(s) : C.ground - 5) ||
         platforms(s).some(p => overlaps(p.x, p.y, p.width, 18));
       if (hit || shot.life <= 0 || shot.x < C.left || shot.x > C.right) {
         shot.impact = dt; emit(s, "bloodImpact", shot.x, shot.y);
@@ -957,12 +976,14 @@
       return;
     }
     s.elapsed += dt;
+    if (s.tower) { Tower.before(s, dt); updatePlayer(s, input, dt); updateBlood(s, input, dt); updateBloodShots(s, dt); Tower.updateMobs(s, dt, damagePlayer, restoreBlood, Lagoon.dashTouches); Tower.after(s, dt); return; }
     if (s.lagoon) {
       Lagoon.before(s, dt);
       const introducing = s.lagoon.axolote?.action === "intro";
       if (introducing) { s.player.vx = 0; s.player.dashTime = 0; s.player.dashActive = false; }
       updatePlayer(s, introducing ? {} : input, dt); updateBlood(s, introducing ? {} : input, dt);
       updateBloodShots(s, dt); Lagoon.updateMobs(s, dt, damagePlayer, restoreBlood); Lagoon.after(s);
+      if (s.campaign && s.mode === "won" && s.lagoon?.complete) { s.mode = "playing"; s.events = s.events.filter(e => e.type !== "won"); Tower.enter(s, 0); }
       return;
     }
     if (inBossRoom(s) && entranceActive(s)) {
@@ -995,7 +1016,7 @@
     updateBloodShots(s, dt);
   }
 
-  const api = Object.freeze({ C, BLOOD, LAGOON: Lagoon, PLATFORMS, ROOM_PLATFORMS, ROOMS, ENEMIES, BOSS_ROOM, CHECKPOINT_ROOM, REST_ROOM, BULB, BULBS, PUZZLE_PLATFORM, COUNTERWEIGHT, create, createMission, createRewardPreview, createLagoonPreview, teleport, retry, start, pause, step, headOpen, inBossRoom, entranceActive, corruption, exitOpen, platforms, roomPlatforms, enemyOpen });
+  const api = Object.freeze({ C, BLOOD, LAGOON: Lagoon, TOWER: Tower, PLATFORMS, ROOM_PLATFORMS, ROOMS, ENEMIES, BOSS_ROOM, CHECKPOINT_ROOM, REST_ROOM, BULB, BULBS, PUZZLE_PLATFORM, COUNTERWEIGHT, create, createMission, createRewardPreview, createLagoonPreview, teleport, retry, start, pause, step, headOpen, inBossRoom, noxWorn, entranceActive, corruption, exitOpen, platforms, roomPlatforms, enemyOpen });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.NoxModel = api;
 })(globalThis);

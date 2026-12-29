@@ -160,17 +160,17 @@ test("axolote avisa antes de atacar e acelera o ciclo na segunda fase", () => {
     Object.assign(b, { action: "submerged", timer: 0, cycle: 1, phase, shield: false });
     L.updateMobs(s, .01, () => {}, () => {});
     assert.equal(b.action, "ripple");
-    assert.ok(b.timer >= .9);
+    assert.ok(b.timer >= (phase === 2 ? .6 : .9));
     b.timer = 0; L.updateMobs(s, .01, () => {}, () => {});
     assert.equal(b.action, "emerge");
     b.timer = 0; L.updateMobs(s, .01, () => {}, () => {});
     assert.equal(b.action, "windup");
-    assert.ok(b.timer >= .85);
+    assert.ok(b.timer >= (phase === 2 ? .6 : .85));
     times.push(b.timer);
     b.timer = 0; L.updateMobs(s, .01, () => {}, () => {});
     assert.equal(b.action, "bubble");
-    assert.equal(s.lagoon.shots.length, 3);
-    assert.ok(Math.abs(Math.hypot(s.lagoon.shots[0].vx, s.lagoon.shots[0].vy) - (phase === 1 ? 240 : 255)) < .01);
+    assert.equal(s.lagoon.shots.length, phase === 1 ? 3 : 5);
+    assert.ok(Math.abs(Math.hypot(s.lagoon.shots[0].vx, s.lagoon.shots[0].vy) - (phase === 1 ? 240 : 320)) < .01);
   }
   assert.ok(times[1] < times[0]);
 });
@@ -360,7 +360,7 @@ test("teleporte prepara cada sala jogavel com recursos e checkpoints corretos", 
     }
   }
   assert.throws(() => M.teleport(2, L.ROOMS.length), RangeError);
-  assert.throws(() => M.teleport(3, 0), RangeError);
+  assert.throws(() => M.teleport(4, 0), RangeError);
 });
 
 test("campanha liga o cenario inicial, o calice e a gruta", () => {
@@ -811,23 +811,24 @@ test("sentinel needs one blood hit to break its initial armor", () => {
   const s = start(8), e = s.lagoon.mobs[0];
   e.action = "recover"; assert.equal(L.mobOpen(e), false);
   assert.equal(hitCore(s, e), true); assert.equal(e.armorBroken, true);
-  assert.equal(e.hp, 5); assert.equal(L.mobOpen(e), true);
-  hitCore(s, e); assert.equal(e.hp, 4);
+  assert.equal(e.hp, 4); assert.equal(L.mobOpen(e), true);
+  hitCore(s, e); assert.equal(e.hp, 3);
   assert.equal(L.exitOpen(s), false);
   for (let i = 0; i < 300; i++) L.updateMobs(s, 1 / 120, () => {}, () => {});
   assert.equal(e.armorBroken, true); assert.equal(L.mobOpen(e), false);
 });
 test("parasite protects nearby allies until its crystal is hit", () => {
-  const s = start(9), [parasite, sentinel] = s.lagoon.mobs;
+  const s = start(14), [parasite, ally] = s.lagoon.mobs;
+  parasite.x = ally.x - 120;
   L.updateMobs(s, 0, () => {}, () => {});
-  assert.equal(sentinel.shielded, true);
-  hitCore(s, sentinel); assert.equal(sentinel.reacted, false);
+  assert.equal(ally.shielded, true);
+  hitCore(s, ally); assert.equal(ally.reacted, false);
   hitCore(s, parasite); L.updateMobs(s, 0, () => {}, () => {});
-  assert.equal(sentinel.shielded, false);
-  hitCore(s, sentinel); assert.equal(sentinel.armorBroken, true); assert.equal(L.exitOpen(s), false);
+  assert.equal(ally.shielded, false);
+  assert.equal(L.exitOpen(s), false);
   parasite.breakTime = 0; parasite.action = "patrol";
   L.updateMobs(s, 0, () => {}, () => {});
-  assert.equal(sentinel.shielded, true);
+  assert.equal(ally.shielded, true);
 });
 test("artillery can be interrupted during inflation and fires a locked burst otherwise", () => {
   const s = start(10), e = s.lagoon.mobs[0];
@@ -860,7 +861,7 @@ test("arenas reativas oferecem piso continuo e patrulhas sobre a margem", () => 
 
 test("sentinela salta por plataformas e recebe sangue e pisões na abertura", () => {
   const s = start(8), e = s.lagoon.mobs[0];
-  assert.equal(e.hp, 5);
+  assert.equal(e.hp, 4);
   hitCore(s, e);
   Object.assign(s.player, { x: 500, y: 600, previousY: 600, vy: 0 });
   e.action = "patrol"; e.timer = 0;
@@ -872,18 +873,18 @@ test("sentinela salta por plataformas e recebe sangue e pisões na abertura", ()
     last = e.action;
   }
   assert.equal(leaps, 2); assert.equal(airborne, true); assert.equal(L.mobOpen(e), true);
-  hitCore(s, e); assert.equal(e.hp, 4);
-  for (let i = 0; i < 4; i++) {
+  hitCore(s, e); assert.equal(e.hp, 3);
+  for (let i = 0; i < 3; i++) {
     e.action = "recover"; e.hurt = 0; e.timer = 1;
     const head = e.y - 115;
     Object.assign(s.player, { x: e.x, y: head, previousY: head - 10, vy: 300 });
     L.updateMobs(s, 0, () => {}, () => {});
-    assert.equal(e.hp, 3 - i);
+    assert.equal(e.hp, 2 - i);
   }
   assert.equal(L.exitOpen(s), true);
 });
 test("parasita anuncia duas erupcoes e abre durante a recuperacao", () => {
-  const s = start(9), e = s.lagoon.mobs[0];
+  const s = start(14), e = s.lagoon.mobs[0];
   s.lagoon.mobs = [e];
   Object.assign(s.player, { x: 780, y: 660 });
   e.timer = 0;
@@ -917,9 +918,9 @@ test("tiro real rompe escudo e outro causa dano na abertura da sentinela", () =>
   M.step(s, { shootPressed: true });
   advance(s, .6);
   assert.equal(e.armorBroken, true);
-  assert.equal(e.hp, 5);
-  hitCore(s, e);
   assert.equal(e.hp, 4);
+  hitCore(s, e);
+  assert.equal(e.hp, 3);
   assert.equal(L.exitOpen(s), false);
 });
 
@@ -951,7 +952,7 @@ test("mob sobrevivente não fere Nox imediatamente após o dash, mas volta a fer
   Object.assign(e, { x: 700, y: 400, action: "recover", timer: 3, armorBroken: true, hurt: 0 });
   Object.assign(s.player, { x: 650, y: 400, facing: 1, dashCooldown: 0, grounded: false, invulnerable: 0 });
   M.step(s, { dashPressed: true });
-  assert.equal(e.hp, 4);
+  assert.equal(e.hp, 3);
   Object.assign(s.player, { x: e.x, y: e.y, dashTime: 0, dashActive: false, invulnerable: 0 });
   M.step(s);
   assert.equal(s.hits, 0);
@@ -981,4 +982,36 @@ test("dash acerta cada mob da gruta dos dois lados, pelo corpo e perto da cabeç
     }
   }
   assert.equal(seen.size, 8);
+});
+
+test("primeiro sifão da Bacia Rubra recebe sangue da margem sem cair na água", () => {
+  for (const x of [210, 250, 285, 305]) {
+    const s = start(14);
+    Object.assign(s.player, { x, y: 660, previousY: 660, facing: 1, grounded: true, vx: 0, vy: 0, invulnerable: 3 });
+    M.step(s, { shootPressed: true }); advance(s, .65);
+    assert.equal(s.lagoon.valves[0].active, true, `margem x=${x}`);
+    assert.equal(s.lagoon.valves[1].active, false);
+    assert.equal(s.hits, 0);
+    assert.ok(s.player.x < 315);
+  }
+});
+
+test("salas da sentinela têm apenas ela e quatro vidas", () => {
+  let rooms = 0;
+  for (let i = 0; i < L.ROOMS.length; i++) {
+    const mobs = start(i).lagoon.mobs;
+    if (!mobs.some(e => e.kind === "sentinel")) continue;
+    rooms++; assert.equal(mobs.length, 1); assert.equal(mobs[0].hp, 4);
+  }
+  assert.ok(rooms > 0);
+});
+test("axolote enfurecido combina cauda e rajada antes da abertura", () => {
+  const s = start(16), b = s.lagoon.axolote;
+  Object.assign(b, { phase: 2, cycle: 0, action: "windup", timer: 0, shield: false });
+  L.updateMobs(s, .01, () => {}, () => {}); assert.equal(b.action, "tail");
+  b.timer = 0; L.updateMobs(s, .01, () => {}, () => {}); assert.equal(b.action, "windup");
+  b.timer = 0; L.updateMobs(s, .01, () => {}, () => {}); assert.equal(b.action, "bubble");
+  assert.equal(s.lagoon.shots.length, 5);
+  b.timer = 0; L.updateMobs(s, .01, () => {}, () => {});
+  assert.equal(b.action, "recover"); assert.equal(b.timer, 1.65);
 });

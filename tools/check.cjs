@@ -9,11 +9,12 @@ for (const reference of refs) {
   if (!fs.existsSync(path.join(root, reference))) throw new Error(`Arquivo ausente: ${reference}`);
 }
 const scriptFiles = [
-  "src/main.js", "src/game/lagoon.js", "src/game/model.js", "src/render/arena.js", "src/render/atmosphere.js", "src/render/boss.js", "src/render/blood.js", "src/render/lagoon.js", "src/render/journey.js", "src/render/title.js", "src/render/opening.js", "src/audio/sound.js", "src/audio/prepare.worker.js",
+  "src/main.js", "src/game/lagoon.js", "src/game/tower.js", "src/render/tower.js", "src/game/model.js", "src/render/arena.js", "src/render/atmosphere.js", "src/render/boss.js", "src/render/blood.js", "src/render/lagoon.js", "src/render/journey.js", "src/render/title.js", "src/render/opening.js", "src/audio/sound.js", "src/audio/prepare.worker.js",
 ];
+scriptFiles.push("src/game/crab-rig.js","src/game/crab.js","src/render/crab.js");
 for (const file of scriptFiles) new vm.Script(fs.readFileSync(path.join(root, file), "utf8"), { filename: file });
-for (const name of ["idle", "walk", "run", "jump"]) {
-  const data = fs.readFileSync(path.join(root, `assets/personagens/nox/atual/nox-${name}.png`));
+for (const variant of ["original", "atual"]) for (const name of ["idle", "walk", "run", "jump"]) {
+  const data = fs.readFileSync(path.join(root, `assets/personagens/nox/${variant}/nox-${name}.png`));
   if (data.readUInt32BE(16) !== 1280 || data.readUInt32BE(20) !== 350) throw new Error(`Tamanho inválido: ${name}`);
 }
 for (const name of ["idle", "attack", "hurt"]) {
@@ -149,4 +150,36 @@ for (const prop of Object.values(opening.props)) {
   const file = path.join(root, "assets/personagens/abertura", prop.path);
   if (!fs.existsSync(file)) throw new Error(`Prop de abertura ausente: ${prop.path}`);
 }
-console.log(`OK: ${refs.length} referências HTML, ${scriptFiles.length} scripts, ${bossFrames} quadros do boss, ${bloodFrames} assets de sangue, ${Object.keys(lagoon.assets).length} assets da gruta, atlas dos inimigos, ${phase2Frames + reactiveFrames} quadros dos mobs da gruta, ${axoloteFrames} quadros e efeitos do axolote e ${openingFrames} quadros da abertura.`);
+const towerRoot = path.join(root, "assets/cenarios/campanario-dos-ecos");
+const tower = JSON.parse(fs.readFileSync(path.join(towerRoot, "manifest.json"), "utf8"));
+if (tower.assets.length !== 18 || new Set(tower.assets.map(a => a.file)).size !== 18) throw new Error("Kit do campanario incompleto");
+for (const asset of tower.assets) {
+  const data = fs.readFileSync(path.join(towerRoot, asset.file));
+  if (data.readUInt32BE(16) !== asset.png_size[0] || data.readUInt32BE(20) !== asset.png_size[1] || data[25] !== 6) throw new Error("PNG do campanario invalido: " + asset.file);
+  if (asset.display_size.some((v,i)=>v*2!==asset.png_size[i])) throw new Error("Escala do campanario invalida: " + asset.file);
+  if (asset.surface_y_px != null && (asset.surface_y_px < 0 || asset.surface_y_px >= asset.png_size[1])) throw new Error("Superficie do campanario invalida: " + asset.file);
+}
+for (const name of ["door-open.png", "door-closed.png"]) {
+  const data = fs.readFileSync(path.join(towerRoot, "decoracao", name));
+  if (data.readUInt32BE(16) !== 160 || data.readUInt32BE(20) !== 224 || data[25] !== 6) throw new Error("Porta do campanario invalida: " + name);
+}
+const towerV2 = JSON.parse(fs.readFileSync(path.join(root, "assets/mobs/fase-3/manifest-v2.json"), "utf8"));
+let towerV2Frames=0;
+for(const [name,sequences] of Object.entries(towerV2.characters)){
+  for(const frames of Object.values(sequences))for(const f of frames){
+    const file=fs.readFileSync(path.join(root,f.path)),[x1,y1,x2,y2]=f.bounds;
+    if(file.readUInt32BE(16)!==f.size||file.readUInt32BE(20)!==f.size||file[25]!==6||
+       x1<0||y1<0||x2>f.size||y2>f.size||x1>=x2||y1>=y2)throw new Error("Frame V2 inválido: "+f.path);
+    towerV2Frames++;
+  }
+}
+for(const file of Object.values(towerV2.effects)){const data=fs.readFileSync(path.join(root,file));if(data.readUInt32BE(16)!==256||data.readUInt32BE(20)!==256||data[25]!==6)throw new Error("Efeito V2 inválido: "+file);}
+if(towerV2Frames!==72)throw new Error("Quadros V2 incompletos");
+const crabRoot=path.join(root,"assets/bosses/campanario/caranguejo-do-sino");
+const crabManifest=JSON.parse(fs.readFileSync(path.join(crabRoot,"manifest.json"),"utf8"));
+for(const [file,frame] of Object.entries(crabManifest.frames)){
+  const data=fs.readFileSync(path.join(crabRoot,file));
+  if(data.readUInt32BE(16)!==frame.canvas[0]||data.readUInt32BE(20)!==frame.canvas[1]||data[25]!==6)throw new Error("PNG do Caranguejo inválido: "+file);
+}
+console.log("Caranguejo: "+Object.keys(crabManifest.frames).length+" PNGs de produção validados.");
+console.log(`OK: ${refs.length} referências HTML, ${scriptFiles.length} scripts, ${bossFrames} quadros do boss, ${bloodFrames} assets de sangue, ${Object.keys(lagoon.assets).length} assets da gruta, atlas dos inimigos, ${phase2Frames + reactiveFrames} quadros dos mobs da gruta, ${axoloteFrames} quadros e efeitos do axolote e ${openingFrames} quadros da abertura e ${tower.assets.length} assets do campanario; ${towerV2Frames} quadros e ${Object.keys(towerV2.effects).length} efeitos V2.`);

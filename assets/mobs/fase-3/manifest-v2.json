@@ -1,0 +1,822 @@
+{
+  "characters": {
+    "sino-fantasma": {
+      "idle": [
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/idle/idle_01.png",
+          "bounds": [
+            172,
+            126,
+            405,
+            383
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/idle/idle_02.png",
+          "bounds": [
+            152,
+            119,
+            374,
+            378
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/idle/idle_03.png",
+          "bounds": [
+            141,
+            115,
+            396,
+            394
+          ],
+          "size": 512
+        }
+      ],
+      "move": [
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/move/move_01.png",
+          "bounds": [
+            83,
+            142,
+            412,
+            365
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/move/move_02.png",
+          "bounds": [
+            97,
+            138,
+            447,
+            354
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/move/move_03.png",
+          "bounds": [
+            113,
+            117,
+            386,
+            369
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/move/move_04.png",
+          "bounds": [
+            116,
+            114,
+            395,
+            392
+          ],
+          "size": 512
+        }
+      ],
+      "windup": [
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/windup/windup_01.png",
+          "bounds": [
+            165,
+            120,
+            389,
+            353
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/windup/windup_02.png",
+          "bounds": [
+            104,
+            118,
+            381,
+            341
+          ],
+          "size": 512
+        }
+      ],
+      "emit": [
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/emit/emit_01.png",
+          "bounds": [
+            128,
+            122,
+            433,
+            367
+          ],
+          "size": 512
+        }
+      ],
+      "recover": [
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/recover/recover_01.png",
+          "bounds": [
+            138,
+            124,
+            382,
+            365
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/recover/recover_02.png",
+          "bounds": [
+            141,
+            126,
+            364,
+            386
+          ],
+          "size": 512
+        }
+      ],
+      "hurt": [
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/hurt/hurt_01.png",
+          "bounds": [
+            158,
+            113,
+            383,
+            371
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/hurt/hurt_02.png",
+          "bounds": [
+            124,
+            115,
+            378,
+            406
+          ],
+          "size": 512
+        }
+      ],
+      "dissipate": [
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/dissipate/dissipate_01.png",
+          "bounds": [
+            127,
+            111,
+            383,
+            406
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/dissipate/dissipate_02.png",
+          "bounds": [
+            148,
+            113,
+            410,
+            384
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/dissipate/dissipate_03.png",
+          "bounds": [
+            129,
+            106,
+            406,
+            406
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/sino-fantasma/dissipate/dissipate_04.png",
+          "bounds": [
+            102,
+            106,
+            415,
+            406
+          ],
+          "size": 512
+        }
+      ]
+    },
+    "mimico-do-campanario": {
+      "disguise": [
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/disguise/disguise_01.png",
+          "bounds": [
+            161,
+            78,
+            395,
+            417
+          ],
+          "size": 512
+        }
+      ],
+      "transform": [
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/transform/transform_01.png",
+          "bounds": [
+            102,
+            79,
+            405,
+            416
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/transform/transform_02.png",
+          "bounds": [
+            67,
+            78,
+            395,
+            440
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/transform/transform_03.png",
+          "bounds": [
+            117,
+            62,
+            443,
+            461
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/transform/transform_04.png",
+          "bounds": [
+            92,
+            65,
+            419,
+            461
+          ],
+          "size": 512
+        }
+      ],
+      "idle": [
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/idle/idle_01.png",
+          "bounds": [
+            63,
+            64,
+            398,
+            461
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/idle/idle_02.png",
+          "bounds": [
+            113,
+            50,
+            436,
+            406
+          ],
+          "size": 512
+        }
+      ],
+      "walk": [
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/walk/walk_01.png",
+          "bounds": [
+            93,
+            50,
+            400,
+            404
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/walk/walk_02.png",
+          "bounds": [
+            63,
+            50,
+            388,
+            406
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/walk/walk_03.png",
+          "bounds": [
+            115,
+            66,
+            440,
+            442
+          ],
+          "size": 512
+        }
+      ],
+      "windup": [
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/windup/windup_01.png",
+          "bounds": [
+            101,
+            104,
+            399,
+            439
+          ],
+          "size": 512
+        }
+      ],
+      "charge": [
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/charge/charge_01.png",
+          "bounds": [
+            35,
+            116,
+            434,
+            436
+          ],
+          "size": 512
+        }
+      ],
+      "bite": [
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/bite/bite_01.png",
+          "bounds": [
+            97,
+            60,
+            414,
+            419
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/bite/bite_02.png",
+          "bounds": [
+            33,
+            94,
+            412,
+            419
+          ],
+          "size": 512
+        }
+      ],
+      "recover": [
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/recover/recover_01.png",
+          "bounds": [
+            119,
+            83,
+            383,
+            419
+          ],
+          "size": 512
+        }
+      ],
+      "hurt": [
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/hurt/hurt_01.png",
+          "bounds": [
+            110,
+            50,
+            445,
+            402
+          ],
+          "size": 512
+        }
+      ],
+      "death": [
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/death/death_01.png",
+          "bounds": [
+            54,
+            123,
+            481,
+            398
+          ],
+          "size": 512
+        },
+        {
+          "path": "assets/mobs/fase-3/mimico-do-campanario/death/death_02.png",
+          "bounds": [
+            31,
+            237,
+            435,
+            402
+          ],
+          "size": 512
+        }
+      ]
+    },
+    "cavaleiro-do-bronze": {
+      "idle": [
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/idle/idle_01.png",
+          "bounds": [
+            219,
+            238,
+            820,
+            776
+          ],
+          "size": 1024
+        },
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/idle/idle_02.png",
+          "bounds": [
+            171,
+            225,
+            766,
+            779
+          ],
+          "size": 1024
+        },
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/idle/idle_03.png",
+          "bounds": [
+            239,
+            279,
+            832,
+            783
+          ],
+          "size": 1024
+        }
+      ],
+      "walk": [
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/walk/walk_01.png",
+          "bounds": [
+            155,
+            238,
+            764,
+            787
+          ],
+          "size": 1024
+        },
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/walk/walk_02.png",
+          "bounds": [
+            212,
+            231,
+            776,
+            774
+          ],
+          "size": 1024
+        }
+      ],
+      "windup": [
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/windup/windup_01.png",
+          "bounds": [
+            155,
+            274,
+            781,
+            813
+          ],
+          "size": 1024
+        }
+      ],
+      "charge": [
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/charge/charge_01.png",
+          "bounds": [
+            75,
+            272,
+            813,
+            759
+          ],
+          "size": 1024
+        }
+      ],
+      "jump_prepare": [
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/jump_prepare/jump_prepare_01.png",
+          "bounds": [
+            198,
+            336,
+            817,
+            786
+          ],
+          "size": 1024
+        }
+      ],
+      "jump": [
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/jump/jump_01.png",
+          "bounds": [
+            168,
+            212,
+            774,
+            694
+          ],
+          "size": 1024
+        }
+      ],
+      "landing": [
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/landing/landing_01.png",
+          "bounds": [
+            141,
+            330,
+            777,
+            787
+          ],
+          "size": 1024
+        }
+      ],
+      "hammer_prepare": [
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/hammer_prepare/hammer_prepare_01.png",
+          "bounds": [
+            196,
+            301,
+            735,
+            783
+          ],
+          "size": 1024
+        }
+      ],
+      "hammer": [
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/hammer/hammer_01.png",
+          "bounds": [
+            285,
+            230,
+            776,
+            783
+          ],
+          "size": 1024
+        },
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/hammer/hammer_02.png",
+          "bounds": [
+            177,
+            273,
+            823,
+            760
+          ],
+          "size": 1024
+        }
+      ],
+      "recover": [
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/recover/recover_01.png",
+          "bounds": [
+            182,
+            302,
+            783,
+            766
+          ],
+          "size": 1024
+        }
+      ],
+      "hurt": [
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/hurt/hurt_01.png",
+          "bounds": [
+            189,
+            274,
+            745,
+            768
+          ],
+          "size": 1024
+        },
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/hurt/hurt_02.png",
+          "bounds": [
+            201,
+            262,
+            795,
+            746
+          ],
+          "size": 1024
+        }
+      ],
+      "death": [
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/death/death_01.png",
+          "bounds": [
+            150,
+            303,
+            750,
+            742
+          ],
+          "size": 1024
+        },
+        {
+          "path": "assets/bosses/fase-3/cavaleiro-do-bronze/death/death_02.png",
+          "bounds": [
+            127,
+            368,
+            772,
+            749
+          ],
+          "size": 1024
+        }
+      ]
+    },
+    "carrasco-das-correntes": {
+      "idle": [
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/idle/idle_01.png",
+          "bounds": [
+            310,
+            201,
+            839,
+            785
+          ],
+          "size": 1024
+        },
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/idle/idle_02.png",
+          "bounds": [
+            276,
+            195,
+            806,
+            760
+          ],
+          "size": 1024
+        }
+      ],
+      "move": [
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/move/move_01.png",
+          "bounds": [
+            227,
+            222,
+            844,
+            745
+          ],
+          "size": 1024
+        },
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/move/move_02.png",
+          "bounds": [
+            207,
+            222,
+            879,
+            749
+          ],
+          "size": 1024
+        }
+      ],
+      "up": [
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/up/up_01.png",
+          "bounds": [
+            245,
+            176,
+            794,
+            755
+          ],
+          "size": 1024
+        }
+      ],
+      "down": [
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/down/down_01.png",
+          "bounds": [
+            226,
+            214,
+            800,
+            784
+          ],
+          "size": 1024
+        }
+      ],
+      "windup": [
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/windup/windup_01.png",
+          "bounds": [
+            281,
+            198,
+            851,
+            798
+          ],
+          "size": 1024
+        },
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/windup/windup_02.png",
+          "bounds": [
+            436,
+            368,
+            728,
+            655
+          ],
+          "size": 1024
+        }
+      ],
+      "dive": [
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/dive/dive_01.png",
+          "bounds": [
+            143,
+            241,
+            871,
+            738
+          ],
+          "size": 1024
+        }
+      ],
+      "recover": [
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/recover/recover_01.png",
+          "bounds": [
+            250,
+            199,
+            789,
+            792
+          ],
+          "size": 1024
+        },
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/recover/recover_02.png",
+          "bounds": [
+            342,
+            367,
+            651,
+            654
+          ],
+          "size": 1024
+        }
+      ],
+      "whip": [
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/whip/whip_01.png",
+          "bounds": [
+            290,
+            368,
+            711,
+            655
+          ],
+          "size": 1024
+        }
+      ],
+      "vertical": [
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/vertical/vertical_01.png",
+          "bounds": [
+            331,
+            369,
+            691,
+            655
+          ],
+          "size": 1024
+        }
+      ],
+      "caught": [
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/caught/caught_01.png",
+          "bounds": [
+            368,
+            369,
+            720,
+            648
+          ],
+          "size": 1024
+        },
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/caught/caught_02.png",
+          "bounds": [
+            387,
+            367,
+            691,
+            654
+          ],
+          "size": 1024
+        }
+      ],
+      "hurt": [
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/hurt/hurt_01.png",
+          "bounds": [
+            388,
+            367,
+            702,
+            654
+          ],
+          "size": 1024
+        }
+      ],
+      "death": [
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/death/death_01.png",
+          "bounds": [
+            342,
+            382,
+            694,
+            645
+          ],
+          "size": 1024
+        },
+        {
+          "path": "assets/bosses/fase-3/carrasco-das-correntes/death/death_02.png",
+          "bounds": [
+            265,
+            407,
+            692,
+            641
+          ],
+          "size": 1024
+        }
+      ]
+    }
+  },
+  "effects": {
+    "chain-link": "assets/bosses/fase-3/carrasco-das-correntes/parts/chain-link.png",
+    "hook": "assets/bosses/fase-3/carrasco-das-correntes/parts/hook.png",
+    "mount": "assets/bosses/fase-3/carrasco-das-correntes/parts/mount.png",
+    "spectral-wave": "assets/mobs/fase-3/efeitos-campanario/v2/spectral-wave.png",
+    "dust": "assets/mobs/fase-3/efeitos-campanario/v2/dust.png",
+    "stone-fragments": "assets/mobs/fase-3/efeitos-campanario/v2/stone-fragments.png"
+  }
+}

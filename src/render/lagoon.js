@@ -863,5 +863,5 @@
       .setPosition(boss ? bank.x : 1120, boss ? bank.y - 250 * 299 / 320 : bank.y - 300)
       .setDisplaySize(boss ? 250 : 320, boss ? 250 : 320);
   }
-  root.NoxLagoon = { preload, create, render };
+  root.NoxLagoon = { preload, create, render, bloodAura };
 })(globalThis);

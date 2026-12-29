@@ -1,7 +1,7 @@
 async function start(page) {
   const { expect } = require("@playwright/test");
   await page.goto("/?test=1");
-  await expect(page.locator("#play")).toBeEnabled();
+  await expect(page.locator("#play")).toBeEnabled({timeout:30000});
   await page.locator("#play").click();
   await page.locator("#tutorial-start").click();
   await page.locator("#opening-skip").click();

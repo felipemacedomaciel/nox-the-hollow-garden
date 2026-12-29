@@ -84,10 +84,10 @@ test("teclado rompe a aura e causa dano de sangue na abertura da sentinela", asy
   });
   await page.keyboard.press("x");
   await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.lagoon.mobs[0].armorBroken)).toBe(true);
-  expect(await page.evaluate(() => window.__NOX_TEST__.state.lagoon.mobs[0].hp)).toBe(5);
+  expect(await page.evaluate(() => window.__NOX_TEST__.state.lagoon.mobs[0].hp)).toBe(4);
   await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.player.spitCooldown)).toBe(0);
   await page.keyboard.press("x");
-  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.lagoon.mobs[0].hp)).toBe(4);
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.lagoon.mobs[0].hp)).toBe(3);
 });
 test("rotas da gruta com combate resolvido na preparação", async ({ page }) => {
   const errors = [];
@@ -332,7 +332,7 @@ test("mobs reativos carregam poses e passagem exige a derrota de todos", async (
       return { textures, closed, stillClosed, open: L.exitOpen(t.state),
         passage: scene.lagoonArt.passage.texture.key };
     }, room);
-    expect(result.textures.length).toBe(room === 9 ? 2 : 1);
+    expect(result.textures.length).toBe(1);
     for (const texture of result.textures) expect(texture).toMatch(/^grotto-(sentinel|parasite|artillery)-/);
     expect(result.closed).toBe(true); expect(result.stillClosed).toBe(true); expect(result.open).toBe(true);
     expect(result.passage).toBe("lagoon-tunnel-open");

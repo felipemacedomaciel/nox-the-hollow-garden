@@ -94,7 +94,7 @@ test("parasita e artilheiro exibem marca amarela na abertura", async ({ page }) 
   await page.locator("#play:enabled").click();
   const marks = await page.evaluate(() => {
     const t = window.__NOX_TEST__, s = t.state, scene = t.game.scene.scenes[0], L = window.NoxModel.LAGOON;
-    return [9, 10].map(index => {
+    return [14, 10].map(index => {
       L.enter(s, index);
       const e = s.lagoon.mobs[0];
       Object.assign(e, { action: "recover", hurt: 0, shielded: false });

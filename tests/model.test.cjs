@@ -351,3 +351,18 @@ test("animação de morte é inofensiva, pausa e emite cada evento uma vez", () 
   assert.equal(bursts, 1);
   assert.equal(wins, 1);
 });
+
+test("Nox uses original art until the first boss death ends, then keeps scars across later chapters", () => {
+  assert.equal(M.noxWorn(M.createMission()), false);
+  for(let room=0;room<M.ROOMS.length;room++)assert.equal(M.noxWorn(M.teleport(1,room)),false);
+  const s=playing();s.rewards=true;s.boss.hp=1;airborneAboveHead(s);advance(s,0.025);
+  assert.equal(s.mode,"dying");assert.equal(M.noxWorn(s),false);
+  advance(s,C.deathDuration+0.1);
+  assert.ok(s.reward);assert.equal(s.player.bloodUnlocked,false);assert.equal(M.noxWorn(s),true);
+  assert.equal(M.noxWorn(M.createRewardPreview()),true);
+  for(const chapter of [2,3]){
+    const rooms=chapter===2?M.LAGOON.ROOMS:M.TOWER.ROOMS;
+    for(let room=0;room<rooms.length;room++){const state=M.teleport(chapter,room);assert.equal(M.noxWorn(state),true);assert.equal(M.noxWorn(M.retry(state)),true);}
+  }
+  assert.equal(M.noxWorn(M.retry(M.teleport(1,M.BOSS_ROOM))),false);
+});

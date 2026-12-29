@@ -298,7 +298,7 @@
         dash: [[240, 55, 0.2, "triangle", 0.32], [1050, 170, 0.13, "sawtooth", 0.11]],
         stomp: [[430, 95, 0.23, "triangle", 0.42], [980, 280, 0.07, "sawtooth", 0.16]],
         hurt: [[125, 45, 0.3, "sawtooth", 0.4], [72, 31, 0.2, "triangle", 0.26]],
-        telegraph: [90, 145, 0.3, "sine"], slam: [95, 25, 0.45, "triangle"],
+        crabArrival: [[47, 24, 1.8, "sine", .5], [128, 71, 1.5, "triangle", .3], [345, 230, 1.1, "sine", .17]], crabBell: [[84, 57, 1.7, "triangle", .4], [210, 182, 1.8, "sine", .24], [425, 360, 1.2, "sine", .13]], telegraph: [90, 145, 0.3, "sine"], slam: [95, 25, 0.45, "triangle"],
         phase: [180, 90, 0.6, "triangle"], won: [440, 880, 0.9, "sine"],
         lost: [160, 50, 0.8, "sine"], charge: [120, 65, 0.2, "triangle"],
         guard: [240, 180, 0.12, "triangle"],

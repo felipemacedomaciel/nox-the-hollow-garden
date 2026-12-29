@@ -1,0 +1,1778 @@
+{
+  "version": "V1-rig",
+  "asset_root": "caranguejo-do-sino",
+  "orientation": "front-facing approved concept; left and right are screen sides",
+  "canvas_scale": "2x recommended; initially fit assembled width ~550 world units without altering physics",
+  "position_units": "pixels from upper left",
+  "frames": {
+    "body/base/body-base-01.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        62,
+        150,
+        961,
+        874
+      ],
+      "anchors_px": {
+        "rear-left": [
+          175,
+          772
+        ],
+        "front-left": [
+          314,
+          778
+        ],
+        "front-right": [
+          706,
+          778
+        ],
+        "rear-right": [
+          845,
+          772
+        ],
+        "clapper": [
+          512,
+          853
+        ],
+        "core": [
+          512,
+          781
+        ]
+      }
+    },
+    "body/core-open/body-open-01.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        62,
+        166,
+        962,
+        858
+      ],
+      "anchors_px": {
+        "rear-left": [
+          152,
+          761
+        ],
+        "front-left": [
+          300,
+          730
+        ],
+        "front-right": [
+          719,
+          730
+        ],
+        "rear-right": [
+          872,
+          761
+        ],
+        "clapper": [
+          512,
+          837
+        ],
+        "core": [
+          512,
+          713
+        ]
+      }
+    },
+    "body/climb-loop/body-climb-01.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        103,
+        103,
+        922,
+        922
+      ],
+      "anchors_px": {
+        "rear-left": [
+          215,
+          764
+        ],
+        "front-left": [
+          330,
+          785
+        ],
+        "front-right": [
+          693,
+          842
+        ],
+        "rear-right": [
+          808,
+          859
+        ],
+        "clapper": [
+          512,
+          900
+        ],
+        "core": [
+          512,
+          818
+        ]
+      }
+    },
+    "body/climb-loop/body-climb-02.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        103,
+        101,
+        920,
+        922
+      ],
+      "anchors_px": {
+        "rear-left": [
+          215,
+          781
+        ],
+        "front-left": [
+          339,
+          801
+        ],
+        "front-right": [
+          701,
+          834
+        ],
+        "rear-right": [
+          812,
+          842
+        ],
+        "clapper": [
+          512,
+          900
+        ],
+        "core": [
+          512,
+          818
+        ]
+      }
+    },
+    "body/climb-loop/body-climb-03.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        79,
+        103,
+        947,
+        924
+      ],
+      "anchors_px": {
+        "rear-left": [
+          207,
+          801
+        ],
+        "front-left": [
+          320,
+          801
+        ],
+        "front-right": [
+          713,
+          801
+        ],
+        "rear-right": [
+          826,
+          801
+        ],
+        "clapper": [
+          512,
+          900
+        ],
+        "core": [
+          512,
+          818
+        ]
+      }
+    },
+    "body/climb-loop/body-climb-04.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        100,
+        103,
+        925,
+        922
+      ],
+      "anchors_px": {
+        "rear-left": [
+          230,
+          822
+        ],
+        "front-left": [
+          342,
+          822
+        ],
+        "front-right": [
+          707,
+          822
+        ],
+        "rear-right": [
+          811,
+          822
+        ],
+        "clapper": [
+          512,
+          900
+        ],
+        "core": [
+          512,
+          818
+        ]
+      }
+    },
+    "body/climb-loop/body-climb-05.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        107,
+        103,
+        915,
+        922
+      ],
+      "anchors_px": {
+        "rear-left": [
+          228,
+          822
+        ],
+        "front-left": [
+          341,
+          822
+        ],
+        "front-right": [
+          715,
+          822
+        ],
+        "rear-right": [
+          816,
+          822
+        ],
+        "clapper": [
+          512,
+          900
+        ],
+        "core": [
+          512,
+          818
+        ]
+      }
+    },
+    "body/climb-loop/body-climb-06.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        86,
+        103,
+        937,
+        924
+      ],
+      "anchors_px": {
+        "rear-left": [
+          212,
+          826
+        ],
+        "front-left": [
+          328,
+          826
+        ],
+        "front-right": [
+          712,
+          826
+        ],
+        "rear-right": [
+          832,
+          826
+        ],
+        "clapper": [
+          512,
+          900
+        ],
+        "core": [
+          512,
+          818
+        ]
+      }
+    },
+    "body/death/death-01.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        79,
+        101,
+        947,
+        922
+      ],
+      "collision_active": false
+    },
+    "body/death/death-02.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        65,
+        103,
+        958,
+        924
+      ],
+      "collision_active": false
+    },
+    "body/death/death-03.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        63,
+        145,
+        960,
+        878
+      ],
+      "collision_active": false
+    },
+    "body/death/death-04.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        64,
+        274,
+        960,
+        752
+      ],
+      "collision_active": false
+    },
+    "legs/front-left/base/base-01.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        171,
+        94,
+        441,
+        444
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/front-right/base/base-01.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        71,
+        94,
+        341,
+        444
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/front-left/base/base-01.png",
+      "collision_active": true
+    },
+    "legs/rear-left/base/base-01.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        163,
+        95,
+        443,
+        430
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/rear-right/base/base-01.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        69,
+        95,
+        349,
+        430
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/base/base-01.png",
+      "collision_active": true
+    },
+    "legs/front-left/attack-poses/attack-poses-01.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        176,
+        93,
+        443,
+        442
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/front-right/attack-poses/attack-poses-01.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        69,
+        93,
+        336,
+        442
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/front-left/attack-poses/attack-poses-01.png",
+      "collision_active": true
+    },
+    "legs/front-left/attack-poses/attack-poses-02.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        176,
+        92,
+        443,
+        441
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/front-right/attack-poses/attack-poses-02.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        69,
+        92,
+        336,
+        441
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/front-left/attack-poses/attack-poses-02.png",
+      "collision_active": true
+    },
+    "legs/front-left/attack-poses/attack-poses-03.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        142,
+        98,
+        447,
+        398
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/front-right/attack-poses/attack-poses-03.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        65,
+        98,
+        370,
+        398
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/front-left/attack-poses/attack-poses-03.png",
+      "collision_active": true
+    },
+    "legs/front-left/attack-poses/attack-poses-04.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        153,
+        96,
+        445,
+        425
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/front-right/attack-poses/attack-poses-04.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        67,
+        96,
+        359,
+        425
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/front-left/attack-poses/attack-poses-04.png",
+      "collision_active": true
+    },
+    "legs/front-left/attack-poses/attack-poses-05.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        182,
+        97,
+        459,
+        421
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/front-right/attack-poses/attack-poses-05.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        53,
+        97,
+        330,
+        421
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/front-left/attack-poses/attack-poses-05.png",
+      "collision_active": true
+    },
+    "legs/front-left/attack-poses/attack-poses-06.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        157,
+        96,
+        490,
+        425
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/front-right/attack-poses/attack-poses-06.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        22,
+        96,
+        355,
+        425
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/front-left/attack-poses/attack-poses-06.png",
+      "collision_active": true
+    },
+    "legs/rear-left/attack-poses/attack-poses-01.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        181,
+        95,
+        442,
+        430
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/rear-right/attack-poses/attack-poses-01.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        70,
+        95,
+        331,
+        430
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/attack-poses/attack-poses-01.png",
+      "collision_active": true
+    },
+    "legs/rear-left/attack-poses/attack-poses-02.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        180,
+        99,
+        443,
+        403
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/rear-right/attack-poses/attack-poses-02.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        69,
+        99,
+        332,
+        403
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/attack-poses/attack-poses-02.png",
+      "collision_active": true
+    },
+    "legs/rear-left/attack-poses/attack-poses-03.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        185,
+        92,
+        444,
+        355
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/rear-right/attack-poses/attack-poses-03.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        68,
+        92,
+        327,
+        355
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/attack-poses/attack-poses-03.png",
+      "collision_active": true
+    },
+    "legs/rear-left/attack-poses/attack-poses-04.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        161,
+        96,
+        447,
+        422
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/rear-right/attack-poses/attack-poses-04.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        65,
+        96,
+        351,
+        422
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/attack-poses/attack-poses-04.png",
+      "collision_active": true
+    },
+    "legs/rear-left/attack-poses/attack-poses-05.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        209,
+        95,
+        454,
+        430
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/rear-right/attack-poses/attack-poses-05.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        58,
+        95,
+        303,
+        430
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/attack-poses/attack-poses-05.png",
+      "collision_active": true
+    },
+    "legs/rear-left/attack-poses/attack-poses-06.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        141,
+        101,
+        449,
+        397
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/rear-right/attack-poses/attack-poses-06.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        63,
+        101,
+        371,
+        397
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/attack-poses/attack-poses-06.png",
+      "collision_active": true
+    },
+    "legs/rear-left/climb-loop/climb-loop-01.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        119,
+        86,
+        452,
+        420
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/rear-right/climb-loop/climb-loop-01.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        60,
+        86,
+        393,
+        420
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/climb-loop/climb-loop-01.png",
+      "collision_active": true
+    },
+    "legs/rear-left/climb-loop/climb-loop-02.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        141,
+        83,
+        460,
+        246
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/rear-right/climb-loop/climb-loop-02.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        52,
+        83,
+        371,
+        246
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/climb-loop/climb-loop-02.png",
+      "collision_active": true
+    },
+    "legs/rear-left/climb-loop/climb-loop-03.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        145,
+        83,
+        460,
+        426
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/rear-right/climb-loop/climb-loop-03.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        52,
+        83,
+        367,
+        426
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/climb-loop/climb-loop-03.png",
+      "collision_active": true
+    },
+    "legs/rear-left/climb-loop/climb-loop-04.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        141,
+        86,
+        456,
+        368
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/rear-right/climb-loop/climb-loop-04.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        56,
+        86,
+        371,
+        368
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/climb-loop/climb-loop-04.png",
+      "collision_active": true
+    },
+    "legs/rear-left/climb-loop/climb-loop-05.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        135,
+        77,
+        457,
+        420
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/rear-right/climb-loop/climb-loop-05.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        55,
+        77,
+        377,
+        420
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/climb-loop/climb-loop-05.png",
+      "collision_active": true
+    },
+    "legs/rear-left/climb-loop/climb-loop-06.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        159,
+        91,
+        455,
+        457
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": true
+    },
+    "legs/rear-right/climb-loop/climb-loop-06.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        57,
+        91,
+        353,
+        457
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/climb-loop/climb-loop-06.png",
+      "collision_active": true
+    },
+    "legs/front-left/break/break-01.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        168,
+        96,
+        446,
+        446
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": false
+    },
+    "legs/front-right/break/break-01.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        66,
+        96,
+        344,
+        446
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/front-left/break/break-01.png",
+      "collision_active": false
+    },
+    "legs/front-left/break/break-02.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        148,
+        94,
+        451,
+        455
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": false
+    },
+    "legs/front-right/break/break-02.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        61,
+        94,
+        364,
+        455
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/front-left/break/break-02.png",
+      "collision_active": false
+    },
+    "legs/front-left/break/break-03.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        117,
+        89,
+        450,
+        463
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": false
+    },
+    "legs/front-right/break/break-03.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        62,
+        89,
+        395,
+        463
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/front-left/break/break-03.png",
+      "collision_active": false
+    },
+    "legs/front-left/break/break-04.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        77,
+        97,
+        441,
+        468
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": false
+    },
+    "legs/front-right/break/break-04.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        71,
+        97,
+        435,
+        468
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/front-left/break/break-04.png",
+      "collision_active": false
+    },
+    "legs/rear-left/break/break-01.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        180,
+        95,
+        443,
+        430
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": false
+    },
+    "legs/rear-right/break/break-01.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        69,
+        95,
+        332,
+        430
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/break/break-01.png",
+      "collision_active": false
+    },
+    "legs/rear-left/break/break-02.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        196,
+        97,
+        441,
+        438
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": false
+    },
+    "legs/rear-right/break/break-02.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        71,
+        97,
+        316,
+        438
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/break/break-02.png",
+      "collision_active": false
+    },
+    "legs/rear-left/break/break-03.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        183,
+        92,
+        449,
+        444
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": false
+    },
+    "legs/rear-right/break/break-03.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        63,
+        92,
+        329,
+        444
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/break/break-03.png",
+      "collision_active": false
+    },
+    "legs/rear-left/break/break-04.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        107,
+        103,
+        436,
+        449
+      ],
+      "pivot_px": [
+        390,
+        145
+      ],
+      "mirror_of": null,
+      "collision_active": false
+    },
+    "legs/rear-right/break/break-04.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        76,
+        103,
+        405,
+        449
+      ],
+      "pivot_px": [
+        121,
+        145
+      ],
+      "mirror_of": "legs/rear-left/break/break-04.png",
+      "collision_active": false
+    },
+    "clapper/clapper.png": {
+      "canvas": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        44,
+        10,
+        213,
+        246
+      ],
+      "pivot_px": [
+        128,
+        17
+      ]
+    },
+    "chain/hook.png": {
+      "canvas": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        38,
+        10,
+        218,
+        246
+      ],
+      "pivot_px": [
+        160,
+        45
+      ]
+    },
+    "core/core-base.png": {
+      "canvas": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        10,
+        16,
+        246,
+        240
+      ],
+      "pivot_px": [
+        128,
+        128
+      ]
+    },
+    "core/poses/core-01.png": {
+      "canvas": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        13,
+        16,
+        243,
+        239
+      ],
+      "pivot_px": [
+        128,
+        128
+      ],
+      "stomp_contact_px": [
+        128,
+        25
+      ]
+    },
+    "core/poses/core-02.png": {
+      "canvas": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        13,
+        16,
+        243,
+        239
+      ],
+      "pivot_px": [
+        128,
+        128
+      ],
+      "stomp_contact_px": [
+        128,
+        25
+      ]
+    },
+    "core/poses/core-03.png": {
+      "canvas": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        13,
+        16,
+        243,
+        239
+      ],
+      "pivot_px": [
+        128,
+        128
+      ],
+      "stomp_contact_px": [
+        128,
+        25
+      ]
+    },
+    "core/poses/core-04.png": {
+      "canvas": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        13,
+        19,
+        243,
+        237
+      ],
+      "pivot_px": [
+        128,
+        128
+      ],
+      "stomp_contact_px": [
+        128,
+        28
+      ]
+    },
+    "chain/link.png": {
+      "canvas": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        27,
+        5,
+        101,
+        123
+      ],
+      "pivot_px": [
+        64,
+        64
+      ]
+    },
+    "effects/bell-wave-small.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        28,
+        101,
+        484,
+        413
+      ],
+      "pivot_px": [
+        256,
+        256
+      ]
+    },
+    "effects/bell-wave-large.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        28,
+        102,
+        485,
+        410
+      ],
+      "pivot_px": [
+        256,
+        256
+      ]
+    },
+    "effects/impact-dust.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        28,
+        111,
+        484,
+        401
+      ],
+      "pivot_px": [
+        256,
+        388
+      ]
+    },
+    "effects/stone-debris.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        28,
+        56,
+        484,
+        455
+      ],
+      "pivot_px": [
+        256,
+        256
+      ]
+    },
+    "effects/leg-break.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        28,
+        58,
+        485,
+        455
+      ],
+      "pivot_px": [
+        256,
+        256
+      ]
+    },
+    "effects/core-burst.png": {
+      "canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        28,
+        58,
+        485,
+        454
+      ],
+      "pivot_px": [
+        256,
+        256
+      ]
+    },
+    "chase/chase-01.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        19,
+        193,
+        1001,
+        849
+      ],
+      "pivot_px": [
+        512,
+        512
+      ],
+      "role": "chase-only combined visual, no combat hitboxes derived from image"
+    },
+    "chase/chase-02.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        83,
+        127,
+        989,
+        843
+      ],
+      "pivot_px": [
+        512,
+        512
+      ],
+      "role": "chase-only combined visual, no combat hitboxes derived from image"
+    },
+    "chase/chase-03.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        93,
+        127,
+        1007,
+        835
+      ],
+      "pivot_px": [
+        512,
+        512
+      ],
+      "role": "chase-only combined visual, no combat hitboxes derived from image"
+    },
+    "chase/chase-04.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        33,
+        117,
+        931,
+        829
+      ],
+      "pivot_px": [
+        512,
+        512
+      ],
+      "role": "chase-only combined visual, no combat hitboxes derived from image"
+    },
+    "chase/chase-05.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        73,
+        37,
+        959,
+        653
+      ],
+      "pivot_px": [
+        512,
+        512
+      ],
+      "role": "chase-only combined visual, no combat hitboxes derived from image"
+    },
+    "chase/chase-06.png": {
+      "canvas": [
+        1024,
+        1024
+      ],
+      "alpha_bbox": [
+        21,
+        193,
+        1001,
+        849
+      ],
+      "pivot_px": [
+        512,
+        512
+      ],
+      "role": "chase-only combined visual, no combat hitboxes derived from image"
+    }
+  },
+  "poses": {
+    "combat_arm": [
+      "base",
+      "attack-poses/01 neutral",
+      "02 windup",
+      "03 raised",
+      "04 slam",
+      "05 stuck",
+      "06 sweep",
+      "break/01-04"
+    ],
+    "climb": {
+      "body": "body/climb-loop (6 frames)",
+      "rear_legs": "legs/rear-left and rear-right/climb-loop (6 frames, mirrored; alternate sides by three frames)",
+      "front_legs": "removed after phase 1"
+    },
+    "finish": {
+      "open_body": "body/core-open/body-open-01.png",
+      "core": "core/poses (inactive, exposed, hit, break)",
+      "death": "body/death (4 frames)"
+    }
+  },
+  "rig_notes": [
+    "Body socket and limb pivot coordinates estimated by visual inspection, measured from PNG; adjust only rendering alignment during test.",
+    "Body intro/idle/ring/hurt/leg-loss/arrival are rig-keyframed from same body, with translation, rotation, scale and independent clapper.",
+    "Use actual sprites for clearing limb, damaged limb, attack, climbing, core and death.",
+    "Effects are components, size/animation driven by code; not complete frame-by-frame effects from original long spec."
+  ],
+  "state_recipes": {
+    "body": {
+      "idle": "base, vertical bob 2-3 world units",
+      "intro": "base rises into view; apply clapper rotation after reveal",
+      "attack-anticipation": "base slight tilt, then stable",
+      "ring": "base plus clapper oscillation and bell-wave-small/large effects",
+      "one-leg-lost": "remove limb after break sequence and tilt toward missing side",
+      "two-legs-lost": "remove front pair, transition to chase start",
+      "climb-start": "tension chain then begin assembled chase loop",
+      "climb-loop": "chase/chase-01..06 (8fps suggested), alternatively modular body and rear loop; never render both simultaneously",
+      "phase2-arrival": "switch back to modular body, settle with two rear feet",
+      "core-open": "swap to body/core-open once all limbs are removed and place core",
+      "hurt": "brief recoil on node, no resize of hitboxes",
+      "death": "body/death/death-01..04; disable attack immediately"
+    },
+    "limbs": {
+      "idle": "base",
+      "lift": "attack-poses 02 and 03",
+      "slam": "attack-poses 03 to 04",
+      "stuck": "pose 05 hold, yellow marker by code",
+      "sweep": "pose 06, swing around pivot with declared active hitbox window",
+      "chain-cast": "pose 03 then 06; link and hook as separate projectile visuals",
+      "damage": "break 01-02 for recoil/crack, do not remove until final valid hit",
+      "break": "break 01..04; disable damage on break, remove module",
+      "rear-climb": "rear-climb loop, or assembled chase sheet"
+    },
+    "core": {
+      "protected": "core-base / pose 01 + existing game aura",
+      "exposed": "pose 02 + yellow marker only if vulnerable",
+      "hit": "pose 03",
+      "break": "pose 04, use core-burst effect"
+    },
+    "effects": "Tween size/alpha and rotation of provided effect textures in code. No music/audio included."
+  },
+  "technical_status": "Working modular V1 rig and movement poses. The exhaustive standalone frame counts in the initial Codex proposal are intentionally NOT all drawn; state transitions use shared poses and engine transforms. Assembly preview checked outside game. Debug hitbox tests still required."
+}

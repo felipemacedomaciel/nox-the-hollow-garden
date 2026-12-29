@@ -300,3 +300,23 @@ test("morte pode pausar e reiniciar sem deixar o boss transparente", async ({ pa
   await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.game.scene.scenes[0].bossSprite.alpha)).toBe(1);
   await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.game.scene.scenes[0].bossSprite.visible)).toBe(true);
 });
+
+test("original Nox until Jardineiro defeat; worn sprite after death and in later rooms", async ({page}) => {
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));await start(page);
+  const tex=()=>page.evaluate(()=>window.__NOX_TEST__.game.scene.scenes[0].nox.texture.key);
+  await expect.poll(tex).toBe("nox-idle");
+  await page.evaluate(()=>{
+    const t=window.__NOX_TEST__,s=t.state;s.rewards=true;s.boss.hp=1;s.boss.hurt=0;
+    Object.assign(s.player,{x:s.boss.x,y:s.boss.y-137,vy:500,grounded:false});t.advance({},4);
+  });
+  expect(await page.evaluate(()=>window.__NOX_TEST__.state.mode)).toBe("dying");
+  expect(await tex()).not.toContain("worn");
+  await page.evaluate(()=>window.__NOX_TEST__.advance({},300));
+  await expect.poll(tex).toContain("nox-worn-");
+  expect(await page.evaluate(()=>!!window.__NOX_TEST__.state.reward&&!window.__NOX_TEST__.state.player.bloodUnlocked)).toBe(true);
+  for(const query of ["lagoon=1","tower=1"]){
+    await page.goto("/?"+query+"&test=1");await expect(page.locator("#play")).toBeEnabled();await page.locator("#play").click();
+    await expect.poll(tex).toContain("nox-worn-");
+  }
+  expect(errors).toEqual([]);
+});

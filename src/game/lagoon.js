@@ -103,7 +103,7 @@
       ...PLAN[9], water: { x: 315, width: 350, level: 700, current: 20 },
       surfaces: [solid("bank-left", 62, 660, 253), solid("bank-right", 665, 660, 713),
         ledge("mirror-shelf-a", 370, 600, 145), ledge("mirror-shelf-b", 545, 610, 120)],
-      floats: [], reactiveGate: true, mobs: [["parasite", 900, 650], ["sentinel", 1140, 660]],
+      floats: [], reactiveGate: true, mobs: [["sentinel", 1050, 660]],
       spawn: { x: 130, y: 660 },
     },
     {
@@ -140,7 +140,9 @@
       ...PLAN[14], water: { x: 315, width: 320, level: 700, current: -20 },
       surfaces: [solid("bank-left", 62, 660, 253), solid("bank-right", 635, 660, 743),
         ledge("basin-shelf-a", 370, 600, 145), ledge("basin-shelf-b", 535, 625, 100)],
-      floats: [], valves: [{ x: 390, y: 627 }, { x: 820, y: 610 }],
+      // Keep the first bulb in front of the shelf so a shot from the bank
+      // reaches it before the projectile meets the shelf underside.
+      floats: [], valves: [{ x: 345, y: 627 }, { x: 820, y: 610 }],
       reactiveGate: true, mobs: [["parasite", 900, 650], ["artillery", 1120, 660]],
       spawn: { x: 130, y: 660 },
     },
@@ -184,8 +186,8 @@
       const spawnX = kind === "armored-snail" ? Math.min(x, maxX) : x;
       return { kind, x: spawnX, y, home: spawnX, homeY: y,
         minX: bank.x + (room.reactiveGate ? 70 : 23), maxX,
-        patrolDir: -1, armorBroken: false, hp: ({ sentinel: 5, parasite: 4, artillery: 5, "armored-snail": 3 })[kind] || 2,
-        maxHP: ({ sentinel: 5, parasite: 4, artillery: 5, "armored-snail": 3 })[kind] || 2, hurt: 0, age: 0, deathTime: 0,
+        patrolDir: -1, armorBroken: false, hp: ({ sentinel: 4, parasite: 4, artillery: 5, "armored-snail": 3 })[kind] || 2,
+        maxHP: ({ sentinel: 4, parasite: 4, artillery: 5, "armored-snail": 3 })[kind] || 2, hurt: 0, age: 0, deathTime: 0,
         facing: -1, reacted: false, breakTime: 0, shielded: false, action: "patrol", timer: kind === "fungal-fish" ? 1.5 : 1 };
     });
     const bubbles = (room.bubbles || (index === 1 ? [{ x: 565, y: 525 }] : []))
@@ -697,38 +699,41 @@
       return;
     }
     if (b.action === "enrage") {
-      if (b.timer <= 0) change("submerged", 1.6);
+      if (b.timer <= 0) change("submerged", .85);
       return;
     }
     if (b.action === "submerged" && b.timer <= 0) {
       const support = q.surfaces.filter(f => f.id.startsWith("heart-shelf-"))[b.cycle % 3];
       b.x = support.x + support.width / 2; b.y = support.y;
       b.facing = p.x < b.x ? -1 : 1;
-      change("ripple", b.phase === 2 ? .95 : 1.1);
+      b.followup = false;
+      change("ripple", b.phase === 2 ? .65 : 1.1);
     } else if (b.action === "ripple" && b.timer <= 0) {
-      change("emerge", .65); emit(s, "axoloteEmerge", b.x, b.y);
+      change("emerge", b.phase === 2 ? .45 : .65); emit(s, "axoloteEmerge", b.x, b.y);
     } else if (b.action === "emerge" && b.timer <= 0) {
       b.shield = b.shield || b.phase === 2 && b.cycle % 2 === 0;
-      change("windup", b.phase === 2 ? .9 : 1);
+      change("windup", b.phase === 2 ? .65 : 1);
     } else if (b.action === "windup" && b.timer <= 0) {
-      if (b.cycle % 2 === 0) {
+      if (b.cycle % 2 === 0 && !b.followup) {
         const support = q.surfaces.find(f => f.id.startsWith("heart-shelf-") && b.x >= f.x && b.x <= f.x + f.width);
-        if (support) for (const dir of [-1, 1]) q.groundWaves.push({ x: b.x, y: support.y, vx: dir * 250, life: 3, minX: support.x, maxX: support.x + support.width });
+        if (support) for (const dir of [-1, 1]) q.groundWaves.push({ x: b.x, y: support.y, vx: dir * (b.phase === 2 ? 340 : 250), life: 3, minX: support.x, maxX: support.x + support.width });
         change("tail", .8); emit(s, "axoloteTail", b.x, b.y);
       } else {
-        for (const offset of [-.16, 0, .16]) {
+        for (const offset of (b.phase === 2 ? [-.24, -.12, 0, .12, .24] : [-.16, 0, .16])) {
           const dx = p.x - b.x, dy = p.y - 40 - (b.y - 110), angle = Math.atan2(dy, dx) + offset;
-          const speed = b.phase === 2 ? 255 : 240;
+          const speed = b.phase === 2 ? 320 : 240;
           q.shots.push({ x: b.x, y: b.y - 110, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 3 });
         }
         change("bubble", .8); emit(s, "axoloteBubbles", b.x, b.y);
       }
     } else if ((b.action === "tail" || b.action === "bubble") && b.timer <= 0) {
-      change("recover", b.shield ? 4 : 2.4);
+      if (b.phase === 2 && b.action === "tail" && !b.followup) {
+        b.followup = true; change("windup", .5);
+      } else change("recover", b.shield ? 3.2 : b.phase === 2 ? 1.65 : 2.4);
     } else if (b.action === "recover" && b.timer <= 0) {
       b.cycle++; q.target = b.cycle % 2 ? 690 : 720;
       if (b.phase === 2) p.blood = Math.max(p.blood, 50);
-      change("submerged", b.phase === 2 ? 1.1 : 1.75);
+      change("submerged", b.phase === 2 ? .7 : 1.75);
     }
     const visible = !["submerged", "ripple"].includes(b.action);
     if (!visible) return;

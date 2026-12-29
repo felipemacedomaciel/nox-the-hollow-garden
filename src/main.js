@@ -11,7 +11,7 @@
     fail("Para jogar, abra INICIAR-JOGO.cmd ou execute npm start nesta pasta. Jogos Phaser precisam de um servidor HTTP. Para publicar, envie esta pasta a uma hospedagem estática.");
     return;
   }
-  if (!window.Phaser || !window.NoxModel || !window.NoxLagoonModel || !window.NoxLagoon || !window.NoxArena || !window.NoxAtmosphere || !window.NoxBoss || !window.NoxBlood || !window.NoxJourney || !window.NoxTitle || !window.NoxOpening || !window.GardenSound) {
+  if (!window.Phaser || !window.NoxModel || !window.NoxLagoonModel || !window.NoxLagoon || !window.NoxTowerModel || !window.NoxTower || !window.NoxArena || !window.NoxAtmosphere || !window.NoxBoss || !window.NoxBlood || !window.NoxJourney || !window.NoxTitle || !window.NoxOpening || !window.GardenSound) {
     fail("Um arquivo do jogo não carregou. Mantenha as pastas assets, src, styles e vendor junto de index.html e recarregue.");
     return;
   }
@@ -22,10 +22,11 @@
   const audioReady = GardenSound.prepare();
   const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = reducedQuery.matches, scene, ready = false;
+  const towerPreview = new URLSearchParams(location.search).get("tower");
   const lagoonPreview = new URLSearchParams(location.search).get("lagoon") === "1";
   const chalicePreview = new URLSearchParams(location.search).get("chalice") === "1";
-  const bossPreview = new URLSearchParams(location.search).get("boss") === "1" || chalicePreview || lagoonPreview;
-  let state = lagoonPreview ? M.createLagoonPreview() : chalicePreview ? M.createRewardPreview() : bossPreview ? M.create() : M.createMission(), currentMode = "", lastHealth = -1;
+  const bossPreview = new URLSearchParams(location.search).get("boss") === "1" || chalicePreview || lagoonPreview || !!towerPreview;
+  let state = towerPreview ? M.teleport(3, Math.max(0, Math.min(M.TOWER.ROOMS.length-1, (Number(towerPreview)||1)-1))) : lagoonPreview ? M.createLagoonPreview() : chalicePreview ? M.createRewardPreview() : bossPreview ? M.create() : M.createMission(), currentMode = "", lastHealth = -1;
   if (bossPreview) state.rewards = true;
   let animation = "", animationTime = 0, accumulator = 0;
   let messageTime = 0, encounterTime = 0, hitStop = 0;
@@ -52,10 +53,10 @@
 
   function fillTravelRooms() {
     const chapter = Number($("travel-chapter").value);
-    const rooms = chapter === 1 ? M.ROOMS : M.LAGOON.ROOMS;
+    const rooms = chapter === 1 ? M.ROOMS : chapter === 2 ? M.LAGOON.ROOMS : M.TOWER.ROOMS;
     $("travel-room").replaceChildren(...rooms.map((room, index) => {
       const option = document.createElement("option");
-      option.value = String(index); option.textContent = `${index + 1} · ${room.name}`;
+      option.value = String(index); option.textContent = `${index + 1} · ${room.crab==='lower'?'Caranguejo do Sino Partido (arena inferior)':room.name}${chapter === 3 && room.checkpoint ? " (checkpoint)" : ""}`;
       return option;
     }));
   }
@@ -81,6 +82,7 @@
     for (const ghost of ghosts) ghost.image.destroy();
     ghosts.length = 0;
     encounterTime = M.inBossRoom(state) ? 2 : 0;
+    if(state.tower?.crab&&state.tower.crab.stage!=='chase')crabReveal();
     lastHealth = lastBossHP = -1; animation = ""; animationTime = 0;
     $("travel").close(); clearInput(); syncHUD(); syncMode();
     toast("Sala carregada.", 2);
@@ -171,8 +173,8 @@
     $("overlay").classList.toggle("title-screen", title);
     $("overlay").hidden = active;
     $("hud").hidden = title || M.entranceActive(state);
-    const axo = state.lagoon?.axolote;
-    $("boss-hud").hidden = !active || (axo ? axo.action === "intro" || axo.action === "defeated" : !M.inBossRoom(state) || M.entranceActive(state) || !!state.reward);
+    const axo = state.lagoon?.axolote, mini = M.TOWER.miniBoss(state);
+    $("boss-hud").hidden = !active || (mini ? mini.action === "intro" || mini.action === "chase" || (mini.hp<=0&&mini.deathTime>=.8) : axo ? axo.action === "intro" || axo.action === "defeated" : !M.inBossRoom(state) || M.entranceActive(state) || !!state.reward);
     $("pause").textContent = state.mode === "paused" ? "▷" : "Ⅱ";
     $("pause").setAttribute("aria-label", state.mode === "paused" ? "Continuar" : "Pausar");
     $("encounter").hidden = !playing || encounterTime <= 0;
@@ -189,8 +191,11 @@
     $("overlay-title").classList.add("result");
     const data = {
       paused: ["O JARDIM ESPERA", "Uma pausa nas raízes", "O guardião pode esperar.", "Continuar", "P OU ESC PARA VOLTAR"],
-      lost: ["NEM TODA LUZ SE APAGA", "Tente mais uma vez.", "Leia os movimentos. Encontre a abertura.", "Tentar novamente", "DICA: O DASH ATRAVESSA ATAQUES. PULE AS ONDAS NO CHÃO."],
-      won: state.lagoon
+      lost: state.tower ? ["NEM TODA LUZ SE APAGA", "Tente mais uma vez.",
+        `Você voltará a ${M.TOWER.ROOMS[state.towerCheckpoint ?? 0].name}, com os escudos e o sangue restaurados.`,
+        "Voltar ao checkpoint", "ENTER OU R PARA RECOMEÇAR"] :
+        ["NEM TODA LUZ SE APAGA", "Tente mais uma vez.", "Leia os movimentos. Encontre a abertura.", "Tentar novamente", "DICA: O DASH ATRAVESSA ATAQUES. PULE AS ONDAS NO CHÃO."],
+      won: state.tower ? ["O CAMPANÁRIO DOS ECOS", "O sino silenciou.", "Você derrotou o Caranguejo do Sino Partido.", "Jogar novamente", "FIM DO TRECHO DE TESTE"] : state.lagoon
         ? ["A GRUTA FICOU PARA TRÁS", "O caminho continua.", "Você atravessou o trecho jogável da gruta.", "Jogar novamente", "FIM DO TRECHO DISPONÍVEL · OBRIGADO POR JOGAR"]
         : ["O JARDIM VOLTOU A RESPIRAR", "Uma pequena luz.", "O Jardineiro Oco encontrou seu descanso.", "Jogar novamente", "FIM DA DEMO 0.4.0 · OBRIGADO POR JOGAR"],
     }[state.mode];
@@ -211,8 +216,8 @@
   function syncHUD() {
     const p = state.player;
     $("hud").hidden = state.mode === "title" || M.entranceActive(state);
-    const axo = state.lagoon?.axolote;
-    $("boss-hud").hidden = !["playing", "dying"].includes(state.mode) || (axo ? axo.action === "intro" || axo.action === "defeated" : !M.inBossRoom(state) || M.entranceActive(state) || !!state.reward);
+    const axo = state.lagoon?.axolote, mini = M.TOWER.miniBoss(state);
+    $("boss-hud").hidden = !["playing", "dying"].includes(state.mode) || (mini ? mini.action === "intro" || mini.action === "chase" || (mini.hp<=0&&mini.deathTime>=.8) : axo ? axo.action === "intro" || axo.action === "defeated" : !M.inBossRoom(state) || M.entranceActive(state) || !!state.reward);
     const healthKey = `${p.hp}:${p.bloodUnlocked}:${p.extraShield}`;
     if (lastHealth !== healthKey) {
       lastHealth = healthKey;
@@ -239,13 +244,18 @@
       }
       lastDashPercent = dashPercent;
     }
-    const boss = axo || state.boss, maxHP = axo ? axo.maxHP : C.bossHP;
-    const name = axo ? "Axolote Ancestral" : "O Jardineiro Oco";
-    $("boss-hud").querySelector("small").textContent = axo ? "GUARDIÃO DO LAGO" : "GUARDIÃO DA ESTUFA";
+    const boss = mini || axo || state.boss, maxHP = mini ? mini.maxHP : axo ? axo.maxHP : C.bossHP;
+    const name = mini ? mini.name : axo ? "Axolote Ancestral" : "O Jardineiro Oco";
+    $("boss-hud").querySelector("small").textContent = mini ? "GUARDIÃO DO CAMPANÁRIO" : axo ? "GUARDIÃO DO LAGO" : "GUARDIÃO DA ESTUFA";
     $("boss-hud").querySelector("strong").textContent = name;
     $("boss-fill").style.width = `${Math.max(0, boss.hp) / maxHP * 100}%`;
     $("boss-hud").setAttribute("aria-label", `${name}: ${boss.hp} de ${maxHP} pontos de vida`);
     lastBossHP = boss.hp;
+  }
+  function crabReveal(){
+    encounterTime=2.3;$("encounter").classList.add("boss-reveal");
+    $("encounter").firstElementChild.textContent="GUARDIÃO DO CAMPANÁRIO";
+    $("encounter").lastElementChild.textContent=state.tower.crab.name;
   }
   function begin() {
     if (!ready) return;
@@ -269,6 +279,7 @@
     else {
       M.start(state);
       encounterTime = 0;
+      if(state.tower?.crab&&state.tower.crab.stage!=='chase')crabReveal();
       clearInput();
       syncMode();
       $("game").focus({ preventScroll: true });
@@ -288,7 +299,7 @@
     animation = "";
     animationTime = 0;
     clearInput();
-    toast(state.restReached ? "Alento de seiva restaurado." : "Mais uma tentativa.", 2);
+    toast(state.tower ? (M.TOWER.ROOMS[state.tower.room].checkpoint ? "Checkpoint restaurado." : "De volta ao início do Campanário.") : state.restReached ? "Alento de seiva restaurado." : "Mais uma tentativa.", 2);
     syncMode();
     $("game").focus({ preventScroll: true });
   }
@@ -467,6 +478,22 @@
   }
   function processEvent(event) {
     sound.play(event.type);
+    if (event.type === "towerRoom") { effects.length = 0; for (const ghost of ghosts) ghost.image.destroy(); ghosts.length = 0; encounterTime = 0; const room=M.TOWER.ROOMS[event.room];toast(room.name, 2);
+      const mini=M.TOWER.miniBoss(state);if(mini){encounterTime=2; $("encounter").classList.add("boss-reveal");$("encounter").firstElementChild.textContent="GUARDIÃO DO CAMPANÁRIO";$("encounter").lastElementChild.textContent=mini.name;} }
+    if (event.type === "towerCheckpoint") { toast("Checkpoint ativado. Escudos e sangue restaurados.", 3); sound.play("checkpoint"); burst(event); }
+    if (event.type === "towerWeightOn") toast("Contrapeso energizado. Suba!", 2);
+    if (event.type === "towerWeightSolved") toast("Contrapeso superado.", 2);
+    if (event.type === "towerGateLocked") toast("Derrote os inimigos e conclua os mecanismos.", 3);
+    if (event.type === "towerSeal") toast("Mecanismo ativado.", 1.3);
+    if (event.type === "towerShieldBreak") {sound.play("bloodHit");burst(event);toast("Proteção rompida.",1.25);}
+    if (event.type === "towerImpact") {sound.play("slam");burst(event);if(!reduced)scene.cameras.main.shake(180,.003,true);}
+    if (event.type === "towerMimic") sound.play("enemyWarning");
+    if (event.type === "crabArrival") { if(!reduced){scene.cameras.main.flash(350,155,82,121,true);scene.cameras.main.shake(1100,.008,true);} }
+    if (event.type === "crabBell") {if(!reduced)scene.cameras.main.shake(500,.006,true);}
+    if (event.type === "towerCrabChase") {toast("As correntes despertaram... Prepare-se para subir!",3.5);sound.play("slam");if(!reduced)scene.cameras.main.shake(850,.006,true);}
+    if (event.type === "towerCrabCore") {toast("Rompa a aura do núcleo com sangue.",3);sound.play("checkpoint");}
+    if (event.type === "towerCrabVictory") {toast("O Sino Partido silenciou.",3);sound.play("checkpoint");}
+    if (event.type === "towerFall") toast("De volta ao início do trecho.", 2);
     if (event.type === "room" || event.type === "lagoonRoom") {
       effects.length = 0;
       for (const ghost of ghosts) ghost.image.destroy();
@@ -569,7 +596,8 @@
     } else if (animation === "jump") frame = p.vy < -280 ? 0 : p.vy < 70 ? 1 : 2;
     else frame = Math.floor(animationTime / (animation === "run" ? 0.07 : 0.11)) % 4;
     if (NoxBlood.pose(scene, state, reduced)) return;
-    scene.nox.setTexture(`nox-${animation}`, frame);
+    const texture = `nox-${M.noxWorn(state) ? "worn-" : ""}${animation}`;
+    scene.nox.setTexture(texture, frame);
     const feet = animation === "jump" ? [325, 269, 281, 325][frame] : 325;
     scene.nox.setOrigin(0.5, feet / 350).setPosition(p.x, p.y).setFlipX(p.facing < 0);
     const blink = p.invulnerable > 0 && Math.floor(p.invulnerable * 16) % 2 === 0;
@@ -578,7 +606,7 @@
     else scene.nox.clearTint();
     scene.nox.setRotation(p.dashTime > 0 ? p.facing * 0.12 : 0);
     if (p.dashTime > 0 && !reduced && state.mode === "playing" && scene.visualTime - scene.lastGhost > 0.025) {
-      const ghost = scene.add.image(p.x, p.y, `nox-${animation}`, frame)
+      const ghost = scene.add.image(p.x, p.y, texture, frame)
         .setOrigin(0.5, feet / 350).setScale(0.34).setFlipX(p.facing < 0)
         .setTint(0xa2d0c4).setAlpha(0.3).setDepth(15);
       scene.worldLayer.add(ghost); scene.worldLayer.sort("depth");
@@ -596,7 +624,7 @@
     // Grounded shadows preserve the sense of weight during jumps.
     gfx.fillStyle(0x040b11, 0.35);
     if (M.inBossRoom(state) && !state.reward) gfx.fillEllipse(b.x, C.ground + 3, 176, 16);
-    gfx.fillEllipse(p.x, p.grounded ? p.y + 3 : C.ground + 3, p.grounded ? 64 : 42, 10);
+    if (!state.tower || p.grounded) gfx.fillEllipse(p.x, p.grounded ? p.y + 3 : C.ground + 3, p.grounded ? 64 : 42, 10);
     if (M.inBossRoom(state) && b.hp > 0) {
       // The flower's shield/opening is communicated visually, not just by text.
       const open = M.headOpen(state);
@@ -681,13 +709,15 @@
       this.load.on("loaderror", file => fail(`Não foi possível carregar ${file.src}. Verifique se todos os arquivos foram publicados e recarregue.`));
       this.load.on("progress", progress => { $("play-label").textContent = `Preparando o jardim… ${Math.round(progress * 100)}%`; });
       for (const name of ["idle", "walk", "run", "jump"]) {
-        this.load.spritesheet(`nox-${name}`, `assets/personagens/nox/atual/nox-${name}.png`, { frameWidth: 320, frameHeight: 350 });
+        this.load.spritesheet(`nox-${name}`, `assets/personagens/nox/original/nox-${name}.png`, { frameWidth: 320, frameHeight: 350 });
+        this.load.spritesheet(`nox-worn-${name}`, `assets/personagens/nox/atual/nox-${name}.png`, { frameWidth: 320, frameHeight: 350 });
       }
       NoxBoss.preload(this);
       NoxBlood.preload(this);
       NoxOpening.preload(this);
       NoxJourney.preload(this);
       NoxLagoon.preload(this);
+      NoxTower.preload(this);
     }
     create() {
       scene = this;
@@ -707,6 +737,7 @@
           .setOrigin(0.5, 325 / 350).setScale(0.34).setDepth(25);
         NoxBlood.create(this);
         NoxLagoon.create(this);
+        NoxTower.create(this);
         const fg = this.textures.createCanvas("arena-foreground", C.width, C.height);
         NoxArena.paintForeground(fg.context);
         fg.refresh();
@@ -714,6 +745,7 @@
         this.worldLayer = this.add.container(0, 0);
         this.worldLayer.add(this.children.list.filter(object => object !== this.worldLayer));
         this.worldLayer.sort("depth");
+        this.oldWorldObjects = this.worldLayer.list.filter(o => ![this.nox,this.bloodGraphics,this.effectsGraphics,this.headGraphics,this.towerArt.floor,this.towerArt.dust].includes(o));
         NoxTitle.create(this);
         opening = NoxOpening.create(this, sound, () => {
           openingSeen = true;
@@ -724,7 +756,7 @@
         audioReady.then(() => {
           ready = true;
           $("play").disabled = false;
-          $("play-label").textContent = lagoonPreview ? "Explorar a gruta" : chalicePreview ? "Testar o cálice" : bossPreview ? "Enfrentar Jardineiro" : "Começar jornada";
+          $("play-label").textContent = towerPreview ? "Explorar o campanário" : lagoonPreview ? "Explorar a gruta" : chalicePreview ? "Testar o cálice" : bossPreview ? "Enfrentar Jardineiro" : "Começar jornada";
           $("menu-controls").disabled = false;
           syncSound(); syncHUD(); syncMode();
           $("play").focus({ preventScroll: true });
@@ -758,6 +790,7 @@
       const title = state.mode === "title";
       this.worldLayer.setVisible(!title);
       if (title) {
+        this.towerArt.label?.setVisible(false);
         sound.setMood("menu");
         NoxTitle.render(this, state, reduced);
         return;
@@ -781,6 +814,16 @@
         encounterTime = Math.max(0, encounterTime - dt);
         $("encounter").hidden = encounterTime <= 0;
       } else accumulator = 0;
+      if (state.tower) {
+        if (!this.towerActive) { this.towerActive = true; this.towerArt.serial=-1; this.oldWorldObjects = this.worldLayer.list.filter(o => ![this.nox,this.bloodGraphics,this.effectsGraphics,this.headGraphics,this.towerArt.floor,this.towerArt.dust,...this.towerArt.tiles,...this.bloodImages,...ghosts.map(g=>g.image)].includes(o)); this.oldVisibility = this.oldWorldObjects.map(o=>o.visible); this.oldWorldObjects.forEach(o=>o.setVisible(false)); }
+        const mini=M.TOWER.miniBoss(state);sound.setMood(mini?.hp>0?"boss":M.TOWER.ROOMS[state.tower.room].rest?"garden":"corruption");
+        visualPlayer(dt); NoxBlood.render(this,state,reduced); NoxTitle.render(this,state,reduced);
+        renderEffects(dt); NoxTower.render(this,state,dt,reduced); syncHUD(); syncMode(); return;
+      }
+      if (this.towerActive) {
+        this.towerActive = false; this.worldLayer.y=0; this.oldWorldObjects.forEach((o,i)=>{ if(o.scene) o.setVisible(this.oldVisibility[i]); });
+        this.towerArt.tiles.forEach(o=>o.setVisible(false)); this.towerArt.floor.setVisible(false); this.towerArt.dust.setVisible(false); this.towerArt.label?.setVisible(false);
+      }
       const b = state.boss;
       const entrance = M.entranceActive(state);
       sound.setMood(state.mode === "title" ? "menu" : state.reward?.stage === "absorbing" ? "silence" : state.reward ? "garden" : entrance && !state.entrance.revealed ? "silence"
