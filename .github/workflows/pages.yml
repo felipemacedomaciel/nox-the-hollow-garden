@@ -2,7 +2,7 @@ name: Testar e publicar a demo
 
 on:
   push:
-    branches: [main, trabalho/campanario-prototipo]
+    branches: [main, trabalho/campanario-prototipo, trabalho/auditoria-nox-local]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -47,7 +47,7 @@ jobs:
 
   deploy:
     name: Publicar no GitHub Pages
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/trabalho/campanario-prototipo')
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/trabalho/campanario-prototipo' || github.ref == 'refs/heads/trabalho/auditoria-nox-local')
     needs: test
     runs-on: ubuntu-24.04
     permissions:
