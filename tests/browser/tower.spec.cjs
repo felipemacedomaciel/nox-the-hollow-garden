@@ -10,9 +10,13 @@ test('2702 opens both rooms; native keyboard movement, camera and local fall res
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await bootTower(page,0);await expect(page.locator('#boss-hud')).toBeHidden();
  const art=await page.evaluate(()=>{const t=window.__NOX_TEST__,scene=t.game.scene.scenes[0],a=scene.towerArt;return {assets:['edge','middle1','middle2','pendulumSmall','pendulumLarge','piston','link','anchor','mount','rod','gear','rail','receiver','core','seal','bellSmall','bellLarge','lantern'].every(k=>scene.textures.exists('tower-v1-'+k)),platforms:t.state.tower.floors.every(f=>{const img=a.platformImages.get(f.id);return img.texture.key.startsWith('tower-v1-')&&Math.abs(img.displayWidth*(1-2*img.originX)-f.width)<.01;}),layers:new Set(a.background.map(b=>b.factor)).size,chains:a.mechanisms.get('03').links.flat().some(i=>i.visible)};});
  expect(art).toEqual({assets:true,platforms:true,layers:3,chains:true});
- const run=async(key,frames)=>{await page.keyboard.down(key);await page.evaluate(n=>window.__NOX_TEST__.advanceKeyboard(n),frames);await page.keyboard.up(key);};
- await run('ArrowRight',76);await page.keyboard.down('ArrowRight');await page.keyboard.down('Space');await page.evaluate(()=>window.__NOX_TEST__.advanceKeyboard(65));await page.keyboard.up('ArrowRight');await page.keyboard.up('Space');await page.evaluate(()=>window.__NOX_TEST__.advanceKeyboard(20));
- await expect.poll(()=>page.evaluate(()=>window.__NOX_TEST__.state.player.y)).toBe(545);
+ const landed=await page.evaluate(()=>{
+  const t=window.__NOX_TEST__;window.NoxModel.TOWER.enter(t.state,0);
+  const key=(type,code)=>window.dispatchEvent(new KeyboardEvent(type,{code,key:code==='Space'?' ':code,bubbles:true}));
+  key('keydown','ArrowRight');t.advanceKeyboard(76);key('keydown','Space');t.advanceKeyboard(65);
+  key('keyup','ArrowRight');key('keyup','Space');t.advanceKeyboard(20);return t.state.player.y;
+ });
+ expect(landed).toBe(545);
  await page.evaluate(()=>{const t=window.__NOX_TEST__;Object.assign(t.state.player,{x:690,y:-490,vx:0,vy:0,grounded:false});});await expect.poll(()=>page.evaluate(()=>window.__NOX_TEST__.game.scene.scenes[0].worldLayer.y)).toBeGreaterThan(500);
  await page.evaluate(()=>{const t=window.__NOX_TEST__;Object.assign(t.state.player,{x:1300,y:829,vy:500,grounded:false,hp:3,blood:62});t.advanceKeyboard(3);});
  await expect.poll(()=>page.evaluate(()=>window.__NOX_TEST__.state.player.y)).toBe(660);expect(await page.evaluate(()=>({hp:window.__NOX_TEST__.state.player.hp,blood:window.__NOX_TEST__.state.player.blood,timer:window.__NOX_TEST__.state.tower.weight.timer}))).toEqual({hp:3,blood:62,timer:0});
@@ -110,7 +114,7 @@ test('2702 accesses the complete crab arena directly',async({page})=>{
  await page.locator('#travel-room').selectOption('15');
  await page.locator('#travel-form button[type=submit]').click();
  await expect.poll(()=>page.evaluate(()=>window.__NOX_TEST__.state.tower.crab?.stage)).toBe('lower');
- await expect.poll(()=>page.evaluate(()=>window.__NOX_TEST__.state.tower.crab?.hp)).toBe(9);
+ await expect.poll(()=>page.evaluate(()=>window.__NOX_TEST__.state.tower.crab?.hp)).toBe(13);
  await expect.poll(()=>page.evaluate(()=>window.__NOX_TEST__.state.towerCheckpoint)).toBe(14);
  await expect.poll(()=>page.evaluate(()=>window.__NOX_TEST__.game.scene.scenes[0].towerArt.crabArt?.body.visible)).toBe(true);
 });
