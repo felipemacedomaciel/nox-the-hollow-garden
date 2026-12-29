@@ -98,10 +98,13 @@ test("parasita e artilheiro exibem marca amarela na abertura", async ({ page }) 
       L.enter(s, index);
       const e = s.lagoon.mobs[0];
       Object.assign(e, { action: "recover", hurt: 0, shielded: false });
-      const g = scene.lagoonArt.bubbles, original = g.lineStyle.bind(g), seen = [];
-      g.lineStyle = (width, color, alpha) => { if (color === 0xffdc70) seen.push({ width, color }); return original(width, color, alpha); };
-      scene.update(1000, 0);
-      g.lineStyle = original;
+      const original = window.NoxArena.openingRing, seen = [];
+      window.NoxArena.openingRing = (graphics, x, y, width, height) => {
+        if (graphics === scene.lagoonArt.bubbles && x === e.x && y === L.mobHead(e)) seen.push({ width });
+        return original(graphics, x, y, width, height);
+      };
+      try { scene.update(1000, 0); }
+      finally { window.NoxArena.openingRing = original; }
       return { kind: e.kind, open: L.mobOpen(e), markers: seen.length };
     });
   });
