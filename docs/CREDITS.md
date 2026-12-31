@@ -1,5 +1,9 @@
 # Créditos e procedência
 
+## Beta atual
+
+Projeto de Felipe Macedo, com direção e produção iterativas de gameplay, arte e áudio assistidas por IA. Os assets enviados e os pacotes de produção estão preservados; verifique sua procedência e autorização para distribuição antes de lançar publicamente. A referência a outros jogos orienta apenas design e mecânicas gerais, sem reprodução de música, sprites ou mapas desses jogos. As trilhas e efeitos atuais foram produzidos originalmente para o Nox, com integração em assets/audio/ (incluindo manifesto e README). A tipografia usa fontes disponíveis no sistema: Palatino/Book Antiqua/Georgia e fontes de fallback; nenhuma fonte é distribuída no pacote. Os registros a seguir documentam a procedência nas etapas anteriores.
+
 ## Nox
 
 Sprites copiados da coleção local **Nox-Assets-v1**, fornecida no projeto pelo usuário. Os PNGs originais estão preservados byte a byte em `assets/personagens/nox/original/`. A variante ativa em `assets/personagens/nox/atual/` recebeu retoque de expressão, lente e tecido por `tools/style-nox.py`, mantendo as poses e dimensões. A titularidade/licença comercial desses assets não é redefinida por esta implementação.

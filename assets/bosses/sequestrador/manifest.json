@@ -1,0 +1,96 @@
+{
+  "name": "Nox - Sequestrador",
+  "version": "prototype-1",
+  "width": 512,
+  "height": 512,
+  "origin": {
+    "x": 0.5,
+    "y": 0.90625
+  },
+  "anchor": [
+    256,
+    464
+  ],
+  "facing": "right",
+  "source": "Original opening artwork reused; first playable duel, no redrawn combat frames yet.",
+  "base": "assets/personagens/abertura/kidnapper",
+  "poses": [
+    {
+      "path": "dash-01.png",
+      "sha256": "a2cc52bba5d09afd595b6119b5e96c7f06551da4005f92ce2b20759ff9f17604"
+    },
+    {
+      "path": "dash-02.png",
+      "sha256": "72f228c9f3e052ddf17d56757e8043db0b2ebf4cb912b94ce3aa1126d83dda12"
+    },
+    {
+      "path": "grab-01.png",
+      "sha256": "eac38449d62ce6d2f36181435682cab65656bb3665921c3f347e8b5b0121f5b3"
+    },
+    {
+      "path": "grab-02.png",
+      "sha256": "fb43706df83c92bfa05ad556f4a29eb6ea82c3ce8a0532d5923b92fd216b52a5"
+    },
+    {
+      "path": "watch-01.png",
+      "sha256": "62a60b9398d8b58781cbd6f6eabd0809c029d3544b00ae7a053d69fea64ae129"
+    },
+    {
+      "path": "watch-02.png",
+      "sha256": "01178a967698df2925f159d99c3f4dc881011cb4b682a1f6f7dfb4c38967e5bc"
+    },
+    {
+      "path": "wings-open-01.png",
+      "sha256": "406073745eb1956586b1fbf29d40510b74b4fc40568e71430f2ab11a0bc93e71"
+    }
+  ],
+  "gameplayFrames": {
+    "idle": [
+      "watch-01",
+      "watch-02",
+      "watch-01",
+      "watch-02"
+    ],
+    "windup": [
+      "watch-02",
+      "grab-01",
+      "dash-01"
+    ],
+    "attack": [
+      "dash-01",
+      "grab-02",
+      "dash-02",
+      "dash-02"
+    ],
+    "recover": [
+      "dash-01",
+      "grab-01",
+      "watch-01"
+    ],
+    "hurt": [
+      "grab-02"
+    ],
+    "dive": [
+      "wings-open-01",
+      "dash-02",
+      "dash-01",
+      "dash-01"
+    ],
+    "phase": [
+      "watch-01",
+      "grab-02",
+      "wings-open-01"
+    ],
+    "stagger": [
+      "dash-01",
+      "dash-01",
+      "dash-01"
+    ],
+    "death": [
+      "grab-02",
+      "dash-01",
+      "dash-01",
+      "dash-01"
+    ]
+  }
+}

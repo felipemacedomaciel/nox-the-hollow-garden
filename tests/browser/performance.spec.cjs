@@ -71,6 +71,9 @@ test("áudio tem fallback quando Web Worker não está disponível", async ({ pa
   await page.addInitScript(() => { window.Worker = undefined; });
   await page.goto("/?test=1");
   await expect(page.locator("#play")).toBeEnabled();
+  await page.locator("#menu-options").click();
   await page.locator("#menu-audio").click();
-  expect(await page.evaluate(() => window.__NOX_TEST__.sound.sources.length)).toBe(5);
+  await expect.poll(() => page.evaluate(()=>window.__NOX_TEST__.sound._moodTrack),{timeout:15000}).toBe("menu");
+  const audio=await page.evaluate(()=>{const sound=window.__NOX_TEST__.sound;return {enabled:sound.enabled,playing:sound._playing?.source.buffer.duration||0,failures:sound._fetchFailures.size};});
+  expect(audio.enabled).toBe(true);expect(audio.playing).toBeGreaterThan(40);expect(audio.failures).toBe(0);
 });

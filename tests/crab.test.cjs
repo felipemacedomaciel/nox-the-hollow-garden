@@ -94,3 +94,55 @@ test('bell rows stay separated at both walls in each arena', t => {
     });
   }
 });
+
+
+test('unlocked wave warns fixed fragment targets and increases projectile speed by 25 percent',()=>{
+ for(const unlocked of [false,true]){
+  const s=start(15),b=s.tower.crab,p=s.player;p.parryUnlocked=unlocked;
+  Object.assign(b,{action:'idle',timer:0,attack:'slam',arrived:true});p.x=350;
+  const random=Math.random;Math.random=()=>.25;
+  try{step(s);assert.equal(b.attack,'wave');
+   const plan=b.fragmentPlan;assert.equal(!!plan,unlocked);
+   if(plan){const snapshot=JSON.stringify(plan);p.x=220;step(s,{},25);assert.equal(JSON.stringify(b.fragmentPlan),snapshot);}
+   step(s,{},95);const wave=b.shots.find(z=>z.kind==='wave');assert.ok(wave);assert.equal(Math.abs(wave.vx),425*(unlocked?1.5:1));
+   const fragments=b.shots.filter(z=>z.kind==='fragment');assert.equal(fragments.length,unlocked?2:0);
+   if(unlocked)for(const z of fragments)assert.ok(Math.abs(Math.hypot(z.vx,z.vy)-630)<.001);
+  }finally{Math.random=random;}
+ }
+});
+test('Contra-Maré reflects real crab fragments, not active leg contact, and never breaks core shield',()=>{
+ const s=start(17),b=s.tower.crab,p=s.player;p.x=300;p.blood=25;
+ Object.assign(b,{action:'recover',timer:9,target:'rear-left',arrived:true});
+ const z={kind:'fragment',x:332,y:620,vx:-525,vy:0,life:2,delay:0};b.shots.push(z);
+ const hp=b.hp;step(s,{parryPressed:true});assert.ok(z.reflected);assert.equal(z.vx,525);assert.equal(p.blood,40);assert.equal(s.hits,0);assert.equal(b.hp,hp);
+ // A reflected bolt reaches the protected core, but the blood aura remains.
+ b.legs.forEach(l=>{l.hp=0;l.broken=2;});Object.assign(b,{hp:1,action:'core',shielded:true,timer:10});
+ const bb=C.bounds(C.geometry(b).core);
+ b.shots=[{kind:'fragment',x:bb.x+bb.w/2,y:bb.y+bb.h/2,vx:100,vy:0,life:2,reflected:true}];
+ step(s);assert.equal(b.hp,1);assert.equal(b.shielded,true);assert.equal(b.action,'core');
+});
+test('both crab combat arenas remain winnable using movement, jumping, blood and optional timed parry',()=>{
+ for(const room of [15,17]){
+  const s=start(room),b=s.tower.crab,p=s.player;let last={},side=0,prevTarget='';
+  const random=Math.random;
+  try{for(let i=0;i<15000&&s.mode==='playing'&&s.tower?.crab===b&&!b.complete&&b.action!=='pursuit';i++){
+   let target=p.x,jump=false,shoot=false,parry=false;
+   const close=b.shots.find(z=>!z.reflected&&!(z.delay>0)&&Math.abs(z.x-p.x)<55&&Math.abs(z.y-(p.y-40))<47);
+   if(close&&p.parryCooldown<=0)parry=true;
+   if(b.action==='core'){target=b.x-250;shoot=Math.abs(p.x-target)<20&&p.facing===1&&p.spitCooldown<=0;if(Math.abs(p.x-target)<20&&p.facing!==1)target=p.x+18;}
+   else if(b.action==='coreOpen'){target=b.x;jump=p.grounded;}
+   else if(b.target&&['windup','active','recover','leap','landing'].includes(b.action)){
+    const g=C.geometry({...b,action:'recover'}),surf=g.surfaces[Math.floor(g.surfaces.length/2)];
+    if(surf){let x=surf.x+surf.w/2;target=x;if(prevTarget!==b.target){side=b.target.endsWith('left')?-1:1;prevTarget=b.target;}
+    if(b.action!=='recover'){target=x+side*120;if(b.action==='leap'||b.action==='landing')target=b.leapTo+side*250;}
+    if(p.grounded&&Math.abs(x-p.x)<220&&b.action==='recover')jump=true;
+    if(close&&p.grounded&&!parry)jump=true;}
+   }else {target=b.x+(p.x<b.x?-1:1)*240;prevTarget='';}
+   const dx=target-p.x-p.vx*Math.abs(p.vx)/(p.grounded?6800:4800),axis=Math.abs(dx)>7?Math.sign(dx):0;
+   if(b.action==='idle'&&b.timer<=1/120)Math.random=()=>(b.cycle*.373+.143)%1;
+   step(s,{axis,jumpPressed:jump&&!last.jump,shootPressed:shoot&&!last.shoot,parryPressed:parry&&!last.parry});
+   Math.random=random;last={jump,shoot,parry};
+  }}finally{Math.random=random;}
+  assert.equal(s.mode,'playing');assert.equal(b.hp,room===15?7:0);assert.equal(b.action,room===15?'pursuit':'defeated');assert.ok(p.hp>0);
+ }
+});

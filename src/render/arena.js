@@ -457,11 +457,15 @@
     });
     c.restore();
 
+    // Replace only distant architecture; the ground and platform art remain precise.
+    if (options && options.illustrated) c.drawImage(options.illustrated, 0, 0, W, H);
     // Layer three: roots, rubble and a receding garden bed.
+    if (!options || !options.illustrated) {
     root(c, -30, 153, 365, 1, 19, 15, '#1a3439');
     root(c, 1470, 204, 347, -1, 22, 28, '#1b3239');
     root(c, 0, -21, 515, 1, 29, 42, '#14292e');
     root(c, 1440, -45, 490, -1, 32, 61, '#13292f');
+    }
     for (i = 0; i < 58; i++) {
       var bx = r() * W, by = 622 + r() * 34, size = 7 + r() * 30;
       path(c, [[bx - size, by + 10], [bx - size * 0.65, by - 8],
@@ -493,6 +497,21 @@
     earth.addColorStop(1, '#071419');
     c.fillStyle = earth;
     c.fillRect(0, FLOOR, W, H - FLOOR);
+    if (options && options.illustrated) {
+      // Weathered stonework below the unchanged landing edge.
+      const stoneRandom = random(9203);
+      for (let row=0; row<3; row++){
+        let x=-(row%2)*45, y=FLOOR+6+row*43;
+        while(x<W){const w=50+stoneRandom()*116, h=39+stoneRandom()*5;
+          const fill=c.createLinearGradient(0,y,0,y+h);fill.addColorStop(0,row===0?'#34464a':'#22373a');fill.addColorStop(1,'#13272c');
+          path(c,[[x+2,y+1],[x+w-3,y+2],[x+w-5,y+h-4],[x+9,y+h],[x+1,y+h*.53]],fill,'#101e24',1.6);
+          path(c,[[x+6,y+3],[x+w*.46,y+3],[x+w-7,y+4]],null,'#71857a46',1);
+          if(stoneRandom()>.55)path(c,[[x+w*.58,y+3],[x+w*.5,y+12],[x+w*.56,y+23],[x+w*.46,y+h]],null,'#10262b',1.2);
+          x+=w;
+        }
+      }
+      const fade=c.createLinearGradient(0,FLOOR+20,0,H);fade.addColorStop(0,'#07141900');fade.addColorStop(1,'#071419e6');c.fillStyle=fade;c.fillRect(0,FLOOR+20,W,H-FLOOR-20);
+    }
     path(c, [[0, 660.5], [1440, 660.5]], null, '#728b80', 1.5);
     path(c, [[0, 664], [1440, 664]], null, '#101e24', 2);
     for (i = 0; i < 45; i++) {
@@ -576,6 +595,7 @@
 
   // The ring follows the enemy surface. Collision also allows for Nox's feet.
   function openingRing(g, x, y, width, height = 13) {
+    if (global.NoxCombatFX && global.NoxCombatFX.opening(g,x,y,width,height)) return;
     g.fillStyle(0xffdb70, .18);
     g.fillEllipse(x, y, width + 10, height + 9);
     g.lineStyle(6, 0x17121c, .94);

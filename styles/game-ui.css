@@ -1,0 +1,123 @@
+/* Nox interface: engraved frames, parchment lettering, compact shield and blood indicators. */
+.game-frame{container-type:inline-size}
+.overlay{background:radial-gradient(ellipse at center,#090f17bd,#070b12e6 72%);color:#ddd8c7}
+.overlay.title-screen{padding:4% 8%;background:linear-gradient(90deg,#060c12dc 0%,#060c1290 37%,#060c1200 72%);justify-content:center}
+.title-screen .title-ornament{display:block;font-size:clamp(8px,1cqw,13px);letter-spacing:7px;margin:0 0 1.1cqw;color:#8caa9b;opacity:.8}
+.title-screen .overlay-eyebrow{font:600 clamp(7px,.85cqw,11px)/1.5 Georgia,serif;letter-spacing:.25em;color:#a8b8a4}
+.title-screen #overlay-title{margin:.7cqw 0 0}
+.title-screen #overlay-title>span{font-size:clamp(40px,8.8cqw,126px);line-height:.84;letter-spacing:.08em;color:#e9e5d5;text-shadow:2px 3px #071115,0 5px 22px #000c}
+.title-screen #overlay-title>small{font-size:clamp(8px,1.4cqw,20px);letter-spacing:.24em;color:#d0cbbb;margin-top:1.1cqw}
+.title-screen #overlay-copy{font-size:clamp(10px,1.36cqw,18px);color:#aebcae;line-height:1.5;margin:1.5cqw 0}
+.overlay .primary{font:400 clamp(12px,1.5cqw,20px)/1.2 Georgia,serif;letter-spacing:.06em;min-width:0;color:#ece7d4;background:#182629;border:1px solid #758b7a;border-left:3px solid #b4c1a1;box-shadow:inset 0 0 0 3px #0b1418,0 4px 12px #0005;padding:clamp(9px,1.1cqw,15px) clamp(13px,1.5cqw,20px);text-align:left}
+.overlay .primary:hover:not(:disabled),.overlay .primary:focus-visible{border-color:#d6d3a7;background:#263937;color:#fff8de;outline:none}
+.title-screen #play,.title-screen .menu-extras{width:clamp(175px,26cqw,326px);max-width:100%}
+.title-screen #play{font-size:clamp(12px,1.5cqw,20px);padding:clamp(8px,1.15cqw,15px) clamp(13px,1.5cqw,20px);letter-spacing:.06em;background:#182629}
+.menu-extras{margin-top:.65cqw}
+.overlay .menu-secondary{font:400 clamp(10px,1.22cqw,16px)/1.4 Georgia,serif;letter-spacing:.025em;padding:clamp(4px,.55cqw,8px) 10px;min-height:0;border-bottom:1px solid #84917a32;background:transparent;color:#b0b9ad}
+.overlay .menu-secondary:hover:not(:disabled),.overlay .menu-secondary:focus-visible{color:#f0e8cd;background:#a4b7a914;outline:1px solid #a4b7a950;outline-offset:0}
+.overlay .menu-secondary>span{border:0;background:none;border-radius:0;color:#b8beaa;font:clamp(8px,.85cqw,11px)/1.3 Arial,sans-serif}
+.menu-audio-note{font:clamp(8px,.86cqw,11px)/1.35 Arial,sans-serif;color:#9aa99d;min-height:0;margin:.55cqw 10px 0;max-width:none}
+.title-screen .overlay-note{font:clamp(7px,.77cqw,10px)/1.4 Arial,sans-serif;letter-spacing:.12em;margin:1.1cqw 0 0;color:#a5b2a1}
+.fullscreen-suggestion{width:clamp(175px,26cqw,326px);display:flex;gap:10px;align-items:center;padding:clamp(5px,.65cqw,9px) 0;margin:.45cqw 0 0;border:0;background:none;color:#c9bc94;text-align:left;font:clamp(8px,1cqw,13px)/1.35 Georgia,serif}
+.fullscreen-suggestion:hover,.fullscreen-suggestion:focus-visible{color:#efe3bc}
+.fullscreen-suggestion kbd{border-color:#aa9c665c;background:#27251a77;color:#dbcda7;font-size:clamp(8px,.9cqw,12px)}
+.overlay .pause-only{display:none}
+.overlay.paused-screen .pause-only{display:flex;flex-direction:column;width:clamp(190px,24cqw,320px);margin-top:1cqw}
+.overlay.paused-screen{background:radial-gradient(ellipse at center,#0a1017cb,#05090de8 80%)}
+.paused-screen .title-ornament{margin:0 0 1.4cqw;color:#b6ae87}
+.paused-screen .overlay-eyebrow{font:clamp(9px,.95cqw,12px)/1.4 Georgia,serif;color:#a8b29d;letter-spacing:.23em}
+.paused-screen #overlay-title>span{font-size:clamp(28px,5cqw,72px);letter-spacing:.05em;color:#eee5d0}
+.paused-screen #overlay-title>small{font-size:clamp(8px,1cqw,13px);letter-spacing:.28em}
+.paused-screen #overlay-copy{margin:1.3cqw 0 1.6cqw;font-size:clamp(11px,1.3cqw,17px);color:#b5c0b1}
+.paused-screen #play{width:clamp(190px,24cqw,320px)}
+.paused-screen .overlay-note{margin:1.1cqw 0 0;font:clamp(8px,.88cqw,11px)/1.4 Arial,sans-serif;color:#a7ae9c;letter-spacing:.11em}
+.paused-screen .bottom-ornament{display:none}
+.overlay:not(.title-screen):not(.paused-screen) .primary{min-width:clamp(180px,22cqw,300px)}
+.hud{padding:clamp(9px,1.6cqw,24px) clamp(12px,2cqw,30px)}
+.player-status{position:relative;padding:8px 13px 12px 10px;isolation:isolate;min-width:0}
+.player-status::before{content:"";position:absolute;z-index:-1;inset:-4px -25px -9px -6px;background:radial-gradient(ellipse at 15% 42%,#071016ed 0%,#071016b5 52%,#07101600 77%);pointer-events:none}
+.player-status>.hud-eyebrow{display:block;font:600 clamp(9px,1.05cqw,14px)/1 Georgia,serif;letter-spacing:.27em;color:#e1dfcb;text-shadow:0 2px 4px #000}
+.health{gap:clamp(3px,.38cqw,5px);height:clamp(15px,1.8cqw,24px);margin:7px 0 9px;align-items:center}
+.heart{width:clamp(13px,1.63cqw,23px);height:clamp(15px,1.8cqw,26px);position:relative;isolation:isolate;clip-path:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2027%22%3E%3Cpath%20d%3D%22M3%204%20Q12%201%2021%204%20V12%20Q21%2021%2012%2025%20Q3%2021%203%2012Z%22%20fill%3D%22%23d0dbca%22%20stroke%3D%22%231b272c%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;filter:none}
+.heart.empty{background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2027%22%3E%3Cpath%20d%3D%22M3%204%20Q12%201%2021%204%20V12%20Q21%2021%2012%2025%20Q3%2021%203%2012Z%22%20fill%3D%22none%22%20stroke%3D%22%23687d7b%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.heart.extra-shield{margin-left:3px;background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2027%22%3E%3Cpath%20d%3D%22M3%204%20Q12%201%2021%204%20V12%20Q21%2021%2012%2025%20Q3%2021%203%2012Z%22%20fill%3D%22%23c7a5d7%22%20stroke%3D%22%232c2038%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");filter:none}
+.heart.extra-shield.empty{background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2027%22%3E%3Cpath%20d%3D%22M3%204%20Q12%201%2021%204%20V12%20Q21%2021%2012%2025%20Q3%2021%203%2012Z%22%20fill%3D%22none%22%20stroke%3D%22%238b719f%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");filter:none}
+#dash-meter{height:4px;width:clamp(42px,5cqw,73px);border:1px solid #55746d;background:#142025}
+#dash-meter i{background:#c0d4c1;box-shadow:none}
+#dash-label{font:clamp(7px,.72cqw,10px)/1.2 Arial,sans-serif;letter-spacing:.07em;color:#b1c5b6;text-shadow:0 1px 3px #000}
+.blood-status{margin-top:10px;width:180px;max-width:30cqw}
+.blood-status .hud-eyebrow{display:block;font:600 clamp(7px,.85cqw,11px)/1.2 Georgia,serif;letter-spacing:.12em;color:#e0b6c7}
+.blood-meter{height:6px;width:150px;position:relative;margin:5px 0 5px;background:#3b2637;border:0;border-radius:1px;padding:0;outline:none;box-shadow:none}
+.blood-meter i{background:#c46180;border-radius:1px;box-shadow:none}
+.blood-low .blood-meter{border:0;outline:1px solid #d17a89}
+.blood-meter::after{content:attr(aria-valuenow) "%";position:absolute;left:calc(100% + 7px);top:-3px;font:9px/1.4 Arial,sans-serif;color:#e0b6c7;text-shadow:0 1px 3px #000}
+.blood-status small{font:clamp(8px,.8cqw,11px)/1.4 Arial,sans-serif;color:#c7a4bc;text-shadow:0 2px 4px #000}
+.hud-actions button{border:1px solid #7c8c7b79;background:#10191ed9;border-radius:0;color:#e0dcc5;font:clamp(11px,1.2cqw,16px)/1 Georgia,serif;min-width:32px;min-height:32px}
+.hud-actions button:hover{border-color:#d1d5b3}
+#sound{font-size:clamp(8px,.8cqw,11px);letter-spacing:.06em}
+.encounter-label{width:min(88%,800px);padding:1cqw 3cqw;background:linear-gradient(90deg,transparent,#050a11ae 42%,#050a11ae 58%,transparent)}
+.encounter-label span{font:clamp(8px,1cqw,14px)/1.4 Georgia,serif;letter-spacing:.24em;color:#d2cdb6;margin:0 0 .55cqw}
+.encounter-label strong{font:400 clamp(22px,3.7cqw,53px)/1.12 Georgia,serif;color:#e5dfcb;text-shadow:0 3px 10px #000;font-style:normal}
+.encounter-label.boss-reveal strong{font-size:clamp(24px,3.7cqw,54px)}
+.encounter-label::after{content:"";display:block;width:30%;height:1px;margin:.8cqw auto 0;background:linear-gradient(90deg,transparent,#b9a990,transparent)}
+.message{bottom:4.2%;width:max-content;max-width:80%;padding:7px 22px;font:400 clamp(10px,1.3cqw,17px)/1.4 Georgia,serif;letter-spacing:.025em;color:#ece3d1;background:linear-gradient(90deg,transparent,#081018e8 16%,#081018e8 84%,transparent);text-shadow:0 2px 4px #000}
+.message:empty{display:none}
+/* Keep short prompts below the playable floor; reserve the boss/reward HUD when present. */
+.game-frame:has(#boss-hud:not([hidden])) .message{bottom:max(14%,62px)}
+.game-frame:has(#reward-caption:not([hidden])) .message{bottom:3%}
+.boss-hud{bottom:1.3cqw}
+.boss-name{gap:1cqw}
+.boss-name small{margin-bottom:.2cqw;font:clamp(8px,.85cqw,12px)/1.3 Georgia,serif;color:#cec0d4;letter-spacing:.18em}
+.boss-name strong{font-size:clamp(12px,2cqw,28px);color:#e5dccc}
+.boss-health{margin:.6cqw 0 .2cqw;height:9px;background:#120d18;border:1px solid #a091a3;padding:2px;box-shadow:0 2px 4px #000}
+.boss-health>i{height:100%;background:linear-gradient(0deg,#713e78,#ba829a);box-shadow:none}
+.boss-health-ornament{top:-4px}
+@media(max-width:760px){.player-status{padding:2px 5px}.hud{padding:7px}.hud-actions{gap:3px}.hud-actions button{min-width:24px;min-height:24px}#sound{padding:4px}.blood-status{margin-top:6px}.blood-meter{height:7px}.health{margin:5px 0 6px}.fullscreen-suggestion{margin-top:3px}.message{padding:4px 14px}}
+@media(max-width:520px){.title-screen .title-ornament,.title-screen .overlay-note,.menu-audio-note{display:none}.title-screen #overlay-copy{margin:6px 0}.overlay.title-screen{padding:2% 6%}.title-screen #overlay-title>span{font-size:32px}.title-screen #overlay-title>small{font-size:8px}.title-screen #play{padding:5px 9px}.fullscreen-suggestion{padding:2px 0}.overlay .menu-secondary{padding:3px 6px}}
+
+.game-frame:fullscreen{max-height:none;max-width:none;margin:0}
+.title-screen .bottom-ornament{display:none}
+
+/* Final duel: restrained title card; the actual fight remains unobscured. */
+.encounter-label.final-reveal{top:27%;width:92%;padding:2.1cqw 3cqw;background:linear-gradient(90deg,transparent,#130b14df 36%,#130b14df 64%,transparent);z-index:5;}
+.encounter-label.final-reveal span{color:#e6b4a2;letter-spacing:.32em;font-size:clamp(9px,1.2cqw,17px);}
+.encounter-label.final-reveal strong{color:#f2dfce;font-size:clamp(34px,6.8cqw,98px);letter-spacing:.18em;text-transform:uppercase;text-shadow:0 4px 12px #060307,0 0 28px #8f34464f;}
+.encounter-label.final-reveal::after{width:38%;background:linear-gradient(90deg,transparent,#b2786b,#dcc3a9,#b2786b,transparent);}
+.game-frame:has(#encounter.final-reveal:not([hidden])) .game-vignette{background:linear-gradient(180deg,#08050be0 0%,#08050b00 22%,#08050b00 76%,#08050bd5 100%),radial-gradient(ellipse at center,transparent 35%,#09040ab8 100%);}
+.game-frame:has(#encounter.final-reveal:not([hidden])) #boss-hud,.game-frame:has(#encounter.final-reveal:not([hidden])) #message{opacity:0;}
+
+/* Vesper: silence, a single line, then the true title reveal. */
+.game-frame.vesper-cinematic .game-vignette{background:linear-gradient(180deg,#08050bea 0%,#08050b00 25%,#08050b00 70%,#08050bf0 100%),radial-gradient(ellipse at 52% 56%,transparent 24%,#09040ab0 100%);box-shadow:inset 0 0 130px #050309ac}
+.game-frame.vesper-cinematic #boss-hud,.game-frame.vesper-cinematic #message{opacity:0}
+.encounter-label.final-reveal.final-dialogue{top:30%;padding:1.2cqw 2cqw;width:82%;background:linear-gradient(90deg,transparent,#100a13a0 35%,#100a13a0 65%,transparent)}
+.encounter-label.final-dialogue strong{font-size:clamp(18px,3.05cqw,44px);letter-spacing:.035em;text-transform:none;color:#f0dac9;font-style:italic}
+.encounter-label.final-dialogue span{color:#c6a6b2;font-size:clamp(9px,.85cqw,13px);letter-spacing:.28em}
+.encounter-label.final-dialogue::after{width:24%;opacity:.55}
+
+/* Acquired powers: understated icons under the existing blood bar. */
+.ability-status{display:flex;gap:9px;align-items:center;margin-top:7px;height:18px}
+.ability-status[hidden],.ability-icon[hidden],.controls span[hidden]{display:none!important}
+.ability-icon{width:19px;height:17px;display:inline-block;position:relative;opacity:.88;transition:opacity .1s}
+.ability-icon.tide:before{content:"";position:absolute;left:3px;top:2px;width:10px;height:10px;border:1.6px solid #8bc5c2;border-radius:70% 30% 65% 40%;transform:rotate(-38deg);box-shadow:inset -2px -1px 0 #2c777b}
+.ability-icon.bell{background:url("../assets/personagens/progressao/bell-spirit.svg") center/contain no-repeat}
+.ability-icon.on-cooldown{opacity:.33}
+
+/* Independent persistent soundtrack level, not a global system-volume control. */
+.overlay .music-volume{display:none;align-items:center;gap:9px;width:clamp(190px,24cqw,320px);margin:.8cqw 0 .2cqw;padding:4px 10px;color:#b6bdb2;font:clamp(8px,1cqw,13px)/1.3 Georgia,serif}
+.overlay.title-screen .music-volume,.overlay.paused-screen .music-volume{display:flex}
+.music-volume input{width:100%;min-width:0;flex:1;accent-color:#b8c3ad;cursor:pointer;height:12px}
+.music-volume output{min-width:32px;text-align:right;color:#d7d6bb;font:clamp(8px,.9cqw,12px)/1 Arial,sans-serif}
+.music-volume input:focus-visible{outline:1px solid #a4b7a950;outline-offset:3px}
+
+.overlay .audio-volumes{display:none;width:clamp(190px,24cqw,320px);margin:.4cqw 0 .1cqw;padding:2px 0;border-top:1px solid #84917a32}
+.overlay.title-screen .audio-volumes,.overlay.paused-screen .audio-volumes{display:flex;flex-direction:column}
+.overlay .audio-volumes .music-volume{width:100%;margin:0;padding:2px 10px;box-sizing:border-box;gap:8px}
+.audio-volumes .music-volume>span{width:44px;flex-shrink:0;text-align:left}
+
+/* Controller hints stay quiet until a controller is connected. */
+.gamepad-status[hidden],.gamepad-controls[hidden]{display:none!important}
+.gamepad-status{color:#b9c9b1;font:600 clamp(7px,.8cqw,11px)/1.45 Arial,sans-serif;letter-spacing:.1em;margin-top:.7cqw}
+.gamepad-controls{color:#a8b8ac;font:11px/1.6 Arial,sans-serif;flex-basis:100%;padding:.25rem 0}
+.gamepad-controls span{font-size:9px;letter-spacing:.12em;color:#d1cda5}
+.gamepad-tutorial{font-size:clamp(8px,.9cqw,13px)!important;line-height:1.3!important;color:#a8beb2}
+.pad-active .overlay button:focus,.pad-active .tutorial button:focus,.pad-active input:focus{outline:1px solid #d5c596;outline-offset:2px}

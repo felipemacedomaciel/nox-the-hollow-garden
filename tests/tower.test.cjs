@@ -6,7 +6,7 @@ function climb(s,ids){s.tower.mobs.forEach(e=>{e.hp=0;e.action='death';e.deathTi
 test('complete ascent and gallery with real physics, without teleport between platforms',()=>{let s=start(0);const d=climb(s,T.ROOMS[0].floors.slice(1).map(f=>f.id));assert.ok(d.result.waits>0);assert.ok(s.tower.weight.complete);d.exit();assert.equal(s.tower.room,1);climb(s,['step','balcony','swing','exit']).exit();assert.equal(s.tower.room,2);});
 test('fall resets only current room preserving unlocks and resources',()=>{let s=start(0);s.tower.weight.timer=4;s.tower.weight.activated=true;Object.assign(s.player,{x:1200,y:829,grounded:false,vy:500,hp:3,blood:62});s.checkpoint=true;tick(s);assert.equal(s.tower.room,0);assert.equal(s.player.x,155);assert.equal(s.player.hp,3);assert.equal(s.player.blood,62);assert.equal(s.checkpoint,true);assert.equal(s.player.bloodUnlocked,true);assert.equal(s.tower.weight.timer,0);assert.equal(s.tower.weight.activated,false);});
 test('doors require real puzzle and future objectives; gallery requires its new mob',()=>{let s=start(0);assert.equal(M.exitOpen(s),false);Object.assign(s.player,{x:1378,y:-1150});tick(s);assert.equal(s.tower.room,0);s.tower.weight.complete=true;s.tower.mobs.forEach(e=>e.hp=0);assert.ok(M.exitOpen(s));s.tower.mobs.push({hp:1});s.tower.puzzles.push({complete:false});assert.equal(M.exitOpen(s),false);s.tower.mobs.at(-1).hp=0;s.tower.puzzles[1].complete=true;assert.ok(M.exitOpen(s));assert.equal(M.exitOpen(start(1)),false);});
-test('defeated lagoon boss exit enters tower while preserving resources',()=>{let s=M.teleport(2,16);M.start(s);s.lagoon.axolote.action='defeated';s.lagoon.axolote.hp=0;Object.assign(s.player,{x:1378,y:660,hp:3});tick(s);assert.equal(s.tower?.room,0);assert.equal(s.player.hp,3);});
+test('defeated lagoon boss exit enters tower while preserving resources',()=>{let s=M.teleport(2,16);M.start(s);s.lagoon.axolote.action='defeated';s.lagoon.axolote.hp=0;Object.assign(s.player,{x:1378,y:660,hp:3});tick(s);assert.equal(s.tower,undefined);assert.equal(s.abilityReward.ability,"parry");Object.assign(s.player,{x:1240,y:660,grounded:true});tick(s,{},180);assert.ok(s.player.parryUnlocked);Object.assign(s.player,{x:1378,y:660,grounded:true});tick(s);assert.equal(s.tower?.room,0);assert.equal(s.player.hp,3);});
 test('all moving ledges carry player safely; drop from pendulum works',()=>{for(const id of ['03','04','07','13']){let s=start(0),f=s.tower.floors.find(f=>f.id===id);s.tower.mobs.forEach(e=>{e.hp=0;e.action='death';e.deathTime=1;});Object.assign(s.player,{x:f.x+f.width/2,y:f.y,grounded:true,vx:0,vy:0});const offset=s.player.x-f.x;for(let i=0;i<600;i++){tick(s);assert.ok(s.player.grounded,id);assert.ok(Math.abs(s.player.y-f.y)<.01,id);assert.ok(Math.abs(s.player.x-f.x-offset)<.01,id);}if(id==='03'){tick(s,{dropPressed:true});tick(s,{},35);assert.ok(s.player.y>f.y+25);}}});
 test('climb remains possible starting with different mechanism timing',()=>{for(const delay of [60,150,240,360,480]){let s=start(0);tick(s,{},delay);climb(s,T.ROOMS[0].floors.slice(1).map(f=>f.id));assert.equal(ground(s).id,'exit');}});
 test('opposing pendulums create both unreachable and reachable alignments',()=>{let s=start(0),a=s.tower.floors.find(f=>f.id==='03'),b=s.tower.floors.find(f=>f.id==='04');let min=Infinity,max=-Infinity;for(let i=0;i<530;i++){tick(s);const gap=b.x-a.x-a.width;min=Math.min(min,gap);max=Math.max(max,gap);}assert.ok(max>400);assert.ok(min<55);});
@@ -31,7 +31,7 @@ test('every new mob attacks after warning and can be wounded only during opening
     const s=start(room),e=s.tower.mobs[0],hp=e.hp;Object.assign(s.player,{x:e.x-100,y:e.y,grounded:false,invulnerable:100});
     const overlaps=(x,y,w,h)=>e.x>=x&&e.x<=x+w&&e.y-25>=y&&e.y-25<=y+h;assert.ok(T.shootMob(s,overlaps));assert.equal(e.hp,hp);
     for(let i=0;i<360&&e.action!=='recover';i++){Object.assign(s.player,{x:e.x-90,y:e.y,vy:0});tick(s);}
-    assert.equal(e.action,'recover',e.kind);assert.ok(T.shootMob(s,overlaps));assert.equal(e.hp,hp-1);
+    assert.equal(e.action,'recover',e.kind);assert.ok(T.shootMob(s,overlaps));if(e.echoGuard){assert.equal(e.hp,hp);continue;}assert.equal(e.hp,hp-1);
     assert.ok(T.shootMob(s,overlaps));assert.equal(e.hp,hp-1);
     e.hurt=0;e.action='recover';e.timer=2;Object.assign(s.player,{x:e.x-20,y:e.y,facing:1,vx:0,vy:0,dashCooldown:0,invulnerable:0});const health=s.player.hp;tick(s,{dashPressed:true});assert.equal(e.hp,hp-2);assert.equal(s.player.hp,health);
   }
@@ -62,7 +62,7 @@ test('guardians recur on reachable fixed ledges and patrol is stompable with yel
       assert.equal(M.exitOpen(s),false);
     }
   }
-  assert.equal(count,9);assert.equal(rooms,8);
+  assert.equal(count,8);assert.equal(rooms,7);
 });
 
 test('all 15 preliminary rooms connect through four refuges, then enter the boss',()=>{
@@ -142,4 +142,64 @@ test('natural entry activates checkpoint, later combat and local falls do not mo
   for(let i=0;i<600&&s.tower.room===3;i++)tick(s,{axis:1});assert.equal(s.tower.room,4);
   Object.assign(s.player,{hp:3,blood:52,x:1200,y:829,grounded:false,vy:500});tick(s);assert.equal(s.tower.room,4);assert.equal(s.towerCheckpoint,3);assert.equal(s.player.hp,3);assert.equal(s.player.blood,52);
   const next=M.retry(s);assert.equal(next.tower.room,3);assert.equal(next.player.hp,5);
+});
+
+
+test("queda preserva mobs derrotados na mesma sala", () => {
+  const s = M.teleport(3, 1); M.start(s);
+  assert.ok(s.tower.mobs.length);
+  s.tower.mobs[0].hp = 0;
+  s.player.y = 831;
+  M.step(s);
+  assert.equal(s.tower.mobs[0].hp, 0);
+  assert.equal(s.tower.mobs[0].action, "death");
+});
+
+test('three campanario guards require their own real reflected shot, remain closed to blood and repeat',()=>{
+  for(const room of [2,4,10]){
+    const s=start(room),q=s.tower,e=q.mobs.find(m=>m.echoGuard),hp=e.hp;
+    const f=q.floors.find(f=>f.y===e.y&&e.x>=f.x&&e.x<=f.x+f.width);
+    assert.ok(f,'supported '+room);
+    // Enter the actual encounter on its support, then drive exclusively via inputs.
+    const dir=e.x-f.x>f.width/2?-1:1;
+    Object.assign(s.player,{x:e.x+dir*95,y:f.y,previousY:f.y,grounded:true,vx:0,vy:0,facing:-dir,blood:0,invulnerable:100});
+    const overlaps=(x,y,w,h)=>e.x>=x&&e.x<=x+w&&e.y-25>=y&&e.y-25<=y+h;
+    assert.ok(T.shootMob(s,overlaps));assert.equal(e.hp,hp);assert.ok(!T.mobOpen(e));
+    let misses=0,breaks=0,parries=0,spawned=new Set();
+    for(let i=0;i<1300&&e.echoGuard;i++){
+      const p=s.player;
+      const fire=q.shots.find(z=>z.resonant&&z.source===q.mobs.indexOf(e)&&!z.reflected);
+      if(fire){spawned.add(fire);if(spawned.size===1)misses++;}
+      tick(s,{parryPressed:spawned.size>=2&&!!fire&&Math.hypot((fire.x-p.x)/58,(fire.y-(p.y-42))/57)<1.5&&p.parryCooldown<=0});
+      breaks+=s.events.filter(z=>z.type==='parryGuardBreak').length;
+      parries+=s.events.filter(z=>z.type==='parrySuccess').length;
+    }
+    assert.ok(misses>0&&spawned.size>=2,'retry emitted '+room);
+    assert.equal(e.echoGuard,false,'real returned shot opens '+room);
+    assert.equal(breaks,1);assert.ok(parries>=1);assert.ok(s.player.blood>=15,'no blood required');assert.ok(T.mobOpen(e));
+    assert.ok(T.shootMob(s,overlaps));assert.equal(e.hp,hp-1);
+  }
+});
+
+
+test('late ghost alternates aimed and horizontal signals, rather than repeating one attack',()=>{
+ const s=start(11),e=s.tower.mobs.find(m=>m.kind==='sino-fantasma'),damage=()=>false;
+ s.player.x=e.x-100;s.player.y=e.y+90;
+ const patterns=new Set();
+ for(let i=0;i<1600;i++){
+  T.updateMobs(s,1/120,damage,()=>{},()=>false);
+  if(e.action==='windup')patterns.add(e.attackType);
+  if(patterns.size===2)break;
+ }
+ assert.deepEqual([...patterns],['aimed','wave']);
+});
+test('sweeping weaver locks its diagonal attack point, then arrives and recovers',()=>{
+ const s=start(5),e=s.tower.mobs.find(m=>m.pattern==='sweep');
+ s.player.x=e.x+130;s.player.y=e.y+75;
+ for(let i=0;i<260&&e.action!=='windup';i++)T.updateMobs(s,1/120,()=>false,()=>{},()=>false);
+ assert.equal(e.action,'windup');
+ const targetX=e.targetX,from=e.x;assert.ok(Math.abs(targetX-from)>40);
+ s.player.x=e.x-100;
+ for(let i=0;i<360&&e.action!=='recover';i++)T.updateMobs(s,1/120,()=>false,()=>{},()=>false);
+ assert.equal(e.action,'recover');assert.equal(e.x,targetX);assert.ok(T.mobOpen(e));
 });

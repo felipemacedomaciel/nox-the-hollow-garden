@@ -1,6 +1,6 @@
 (function (root) {
   "use strict";
-  // Seventeen-room grotto chapter. The final room awaits its boss.
+  // Seventeen-room grotto chapter with its own checkpoints and reward.
   const PLAN = Object.freeze([
     ["Margem das lanternas", "Água rasa e aproximação da gruta"],
     ["Canal da seiva fria", "Correnteza e travessia elevada"],
@@ -10,15 +10,15 @@
     ["Abrigo das brânquias", "Refúgio e checkpoint"],
     ["Galeria das gotas", "Combate aéreo sobre a água"],
     ["Raízes de contracorrente", "Rotas contra e a favor do fluxo"],
-    ["Cisterna partida", "Dois reservatórios interligados"],
+    ["Cisterna partida", "Romper a couraça da Sentinela"],
     ["Espelho dos esporos", "Combate e mecanismo a distância"],
-    ["Pulmão da gruta", "Percurso vertical com flutuação"],
+    ["Pulmão da gruta", "Interromper a rajada de seiva"],
     ["Alento sob as pedras", "Segundo refúgio"],
-    ["Dutos afogados", "Alternar rotas baixas e altas"],
+    ["Dutos afogados", "Sifão de entrada e combate sobre a água"],
     ["Cascata das vozes", "Correntes e sequência de patamares"],
     ["Bacia rubra", "Combinação de água, sangue e combate"],
     ["Última margem", "Checkpoint antes do encontro final"],
-    ["Coração do lago", "Encontro final a definir"],
+    ["Coração do lago", "Axolote ancestral e Contra-Maré"],
   ].map(([name, purpose]) => Object.freeze({ name, purpose })));
   const solid = (id, x, y, width) => Object.freeze({
     id, x: id === "bank-left" ? 0 : x, y,
@@ -28,11 +28,11 @@
   const ledge = (id, x, y, width) => Object.freeze({ id, x, y, width });
   const ROOMS = Object.freeze([
     {
-      ...PLAN[0], water: { x: 337, width: 675, level: 700, current: 0 },
+      ...PLAN[0], water: { x: 337, width: 613, level: 700, current: 0 },
       surfaces: [solid("bank-left", 62, 660, 275),
         ledge("shore-shelf-a", 410, 600, 150), ledge("shore-shelf-b", 650, 570, 150),
         ledge("shore-shelf-c", 870, 600, 120),
-        solid("bank-right", 1012, 660, 366)],
+        solid("bank-right", 950, 660, 428)],
       floats: [], spawn: { x: 130, y: 660 },
     },
     {
@@ -54,26 +54,26 @@
       valve: Object.freeze({ x: 620, y: 526 }), spawn: { x: 130, y: 660 },
     },
     {
-      ...PLAN[3], water: { x: 315, width: 810, level: 700, current: 35 },
-      surfaces: [solid("bank-left", 62, 660, 253), solid("bank-right", 1125, 660, 253),
+      ...PLAN[3], water: { x: 315, width: 625, level: 700, current: 35 },
+      surfaces: [solid("bank-left", 62, 660, 253), solid("bank-right", 940, 660, 438),
         ledge("garden-shelf-a", 365, 600, 155), ledge("garden-shelf-b", 640, 550, 160),
         ledge("garden-shelf-c", 910, 590, 145)],
       floats: [], bubbles: [{ x: 565, y: 560 }, { x: 855, y: 535 }],
-      bubbleSequence: true, mobs: [["fungal-fish", 680, 705], ["armored-snail", 1240, 660]],
+      bubbleSequence: true, mobs: [["fungal-fish", 680, 705], ["armored-snail", 1080, 660]],
       spawn: { x: 130, y: 660 },
     },
     {
-      ...PLAN[4], water: { x: 315, width: 810, level: 700, current: -65 },
-      surfaces: [solid("bank-left", 62, 660, 253), solid("bank-right", 1125, 660, 253),
+      ...PLAN[4], water: { x: 315, width: 635, level: 700, current: -65 },
+      surfaces: [solid("bank-left", 62, 660, 253), solid("bank-right", 950, 660, 428),
         ledge("siphon-shelf-a", 375, 600, 155), ledge("siphon-shelf-b", 650, 550, 155),
         ledge("siphon-shelf-c", 910, 590, 145)],
-      floats: [], valves: [{ x: 390, y: 627 }, { x: 1100, y: 557 }],
-      mobs: [["fungal-fish", 750, 705], ["armored-snail", 1250, 660]],
+      floats: [], valves: [{ x: 340, y: 627 }, { x: 1100, y: 557 }],
+      mobs: [["fungal-fish", 750, 705], ["armored-snail", 1090, 660]],
       spawn: { x: 130, y: 660 },
     },
     {
       ...PLAN[5], water: { x: 440, width: 560, level: 700, current: 0 },
-      surfaces: [solid("bank-left", 62, 660, 378), solid("bed", 440, 732, 560),
+      surfaces: [solid("bank-left", 62, 660, 378),
         ledge("shelter-shelf-a", 490, 600, 150), ledge("shelter-shelf-b", 730, 600, 150),
         solid("bank-right", 1000, 660, 378)],
       floats: [], checkpoint: true, spawn: { x: 130, y: 660 },
@@ -94,7 +94,7 @@
       floats: [], bubbles: [{ x: 850, y: 620 }], mobs: [["fungal-toad", 1250, 660]], spawn: { x: 130, y: 660 },
     },
     {
-      ...PLAN[8], water: { x: 315, width: 320, level: 700, current: -20 },
+      ...PLAN[8], checkpoint: true, water: { x: 315, width: 320, level: 700, current: -20 },
       surfaces: [solid("bank-left", 62, 660, 253), solid("bank-right", 635, 660, 743),
         ledge("citadel-shelf-a", 370, 600, 145), ledge("citadel-shelf-b", 535, 625, 100)],
       floats: [], reactiveGate: true, mobs: [["sentinel", 1050, 660]], spawn: { x: 130, y: 660 },
@@ -103,7 +103,7 @@
       ...PLAN[9], water: { x: 315, width: 350, level: 700, current: 20 },
       surfaces: [solid("bank-left", 62, 660, 253), solid("bank-right", 665, 660, 713),
         ledge("mirror-shelf-a", 370, 600, 145), ledge("mirror-shelf-b", 545, 610, 120)],
-      floats: [], reactiveGate: true, mobs: [["sentinel", 1050, 660]],
+      floats: [], reactiveGate: true, mobs: [["parasite", 1050, 660]],
       spawn: { x: 130, y: 660 },
     },
     {
@@ -114,7 +114,7 @@
     },
     {
       ...PLAN[11], water: { x: 440, width: 560, level: 700, current: 0 },
-      surfaces: [solid("bank-left", 62, 660, 378), solid("bed", 440, 732, 560),
+      surfaces: [solid("bank-left", 62, 660, 378),
         ledge("alento-shelf-a", 490, 600, 150), ledge("alento-shelf-b", 730, 600, 150),
         solid("bank-right", 1000, 660, 378)],
       floats: [], checkpoint: true, spawn: { x: 130, y: 660 },
@@ -124,7 +124,7 @@
       surfaces: [solid("bank-left", 62, 660, 253), solid("bank-right", 1125, 660, 253),
         ledge("duct-shelf-a", 375, 600, 155), ledge("duct-shelf-b", 640, 555, 160),
         ledge("duct-shelf-c", 910, 595, 150)],
-      floats: [], mobs: [["spore-bat", 700, 430], ["fungal-fish", 850, 705]],
+      floats: [], valve: { x: 340, y: 627 }, mobs: [["spore-bat", 700, 430], ["fungal-fish", 850, 705]],
       spawn: { x: 130, y: 660 },
     },
     {
@@ -148,7 +148,7 @@
     },
     {
       ...PLAN[15], water: { x: 440, width: 560, level: 700, current: 0 },
-      surfaces: [solid("bank-left", 62, 660, 378), solid("bed", 440, 732, 560),
+      surfaces: [solid("bank-left", 62, 660, 378),
         ledge("last-shelf-a", 490, 600, 150), ledge("last-shelf-b", 730, 600, 150),
         solid("bank-right", 1000, 660, 378)],
       floats: [], checkpoint: true, spawn: { x: 130, y: 660 },
@@ -167,7 +167,7 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const emit = (s, type, x, y, extra = {}) => s.events.push({ type, x, y, ...extra });
 
-  const EXTRA_SHIELD_DELAY = 10;
+  const EXTRA_SHIELD_DELAY = 14;
   function consumeShield(p) {
     if (p.bloodUnlocked && p.extraShield) p.extraShield = false;
     else p.hp--;
@@ -179,14 +179,14 @@
     const room = ROOMS[index];
     if (!room) throw new Error(`Sala da gruta ainda não implementada: ${index + 1}`);
     const floats = room.floats.map(f => ({ ...f, homeX: f.x, y: room.water.level - f.offset }));
-    const definitions = room.mobs || (index === 0 ? [["armored-snail", 1190, 660], ["fungal-fish", 600, 705]] : []);
+    const definitions = room.mobs || (index === 0 ? [["armored-snail", 1075, 660], ["fungal-fish", 600, 705]] : []);
     const bank = room.surfaces.find(f => f.id === "bank-right");
     const mobs = definitions.map(([kind, x, y]) => {
-      const maxX = kind === "armored-snail" ? EXIT_GATE_X - 50 : room.reactiveGate ? 1310 : 1360;
+      const maxX = kind === "armored-snail" ? EXIT_GATE_X - 90 : room.reactiveGate ? 1310 : 1360;
       const spawnX = kind === "armored-snail" ? Math.min(x, maxX) : x;
       return { kind, x: spawnX, y, home: spawnX, homeY: y,
-        minX: bank.x + (room.reactiveGate ? 70 : 23), maxX,
-        patrolDir: -1, armorBroken: false, hp: ({ sentinel: 4, parasite: 4, artillery: 5, "armored-snail": 3 })[kind] || 2,
+        minX: bank.x + (kind === "armored-snail" ? 53 : room.reactiveGate ? 70 : 23), maxX,
+        patrolDir: -1, armorBroken: false, bloodSealed: kind === "parasite" || kind === "artillery", hp: ({ sentinel: 4, parasite: 4, artillery: 5, "armored-snail": 3 })[kind] || 2,
         maxHP: ({ sentinel: 4, parasite: 4, artillery: 5, "armored-snail": 3 })[kind] || 2, hurt: 0, age: 0, deathTime: 0,
         facing: -1, reacted: false, breakTime: 0, shielded: false, action: "patrol", timer: kind === "fungal-fish" ? 1.5 : 1 };
     });
@@ -199,28 +199,28 @@
       safe: { x: room.spawn.x, y: room.spawn.y, id: "bank-left" }, wasWet: false, complete: false };
     if (index === 16) s.lagoon.axolote = { x: 720, y: 610, hp: 12, maxHP: 12,
       phase: 1, action: "intro", timer: 3.6, age: 0, cycle: 0, shield: false, hurt: 0, revealed: false, facing: -1 };
-    if (room.reactiveGate) s.player.blood = Math.max(s.player.blood, room.valves ? 75 : 50);
     if (firstUnlock || room.checkpoint) { s.player.extraShield = true; s.player.extraShieldCooldown = 0; }
     s.lagoonCheckpoint = room.checkpoint ? index : (s.lagoonCheckpoint || 0);
     if (room.checkpoint) {
       // An explicit refuge restores resources once on entry and anchors retry.
       s.player.hp = 5; s.player.blood = 100;
+      s.player.dashCooldown = s.player.spitCooldown = 0;
       emit(s, "lagoonCheckpoint", room.spawn.x, room.spawn.y);
     }
-    s.journey = false; s.reward = null; s.puzzle = null; s.entrance = null;
+    s.journey = false; s.reward = null;s.abilityReward=null; s.puzzle = null; s.entrance = null;
     s.enemies = []; s.projectiles = []; s.bloodShots = []; s.waves = []; s.intro = 0;
     s.boss.hp = 0; s.boss.action = "dying"; s.boss.deathTime = 2.3;
     Object.assign(s.player, { x: room.spawn.x, y: room.spawn.y, previousY: room.spawn.y,
       vx: 0, vy: 0, facing: 1, grounded: true, coyote: 0.11, jumpBuffer: 0,
       dropThroughY: null, dashTime: 0, dashActive: false, knockback: 0, invulnerable: 0.8,
-      spitTime: 0, wet: false, bloodUnlocked: true });
+      stepDistance: 0, spitTime: 0, wet: false, bloodUnlocked: true,parryTime:0,parryPoseTime:0,airJumpUsed:false });
     emit(s, "lagoonRoom", room.spawn.x, room.spawn.y, { room: index });
   }
   const room = s => ROOMS[s.lagoon.room];
   const platforms = s => s.lagoon.surfaces;
   const roomPlatforms = s => room(s).surfaces;
   const waterY = s => s.lagoon.level;
-  const exitOpen = s => (!s.lagoon.axolote || s.lagoon.axolote.action === "defeated") && s.lagoon.mobs.every(e => e.hp <= 0) &&
+  const exitOpen = s => (!s.lagoon.axolote || s.lagoon.axolote.action === "defeated" && s.player.parryUnlocked) && s.lagoon.mobs.every(e => e.hp <= 0) &&
     (!s.lagoon.valves.length || s.lagoon.valveActive &&
     Math.abs(s.lagoon.level - s.lagoon.target) < 1) &&
     (!room(s).bubbleSequence || s.lagoon.bubbleProgress >= s.lagoon.bubbles.length);
@@ -231,6 +231,12 @@
   }
   function before(s, dt) {
     const q = s.lagoon, p = s.player;
+    // One emergency shot at the dry entrance, only while a lock needs it.
+    q.reserve = p.blood <= 25 && (q.valves.some(v => !v.active) || q.mobs.some(bloodShield));
+    if (q.reserve && p.grounded && p.x < 215 && p.y === room(s).spawn.y && !p.spitTime) {
+      q.wait = (q.wait || 0) + dt;
+      if (q.wait >= 1) { p.blood = 26; q.wait = 0; emit(s,"towerRefill",p.x,p.y-32); }
+    } else q.wait = 0;
     q.time += dt; q.level = approach(q.level, q.target, 55 * dt);
     for (const b of q.bubbles) b.cooldown = Math.max(0, b.cooldown - dt);
     q.floats.forEach((f, i) => {
@@ -247,15 +253,17 @@
   // Blood can interrupt a pattern. Each creature also opens after its own attack cycle.
   const REACTIVE = ["sentinel", "parasite", "artillery"];
   const mobOpen = e => e.hp > 0 && e.hurt <= 0 && !e.shielded &&
-    (e.kind !== "sentinel" || e.armorBroken) && e.action === "recover";
+    (e.kind !== "sentinel" || e.armorBroken) && !e.bloodSealed && e.action === "recover";
   const stompReach = { sentinel: 80, parasite: 56, artillery: 56, "spore-bat": 55,
     "mycelium-spider": 44, "fungal-toad": 53, "fungal-fish": 51, "armored-snail": 58 };
   const stompHalf = e => stompReach[e.kind] ?? 43;
-  const mobHead = e => e.y - ({ sentinel: 115, parasite: 90, artillery: 78,
-    "fungal-fish": 48, "armored-snail": 62 }[e.kind] || 55);
+  const mobHeight = e => e.kind === "spore-bat" && ["recover","recoil"].includes(e.action) ? 43 : ({ sentinel: 115, parasite: 90, artillery: 78, "fungal-fish": 48, "armored-snail": 62 }[e.kind] || 55);
+  const mobHead = e => e.y - mobHeight(e);
+  const mobHalf = e => ({sentinel:68,parasite:44,artillery:38,"spore-bat":40,"mycelium-spider":35,"fungal-toad":43,"fungal-fish":36,"armored-snail":43}[e.kind] || 43);
+  const axoHeadX = b => b.x + b.facing * 45;
   // This visual marks protection that needs a direct blood shot.
   const bloodShield = e => !!e && e.hp > 0 &&
-    (e.kind === "sentinel" ? !e.armorBroken && !e.shielded : e.shield === true);
+    (e.kind === "sentinel" ? !e.armorBroken && !e.shielded : e.bloodSealed === true || e.shield === true);
   function dashTouches(p, e, half, height) {
     return p.dashActive && e.lastDashHit !== p.dashSerial &&
       Math.max(p.dashPreviousX, p.x) + 19 >= e.x - half &&
@@ -264,12 +272,36 @@
       // just above the enemy, while keeping misses above the marker harmless.
       p.y >= e.y - height - 24 && p.y - 88 <= e.y + 5;
   }
+  // A damaging dash ends at the near edge of a surviving target. A lethal
+  // strike leaves velocity and duration untouched, so Nox can pass through.
+  function stopDashOnHit(p, x, half, remainingHP) {
+    if (!p.dashActive || remainingHP <= 0) return false;
+    const direction = Math.sign(p.vx) || p.facing || 1;
+    const edge = x - direction * (half + 19);
+    // Never move farther than the original movement segment, including when
+    // the target moved into Nox or the dash started already overlapping it.
+    p.x = direction > 0
+      ? Math.min(p.x, Math.max(p.dashPreviousX, edge))
+      : Math.max(p.x, Math.min(p.dashPreviousX, edge));
+    p.vx = 0;
+    p.dashTime = 0;
+    p.dashActive = false;
+    p.invulnerable = Math.max(p.invulnerable || 0, .25);
+    return true;
+  }
+  // A gold boss opening is a narrow surface. Use the swept horizontal span
+  // and the visible height of Nox, excluding passes entirely below the mark.
+  function dashOpening(p, x, y, half) {
+    return p.dashActive && p.y >= y - 12 && p.y - 75 <= y + 8 &&
+      Math.max(p.dashPreviousX, p.x) + 19 >= x - half &&
+      Math.min(p.dashPreviousX, p.x) - 19 <= x + half;
+  }
   function reactiveCore(e) {
     if (e.kind === "sentinel") return { x: e.x + e.facing * 35, y: e.y - 50, r: 12 };
     if (e.kind === "parasite") return { x: e.x + e.facing * 24, y: e.y - 45, r: 19 };
     return { x: e.x - e.facing * 18, y: e.y - 56, r: 15 };
   }
-  function sentinelLeap(s, e) {
+  function sentinelPrepare(s, e, delay) {
     const p = s.player;
     const floors = s.lagoon.surfaces.filter(f => f.id !== "bed" && f.width >= 90);
     const choices = floors.map(f => {
@@ -284,7 +316,8 @@
     if (!t) return false;
     e.jumpStartX = e.x; e.jumpStartY = e.y; e.jumpX = t.x; e.jumpY = t.y;
     e.jumpDuration = t.duration; e.facing = t.x < e.x ? -1 : 1;
-    mobAction(e, "leap", t.duration);
+    mobAction(e, "windup", delay);
+    emit(s, "enemyWarning", e.x, e.y - 95);
     return true;
   }
   function updateSentinel(s, e, dt) {
@@ -297,8 +330,7 @@
       e.y = e.jumpStartY - 740 * elapsed + 750 * elapsed ** 2;
       if (e.timer <= 0 || t >= 1) {
         e.x = e.jumpX; e.y = e.jumpY;
-        if (++e.charges < 2) mobAction(e, "windup", .3);
-        else mobAction(e, "recover", 1.05);
+        if (++e.charges >= 2 || !sentinelPrepare(s, e, .3)) mobAction(e, "recover", 1.05);
         emit(s, "enemySlam", e.x, e.y);
       }
       return;
@@ -308,7 +340,7 @@
       return;
     }
     if (e.action === "windup") {
-      if (e.timer <= 0 && !sentinelLeap(s, e)) mobAction(e, "recover", 1.05);
+      if (e.timer <= 0) mobAction(e, "leap", e.jumpDuration);
       return;
     }
     // Walk on the current support while tracking Nox, then leap to a reachable platform.
@@ -320,8 +352,7 @@
     }
     if (e.timer <= 0 && Math.abs(p.x - e.x) < 620 && Math.abs(p.y - e.y) < 320) {
       e.charges = 0; e.facing = p.x < e.x ? -1 : 1;
-      mobAction(e, "windup", .42);
-      emit(s, "enemyWarning", e.x, e.y - 95);
+      if (!sentinelPrepare(s, e, .42)) mobAction(e, "recover", 1.05);
     }
   }
   function updateReactive(s, e, dt) {
@@ -342,10 +373,9 @@
         e.x = e.home + Math.sin(q.time * .8) * 45;
         e.y = e.homeY + Math.sin(q.time * 1.6) * 8;
       } else {
-        const span = e.kind === "sentinel" ? 190 : 110;
-        const left = e.kind === "sentinel" ? e.minX : Math.max(e.minX, e.home - span);
-        const right = e.kind === "sentinel" ? e.maxX : Math.min(e.maxX, e.home + span);
-        e.x += e.patrolDir * (e.kind === "sentinel" ? 48 : 35) * dt;
+        const left = Math.max(e.minX, e.home - 110);
+        const right = Math.min(e.maxX, e.home + 110);
+        e.x += e.patrolDir * 35 * dt;
         if (e.x <= left || e.x >= right) e.patrolDir *= -1;
         e.x = clamp(e.x, left, right);
         e.facing = Math.abs(p.x - e.x) < 440 ? (p.x < e.x ? -1 : 1) : e.patrolDir;
@@ -354,7 +384,7 @@
         e.facing = p.x < e.x ? -1 : 1;
         e.aimX = p.x; e.aimY = p.y;
         e.charges = 0; e.fired = 0;
-        mobAction(e, "windup", e.kind === "sentinel" ? .95 : 1.1);
+        mobAction(e, "windup", 1.1);
         emit(s, "enemyWarning", e.x, e.y - 95);
       }
     } else if (e.action === "windup" && e.timer <= 0) {
@@ -375,47 +405,33 @@
       } else {
         const dx = e.aimX - e.x, dy = e.aimY - 38 - (e.y - 45), n = Math.hypot(dx, dy) || 1;
         e.aimVX = dx / n; e.aimVY = dy / n;
-        mobAction(e, "attack", e.kind === "sentinel" ? .52 : 1.35);
+        mobAction(e, "attack", 1.35);
       }
     } else if (e.action === "pulse" && e.timer <= 0) {
       mobAction(e, "recover", 1.5);
     } else if (e.action === "attack") {
-      if (e.kind === "sentinel") {
-        const next = e.x + e.facing * 510 * dt;
-        e.x = clamp(next, e.minX, e.maxX);
-        if (e.timer <= 0 || next <= e.minX || next >= e.maxX) {
-          if (++e.charges < 2) {
-            e.aimX = p.x; e.aimY = p.y; e.facing = p.x < e.x ? -1 : 1;
-            // Reverse at the edge so the second charge stays on the floor.
-            if (e.x <= e.minX) e.facing = 1;
-            if (e.x >= e.maxX) e.facing = -1;
-            mobAction(e, "windup", .62);
-            emit(s, "enemyWarning", e.x, e.y - 95);
-          } else mobAction(e, "recover", 1.45);
+      while (e.fired < 5 && e.age >= e.fired * .24) {
+        if (e.fired < 3) {
+          const angle = [0, -.09, .09][e.fired], c = Math.cos(angle), z = Math.sin(angle);
+          q.shots.push({ x: e.x + e.facing * 26, y: e.y - 40,
+            vx: (e.aimVX * c - e.aimVY * z) * 405,
+            vy: (e.aimVX * z + e.aimVY * c) * 405, life: 2.4 });
+        } else {
+          const x = e.x + e.facing * 26, y = e.y - 40, duration = .94;
+          const targetX = clamp(e.aimX + (e.fired === 3 ? -65 : 65), e.minX, e.maxX);
+          q.shots.push({ x, y, vx: (targetX - x) / duration,
+            vy: (e.y - y - .5 * 650 * duration ** 2) / duration, gravity: 650, life: 2.4 });
         }
-      } else {
-        while (e.fired < 5 && e.age >= e.fired * .24) {
-          if (e.fired < 3) {
-            const angle = [0, -.09, .09][e.fired], c = Math.cos(angle), z = Math.sin(angle);
-            q.shots.push({ x: e.x + e.facing * 26, y: e.y - 40,
-              vx: (e.aimVX * c - e.aimVY * z) * 350,
-              vy: (e.aimVX * z + e.aimVY * c) * 350, life: 2.4 });
-          } else {
-            const x = e.x + e.facing * 26, y = e.y - 40, duration = .85;
-            const targetX = clamp(e.aimX + (e.fired === 3 ? -65 : 65), e.minX, e.maxX);
-            q.shots.push({ x, y, vx: (targetX - x) / duration,
-              vy: (e.y - y - .5 * 650 * duration ** 2) / duration, gravity: 650, life: 2.4 });
-          }
-          e.fired++;
-        }
-        if (e.timer <= 0) mobAction(e, "recover", 1.25);
+        e.fired++;
       }
+      if (e.timer <= 0) mobAction(e, "recover", 1.25);
     }
   }
   function mobAction(e, action, timer) { e.action = action; e.timer = timer; e.age = 0; }
   function woundMob(s, e, type, y) {
     e.hp--; e.hurt = .45;
     emit(s, type, e.x, y);
+    e.dashContactGrace = Math.max(e.dashContactGrace || 0, .28);
     if (e.hp <= 0) { e.reacted = true; s.kills++; emit(s, "enemyDeath", e.x, y); }
     else {
       // A hit ends the opening, so a stationary player cannot chain stomps.
@@ -426,7 +442,7 @@
   // The bat fixes a landing point on a real surface before diving. It returns
   // to flight continuously after an exposed recovery, never floating at impact.
   function updateBat(s, e, dt, damage, restore) {
-    const p = s.player, previousY = e.y;
+    const p = s.player, previousY = e.y, previousHeight = mobHeight(e);
     if (e.action === "patrol") {
       const tx = e.home + Math.sin(s.lagoon.time * .8) * 85;
       const ty = e.homeY + Math.sin(s.lagoon.time * 1.5) * 10;
@@ -460,7 +476,7 @@
       e.x = approach(e.x, e.home, 170 * dt); e.y = approach(e.y, e.homeY, 160 * dt);
       if (Math.abs(e.x - e.home) < 1 && Math.abs(e.y - e.homeY) < 1) mobAction(e, "patrol", .65);
     }
-    const head = e.y - 55, previousHead = previousY - 55;
+    const head = mobHead(e), previousHead = previousY - previousHeight;
     if (Math.abs(p.x - e.x) <= stompHalf(e) && p.vy > 0 && p.previousY <= previousHead + 8 &&
         p.y >= head - 2 && p.y < head + 32) {
       const open = mobOpen(e);
@@ -532,6 +548,55 @@
       else { p.vx = (p.x < e.x ? -1 : 1) * 300; p.knockback = .2; emit(s, "enemyGuard", e.x, head); }
     } else if (e.dashContactGrace <= 0 && Math.abs(p.x - e.x) < (e.kind === "mycelium-spider" ? 35 : 46) && p.y > head + 10 && p.y - 75 < e.y) damage(s, e.x);
   }
+  // Three authored rhythms: one long lunge to introduce the enemy, a returning
+  // pair at the lilies, and alternating delayed charges at the siphons.
+  function snailPattern(q,e) {
+    if (q.room === 0) return { count:1, windup:.79, next:.56, speed:350, recovery:1.58 };
+    if (q.room === 3) return { count:2, windup:.66, next:.6, speed:405, recovery:1.4 };
+    return { count:e.snailCycle % 2 === 0 ? 1 : 2, windup:1.04, next:.48, speed:465, recovery:1.38 };
+  }
+  function snailCharge(s,e,direction,pattern,windup) {
+    e.facing=direction;
+    e.chargeTarget=direction<0?e.minX:e.maxX;
+    e.chargeSpeed=pattern.speed;
+    mobAction(e,"windup",windup);
+    emit(s,"enemyWarning",e.x,e.y-62);
+  }
+  function updateSnail(s,e,dt) {
+    const p=s.player,q=s.lagoon;
+    e.snailCycle=e.snailCycle||0;
+    const pattern=snailPattern(q,e);
+    if(e.action==="patrol") {
+      const direction=p.x<e.x?-1:1;
+      const distance=direction<0?e.x-e.minX:e.maxX-e.x;
+      if(e.timer<=0&&Math.abs(p.x-e.x)<300) {
+        if(distance<155) {
+          e.facing=-direction;
+          e.x=approach(e.x,direction<0?e.maxX:e.minX,100*dt);
+        } else {
+          e.charges=pattern.count;
+          snailCharge(s,e,direction,pattern,pattern.windup);
+        }
+      } else {
+        e.x=clamp(e.x+e.facing*34*dt,e.minX,e.maxX);
+        if(e.x<=e.minX)e.facing=1;else if(e.x>=e.maxX)e.facing=-1;
+      }
+    } else if(e.action==="windup"&&e.timer<=0) {
+      mobAction(e,"attack",Math.abs(e.chargeTarget-e.x)/e.chargeSpeed);
+    } else if(e.action==="attack") {
+      if(!Number.isFinite(e.chargeTarget))e.chargeTarget=e.facing<0?e.minX:e.maxX;
+      if(!Number.isFinite(e.chargeSpeed))e.chargeSpeed=pattern.speed;
+      e.x=approach(e.x,e.chargeTarget,e.chargeSpeed*dt);
+      if(e.x===e.chargeTarget||e.timer<=0) {
+        e.x=e.chargeTarget;
+        if(--e.charges>0) snailCharge(s,e,-e.facing,pattern,pattern.next);
+        else { e.snailCycle++; mobAction(e,"recover",pattern.recovery); }
+      }
+    } else if(e.action==="recoil") {
+      e.x=clamp(e.x-e.facing*75*dt,e.minX,e.maxX);
+      if(e.timer<=0)mobAction(e,"patrol",.3);
+    } else if(e.action==="recover"&&e.timer<=0)mobAction(e,"patrol",.55);
+  }
   function updateMobs(s, dt, damage, restore) {
     const q = s.lagoon, p = s.player;
     if (q.axolote) updateAxolote(s, dt, damage, restore);
@@ -551,12 +616,13 @@
     for (const e of q.mobs) e.shielded = e.kind !== "parasite" &&
       parasites.some(p => Math.hypot(p.x - e.x, p.y - e.y) < 260);
     for (const e of q.mobs) {
-      const half = e.kind === "sentinel" ? 68 : e.kind === "fungal-fish" ? 36 : 43;
+      const half = mobHalf(e);
       const height = e.y - mobHead(e);
       if (mobOpen(e) && dashTouches(p, e, half, height)) {
         e.lastDashHit = p.dashSerial;
         e.dashContactGrace = p.dashTime + .55;
         woundMob(s, e, "enemyStomp", e.y - height);
+        stopDashOnHit(p, e.x, half, e.hp);
       }
       e.dashContactGrace = Math.max(0, (e.dashContactGrace || 0) - dt);
       e.age += dt;
@@ -565,8 +631,8 @@
       if (REACTIVE.includes(e.kind)) {
         const previousY = e.y;
         updateReactive(s, e, dt);
-        const height = e.kind === "sentinel" ? 115 : e.kind === "parasite" ? 90 : 78;
-        const half = e.kind === "sentinel" ? 68 : 44;
+        const height = mobHeight(e);
+        const half = mobHalf(e);
         const head = e.y - height, oldHead = previousY - height;
         if (Math.abs(p.x - e.x) <= stompHalf(e) && p.vy > 0 && p.previousY <= oldHead + 8 &&
             p.y >= head - 2 && p.y < head + 32) {
@@ -587,7 +653,8 @@
       const fish = e.kind === "fungal-fish", previousY = e.y;
       if (fish) e.y = approach(e.y, e.homeY + Math.sin(q.time * 1.4) * 7, 25 * dt);
       const head = e.y - (fish ? 48 : 62);
-      if (e.action === "patrol") {
+      if (!fish) updateSnail(s,e,dt);
+      else if (e.action === "patrol") {
         const water = room(s).water;
         const min = fish ? water.x + 36 : e.minX;
         const max = fish ? water.x + water.width - 36 : e.maxX;
@@ -610,11 +677,11 @@
       } else if (e.action === "attack") {
         if (fish) {
           // Three readable, separated shots around the locked aim; no homing.
-          while (e.fired < 3 && e.age >= e.fired * .2) {
+          while (e.fired < 3 && e.age >= e.fired * .24) {
             const angle = (e.fired - 1) * .16, cos = Math.cos(angle), sin = Math.sin(angle);
             q.shots.push({ x: e.x + e.facing * 18, y: e.y - 35,
-              vx: (e.aimX * cos - e.aimY * sin) * 290,
-              vy: (e.aimX * sin + e.aimY * cos) * 290, life: 2.4 });
+              vx: (e.aimX * cos - e.aimY * sin) * 355,
+              vy: (e.aimX * sin + e.aimY * cos) * 355, life: 2.4 });
             e.fired++;
           }
         } else e.x = clamp(e.x + e.facing * 420 * dt, e.minX, e.maxX);
@@ -646,19 +713,24 @@
       h.delay -= dt;
       if (h.delay > 0) continue;
       h.life -= dt;
+      if (h.life <= 0) continue;
       if (Math.abs(p.x - h.x) < h.radius && p.y > h.y - 85 && p.y <= h.y + 12) damage(s, h.x);
     }
     q.hazards = q.hazards.filter(h => h.life > 0);
     for (const shot of q.shots) {
-      const previousY = shot.y;
+      const previousY = shot.y, previousX = shot.x;
       shot.x += shot.vx * dt; shot.y += shot.vy * dt; shot.life -= dt;
+      if (shot.life <= 0) continue;
       if (shot.gravity) shot.vy += shot.gravity * dt;
-      if (Math.abs(p.x - shot.x) < 25 && shot.y > p.y - 80 && shot.y < p.y) { damage(s, shot.x); shot.life = 0; }
+
       const floor = platforms(s).find(f => shot.x >= f.x && shot.x <= f.x + f.width &&
         (shot.gravity ? previousY <= f.y && shot.y >= f.y : shot.y >= f.y && shot.y <= f.y + 18));
       if (floor) {
-        if (shot.gravity && shot.life > 0) q.hazards.push({ x: shot.x, y: floor.y, delay: .3, life: .35, radius: 55 });
+        if (shot.gravity) q.hazards.push({ x: clamp(shot.x,floor.x+40,floor.x+floor.width-40), y: floor.y, delay: .45, life: .35, radius: 48 });
         shot.life = 0;
+      } else if (Math.min(previousX,shot.x)<p.x+25 && Math.max(previousX,shot.x)>p.x-25 &&
+          Math.max(previousY,shot.y)>p.y-80 && Math.min(previousY,shot.y)<p.y) {
+        damage(s,shot.x); shot.life=0;
       }
     }
     q.shots = q.shots.filter(shot => shot.life > 0 && shot.x > 0 && shot.x < 1440 && shot.y > 0 && shot.y < 810);
@@ -687,6 +759,12 @@
       if (b.phase === 2) s.player.blood = Math.max(s.player.blood, 50);
       Object.assign(b, { action: "submerged", timer: b.phase === 2 ? 1.05 : 1.45, age: 0 });
     }
+  }
+  const axoTailNext = b => b.cycle % 2 === 0 && !b.followup;
+  const axoSupport = (q,b) => q.surfaces.find(f => f.id.startsWith("heart-shelf-") && b.x >= f.x && b.x <= f.x + f.width);
+  function axoFan(b,p) {
+    const angle = Math.atan2(p.y - 40 - (b.y - 110),p.x - b.x);
+    return (b.phase === 2 ? [-.24, -.12, 0, .12, .24] : [-.16, 0, .16]).map(offset => angle + offset);
   }
   function updateAxolote(s, dt, damage, restore) {
     const q = s.lagoon, b = q.axolote, p = s.player;
@@ -718,13 +796,12 @@
       b.shield = b.shield || b.phase === 2 && b.cycle % 2 === 0;
       change("windup", b.phase === 2 ? .65 : 1);
     } else if (b.action === "windup" && b.timer <= 0) {
-      if (b.cycle % 2 === 0 && !b.followup) {
-        const support = q.surfaces.find(f => f.id.startsWith("heart-shelf-") && b.x >= f.x && b.x <= f.x + f.width);
+      if (axoTailNext(b)) {
+        const support = axoSupport(q,b);
         if (support) for (const dir of [-1, 1]) q.groundWaves.push({ x: b.x, y: support.y, vx: dir * (b.phase === 2 ? 340 : 250), life: 3, minX: support.x, maxX: support.x + support.width });
         change("tail", .8); emit(s, "axoloteTail", b.x, b.y);
       } else {
-        for (const offset of (b.phase === 2 ? [-.24, -.12, 0, .12, .24] : [-.16, 0, .16])) {
-          const dx = p.x - b.x, dy = p.y - 40 - (b.y - 110), angle = Math.atan2(dy, dx) + offset;
+        for (const angle of axoFan(b,p)) {
           const speed = b.phase === 2 ? 320 : 240;
           q.shots.push({ x: b.x, y: b.y - 110, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 3 });
         }
@@ -742,14 +819,39 @@
     const visible = !["submerged", "ripple"].includes(b.action);
     if (!visible) return;
     const head = b.y - AXO_HEAD;
-    if (Math.abs(p.x - b.x) < 105 && p.vy > 0 && p.previousY <= head + 8 && p.y >= head - 2 && p.y < head + 32) {
-      const open = b.action === "recover" && !b.shield && b.hurt <= 0;
+    const open = b.action === "recover" && !b.shield && b.hurt <= 0;
+    if (open && dashOpening(p, axoHeadX(b), head, 84)) {
+      hurtAxolote(s, "enemyStomp");
+      stopDashOnHit(p, axoHeadX(b), 84, b.hp);
+      return;
+    }
+    if (Math.abs(p.x - axoHeadX(b)) < 90 && p.vy > 0 && p.previousY <= head + 8 && p.y >= head - 2 && p.y < head + 32) {
       p.y = head - 2; p.vy = open ? -650 : -440; p.grounded = false;
       p.invulnerable = Math.max(p.invulnerable, .3);
       if (open) {
         restore(s); hurtAxolote(s, "enemyStomp");
       } else emit(s, "enemyGuard", b.x, head);
-    } else if (Math.abs(p.x - b.x) < 95 && p.y > head + 25 && p.y < b.y + 50) damage(s, b.x);
+    } else if (Math.abs(p.x - b.x) < 95 && p.y > head + 25 && p.y - 75 < b.y) damage(s, b.x);
+  }
+  // Breaking a sentinel's armor must not cancel an active ballistic landing.
+  // Finish the current leap, then expose the head on its assigned platform.
+  function breakSentinelArmor(s,e) {
+    e.armorBroken=true; e.reacted=true; e.armorBreakTime=.3;
+    if(e.action==="leap") e.charges=1;
+    else mobAction(e,"recover",1.05);
+    emit(s,"bloodHit",e.x,e.y-50);emit(s,"bloodGuardBreak",e.x,e.y-50,{kind:e.kind});
+  }
+  // The first successful blood interruption fractures a reactive creature's own
+  // protection permanently. Parasites keep their timed ally-link; artillery
+  // exposes its shell only while preparing or recovering from a salvo.
+  function breakReactiveSeal(s,e) {
+    if (e.shielded || e.kind === "artillery" && !["windup", "recover"].includes(e.action)) {
+      emit(s, "enemyGuard", e.x, e.y - 50); return false;
+    }
+    e.bloodSealed = false; e.reacted = true; e.hurt = 0;
+    e.breakTime = e.kind === "parasite" ? 3.6 : 2.6;
+    mobAction(e, "recover", e.breakTime);
+    emit(s, "bloodHit", e.x, e.y - 50); emit(s,"bloodGuardBreak",e.x,e.y-50,{kind:e.kind}); return true;
   }
   function shootMob(s, overlaps, shot) {
     const b = s.lagoon.axolote;
@@ -772,14 +874,13 @@
       const e = reactive;
       if (e.kind === "sentinel") {
         if (!e.armorBroken && !e.shielded) {
-          e.armorBroken = true; e.reacted = true; e.armorBreakTime = .3;
-          mobAction(e, "recover", 1.05);
-          emit(s, "bloodHit", e.x, e.y - 50);
+          breakSentinelArmor(s,e);
         } else if (mobOpen(e)) {
           woundMob(s, e, "bloodHit", e.y - 50);
         } else emit(s, "enemyGuard", e.x, e.y - 50);
         return true;
       }
+      if (e.bloodSealed) { breakReactiveSeal(s,e); return true; }
       if (e.shielded || e.kind === "artillery" && !["windup", "recover"].includes(e.action)) {
         emit(s, "enemyGuard", e.x, e.y - 50); return true;
       }
@@ -797,8 +898,8 @@
     }
     const body = s.lagoon.mobs.find(e => {
       if (REACTIVE.includes(e.kind)) {
-        const half = e.kind === "sentinel" ? 68 : 44;
-        const height = e.kind === "sentinel" ? 115 : e.kind === "parasite" ? 90 : 78;
+        const half = mobHalf(e);
+        const height = mobHeight(e);
         if (e.hp <= 0) return false;
         if (mobOpen(e)) return overlaps(e.x - half, e.y - height, half * 2, height);
         if (bloodShield(e)) return overlaps(e.x - half, e.y - height, half * 2, height);
@@ -813,8 +914,8 @@
     });
     if (body) {
       if (bloodShield(body)) {
-        body.armorBroken = true; body.reacted = true; body.armorBreakTime = .3;
-        mobAction(body, "recover", 1.05); emit(s, "bloodHit", body.x, body.y - 50);
+        if (body.kind === "sentinel") breakSentinelArmor(s,body);
+        else breakReactiveSeal(s,body);
       } else if (mobOpen(body)) {
         body.breakTime = 0;
         woundMob(s, body, "bloodHit", body.y - 50);
@@ -823,8 +924,8 @@
     }
     const e = s.lagoon.mobs.find(e => {
       if (REACTIVE.includes(e.kind)) return false;
-      const half = e.kind === "fungal-fish" ? 36 : 43;
-      const height = e.kind === "fungal-fish" ? 48 : ["spore-bat", "mycelium-spider", "fungal-toad"].includes(e.kind) ? 55 : 62;
+      const half = mobHalf(e);
+      const height = mobHeight(e);
       return e.hp > 0 && overlaps(e.x - half, e.y - height, half * 2, height);
     });
     if (!e) return false;
@@ -835,7 +936,7 @@
   }
   function shootValve(s, shot, previousX) {
     const q = s.lagoon;
-    const valve = q.valves.find(v => !v.active && Math.abs(shot.y - v.y) <= 26 &&
+    const valve = q.valves.find((v,i) => (!i || q.valves[i-1].active) && !v.active && Math.abs(shot.y - v.y) <= 26 &&
       Math.max(previousX, shot.x) >= v.x - 24 && Math.min(previousX, shot.x) <= v.x + 24);
     if (!valve) return false;
     valve.active = true;
@@ -853,7 +954,7 @@
     consumeShield(p); s.hits++;
     Object.assign(p, { x, y: safe.y, previousY: safe.y, vx: 0, vy: 0, grounded: true,
       coyote: 0.11, dashTime: 0, dashActive: false, knockback: 0, invulnerable: 1.2,
-      spitTime: 0, jumpBuffer: 0, dropThroughY: null, wet: false });
+      spitTime: 0, jumpBuffer: 0, dropThroughY: null, dropThroughId: null, wet: false });
     s.bloodShots = []; q.wasWet = false;
     emit(s, "waterRescue", x, safe.y);
     if (p.hp <= 0) { s.mode = "lost"; emit(s, "lost", x, safe.y); }
@@ -866,11 +967,11 @@
     q.wasWet = !!wet; p.wet = !!wet;
     if (p.grounded) {
       const floor = platforms(s).find(f => Math.abs(f.y - p.y) < 0.5 && p.x > f.x && p.x < f.x + f.width);
-      if (floor) q.safe = { x: p.x, y: p.y, id: floor.id };
+      if (floor && floor.y < q.level) q.safe = { x: p.x, y: p.y, id: floor.id };
     }
     // The reservoir is only activated by shootValve, never by player contact.
     if (!exitOpen(s)) p.x = Math.min(p.x, EXIT_GATE_X);
-    if (p.x >= 1374) {
+    if (p.x >= 1374 && p.grounded && p.y === room(s).surfaces.find(f => f.id === "bank-right").y) {
       if (q.room + 1 < ROOMS.length) enter(s, q.room + 1);
       else if (!q.complete) {
         q.complete = true;
@@ -881,7 +982,7 @@
       }
     }
   }
-  const api = { EXTRA_SHIELD_DELAY, consumeShield, dashTouches, PLAN, ROOMS, AXO_HEAD, AXO_WIDTH, enter, room, platforms, roomPlatforms, waterY, exitOpen, contact, before, after, shootValve, shootMob, updateMobs, mobOpen, mobHead, stompHalf, bloodShield, reactiveCore };
+  const api = { EXTRA_SHIELD_DELAY, consumeShield, dashTouches, dashOpening, stopDashOnHit, PLAN, ROOMS, AXO_HEAD, AXO_WIDTH, axoHeadX, axoSupport, axoFan, axoTailNext, mobHalf, mobHeight, enter, room, platforms, roomPlatforms, waterY, exitOpen, contact, before, after, shootValve, shootMob, updateMobs, mobOpen, mobHead, stompHalf, bloodShield, reactiveCore };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.NoxLagoonModel = api;
 })(globalThis);

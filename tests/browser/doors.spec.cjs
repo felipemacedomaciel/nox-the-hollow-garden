@@ -16,6 +16,6 @@ test("porta troca ferro fechado por passagem e some na arena do boss", async ({ 
   });
   await expect.poll(door).toEqual({ visible: true, texture: "journey-door-open" });
   await page.screenshot({ path: "artifacts/18-door-open.png", fullPage: true });
-  await reach(page, 10);
+  await reach(page, await page.evaluate(()=>window.NoxModel.BOSS_ROOM));
   await expect.poll(async () => (await door()).visible).toBe(false);
 });

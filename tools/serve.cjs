@@ -7,7 +7,7 @@ const ROOT = path.resolve(__dirname, "..");
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8", ".json": "application/json",
-  ".png": "image/png", ".svg": "image/svg+xml", ".ico": "image/x-icon",
+  ".png": "image/png", ".ogg":"audio/ogg", ".wav":"audio/wav", ".svg": "image/svg+xml", ".ico": "image/x-icon",
 };
 function createServer() {
   return http.createServer((req, res) => {
@@ -40,7 +40,12 @@ function createServer() {
   });
 }
 if (require.main === module) {
-  const port = Number(process.env.PORT || 8787);
+  const lan=process.argv.includes("--lan");
+  const port = Number(process.env.PORT || (lan?8800:8787));
+  const interfaces=lan?Object.entries(require("node:os").networkInterfaces()).flatMap(([name,items])=>items.filter(i=>!i.internal&&i.family==="IPv4"&&/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(i.address)).map(i=>({name,address:i.address}))).filter(i=>!/virtual|vethernet|loopback|wsl|bluetooth|vpn|tailscale/i.test(i.name)):[];
+  const explicit=process.argv.find(a=>a.startsWith("--host="))?.slice(7);
+  const host=lan?(explicit?interfaces.find(i=>i.address===explicit):interfaces[0])?.address:"127.0.0.1";
+  if(!host){console.error("Nao encontrei um IPv4 privado da rede local. Conecte o PC ao mesmo Wi-Fi do celular.");process.exitCode=1;return;}
   const server = createServer();
   server.on("error", error => {
     console.error(error.code === "EADDRINUSE"
@@ -48,8 +53,9 @@ if (require.main === module) {
       : error.message);
     process.exitCode = 1;
   });
-  server.listen(port, "127.0.0.1", () => {
-    const url = `http://localhost:${port}`;
+  server.listen(port, host, () => {
+    const url = lan ? `http://${host}:${port}/?mobile=1` : `http://localhost:${port}`;
+    if(lan)console.log("Abra este endereco no celular conectado a mesma rede privada. Ctrl+C encerra o acesso local.");
     console.log(`Nox: The Hollow Garden\nAbra ${url}\nCtrl+C para encerrar.`);
     if (process.argv.includes("--open")) {
       const { spawn } = require("node:child_process");

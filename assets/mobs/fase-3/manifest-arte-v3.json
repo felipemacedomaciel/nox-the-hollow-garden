@@ -1,0 +1,229 @@
+{
+  "style_reference": "Estufa: broto-corrompido, carcereiro-corrompido, adaga-corrompida and garden preview",
+  "assets": [
+    {
+      "path": "assets/mobs/fase-3/glass-watcher/charge-01.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        107,
+        95,
+        405,
+        456
+      ],
+      "sha256": "e7cfb9b4367a38ab6f76f94c13c92037238c64bd77063cd94257bc651bf36c4b"
+    },
+    {
+      "path": "assets/mobs/fase-3/glass-watcher/close-01.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        106,
+        96,
+        406,
+        456
+      ],
+      "sha256": "befaecbc2416091ddca698d335a35d43e3a51b1f7e553b13b480503959b5df7a"
+    },
+    {
+      "path": "assets/mobs/fase-3/glass-watcher/exposed-01.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        105,
+        96,
+        406,
+        456
+      ],
+      "sha256": "19d54e74ace936f2a54315e61b72f3cd1fc570644c6f1b8a2971b98abee479b3"
+    },
+    {
+      "path": "assets/mobs/fase-3/glass-watcher/fire-01.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        106,
+        95,
+        406,
+        456
+      ],
+      "sha256": "b6270423d819954ede58472d2480d9c96b459c0c4f084b2ba143e4d071100ffb"
+    },
+    {
+      "path": "assets/mobs/fase-3/glass-watcher/idle-01.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        107,
+        98,
+        404,
+        456
+      ],
+      "sha256": "a3caf80c1a6a17cc241950f3efbb55ae28186fba6be49fe9eb6fc98864dbf4c9"
+    },
+    {
+      "path": "assets/mobs/fase-3/glass-watcher/idle-02.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        109,
+        98,
+        404,
+        456
+      ],
+      "sha256": "200f35789759acf9913140628b369bcfad9e0a6b70fdca5289a002012fca8449"
+    },
+    {
+      "path": "assets/mobs/fase-3/glass-watcher/recovery-01.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        107,
+        96,
+        403,
+        456
+      ],
+      "sha256": "e6e6d8689e5e0cc1d669c55914306482a7fd0aaaf7d404d3874c524e9a73a840"
+    },
+    {
+      "path": "assets/mobs/fase-3/glass-watcher/track-01.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        109,
+        98,
+        404,
+        456
+      ],
+      "sha256": "ca145ad10a0dbbc783885380fcff656638fa32abd9bad1c5be629a7bb9a089f6"
+    },
+    {
+      "path": "assets/mobs/fase-3/glass-watcher/windup-01.png",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        106,
+        96,
+        407,
+        457
+      ],
+      "sha256": "8d4601a4e6e017a7a27cda2be8e4d87a34054d868dbbe6f39a42035184f3639c"
+    },
+    {
+      "path": "assets/mobs/fase-3/efeitos-campanario/glass-shard-impact.png",
+      "size": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        41,
+        64,
+        215,
+        192
+      ],
+      "sha256": "4980c539d0681d75f2955078cc1f2d100528bf44d076a31b5ef3afcb82e9eecc"
+    },
+    {
+      "path": "assets/mobs/fase-3/efeitos-campanario/glass-shard-roll-02.png",
+      "size": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        50,
+        95,
+        211,
+        163
+      ],
+      "sha256": "5073567bc130edfae7c13e35f2666fe1eed15a7022cd4a8637d42a6cbbcae13a"
+    },
+    {
+      "path": "assets/mobs/fase-3/efeitos-campanario/glass-shard-roll-03.png",
+      "size": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        50,
+        95,
+        211,
+        163
+      ],
+      "sha256": "932e88a95b1d1b1eee90a45d5212d2a93e8e573c13ad2517ef4e6d43f93229ea"
+    },
+    {
+      "path": "assets/mobs/fase-3/efeitos-campanario/glass-shard.png",
+      "size": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        50,
+        95,
+        211,
+        163
+      ],
+      "sha256": "bee451a49c6de84ac5b2b960937c77da098b8a1ac30e09251ac388332895776e"
+    },
+    {
+      "path": "assets/cenarios/campanario-dos-ecos/plataformas/stone-edge.png",
+      "size": [
+        64,
+        96
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        64,
+        95
+      ],
+      "sha256": "a818ef8d817a52b4cbc0e53fbb20c53d84a837ebec685e3de65520cad954f1b9"
+    },
+    {
+      "path": "assets/cenarios/campanario-dos-ecos/plataformas/stone-middle-01.png",
+      "size": [
+        128,
+        96
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        128,
+        95
+      ],
+      "sha256": "aac3b9afc81912cc078a6f21c025aa32f3573f15d3d7f53ff33401e4209f1519"
+    },
+    {
+      "path": "assets/cenarios/campanario-dos-ecos/plataformas/stone-middle-02.png",
+      "size": [
+        128,
+        96
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        128,
+        95
+      ],
+      "sha256": "343a1b44f689e464113a92e5aa4e7f73145444b61f04acc4fedbbcfb96bcc0e0"
+    }
+  ]
+}

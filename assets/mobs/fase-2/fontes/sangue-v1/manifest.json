@@ -7,39 +7,39 @@
       "frames": {
         "idle-01": {
           "path": "sentinel/idle-01.png",
-          "sha256": "0bb3172f501065787b67468475098737b0a4a8bfaec9359bd4fad0645f898dc7"
+          "sha256": "f611011e4e226b8f1103d8c585e431437e9099a947c6c62d08dd3f7b952e3050"
         },
         "idle-02": {
           "path": "sentinel/idle-02.png",
-          "sha256": "d439672ff7dbbd9b46a7e195ef6c0ea29498651a97ed37a2ee568c23c1c4d1f6"
+          "sha256": "dce6d84d561631c74acb86df0d5dee76dc75cb476e155759de5c6eceafcb0081"
         },
         "walk-01": {
           "path": "sentinel/walk-01.png",
-          "sha256": "9ab633cf8ec9983adcb09ca6d7a70e0002179d7cddbdbcc784c33345bf9cf1f4"
+          "sha256": "07167e453a6eb7a0a1f6e1110101f1ca29d3d29117f98b18b16fd648ba57a826"
         },
         "walk-02": {
           "path": "sentinel/walk-02.png",
-          "sha256": "35d9b5cf7a0ac64234bcd14829e58c27776038e7907426c844833e1f115d2e5e"
+          "sha256": "a94eb6561350d77c82add1356e79e0acdb3e92aa54416a30b6a9dd1130e918e9"
         },
         "windup-01": {
           "path": "sentinel/windup-01.png",
-          "sha256": "831016ec87d68179b0d3d5f70627f01288bb39be7f67452dee01dfb49d7ce350"
+          "sha256": "1fd951a7082824bd03bf407f1bdec70277a7adaba2f5bf80c3c916ae7ead6af1"
         },
         "charge-01": {
           "path": "sentinel/charge-01.png",
-          "sha256": "a20762f0666a92719f6e980af2237c34c52c83c89d9aa7c9e1afe60114221fd2"
+          "sha256": "f00c8a05d9d14cc7a894c258a6e43b5b6eda167aff721a82a33e44da4b6dcc5d"
         },
         "shield-break-01": {
           "path": "sentinel/shield-break-01.png",
-          "sha256": "72e9f25e63a1065074645c0d0f37c25f06ce5b6d7c02c72d4f4ec8dcc915969b"
+          "sha256": "e16d1189c4c46b1c42b57d04a6285048c0915d1bd8142040b2e70c0084e98121"
         },
         "exposed-01": {
           "path": "sentinel/exposed-01.png",
-          "sha256": "f6b84c684af1835b617c8d4c559ea0b51b331c21fc097c1555f228829d9639b6"
+          "sha256": "96de5eaeaaea59d5722f5c54fb210f50c2789fc01dd85b2fba5e8445caf42552"
         },
         "recovery-01": {
           "path": "sentinel/recovery-01.png",
-          "sha256": "e084839af8b61d78b501aab29bd0ecea51c8d6327c9a5a87182bee19b56721fd"
+          "sha256": "5e1733b20ebc51a14f4931ba0caa188b74a2d9d44244143df9cace418c584643"
         }
       },
       "sequences": {
@@ -100,31 +100,31 @@
       "frames": {
         "idle-01": {
           "path": "parasite/idle-01.png",
-          "sha256": "509d9505e9d39521741e075c81a92e9c6043d26cb7c7af80a94e13291671fef8"
+          "sha256": "862abf72952c3a9fbdd9e260adf8fa493d8f89b8eb990d19f6313d597488ac5d"
         },
         "idle-02": {
           "path": "parasite/idle-02.png",
-          "sha256": "c5954550a4fac11cc50086a97e3efea8ba8eb4320942a87b2b593e1ba7d5671f"
+          "sha256": "d1ec5eab4ceb4a806f8ff38031c6a48281d75fa4d5e61667d7ad14937a7fa1f1"
         },
         "pulse-01": {
           "path": "parasite/pulse-01.png",
-          "sha256": "defaada0c02368c760767930b9a3a6455a2f08cee9a34c90e141c2c91e79607d"
+          "sha256": "8f450866ef4a391e67cecd2b2948f34e8651fa4cfde3e7b08891b8cf67051f4e"
         },
         "shield-active-01": {
           "path": "parasite/shield-active-01.png",
-          "sha256": "6d300612e738aa068bd59e8ec43cb8beac55dd2095ed11c3396a086c04828494"
+          "sha256": "f0d0ebee6b39f9ae5b803ab5ae05defb04e89865ab772a2d6eb162da8ee6e67a"
         },
         "exposed-01": {
           "path": "parasite/exposed-01.png",
-          "sha256": "a48bff1612e83879c655752d0c8735173c1245f59000e455393fbdca2965c2a9"
+          "sha256": "60a3688d6e06a3b806e1e96e8cfb5644d8aee748383a875804923f800567c263"
         },
         "crystal-break-01": {
           "path": "parasite/crystal-break-01.png",
-          "sha256": "60273bb10ed1ee8cd8b67b836b776db5004cb08af19f2f31ae9c769b97bd4313"
+          "sha256": "50c6a7786f2d2ef518443f430291399c90904e9dd9bfbd4cc1a96a34133da8e2"
         },
         "disabled-01": {
           "path": "parasite/disabled-01.png",
-          "sha256": "5bb2aa7b877f4b24a124ce147f6ee38b8c8d720fa7fa7edd5b7406dcffe49702"
+          "sha256": "1ef299aab1790b364acd5fc11ed2ff87faa3aeb62165ed8822003c0ea7dd01ed"
         }
       },
       "sequences": {
@@ -177,39 +177,39 @@
       "frames": {
         "idle-01": {
           "path": "artillery/idle-01.png",
-          "sha256": "350f85f2f52e24e6f77fd8d55332a5fb72bb23c6206ea55a3f2aa3e79fdb48ea"
+          "sha256": "d9d7376331a73da3a655e4635c51b7dbe99917237af57826228109b15664c0c1"
         },
         "idle-02": {
           "path": "artillery/idle-02.png",
-          "sha256": "f7909c0be90675ce682880e14557100249505ba769e952df50ce1f6e7f9abb1c"
+          "sha256": "d1dcfb8084cfd8be5820f212ee98f58df1edbf030ce233bf63175c5718164a74"
         },
         "walk-01": {
           "path": "artillery/walk-01.png",
-          "sha256": "38ca6d2d354bab9709b988972ead8af691a7c60f9113dbfb6fd62cc47bf75e95"
+          "sha256": "cdecb8a3803d0119280436ef87d99cde76460eec8b22e155c38fdf61381dab67"
         },
         "walk-02": {
           "path": "artillery/walk-02.png",
-          "sha256": "4e20ba4d79d916ed7eb55827e0da57277cab886f9c6d10dc463d2fe527dae79b"
+          "sha256": "8018c95d2fb95de568eece75de7e8546d53494460e2049c5b79ef9603cfff609"
         },
         "windup-01": {
           "path": "artillery/windup-01.png",
-          "sha256": "aa2f79449f5c73dd1ac403614c56bc79f1ae9b52551a095b7fc2c1ebdd1645a9"
+          "sha256": "2ec1fd650783d339d93013c579e41b311fb0f90a77c530f323676185f5fa331a"
         },
         "inflated-01": {
           "path": "artillery/inflated-01.png",
-          "sha256": "7dbf7886e25cc57c219c6a83de9c7ecef86e90aa03b060184f79e73b384c6486"
+          "sha256": "2e8928209efe471b7c6443ab13770684417536274abbcbe9da678f69c71e6417"
         },
         "shoot-01": {
           "path": "artillery/shoot-01.png",
-          "sha256": "4ab339271acc3707f89a8dd1bbda93124a9edfe027965176e83eaab0d548fb15"
+          "sha256": "31b43d4d8486c2ec4b202f346a6fe69b209b43613ffbc53cfae682e5755c845b"
         },
         "interrupted-01": {
           "path": "artillery/interrupted-01.png",
-          "sha256": "d96703864c38a61d8e31f937d5d350522191ad58e004b3acd3d35f711e739828"
+          "sha256": "596fba0a84e7cfd7fd7a74bac73dccdf5f168d5741b59ce49838f7c93a14c57b"
         },
         "recovery-01": {
           "path": "artillery/recovery-01.png",
-          "sha256": "0939c7fd95ee4d2fe2c89c666b5fa8fd04ee1d70814b758562b9affc108c22e2"
+          "sha256": "153e23da6950466b28e97c8c8cfc212d2513b3044cbc32ce5ba4606fbb042b0c"
         }
       },
       "sequences": {

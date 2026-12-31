@@ -1,0 +1,22 @@
+/* Save slot: small engraved card, not a separate dashboard. */
+.save-card{width:clamp(175px,26cqw,326px);margin:.55cqw 0 .2cqw;padding:6px 8px;border-left:2px solid #859d83;background:#15231e75;display:flex;flex-direction:column;gap:3px}
+.save-caption{display:block;color:#93ae96;font:600 clamp(8px,.75cqw,10px)/1.35 Arial,sans-serif;letter-spacing:.075em}
+#save-summary{font:clamp(10px,1.1cqw,14px)/1.35 Georgia,serif;color:#e0dfc9}
+.save-card .menu-secondary{border-bottom:0;margin:2px 0 0;padding:4px 0!important;min-height:26px}
+#pause-save-status{margin:8px 10px 0;line-height:1.5;text-align:left;letter-spacing:0}
+.save-confirm{max-width:min(420px,90vw);width:100%;background:#101d23;color:#e9e3d1;border:1px solid #809180;padding:24px;box-shadow:0 12px 60px #000b;max-height:90dvh;overflow:auto}
+.save-confirm::backdrop{background:#04090edb}.save-confirm h2{font:400 27px/1.25 Georgia,serif;margin:11px 0}.save-confirm p{font:14px/1.55 Georgia,serif;color:#b4c2b3;margin:8px 0 22px}
+.save-confirm-actions{display:flex;justify-content:flex-end;gap:8px;align-items:center}.save-confirm-actions>button{min-height:44px;border:1px solid #85967c;background:#172326;color:#e4e6d3;padding:9px 14px;font:14px Georgia,serif;letter-spacing:0;min-width:0;gap:16px}.save-confirm-actions>button:first-child{background:transparent;color:#b5c4b4}.save-confirm-actions>button:focus-visible{outline:2px solid #d2cf9e;outline-offset:2px}
+.save-flash{position:absolute;z-index:3;pointer-events:none;top:9%;left:50%;transform:translateX(-50%);padding:6px 13px;border-bottom:1px solid #9cbba5;background:#101b1ecb;color:#d6e4ce;font:clamp(10px,1cqw,14px)/1.4 Georgia,serif;text-shadow:0 2px 3px #000;white-space:nowrap}
+body.mobile-selected .save-card{width:min(100%,326px)}body.mobile-selected #save-summary{font-size:12px}body.mobile-selected .save-card .menu-secondary{min-height:34px}body.mobile-selected .save-flash{top:17%;font-size:12px}
+@media(orientation:landscape) and (max-height:500px){body.mobile-selected .title-screen .save-card{grid-column:1;width:100%;max-width:none;margin:0;padding:3px 7px;gap:1px}body.mobile-selected .title-screen:has(.save-card:not([hidden])){align-content:start;gap:2px 7vw;padding-top:7px}body.mobile-selected .title-screen:has(.save-card:not([hidden])) #overlay-title>span{font-size:40px}body.mobile-selected .title-screen:has(.save-card:not([hidden])) #overlay-copy{margin:2px 0;font-size:10px}body.mobile-selected .title-screen:has(.save-card:not([hidden])) .menu-extras{grid-row:2/4}body.mobile-selected .title-screen:has(.save-card:not([hidden])) .audio-volumes{grid-row:4/7}body.mobile-selected .save-flash{top:8%}}
+
+/* Keep the title and save together without pushing options beyond the frame. */
+body:not(.mobile-selected) .overlay.title-screen:has(.save-card:not([hidden])){overflow:auto;justify-content:center;padding-top:2.5%;padding-bottom:2.5%}
+body:not(.mobile-selected) .title-screen:has(.save-card:not([hidden])) .title-ornament{display:none}
+body:not(.mobile-selected) .title-screen:has(.save-card:not([hidden])) #overlay-title>span{font-size:clamp(40px,7.4cqw,104px)}
+body:not(.mobile-selected) .title-screen:has(.save-card:not([hidden])) #overlay-copy{margin:.8cqw 0;line-height:1.4}
+body:not(.mobile-selected) .title-screen:has(.save-card:not([hidden])) .overlay-note{margin:.55cqw 0 0}
+body:not(.mobile-selected) .title-screen:has(.save-card:not([hidden])) .menu-extras{margin-top:.35cqw}
+body:not(.mobile-selected) .title-screen:has(.save-card:not([hidden])) #save-summary{font-size:clamp(10px,.94cqw,13px);line-height:1.25}
+body:not(.mobile-selected) .title-screen:has(.save-card:not([hidden])) .menu-audio-note{margin:.25cqw 7px 0;font-size:10px}

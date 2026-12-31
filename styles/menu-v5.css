@@ -1,0 +1,51 @@
+/* Main options are separated from the journey; one restrained, game-native menu. */
+.overlay.title-screen{justify-content:center;align-items:flex-start;padding:4% 8%;background:linear-gradient(90deg,#060c12e9 0%,#060c12ab 39%,#060c1220 68%,transparent 90%);overflow-y:auto}
+.overlay.title-screen .title-ornament{display:none}
+.title-screen #overlay-title>span{font-size:clamp(42px,8.2cqw,116px);letter-spacing:.07em}
+.title-screen #overlay-title>small{font-size:clamp(9px,1.35cqw,19px);letter-spacing:.24em}
+.title-screen .overlay-eyebrow{font-size:clamp(8px,.85cqw,11px)}
+.title-screen #overlay-copy{font:clamp(12px,1.3cqw,17px)/1.45 Georgia,serif;margin:1.15cqw 0 1.65cqw;color:#aebcae}
+.title-screen #play,.title-screen .save-card,.title-screen .menu-extras,.title-screen #title-mode-slot,.title-screen .fullscreen-suggestion{width:clamp(190px,27cqw,340px);max-width:100%}
+.title-screen #play{min-height:46px;text-align:left}
+.title-screen .save-card{margin:.4cqw 0 .6cqw;padding:7px 11px;background:#15231d70;border-left:1px solid #8eaa8c}
+.title-screen .save-card .save-caption{font-size:9px;letter-spacing:.075em;color:#a5b9a0}
+.title-screen .save-card #save-summary{font:clamp(12px,1.04cqw,15px)/1.4 Georgia,serif;color:#e1dccb}
+.title-screen .save-card .menu-secondary{min-height:28px;margin-top:2px}
+.title-screen .menu-extras{margin:.35cqw 0 .55cqw;display:flex;flex-direction:column}
+.title-screen .menu-secondary,.paused-screen .menu-secondary{font:clamp(12px,1.32cqw,17px)/1.4 Georgia,serif;border:0;border-bottom:1px solid #9bb0992b;min-height:clamp(31px,3cqw,44px);padding:5px 10px}
+.title-screen #title-mode-slot .input-mode-selection{width:100%;margin:8px 0 0}
+.title-screen .fullscreen-suggestion{margin:.5cqw 0 0;font-size:clamp(9px,.9cqw,12px);opacity:.84}
+.title-screen .overlay-note{display:none}.title-screen .gamepad-status{margin:.45cqw 0}
+.overlay.paused-screen{justify-content:center;align-items:flex-start;text-align:left;padding:5% 9%;background:linear-gradient(90deg,#080d14f2 0%,#080d14d4 40%,#080d1466 78%,#080d1433 100%);overflow:auto}
+.paused-screen .title-ornament{display:none}.paused-screen #overlay-title>span{font-size:clamp(35px,5.7cqw,76px)}.paused-screen #overlay-title>small{font-size:clamp(9px,1.1cqw,13px);margin-top:7px}
+.paused-screen #overlay-copy{font-size:clamp(12px,1.15cqw,16px);line-height:1.4;margin:1.05cqw 0 1.5cqw;color:#b7c7b5}
+.paused-screen #play,.overlay.paused-screen .pause-only{width:clamp(210px,26cqw,345px);max-width:100%}.overlay.paused-screen .pause-only{margin:.4cqw 0 .5cqw}
+.overlay.paused-screen #title-mode-slot,.overlay.paused-screen .input-mode-selection{display:none}
+.paused-screen #pause-save-status{font:clamp(9px,.85cqw,12px)/1.5 Georgia,serif;color:#9cac97;border-left:1px solid #789380;padding-left:10px;margin:10px 0 0}
+.paused-screen .overlay-note{margin:.75cqw 0;font-size:clamp(8px,.77cqw,10px);color:#91a28f}
+/* Native modal, visible only when requested. The game remains paused. */
+.options-dialog{color:#dfded0;padding:clamp(18px,3vw,30px);border:1px solid #829380;width:min(660px,94vw);max-height:90dvh;overflow:auto;background:radial-gradient(ellipse at 0 0,#283a33,#101b22 68%);box-shadow:0 20px 90px #000b;box-sizing:border-box}
+.options-dialog::backdrop{background:#04080edc}
+.options-heading{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #889d7a45;margin:0 0 20px;padding:0 0 14px;gap:8px}
+.options-heading .overlay-eyebrow{font:600 9px/1.5 Georgia,serif;letter-spacing:.18em;color:#a6b6a0}.options-heading h2{font:400 34px/1.05 Georgia,serif;letter-spacing:.02em;color:#e8e3d0;margin:5px 0 0}
+.options-close{display:flex;gap:14px;align-items:center;min-height:40px;background:#18262a;border:1px solid #8b9a82;padding:8px 13px;font:14px Georgia,serif;color:#d9dfc8}.options-close span{font-size:20px;line-height:1}
+.options-columns{display:grid;grid-template-columns:1fr 1fr;gap:28px}.options-section+ .options-section{border-left:1px solid #9cb09c32;padding-left:24px}
+.options-section h3{font:400 19px/1.3 Georgia,serif;color:#e4e0cf;margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid #8f9b7f36}
+.options-dialog .audio-volumes{display:flex;flex-direction:column;gap:12px;margin:0 0 10px;width:100%;padding:0;border:0}
+.options-dialog .music-volume{display:flex;align-items:center;width:100%;gap:9px;min-height:30px;margin:0;padding:0;color:#cecebd;font:14px/1.3 Georgia,serif}.options-dialog .music-volume>span{width:49px;flex-shrink:0}.options-dialog .music-volume input{max-width:none;width:100%;min-width:0;height:15px}.options-dialog .music-volume output{min-width:34px;text-align:right;font:11px Arial,sans-serif;color:#cbd5c3}
+.options-dialog .input-mode-selection{display:block;width:100%;margin:0 0 10px}.options-dialog .input-mode-buttons button{font:13px/1.25 Georgia,serif;min-height:36px}
+.options-dialog .menu-secondary{font:14px/1.35 Georgia,serif;border-bottom:1px solid #8d9f8e38;min-height:39px;padding:6px 4px;color:#d0d8cb}.options-dialog .menu-secondary>span{border:0;font:11px Arial,sans-serif;opacity:.85}
+.options-dialog .menu-audio-note,.options-note{font:12px/1.55 Georgia,serif;color:#9fb39f;letter-spacing:0;margin:7px 3px 0;min-height:0}
+.options-dialog button:focus-visible,.options-dialog input:focus-visible{outline:1px solid #d4d4a7;outline-offset:3px}
+body.mobile-selected .options-dialog .menu-secondary>span{display:inline-block}body.mobile-selected .options-dialog .options-close{min-height:44px}
+body.mobile-selected .title-screen #title-mode-slot{grid-column:1;width:100%;margin:0}body.mobile-selected .title-screen #title-mode-slot .input-mode-selection{width:100%;margin:0}
+body.mobile-selected .title-screen .title-ornament{display:none}body.mobile-selected .overlay.paused-screen{padding:var(--safe-t) 6% var(--safe-b)}
+body.mobile-selected .overlay.paused-screen #play,body.mobile-selected .overlay.paused-screen .pause-only{width:min(88vw,340px);max-width:100%}
+body.mobile-selected .title-screen .fullscreen-suggestion{min-height:30px;width:100%}
+@media(max-width:540px){.options-columns{grid-template-columns:1fr;gap:18px}.options-section+ .options-section{border-left:0;padding-left:0}.options-heading h2{font-size:28px}.options-heading{margin-bottom:14px}.options-dialog .music-volume{min-height:28px}}
+@media(orientation:landscape) and (max-height:500px){body.mobile-selected .overlay.title-screen{display:flex;justify-content:center;align-items:flex-start;padding:10px 6%;gap:0}body.mobile-selected .title-screen #overlay-title>span{font-size:48px}body.mobile-selected .title-screen #overlay-title>small{font-size:11px;margin-top:5px}body.mobile-selected .title-screen #overlay-copy{display:none}body.mobile-selected .title-screen #play,body.mobile-selected .title-screen .menu-extras,body.mobile-selected .title-screen .save-card,body.mobile-selected .title-screen #title-mode-slot,body.mobile-selected .title-screen .fullscreen-suggestion{width:min(46vw,320px);max-width:100%;margin:3px 0}body.mobile-selected .title-screen #play{min-height:38px;padding:5px 9px;font-size:16px}body.mobile-selected .title-screen .menu-secondary{min-height:27px;padding:3px 6px;font-size:13px}body.mobile-selected .title-screen .save-card{padding:3px 7px;gap:2px}body.mobile-selected .title-screen .fullscreen-suggestion{font-size:10px;min-height:19px;margin:0;padding:0}body.mobile-selected .title-screen .input-mode-buttons button{min-height:33px}body.mobile-selected .overlay.paused-screen{justify-content:flex-start}body.mobile-selected .paused-screen .menu-secondary{min-height:32px;padding:5px 8px}body.mobile-selected .paused-screen #overlay-title>span{font-size:32px}body.mobile-selected .paused-screen #overlay-copy{margin:6px 0}body.mobile-selected .paused-screen .primary{min-height:40px}}
+@media(orientation:portrait){body.mobile-selected .overlay.title-screen{justify-content:center;padding:8vh 7% 4vh}body.mobile-selected .title-screen #title-mode-slot{width:min(100%,330px)}body.mobile-selected .title-screen .menu-extras{width:min(100%,330px)}body.mobile-selected .title-screen #overlay-title>span{font-size:58px}body.mobile-selected .title-screen #overlay-copy{margin:12px 0 18px}body.mobile-selected .overlay.paused-screen{justify-content:center;padding:6% 7%}}
+
+/* The keyboard legend and FPS diagnostic belong to live gameplay, not menus. */
+body:has(.overlay.title-screen:not([hidden])) .under-game,body:has(.overlay.paused-screen:not([hidden])) .under-game{visibility:hidden}
+.game-frame:has(.overlay:not([hidden])) .fps-monitor{visibility:hidden}

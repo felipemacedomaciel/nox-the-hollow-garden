@@ -34,11 +34,13 @@ test("aviso da aura aparece após o cálice e continua na entrada da gruta", asy
   await expect(page.locator("#reward-caption")).toContainText("sangue");
 });
 
-test("barra de sangue compacta continua indicando o valor", async ({ page }) => {
+test("quatro gotas de sangue mostram o valor e cada disparo", async ({ page }) => {
   await open(page); await collect(page);
-  await expect(page.locator("#blood-meter")).toHaveCSS("width", "150px");
+  await expect(page.locator(".blood-drop")).toHaveCount(4);
+  expect(await page.locator(".blood-drop").evaluateAll(es=>es.map(e=>e.dataset.fill))).toEqual(["100","100","100","100"]);
   await shoot(page, 75);
   await expect(page.locator("#blood-meter")).toHaveAttribute("aria-valuenow", "75");
+  expect(await page.locator(".blood-drop").evaluateAll(es=>es.map(e=>e.dataset.fill))).toEqual(["100","100","100","0"]);
 });
 
 test("coleta do cálice e tiros vermelhos/roxos funcionam pelo teclado real", async ({ page }) => {
@@ -97,4 +99,24 @@ test("absorção pausa e retoma, inclusive sem áudio e com efeitos reduzidos", 
   await page.keyboard.press("Escape");
   await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.state.player.bloodUnlocked)).toBe(true);
   await shoot(page, 75);
+});
+
+
+test("HUD rounds fractional blood percentages without changing model precision or the low warning", async ({page}) => {
+  await page.goto("/?lagoon=1&test=1");
+  await expect(page.locator("#play")).toBeEnabled({timeout:40000});
+  await page.locator("#play").click();
+  const observed=await page.evaluate(()=>{
+    const t=window.__NOX_TEST__,p=t.state.player,scene=t.game.scene.scenes[0];
+    t.game.loop.sleep();
+    return [29.99999999999999,25.00000001,24.99999999,0.00000001,99.99999999999999].map(raw=>{
+      p.blood=raw;scene.update(0,0);
+      return {raw, actual:p.blood, label:document.querySelector("#blood-meter").getAttribute("aria-valuenow"),width:document.querySelector("#blood-fill").style.width,drops:[...document.querySelectorAll(".blood-drop")].map(e=>Number(e.dataset.fill)),low:document.querySelector("#blood-status").classList.contains("blood-low")};
+    });
+  });
+  expect(observed.map(({label})=>label)).toEqual(["30","25","25","0","100"]);
+  expect(observed.map(({width})=>width)).toEqual(["30%","25%","25%","0%","100%"]);
+  expect(observed.map(({low})=>low)).toEqual([false,false,true,true,false]);
+  expect(observed.map(({drops})=>drops)).toEqual([[100,20,0,0],[100,0,0,0],[100,0,0,0],[0,0,0,0],[100,100,100,100]]);
+  for(const row of observed)expect(row.actual).toBe(row.raw);
 });

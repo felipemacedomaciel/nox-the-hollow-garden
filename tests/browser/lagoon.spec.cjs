@@ -108,14 +108,15 @@ test("rotas da gruta com combate resolvido na preparação", async ({ page }) =>
         right: c.getImageData(1439, right.y + 20, 1, 1).data[3],
         waterDepth: scene.lagoonArt.water.depth, shoreDepth: scene.lagoonArt.shore.depth,
         shoreVisible: scene.lagoonArt.shore.visible,
-        valveVisible: scene.lagoonArt.valve.visible,
+        valveVisible: scene.combatPool.some(im=>im.visible&&["prop-siphon-dormant","prop-siphon-active"].includes(im.texture.key)),
+        valveAligned:t.state.lagoon.valves.every(v=>scene.combatPool.some(im=>im.visible&&im.texture.key===(v.active?"prop-siphon-active":"prop-siphon-dormant")&&Math.abs(im.x-v.x)<1&&Math.abs(im.y-(v.y+8))<1)),
         passage: scene.lagoonArt.passage.texture.key,
         floor: scene.lagoonArt.passage.y + 300, bank: right.y };
     });
     expect(edges.left).toBe(255); expect(edges.right).toBe(255);
     expect(edges.waterDepth).toBeLessThan(edges.shoreDepth);
     expect(edges.shoreVisible).toBe(true);
-    expect(edges.valveVisible).toBe(room === 2 || room === 4);
+    expect(edges.valveVisible).toBe(room === 2 || room === 4); expect(edges.valveAligned).toBe(true);
     expect(edges.passage).toMatch(/^lagoon-tunnel-(open|blocked)$/);
     expect(edges.floor).toBe(edges.bank);
     await page.screenshot({ path: `artifacts/lagoon-${room + 1}.png`, fullPage: true });
@@ -230,19 +231,23 @@ test("o fundo não reutiliza sprites de plataformas; canal não tem bancos nem b
     floorIds: ["bank-left", "bank-right", "channel-shelf-a", "channel-shelf-b", "channel-shelf-c"] });
 });
 
-test("água tem superfície própria e o fundo sólido não é coberto pelo reservatório", async ({ page }) => {
+test("água tem superfície própria e o abrigo não tem piso submerso", async ({ page }) => {
   await open(page);
   const result = await page.evaluate(() => {
     const t = window.__NOX_TEST__, scene = t.game.scene.scenes[0], art = scene.lagoonArt;
     window.NoxModel.LAGOON.enter(t.state, 5);
     scene.update(1000, 0);
-    const floor = window.NoxModel.LAGOON.room(t.state).surfaces.find(p => p.id === "bed");
-    const data = art.shoreTexture.context.getImageData(floor.x + floor.width / 2, floor.y + 12, 1, 1).data;
+    const floors=window.NoxModel.platforms(t.state);
+    const data = art.shoreTexture.context.getImageData(720,750,1,1).data;
+    if(floors.some(f=>f.y>=t.state.lagoon.level))throw Error("Piso submerso");
+    const hits=t.state.hits;
+    t.advance({axis:1},165);
+    if(t.state.hits!==hits+1||t.state.player.y!==660)throw Error("Resgate na margem");
     return { floorAlpha: data[3], bodyY: art.water.y, level: t.state.lagoon.level,
       surfaceDepth: art.surface.depth, bodyDepth: art.water.depth,
       surfaceDrawn: art.surface.commandBuffer.length > 0 };
   });
-  expect(result.floorAlpha).toBe(255);
+  expect(result.floorAlpha).toBe(0);
   expect(result.bodyY).toBeGreaterThan(result.level);
   expect(result.surfaceDepth).toBeGreaterThan(result.bodyDepth);
   expect(result.surfaceDrawn).toBe(true);
@@ -338,4 +343,26 @@ test("mobs reativos carregam poses e passagem exige a derrota de todos", async (
     expect(result.passage).toBe("lagoon-tunnel-open");
   }
   expect(errors).toEqual([]);
+});
+
+
+test("Contra proteções novas, sangue real pelo teclado rompe antes de permitir dano", async ({page})=>{
+  await open(page);
+  for(const room of [9,10]){
+    const init=await page.evaluate(index=>{
+      const t=window.__NOX_TEST__,s=t.state,L=window.NoxModel.LAGOON;
+      L.enter(s,index);const e=s.lagoon.mobs[0];
+      e.action="recover";e.timer=10;e.hurt=0;
+      Object.assign(s.player,{x:e.x-130,y:e.y,previousY:e.y,vx:0,vy:0,facing:1,
+        grounded:true,invulnerable:5,blood:100,spitCooldown:0});
+      return {hp:e.hp,sealed:L.bloodShield(e),open:L.mobOpen(e)};
+    },room);
+    expect(init).toMatchObject({sealed:true,open:false});
+    await page.keyboard.press("x");
+    await expect.poll(()=>page.evaluate(()=>window.__NOX_TEST__.state.lagoon.mobs[0].bloodSealed)).toBe(false);
+    expect(await page.evaluate(()=>window.__NOX_TEST__.state.lagoon.mobs[0].hp)).toBe(init.hp);
+    await expect.poll(()=>page.evaluate(()=>window.__NOX_TEST__.state.player.spitCooldown)).toBe(0);
+    await page.keyboard.press("x");
+    await expect.poll(()=>page.evaluate(()=>window.__NOX_TEST__.state.lagoon.mobs[0].hp)).toBe(init.hp-1);
+  }
 });

@@ -16,7 +16,7 @@ test("cada mob da gruta recebe sangue na abertura e protege na guarda fechada", 
       seen.add(initial.kind);
       const s = start(room), e = s.lagoon.mobs.find(m => m.kind === initial.kind);
       s.lagoon.mobs = [e];
-      Object.assign(e, { action: "patrol", armorBroken: true, shielded: false, hurt: 0, breakTime: 0 });
+      Object.assign(e, { action: "patrol", armorBroken: true, shielded: false, bloodSealed: false, hurt: 0, breakTime: 0 });
       const hit = () => {
         const x = e.x, y = e.y - 15;
         return L.shootMob(s, (left, top, width, height) =>
@@ -46,7 +46,7 @@ test("projéteis reais acertam cada tipo de mob da gruta na abertura", () => {
       const s = start(room), e = s.lagoon.mobs.find(m => m.kind === initial.kind);
       s.lagoon.mobs = [e]; s.lagoon.valves = [];
       Object.assign(e, { x: 700, y: 400, home: 700, homeY: 400, action: "recover",
-        timer: 5, armorBroken: true, shielded: false, hurt: 0,
+        timer: 5, armorBroken: true, shielded: false, bloodSealed: false, hurt: 0,
         breakTime: e.kind === "parasite" ? 2 : 0 });
       const hp = e.hp;
       s.bloodShots = [{ x: 625, y: 385, vx: 720, vy: 0, facing: 1, age: 0, life: 1, impact: 0 }];
@@ -249,6 +249,7 @@ test("axolote exige aberturas, transforma e libera a saída após a morte", () =
   for (let i = 0; i < 6; i++) stomp();
   assert.equal(b.action, "death"); assert.equal(L.exitOpen(s), false);
   L.updateMobs(s, 3, () => {}, () => {});
+  assert.equal(L.exitOpen(s), false);Object.assign(s.player,{x:1240,y:660,grounded:true,vx:0,vy:0});for(let i=0;i<180;i++)M.step(s);assert.ok(s.player.parryUnlocked);
   assert.equal(L.exitOpen(s), true);
 });
 
@@ -328,7 +329,7 @@ test("todas as saidas exigem inimigos derrotados e mecanismos concluidos", () =>
     }
     if (q.axolote) {
       assert.equal(L.exitOpen(s), false);
-      q.axolote.action = "defeated";
+      q.axolote.action = "defeated";assert.equal(L.exitOpen(s),false);Object.assign(s.player,{x:1240,y:660,grounded:true,vx:0,vy:0});for(let i=0;i<180;i++)M.step(s);assert.ok(s.player.parryUnlocked);
     }
     assert.equal(L.exitOpen(s), true, `Sala ${room + 1}`);
   }
@@ -360,7 +361,7 @@ test("teleporte prepara cada sala jogavel com recursos e checkpoints corretos", 
     }
   }
   assert.throws(() => M.teleport(2, L.ROOMS.length), RangeError);
-  assert.throws(() => M.teleport(4, 0), RangeError);
+  assert.throws(() => M.teleport(5, 0), RangeError);
 });
 
 test("campanha liga o cenario inicial, o calice e a gruta", () => {
@@ -386,6 +387,7 @@ test("fim da campanha e reinicio preservam o fluxo dos dois capitulos", () => {
   const s = M.createMission(); M.start(s); L.enter(s, 16);
   s.lagoon.axolote.action = "defeated";
   for (const e of s.lagoon.mobs) { e.hp = 0; e.reacted = true; }
+  Object.assign(s.player,{x:1240,y:660,grounded:true,vx:0,vy:0});for(let i=0;i<180;i++)M.step(s);assert.ok(s.player.parryUnlocked);
   Object.assign(s.player, { x: 1380, y: 660 });
   L.after(s);
   assert.equal(s.mode, "won");
@@ -461,15 +463,14 @@ test("rotas elevadas das duas primeiras salas são percorríveis sem entrar na �
     assert.deepEqual([...visited], shelves.map(f => f.id));
   }
 });
-test("água rasa do abrigo reduz o avanço e mantém o chão submerso sólido", () => {
-  const wet = start(5), dry = start(5);
-  const bed = L.room(wet).surfaces.find(p => p.id === "bed");
-  Object.assign(wet.player, { x: 500, y: bed.y, grounded: true });
-  Object.assign(dry.player, { x: 120, y: 660, grounded: true });
-  advance(wet, 0.25, { axis: 1 }); advance(dry, 0.25, { axis: 1 });
-  assert.ok(wet.player.x - 500 < dry.player.x - 120);
-  assert.equal(wet.player.y, bed.y); assert.equal(wet.player.wet, true);
-  assert.equal(wet.player.hp, 5);
+test("abrigos sem piso submerso resgatam Nox em terra firme", () => {
+  for(const index of [5,11,15]){
+    const s=start(index);
+    assert.ok(!L.platforms(s).some(f=>f.y>=s.lagoon.level));
+    Object.assign(s.player,{x:690,y:720,grounded:false});
+    advance(s,.6);
+    assert.equal(s.hits,1);assert.equal(s.player.y,660);assert.equal(s.player.wet,false);
+  }
 });
 test("correnteza desloca Nox enquanto cai no canal, sem piso ou balsa fantasma", () => {
   const s = start(1);
@@ -679,17 +680,24 @@ test("pisão nas laterais visíveis acerta os dois mobs e a proteção rebate", 
   L.updateMobs(s, 0, () => {}, () => {});
   assert.equal(e.hp, 3); assert.ok(s.player.vy < 0);
 });
-test("caracol anuncia duas investidas e só então se expõe", () => {
-  const s = start(), e = s.lagoon.mobs[0]; s.lagoon.mobs = [e];
-  Object.assign(s.player, { x: 1100, y: 400, previousY: 400, vy: 0 }); e.timer = 0;
-  let attacks = 0, last = e.action;
-  for (let i = 0; i < 600 && e.action !== "recover"; i++) {
-    L.updateMobs(s, 1 / 120, () => {}, () => {});
-    if (e.action === "attack" && last !== "attack") attacks++;
-    if (e.action !== "recover") assert.equal(L.mobOpen(e), false);
-    last = e.action;
+test("caracois anunciam investidas inteiras, ritmos distintos, e descansam longe da porta",()=>{
+  for(const [room,expected] of [[0,1],[3,2],[4,1]]){
+    const s=start(room),e=s.lagoon.mobs.find(e=>e.kind==="armored-snail");s.lagoon.mobs=[e];
+    const bank=L.room(s).surfaces.find(f=>f.id==="bank-right");
+    assert.ok(e.minX>=bank.x+43&&e.maxX<=1190&&e.maxX-e.minX>=185);
+    Object.assign(s.player,{x:1000,y:400,previousY:400,vy:0});e.timer=0;
+    let counts=0,last=e.action,startX,lockedTarget;
+    for(let i=0;i<1000&&e.action!=="recover";i++){
+      L.updateMobs(s,1/120,()=>{},()=>{});
+      if(e.action==="windup"&&last!=="windup")lockedTarget=e.chargeTarget;
+      if(e.action==="attack"&&last!=="attack"){counts++;startX=e.x;assert.equal(e.chargeTarget,lockedTarget);}
+      if(e.action!=="attack"&&last==="attack")assert.ok(Math.abs(e.x-startX)>=150);
+      if(e.action!=="recover")assert.equal(L.mobOpen(e),false);
+      assert.ok(e.x>=e.minX&&e.x<=e.maxX);
+      last=e.action;
+    }
+    assert.equal(counts,expected);assert.equal(L.mobOpen(e),true);
   }
-  assert.equal(attacks, 2); assert.equal(L.mobOpen(e), true);
 });
 test("peixe dispara três bolhas e abre janela para contra-ataque", () => {
   const s = start(), e = s.lagoon.mobs[1]; s.lagoon.mobs = [e];
@@ -748,7 +756,7 @@ test("morcego anuncia, fixa alvo, mergulha e pousa em plataforma antes de abrir 
 });
 test("morcego protege durante voo, recebe pisão na recuperação e interrompe abertura", () => {
   const s = start(1), bat = s.lagoon.mobs[0];
-  const hit = () => { const head = bat.y - 55;
+  const hit = () => { const head = L.mobHead(bat);
     Object.assign(s.player, { x: bat.x + 50, y: head, previousY: head - 10, vy: 300, grounded: false });
     L.updateMobs(s, 0, () => {}, () => {}); };
   bat.action = "patrol"; bat.timer = 2; hit(); assert.equal(bat.hp, 2); assert.ok(s.player.vy < 0);
@@ -886,6 +894,7 @@ test("sentinela salta por plataformas e recebe sangue e pisões na abertura", ()
 test("parasita anuncia duas erupcoes e abre durante a recuperacao", () => {
   const s = start(14), e = s.lagoon.mobs[0];
   s.lagoon.mobs = [e];
+  e.bloodSealed = false;
   Object.assign(s.player, { x: 780, y: 660 });
   e.timer = 0;
   let hazards = 0, opened = false;
@@ -936,7 +945,7 @@ test("dash respeita a proteção e causa um dano na abertura de cada mob da grut
       Object.assign(s.player, { x: 650, y: 400, facing: 1, grounded: false, dashCooldown: 0 });
       M.step(s, { dashPressed: true }); advance(s, .1);
       assert.equal(e.hp, hp, `${e.kind}: protegido`);
-      Object.assign(e, { x: 700, y: 400, action: "recover", timer: 5, hurt: 0, armorBroken: true, shielded: false });
+      Object.assign(e, { x: 700, y: 400, action: "recover", timer: 5, hurt: 0, armorBroken: true, shielded: false, bloodSealed: false });
       Object.assign(s.player, { x: 650, y: 400, facing: 1, grounded: false, dashTime: 0, dashCooldown: 0, knockback: 0 });
       M.step(s, { dashPressed: true }); advance(s, .1);
       assert.equal(e.hp, hp - 1, `${e.kind}: abertura`);
@@ -972,7 +981,7 @@ test("dash acerta cada mob da gruta dos dois lados, pelo corpo e perto da cabeç
       for (const direction of [-1, 1]) for (const position of ["body", "head"]) {
         const s = start(room), e = s.lagoon.mobs.find(m => m.kind === initial.kind);
         s.lagoon.mobs = [e];
-        Object.assign(e, { x: 700, y: 400, home: 700, homeY: 400, hp: 3, action: "recover", timer: 5, hurt: 0, armorBroken: true, shielded: false });
+        Object.assign(e, { x: 700, y: 400, home: 700, homeY: 400, hp: 3, action: "recover", timer: 5, hurt: 0, armorBroken: true, shielded: false, bloodSealed: false });
         const y = position === "head" ? L.mobHead(e) - 12 : e.y - 10;
         Object.assign(s.player, { x: 700 - direction * 110, y, facing: direction, grounded: false, dashCooldown: 0, invulnerable: 0 });
         M.step(s, { dashPressed: true }); advance(s, .16);
@@ -1035,4 +1044,70 @@ test("uma onda que já saiu do apoio não acerta Nox", () => {
   s.lagoon.groundWaves.push(wave);
   L.updateMobs(s, 1/120, () => assert.fail("onda fora do apoio"), () => {});
   assert.equal(s.lagoon.groundWaves.length, 0);
+});
+
+
+test("sentinela tem checkpoint de entrada e não aparece em salas consecutivas", () => {
+  const indices = L.ROOMS.map((r,i) => r.mobs?.some(([kind]) => kind === "sentinel") ? i : -1).filter(i => i >= 0);
+  assert.ok(indices.length);
+  for (let i=0;i<indices.length;i++) {
+    assert.notEqual(indices[i] - indices[i-1], 1);
+    const s = start(indices[i]);
+    assert.equal(s.lagoonCheckpoint, indices[i]);
+    s.mode = "lost";
+    assert.equal(M.retry(s).lagoon.room, indices[i]);
+  }
+});
+
+
+test("proteções do Parasita e Artilheiro exigem sangue real antes de qualquer dano", () => {
+  for (const room of [9,10,14]) {
+    const s = start(room);
+    for (const e of s.lagoon.mobs) {
+      assert.equal(L.bloodShield(e), true, e.kind);
+      e.action = "recover"; e.timer = 5;
+      assert.equal(L.mobOpen(e), false, e.kind);
+      const hp = e.hp, y = e.y - 40, x = e.x;
+      Object.assign(s.player,{x:x-90,y:e.y,facing:1,grounded:true,dashCooldown:0,invulnerable:3});
+      M.step(s,{dashPressed:true}); advance(s,.10);
+      assert.equal(e.hp,hp,"dash não rompe proteção");
+      e.action="recover"; e.timer=5;
+      Object.assign(s.player,{x:x-180,dashTime:0,dashActive:false,vx:0});
+      // Simulate the true moving blood projectile, not direct mutation of HP.
+      s.bloodShots=[{x:x-70,y,vx:720,vy:0,facing:1,age:0,life:1,impact:0}];
+      advance(s,.15);
+      assert.equal(e.bloodSealed,false,e.kind);
+      assert.equal(e.hp,hp,"rompe proteção, sem dano grátis");
+      assert.equal(L.mobOpen(e),true,e.kind);
+      assert.equal(L.exitOpen(s),false,"não abre porta ao romper proteção");
+    }
+  }
+});
+test("a reserva é acionada quando falta sangue para romper proteções reativas",()=>{
+  for(const room of [9,10,14]){
+    const s=start(room);s.lagoon.valves=[];
+    s.player.blood=0;
+    const guard=s.lagoon.mobs[0];
+    assert.equal(L.bloodShield(guard),true);
+    advance(s,2);
+    assert.ok(s.player.blood>=25,"reserva alcançável, sala "+room);
+  }
+});
+
+
+test("Sentinela locks the announced landing for each separate leap before attacking",()=>{const s=start(8),e=s.lagoon.mobs[0],p=s.player;Object.assign(p,{x:790,y:660,grounded:true,vx:0,vy:0});e.timer=0;L.updateMobs(s,1/120,()=>{},()=>{});assert.equal(e.action,"windup");let x=e.jumpX,y=e.jumpY;assert.ok(Number.isFinite(x)&&Number.isFinite(y));p.x=1200;for(let i=0;i<120&&e.action==="windup";i++){L.updateMobs(s,1/120,()=>{},()=>{});assert.equal(e.jumpX,x);assert.equal(e.jumpY,y);}assert.equal(e.action,"leap");for(let i=0;i<260&&e.action==="leap";i++)L.updateMobs(s,1/120,()=>{},()=>{});assert.equal(e.x,x);assert.equal(e.y,y);assert.equal(e.action,"windup");x=e.jumpX;y=e.jumpY;p.x=200;for(let i=0;i<120&&e.action==="windup";i++){L.updateMobs(s,1/120,()=>{},()=>{});assert.equal(e.jumpX,x);assert.equal(e.jumpY,y);}assert.equal(e.action,"leap");});
+
+
+test("caracol dos sifões alterna corrida única e retorno duplo, sem redirecionar no aviso",()=>{
+  const s=start(4),e=s.lagoon.mobs.find(e=>e.kind==="armored-snail");s.lagoon.mobs=[e];
+  Object.assign(s.player,{x:970,y:400,previousY:400,vy:0});e.timer=0;
+  const attacks=[];let n=0,previous=e.action,target=null;
+  for(let tick=0;tick<1800&&attacks.length<2;tick++){
+    L.updateMobs(s,1/120,()=>{},()=>{});
+    if(e.action==="windup"&&previous!=="windup"){target=e.chargeTarget;s.player.x=e.facing<0?1200:960;}
+    if(e.action==="attack"&&previous!=="attack"){assert.equal(e.chargeTarget,target);n++;}
+    if(e.action==="recover"&&previous!=="recover"){attacks.push(n);n=0;s.player.x=970;}
+    previous=e.action;
+  }
+  assert.deepEqual(attacks,[1,2]);
 });

@@ -33,6 +33,7 @@ module.exports = function control(s) {
   }
   const moth = s.enemies.find(e => e.hp > 0);
   if (moth) return {
+    dashPressed: p.dashCooldown <= 0 && Math.abs(p.x - moth.x) < 250 && Math.abs(p.y - moth.y) < 80 && (p.x < moth.x ? p.facing > 0 : p.facing < 0),
     axis: axis(p.y > 552 ? 1050 : moth.x),
     jumpPressed: p.grounded && (p.y === 552 || p.x > 1005 && p.x < 1170),
   };

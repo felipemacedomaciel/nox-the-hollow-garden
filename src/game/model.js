@@ -4,14 +4,16 @@
 
   const Tower = root.NoxTowerModel || (typeof module !== "undefined" && module.exports ? require("./tower.js") : null);
 
+  const Abyss = root.NoxAbyssModel || (typeof module !== "undefined" && module.exports ? require("./abyss.js") : null);
   const C = Object.freeze({
     width: 1440, height: 810, ground: 660, left: 62, right: 1378,
     speed: 340, gravity: 2200, jump: 830, bounce: 760,
-    dashSpeed: 1100, dashDuration: 0.2, dashCooldown: 0.8,
+    dashSpeed: 880, dashDuration: 0.2, dashCooldown: 0.8,
     playerHP: 5, bossHP: 8, bossHead: 132, deathDuration: 2.3,
   });
-  const BLOOD = Object.freeze({ max: 100, cost: 25, restore: 10, cast: 0.4, discharge: 0.2,
-    cooldown: 0.55, speed: 720, life: 0.85, absorption: 2.4 });
+  const ABILITIES = Object.freeze({ parryWindow:.25, parryPose:.36, parryReachX:58, parryReachY:57, parryCooldown:.85, parrySuccessCooldown:.38, parryBlood:15, doubleJump:730, absorption:1.3 });
+  const BLOOD = Object.freeze({ max: 100, cost: 25, restore: 8, cast: 0.4, discharge: 0.2,
+    cooldown: 0.55, speed: 828, life: 0.85, absorption: 2.4 });
   const PLATFORMS = Object.freeze([
     Object.freeze({ x: 250, y: 552, width: 190 }),
     Object.freeze({ x: 1000, y: 552, width: 190 }),
@@ -26,6 +28,8 @@
     { name: "Contrapeso das raízes", corruption: 0.63, puzzle: "counterweight", enemies: [] },
     { name: "Pátio do Carcereiro", corruption: 0.75, enemies: [["carcereiro", 880, 660]] },
     { name: "Coração do viveiro", corruption: 0.87, puzzle: "resonance", pulseDuration: 22, enemies: [["fungo", 720, 660], ["mariposa", 1080, 492]] },
+    { name: "Corredor das raízes", corruption: 0.9, enemies: [["broto", 760, 660]] },
+    { name: "Átrio dos esporos", corruption: 0.92, enemies: [["mariposa", 1030, 492]] },
     { name: "Última luz", corruption: 0.94, enemies: [] },
     { name: "Estufa das raízes", corruption: 1, enemies: [] },
   ]);
@@ -43,18 +47,19 @@
     [{ x: 280, y: 552, width: 190 }, { x: 610, y: 490, width: 170 },
       { x: 1000, y: 552, width: 190 }],
     PLATFORMS,
-    [{ x: 250, y: 552, width: 190 }, { x: 570, y: 450, width: 180 },
-      { x: 810, y: 540, width: 150 }, { x: 1000, y: 552, width: 190 }],
+    [{ x: 280, y: 552, width: 170 }, { x: 990, y: 535, width: 170 }],
     PLATFORMS,
+    [{ x: 320, y: 555, width: 170 }, { x: 970, y: 515, width: 160 }],
+    [{ x: 270, y: 550, width: 180 }, { x: 650, y: 475, width: 165 }, { x: 1050, y: 550, width: 160 }],
     [{ x: 380, y: 570, width: 210 }, { x: 850, y: 510, width: 210 }],
     PLATFORMS,
   ].map(layout => Object.freeze(layout.map(p => Object.freeze(p)))));
   const ENEMIES = Object.freeze({
-    broto: { texture: "broto-corrompido", hp: 2, head: 63, scale: 0.38, width: 384, height: 320 },
-    mariposa: { texture: "mariposa-de-esporos", hp: 1, head: 67, scale: 0.35, width: 384, height: 320 },
-    fungo: { texture: "fungo-oco", hp: 2, head: 86, scale: 0.38, width: 384, height: 320 },
-    larva: { texture: "larva-espinhosa", hp: 3, head: 56, scale: 0.36, width: 448, height: 320 },
-    carcereiro: { texture: "carcereiro-corrompido", hp: 4, head: 101, scale: 0.44, width: 384, height: 320 },
+    broto: { texture: "broto-corrompido", hp: 2, head: 63, bodyHalf: 42, stompHalf: 43, scale: 0.38, width: 384, height: 320 },
+    mariposa: { texture: "mariposa-de-esporos", hp: 1, head: 67, bodyHalf: 36, stompHalf: 40, scale: 0.35, width: 384, height: 320 },
+    fungo: { texture: "fungo-oco", hp: 2, head: 86, bodyHalf: 39, stompHalf: 43, scale: 0.38, width: 384, height: 320 },
+    larva: { texture: "larva-espinhosa", hp: 3, head: 56, bodyHalf: 49, stompHalf: 49, scale: 0.36, width: 448, height: 320 },
+    carcereiro: { texture: "carcereiro-corrompido", hp: 4, head: 101, bodyHalf: 52, stompHalf: 50, scale: 0.44, width: 384, height: 320 },
   });
   const BULB = Object.freeze({ x: 690, y: 396 });
   const BULBS = Object.freeze([{ x: 350, y: 520 }, BULB, { x: 1090, y: 520 }]);
@@ -80,7 +85,7 @@
       player: {
         x: 320, y: C.ground, previousY: C.ground, vx: 0, vy: 0, facing: 1,
         hp: C.playerHP, grounded: true, coyote: 0.11, jumpBuffer: 0, dropThroughY: null,
-        bloodUnlocked: false, extraShield: false, extraShieldCooldown: 0, blood: BLOOD.max, spitTime: 0, spitCooldown: 0, spitFired: false, spitFacing: 1,
+        parryUnlocked:false, doubleJumpUnlocked:false, parryTime:0, parryPoseTime:0, parryCooldown:0, airJumpUsed:false, bloodUnlocked: false, extraShield: false, extraShieldCooldown: 0, blood: BLOOD.max, spitTime: 0, spitCooldown: 0, spitFired: false, spitFacing: 1,
         dashTime: 0, dashCooldown: 0, dashActive: false, dashSerial: 0, dashPreviousX: 320, invulnerable: 0, knockback: 0, stepDistance: 0,
       },
       boss: {
@@ -116,6 +121,7 @@
 
   function retry(s) {
     if (s.campaign && s.mode === "won") return createMission();
+    if (s.abyss) { const next=createMission(); next.campaign=s.campaign; Abyss.enter(next,s.abyssCheckpoint??0); next.events=[]; return preserveAbilities(s,next); }
     if (s.tower) {
       const next = createMission(s.checkpoint, s.restReached);
       next.lagoonCheckpoint = s.lagoonCheckpoint;
@@ -126,12 +132,12 @@
       Tower.enter(next, next.towerCheckpoint);
       next.tower.resetSerial = s.tower.resetSerial + 1;
       next.events = [];
-      return next;
+      return preserveAbilities(s,next);
     }
     if (s.lagoon) {
       const next = createLagoonPreview(s.lagoonCheckpoint || 0);
       next.campaign = !!s.campaign;
-      return next;
+      return preserveAbilities(s,next);
     }
     const next = s.journey ? createMission(s.mode !== "won" && s.checkpoint, s.mode !== "won" && s.restReached) : create();
     next.rewards = s.rewards;
@@ -146,6 +152,63 @@
     emit(s, "chaliceDrop", x, C.ground - 60);
   }
 
+  function preserveAbilities(from,to) {
+    to.player.parryUnlocked=!!from.player.parryUnlocked; to.player.doubleJumpUnlocked=!!from.player.doubleJumpUnlocked;
+    to.player.parryTime=to.player.parryPoseTime=to.player.parryCooldown=0;to.player.airJumpUsed=false;
+    return to;
+  }
+  function updateAbilityReward(s, ability, dt) {
+    const p=s.player, key=ability==="parry"?"parryUnlocked":"doubleJumpUnlocked";
+    if(p[key]||s.mode!=="playing") return;
+    if(!s.abilityReward){if(s.lagoon){s.lagoon.shots=[];s.lagoon.groundWaves=[];s.lagoon.hazards=[];}if(s.tower){s.tower.shots=[];s.tower.crab.shots=[];}s.abilityReward={ability,x:1240,y:660,stage:"available",time:0};emit(s,"abilityChaliceDrop",1240,660,{ability});}
+    const q=s.abilityReward;q.time+=dt;
+    if(q.stage==="available"&&Math.abs(p.x-q.x)<55&&Math.abs(p.y-q.y)<75){
+      q.stage="absorbing";q.time=0;p.vx=p.dashTime=p.spitTime=p.jumpBuffer=p.parryTime=p.parryPoseTime=0;p.dashActive=false;
+      emit(s,"abilityChalicePickup",q.x,q.y-45,{ability});
+    }
+    if(q.stage==="absorbing"&&q.time>=ABILITIES.absorption){
+      q.stage="claimed";q.time=0;p[key]=true;p.blood=BLOOD.max;p.airJumpUsed=false;emit(s,"abilityAwaken",q.x,q.y-45,{ability});
+    }
+  }
+  // A fixed emitter is independent of living enemies. Missed shots repeat
+  // so killing the last shooter or falling cannot strand the player.
+  function updateEcho(s,q,dt) {
+    const a=q.echo,p=s.player;
+    if(!a || a.complete)return;
+    const z=q.shots.find(z=>z.echo);
+    if(z){
+      if(z.reflected && (z.x-a.x)*a.dir<=23){
+        a.complete=true; z.life=0;
+        emit(s,"echoSolved",a.x,a.y);
+      }
+      return;
+    }
+    if(Math.abs(p.y-a.y-40)>65 || (p.x-a.x)*a.dir<65 ||
+       Math.abs(p.x-a.x)>400 || (s.tower && q.mobs.some(e=>e.hp>0))){
+      a.charge=0;return;
+    }
+    a.charge+=dt;
+    if(a.charge>=1.05){
+      a.charge=0;
+      q.shots.push({kind:s.tower?"shard":"ember",echo:true,x:a.x,y:a.y,
+        vx:a.dir*a.speed,vy:0,age:0,life:1.4});
+      emit(s,"spore",a.x,a.y);
+    }
+  }
+
+  function reflect(s, shot, oldX=shot?.x, oldY=shot?.y) {
+    const p=s.player;
+    if(!p.parryUnlocked||p.parryTime<=0||!shot.kind||shot.life<=0||shot.reflected||p.dashActive||p.knockback>0||s.mode!=="playing")return false;
+    // Intercept using the swept projectile center crossing the visible water veil.
+    // A normal body hit is no longer needed before a successful defense.
+    const ax=(oldX-p.x)/ABILITIES.parryReachX,ay=(oldY-(p.y-42))/ABILITIES.parryReachY,dx=(shot.x-oldX)/ABILITIES.parryReachX,dy=(shot.y-oldY)/ABILITIES.parryReachY;
+    const denom=dx*dx+dy*dy,t=denom>0?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/denom)):0;
+    if((ax+dx*t)**2+(ay+dy*t)**2>1)return false;
+    p.parryTime=0;p.parryPoseTime=.18;p.parryCooldown=ABILITIES.parrySuccessCooldown;p.blood=Math.min(BLOOD.max,p.blood+ABILITIES.parryBlood);if(s.tower?.practice)s.tower.practice.successes++;
+    shot.reflected=true;shot.vx=-shot.vx;shot.vy=-shot.vy;shot.life=.85;
+    emit(s,"parrySuccess",shot.x,shot.y,{direction:Math.sign(shot.vx)||p.facing});
+    return true;
+  }
   function createRewardPreview() {
     const s = create();
     s.rewards = true;
@@ -165,22 +228,25 @@
 
   // Build a clean playable state for a selected campaign room.
   function teleport(chapter, room) {
-    const rooms = chapter === 1 ? ROOMS : chapter === 2 ? Lagoon.ROOMS : chapter === 3 ? Tower.ROOMS : null;
+    const rooms = chapter === 1 ? ROOMS : chapter === 2 ? Lagoon.ROOMS : chapter === 3 ? Tower.ROOMS : chapter === 4 ? Abyss.ROOMS : null;
     if (!rooms || !Number.isInteger(room) || room < 0 || room >= rooms.length)
       throw new RangeError("Sala indisponível.");
     const s = createMission();
     s.shortEntrance = true;
+    s.player.parryUnlocked=chapter>=3;s.player.doubleJumpUnlocked=chapter>=4;
     if (chapter === 1) {
       s.checkpoint = room >= CHECKPOINT_ROOM;
       s.restReached = room >= REST_ROOM;
       enterRoom(s, room);
-    } else if (chapter === 3) { s.towerCheckpoint = Tower.checkpointFor(room); Tower.enter(s, room); } else {
+    } else if (chapter === 4) { Abyss.enter(s,room); } else if (chapter === 3) { s.towerCheckpoint = Tower.checkpointFor(room); Tower.enter(s, room); } else {
       for (let i = 0; i <= room; i++) if (rooms[i].checkpoint) s.lagoonCheckpoint = i;
       Lagoon.enter(s, room);
     }
     s.events = [];
     return s;
   }
+
+  function createParryPractice(){const s=teleport(3,3);Tower.practice(s);s.events=[];return s;}
 
   function enterRoom(s, room) {
     s.room = room;
@@ -231,16 +297,16 @@
     }
   }
 
-  const inBossRoom = s => !s.tower && !s.lagoon && (!s.journey || s.room === BOSS_ROOM);
+  const inBossRoom = s => !s.abyss && !s.tower && !s.lagoon && (!s.journey || s.room === BOSS_ROOM);
   // The first battle leaves permanent visual scars, independent of HP or the chalice.
-  const noxWorn = s => !!(s.lagoon || s.tower || s.reward ||
+  const noxWorn = s => !!(s.abyss || s.lagoon || s.tower || s.reward ||
     (inBossRoom(s) && s.boss.hp <= 0 && s.boss.deathTime >= C.deathDuration));
   const entranceActive = s => !!s.entrance && s.entrance.time < s.entrance.duration;
-  const corruption = s => s.tower ? 0.65 : s.lagoon ? 0.08 : s.journey ? ROOMS[s.room].corruption : 1;
-  const exitOpen = s => s.tower ? Tower.exitOpen(s) : s.lagoon ? Lagoon.exitOpen(s) : s.journey && s.room < BOSS_ROOM &&
+  const corruption = s => s.abyss ? 1 : s.tower ? 0.65 : s.lagoon ? 0.08 : s.journey ? ROOMS[s.room].corruption : 1;
+  const exitOpen = s => s.abyss ? Abyss.exitOpen(s) : s.tower ? Tower.exitOpen(s) : s.lagoon ? Lagoon.exitOpen(s) : s.journey && s.room < BOSS_ROOM &&
     s.enemies.every(e => e.hp <= 0) && (!s.puzzle || s.gateOpen);
-  const roomPlatforms = s => s.tower ? Tower.ROOMS[s.tower.room].floors : s.lagoon ? Lagoon.roomPlatforms(s) : s.journey ? ROOM_FLOORS[s.room] : PLATFORMS;
-  const platforms = s => s.tower ? Tower.platforms(s) : s.lagoon ? Lagoon.platforms(s) : s.puzzle?.type === "counterweight" ? [
+  const roomPlatforms = s => s.abyss ? Abyss.platforms(s) : s.tower ? Tower.ROOMS[s.tower.room].floors : s.lagoon ? Lagoon.roomPlatforms(s) : s.journey ? ROOM_FLOORS[s.room] : PLATFORMS;
+  const platforms = s => s.abyss ? Abyss.platforms(s) : s.tower ? Tower.platforms(s) : s.lagoon ? Lagoon.platforms(s) : s.puzzle?.type === "counterweight" ? [
     ...roomPlatforms(s),
     { x: s.puzzle.crateX - 32, y: COUNTERWEIGHT.crateTop, width: 64 },
     { x: COUNTERWEIGHT.liftX, y: s.puzzle.liftY, width: COUNTERWEIGHT.liftWidth },
@@ -276,10 +342,10 @@
     if (Math.abs(e.x - e.escapeX) < 1 || e.timer <= 0) {
       e.x = e.homeX = e.escapeX;
       e.facing = s.player.x < e.x ? -1 : 1;
-      if (e.kind === "carcereiro") enemyAction(e, "defend", 0.65);
+      if (e.kind === "carcereiro") enemyAction(e, "defend", 0.5);
       else {
         e.bursts = e.kind === "larva" ? 2 : 1;
-        e.targetX = clamp(s.player.x, 180, 1240);
+        e.targetX = e.kind === "fungo" ? clamp(clamp(s.player.x,e.x-203.5,e.x+203.5),180,1240) : clamp(s.player.x,180,1240);
         enemyAction(e, "windup", e.kind === "larva" ? 0.85 : 0.72);
         emit(s, "enemyWarning", e.x, e.y - ENEMIES[e.kind].head);
       }
@@ -290,13 +356,16 @@
     const p = s.player;
     s.roomTime += dt;
     for (const e of s.enemies) {
-      if (enemyOpen(e) && Lagoon.dashTouches(p, e, 42, ENEMIES[e.kind].head)) {
+      if (enemyOpen(e) && Lagoon.dashTouches(p, e, ENEMIES[e.kind].bodyHalf, ENEMIES[e.kind].head)) {
         e.lastDashHit = p.dashSerial;
         e.dashContactGrace = p.dashTime + 0.55;
         e.hp--; e.hurt = 0.45;
         emit(s, "enemyStomp", e.x, e.y - ENEMIES[e.kind].head);
         if (e.hp === 0) { s.kills++; emit(s, "enemyDeath", e.x, e.y); }
-        else enemyRecoil(s, e);
+        else {
+          Lagoon.stopDashOnHit(p, e.x, ENEMIES[e.kind].bodyHalf, e.hp);
+          enemyRecoil(s, e);
+        }
       }
       e.dashContactGrace = Math.max(0, (e.dashContactGrace || 0) - dt);
       e.previousY = e.y;
@@ -336,7 +405,7 @@
       } else if (e.kind === "fungo") {
         if (e.action === "patrol" && e.timer <= 0 && Math.abs(p.x - e.x) < 720) {
           e.facing = p.x < e.x ? -1 : 1;
-          e.targetX = clamp(p.x, 180, 1240);
+          e.targetX = clamp(clamp(p.x, e.x - 203.5, e.x + 203.5), 180, 1240);
           enemyAction(e, "windup", 0.72);
           emit(s, "enemyWarning", e.x, e.y - 80);
         } else if (e.action === "windup" && e.timer <= 0) {
@@ -358,27 +427,29 @@
         } else if (e.action === "recover" && e.timer <= 0) enemyAction(e, "patrol", 0.55);
       } else if (e.kind === "carcereiro") {
         if (e.action === "patrol") {
-          e.x += e.facing * 32 * dt;
+          e.x += e.facing * 50 * dt;
           if (Math.abs(e.x - e.homeX) > 110) e.facing *= -1;
           if (e.timer <= 0 && Math.abs(p.x - e.x) < 850) {
             e.facing = p.x < e.x ? -1 : 1;
-            enemyAction(e, "defend", 0.65);
+            enemyAction(e, "defend", 0.5);
           }
         } else if (e.action === "defend" && e.timer <= 0) {
           const dx = p.x - e.x, dy = p.y - 44 - (e.y - 58), length = Math.max(1, Math.hypot(dx, dy));
-          e.aimX = dx / length; e.aimY = dy / length; e.fired = false;
-          enemyAction(e, "throw", 0.85);
+          // Lock both the throw direction and the visible hand at the same instant.
+          e.facing = dx < 0 ? -1 : 1;
+          e.aimX = dx / length; e.aimY = dy / length; e.fired = 0;
+          enemyAction(e, "throw", 1.05);
           emit(s, "enemyWarning", e.x, e.y - 100);
         } else if (e.action === "throw") {
-          if (e.age >= 0.5 && !e.fired) {
-            e.fired = true;
+          if (e.fired < 3 && e.age >= 0.3 + e.fired * 0.19) {
+            e.fired++;
             s.projectiles.push({ kind: "dagger", x: e.x + e.facing * 35, y: e.y - 58, vx: e.aimX * 430, vy: e.aimY * 430, life: 3.2, impact: 0, age: 0 });
             emit(s, "dagger", e.x, e.y - 58);
           }
           if (e.timer <= 0) enemyAction(e, "recover", 1.9);
         } else if (e.action === "recover" && e.timer <= 0) enemyAction(e, "patrol", 0.55);
       } else {
-        e.facing = p.x < e.x ? -1 : 1;
+        if(e.action !== "shoot") e.facing = p.x < e.x ? -1 : 1;
         // Patrol and recovery travel continuously; warning/fire hold position.
         // Bounded velocity avoids a snap when leaving the stationary windup.
         if (e.action !== "shoot") {
@@ -408,7 +479,7 @@
       }
       const head = e.y - ENEMIES[e.kind].head;
       const previousHead = e.previousY - ENEMIES[e.kind].head;
-      if (Math.abs(p.x - e.x) <= 43 && p.vy > 0 && p.vy - e.vy > 0 &&
+      if (Math.abs(p.x - e.x) <= ENEMIES[e.kind].stompHalf && p.vy > 0 && p.vy - e.vy > 0 &&
           p.previousY <= previousHead + 10 && p.y >= head - 2 && p.y < head + 30) {
         const open = enemyOpen(e);
         p.y = head - 2;
@@ -427,7 +498,7 @@
           p.knockback = 0.2;
           emit(s, "enemyGuard", e.x, head);
         }
-      } else if (e.dashContactGrace <= 0 && Math.abs(p.x - e.x) < 49 && p.y > head + 12 && p.y - 88 < e.y - 5) {
+      } else if (e.dashContactGrace <= 0 && Math.abs(p.x - e.x) < ENEMIES[e.kind].bodyHalf + 7 && p.y > head + 12 && p.y - 88 < e.y - 5) {
         damagePlayer(s, e.x);
       }
       if (s.mode !== "playing") return;
@@ -435,6 +506,7 @@
     for (const shot of s.projectiles) {
       shot.age += dt;
       shot.life -= dt;
+      if (shot.life <= 0) continue;
       if (shot.impact > 0) { shot.impact += dt; continue; }
       shot.x += shot.vx * dt; shot.y += shot.vy * dt;
       const hit = Math.abs(p.x - shot.x) < 28 && shot.y > p.y - 86 && shot.y < p.y;
@@ -556,7 +628,7 @@
     if (p.invulnerable > 0 || p.dashActive || s.mode !== "playing") return false;
     Lagoon.consumeShield(p);
     s.hits++;
-    p.invulnerable = 1.45;
+    p.invulnerable = 1.45;p.parryTime=p.parryPoseTime=0;
     p.knockback = 0.24;
     p.vx = (p.x < sourceX ? -1 : 1) * 390;
     p.vy = -340;
@@ -570,12 +642,12 @@
     return true;
   }
 
-  function stomp(s, ranged = false) {
+  function hitFlower(s, attack) {
     const p = s.player, b = s.boss;
     if (!headOpen(s)) return false;
     b.hp--;
     b.hurt = 0.58;
-    if (!ranged) {
+    if (attack === "stomp") {
       p.y = b.y - C.bossHead;
       p.vy = -C.bounce;
       p.grounded = false; p.coyote = 0; p.dashTime = 0;
@@ -583,7 +655,7 @@
       p.invulnerable = Math.max(p.invulnerable, 0.26);
       s.stomps++; restoreBlood(s);
     }
-    emit(s, ranged ? "bloodHit" : "stomp", b.x, b.y - C.bossHead);
+    emit(s, attack, b.x, b.y - C.bossHead);
     if (b.hp <= 0) {
       s.mode = "dying";
       s.waves = [];
@@ -694,7 +766,9 @@
     b.x = clamp(b.x + b.vx * dt, 175, 1265);
   }
 
+  const groundFloor = Object.freeze({ x: 0, y: C.ground, width: C.width });
   function updatePlayer(s, input, dt) {
+    const supports = platforms(s);
     const p = s.player;
     const water = s.lagoon ? Lagoon.contact(s, p) : null;
     const wasGrounded = p.grounded;
@@ -704,11 +778,14 @@
     p.invulnerable = Math.max(0, p.invulnerable - dt);
     p.knockback = Math.max(0, p.knockback - dt);
     p.dashCooldown = Math.max(0, p.dashCooldown - dt);
+    const wasParry=p.parryTime>0;p.parryTime=Math.max(0,p.parryTime-dt);if(p.parryTime<1e-6)p.parryTime=0;p.parryPoseTime=Math.max(0,(p.parryPoseTime||0)-dt);p.parryCooldown=Math.max(0,p.parryCooldown-dt);if(wasParry&&p.parryTime<=0&&s.tower?.practice)emit(s,"parryMiss",p.x,p.y-42);
+    if(p.grounded)p.airJumpUsed=false;
+    if(input.parryPressed&&p.parryUnlocked&&p.parryCooldown<=0&&!p.dashActive&&p.knockback<=0&&p.spitTime<=0&&!input.shootPressed&&!input.dashPressed){p.parryTime=ABILITIES.parryWindow;p.parryPoseTime=ABILITIES.parryPose;p.parryCooldown=ABILITIES.parryCooldown;emit(s,"parry",p.x,p.y-45,{direction:p.facing});}
     p.coyote = p.grounded ? 0.11 : Math.max(0, p.coyote - dt);
     if (input.dropPressed && p.grounded && p.y < C.ground - 0.1 &&
-        platforms(s).some(floor => !floor.solid && floor.y === p.y && p.x + 19 > floor.x && p.x - 19 < floor.x + floor.width)) {
+        supports.some(floor => !floor.solid && floor.y === p.y && p.x + 19 > floor.x && p.x - 19 < floor.x + floor.width)) {
       p.dropThroughY = p.y;
-      if (s.tower) p.dropThroughId = p.towerSupport || platforms(s).find(f => f.y === p.y && p.x + 19 > f.x && p.x - 19 < f.x + f.width)?.id;
+      if (s.tower) p.dropThroughId = p.towerSupport || supports.find(f => f.y === p.y && p.x + 19 > f.x && p.x - 19 < f.x + f.width)?.id;
       p.grounded = false;
       p.coyote = 0;
       p.vy = 60;
@@ -717,6 +794,7 @@
     if (input.axis && p.knockback <= 0 && p.dashTime <= 0) p.facing = Math.sign(input.axis);
 
     if (input.dashPressed && p.dashCooldown <= 0 && p.knockback <= 0) {
+      p.parryTime=p.parryPoseTime=0;
       p.dashSerial++;
       p.dashTime = C.dashDuration;
       p.dashCooldown = C.dashCooldown;
@@ -739,13 +817,15 @@
         p.coyote = 0;
         p.jumpBuffer = 0;
         emit(s, "jump", p.x, p.y);
+      } else if(input.jumpPressed&&p.doubleJumpUnlocked&&!p.airJumpUsed&&!p.grounded&&p.coyote<=0&&p.knockback<=0&&(!s.abyss||p.y<Abyss.LAVA)){
+        p.airJumpUsed=true;p.vy=-ABILITIES.doubleJump;p.jumpBuffer=0;p.dropThroughY=null;p.dropThroughId=null;emit(s,"doubleJump",p.x,p.y);
       }
       if (input.jumpReleased && p.vy < -330) p.vy = -330;
       p.vy = Math.min(1100, p.vy + C.gravity * dt);
     }
-    p.x = clamp(p.x + p.vx * dt, C.left, C.right);
+    p.x = clamp(p.x + p.vx * dt, C.left, s.abyss ? Abyss.right(s) : C.right);
     p.y += p.vy * dt;
-    if (s.lagoon) for (const floor of platforms(s)) {
+    if (s.lagoon) for (const floor of supports) {
       if (!floor.solid || p.previousY <= floor.y + 0.1 || p.y <= floor.y + 0.1) continue;
       // Solid walls need enough clearance for the artwork's head/shoulders;
       // the narrower foot span remains appropriate for landing on ledges.
@@ -772,7 +852,7 @@
     }
     p.grounded = false;
     let surface = null;
-    const floors = (s.lagoon || s.tower) ? platforms(s) : [{ x: 0, y: C.ground, width: C.width }, ...platforms(s)];
+    const floors = (s.lagoon || s.tower || s.abyss) ? supports : [groundFloor, ...(s.puzzle?.type === "counterweight" ? platforms(s) : supports)];
     for (const floor of floors) {
       if ((floor.y === p.dropThroughY || (s.tower && floor.id === p.dropThroughId)) && p.previousY < floor.y + 20) continue;
       if (p.vy >= 0 && p.previousY <= Math.max(floor.y, floor.previousY ?? floor.y) + 0.1 && p.y >= floor.y &&
@@ -783,7 +863,7 @@
     if (surface) {
       p.y = surface.y;
       p.vy = 0;
-      p.grounded = true;
+      p.grounded = true;p.airJumpUsed=false;
       if (!wasGrounded) emit(s, "land", p.x, p.y);
     }
     if (p.dropThroughY !== null && p.y >= p.dropThroughY + (s.tower ? 25 : 20)) { p.dropThroughY = null; p.dropThroughId = null; }
@@ -797,18 +877,26 @@
     const p = s.player, b = s.boss;
     const head = b.y - C.bossHead;
     const previousHead = b.previousY - C.bossHead;
+    // The dash must cross the flower, not the roots. It never triggers a stomp bounce.
+    if (headOpen(s) && Lagoon.dashOpening(p, b.x, head, 57)) {
+      b.dashGrace = p.dashTime + .55;
+      hitFlower(s, "enemyStomp");
+      Lagoon.stopDashOnHit(p, b.x, 57, b.hp);
+    }
+    b.dashGrace = Math.max(0, (b.dashGrace || 0) - dt);
     // Swept feet test against the moving head. Side contact is not a stomp.
-    if (Math.abs(p.x - b.x) < 76 && p.vy - b.vy > 0 &&
+    if (!b.dashGrace && Math.abs(p.x - b.x) < 76 && p.vy - b.vy > 0 &&
         p.previousY <= previousHead + 18 && p.y >= head - 2 && p.y <= head + 35) {
-      if (headOpen(s)) stomp(s);
+      if (headOpen(s)) hitFlower(s, "stomp");
       else deflect(s);
-    } else if (Math.abs(p.x - b.x) < 104 && p.y > b.y - 111 && p.y - 88 < b.y - 8) {
+    } else if (!b.dashGrace && Math.abs(p.x - b.x) < 104 && p.y > b.y - 111 && p.y - 88 < b.y - 8) {
       damagePlayer(s, b.x);
     }
     if (s.mode !== "playing") return;
     for (const wave of s.waves) {
       wave.x += wave.direction * (b.phase === 2 ? 410 : 335) * dt;
       wave.life -= dt;
+      if (wave.life <= 0) continue;
       if (Math.abs(p.x - wave.x) < 38 && p.y > C.ground - 27 && p.y - 88 < C.ground) {
         damagePlayer(s, wave.x);
       }
@@ -896,14 +984,15 @@
       shot.age += dt;
       if (shot.impact > 0) { shot.impact += dt; continue; }
       shot.life -= dt;
+      if (shot.life <= 0) { shot.impact = dt; emit(s, "bloodImpact", shot.x, shot.y); continue; }
       const previousX = shot.x;
       shot.vy += 80 * dt; shot.x += shot.vx * dt; shot.y += shot.vy * dt;
       const overlaps = (x, y, width, height) =>
         Math.max(previousX, shot.x) + 10 >= x && Math.min(previousX, shot.x) - 10 <= x + width &&
         shot.y + 10 >= y && shot.y - 10 <= y + height;
-      let hit = s.lagoon ? Lagoon.shootValve(s, shot, previousX) || Lagoon.shootMob(s, overlaps, shot) : s.tower ? Tower.shoot(s, overlaps) || Tower.shootMob(s, overlaps) : false;
+      let hit = s.abyss ? Abyss.shoot(s,overlaps,shot) : s.lagoon ? Lagoon.shootValve(s, shot, previousX) || Lagoon.shootMob(s, overlaps, shot) : s.tower ? Tower.shoot(s, overlaps) || Tower.shootMob(s, overlaps) : false;
       for (const e of s.enemies || []) {
-        if (hit || e.hp <= 0 || !overlaps(e.x - 42, e.y - ENEMIES[e.kind].head, 84, ENEMIES[e.kind].head)) continue;
+        if (hit || e.hp <= 0 || !overlaps(e.x - ENEMIES[e.kind].bodyHalf, e.y - ENEMIES[e.kind].head, ENEMIES[e.kind].bodyHalf * 2, ENEMIES[e.kind].head)) continue;
         hit = true;
         if (enemyOpen(e)) {
           e.hp--; e.hurt = 0.45;
@@ -916,7 +1005,7 @@
       if (!hit && inBossRoom(s) && s.boss.hp > 0 &&
           overlaps(s.boss.x - 100, s.boss.y - 155, 200, 150)) {
         hit = true;
-        if (Math.abs(shot.y - (s.boss.y - C.bossHead)) < 30 && headOpen(s)) stomp(s, true);
+        if (Math.abs(shot.y - (s.boss.y - C.bossHead)) < 30 && headOpen(s)) hitFlower(s, "bloodHit");
         else emit(s, "guard", shot.x, shot.y);
       }
       for (const target of s.reward?.targets || []) {
@@ -924,16 +1013,26 @@
         target.hp--; target.hurt = 0.2; target.respawn = 2; hit = true;
         emit(s, "bloodHit", target.x, target.y);
       }
-      if (!hit) hit = shot.y >= (s.tower ? 830 : s.lagoon ? Lagoon.waterY(s) : C.ground - 5) ||
+      if (!hit) hit = shot.y >= (s.abyss ? Abyss.LAVA : s.tower ? 830 : s.lagoon ? Lagoon.waterY(s) : C.ground - 5) ||
         platforms(s).some(p => overlaps(p.x, p.y, p.width, 18));
-      if (hit || shot.life <= 0 || shot.x < C.left || shot.x > C.right) {
+      if (hit || shot.x < C.left || shot.x > (s.abyss ? Abyss.right(s) : C.right)) {
         shot.impact = dt; emit(s, "bloodImpact", shot.x, shot.y);
       }
     }
     s.bloodShots = s.bloodShots.filter(shot => shot.impact < 3 / 14);
   }
 
+  // Continuous refill increments are fractional (for example 42/120 = .35).
+  // Canonicalize to a millionth of one percent at the simulation boundary,
+  // so 25.00000000000001 cannot dodge the final-shield cost or warning.
+  const bloodPrecision = value => Math.round(Math.max(0,Math.min(BLOOD.max,value))*1e6)/1e6;
   function step(s, input = {}, dt = 1 / 120) {
+    const active=["playing","dying"].includes(s.mode)&&Number.isFinite(dt)&&dt>0;
+    if(active)s.player.blood=bloodPrecision(s.player.blood);
+    stepCore(s,input,dt);
+    if(active)s.player.blood=bloodPrecision(s.player.blood);
+  }
+  function stepCore(s, input = {}, dt = 1 / 120) {
     s.events = [];
     if (!["playing", "dying"].includes(s.mode) || !Number.isFinite(dt) || dt <= 0) return;
     dt = Math.min(dt, 1 / 30);
@@ -976,13 +1075,15 @@
       return;
     }
     s.elapsed += dt;
-    if (s.tower) { Tower.before(s, dt); updatePlayer(s, input, dt); updateBlood(s, input, dt); updateBloodShots(s, dt); Tower.updateMobs(s, dt, damagePlayer, restoreBlood, Lagoon.dashTouches); Tower.after(s, dt); return; }
+    if(s.tower||s.abyss)updateEcho(s,s.tower||s.abyss,dt);
+    if (s.abyss) { if(s.abyss.ending){Abyss.endStep(s,dt);return;} Abyss.before(s,dt); if(s.abyss.final?.awake&&s.abyss.final.action==="intro"){Abyss.updateMobs(s,dt,damagePlayer,restoreBlood,Lagoon.dashTouches);return;} updatePlayer(s,input,dt); updateBlood(s,input,dt); updateBloodShots(s,dt); if(s.player.y<Abyss.LAVA)Abyss.updateMobs(s,dt,damagePlayer,restoreBlood,Lagoon.dashTouches,reflect); Abyss.after(s,dt,damagePlayer,Lagoon.consumeShield); return; }
+    if (s.tower) { Tower.before(s, dt); const controls=s.abilityReward?.stage==="absorbing"?{}:input;updatePlayer(s, controls, dt); updateBlood(s, controls, dt); updateBloodShots(s, dt); Tower.updateMobs(s, dt, damagePlayer, restoreBlood, Lagoon.dashTouches,reflect); if(s.tower.crab?.complete)updateAbilityReward(s,"doubleJump",dt);Tower.after(s, dt); if(s.mode==="won" && s.tower.complete && s.campaign){ s.mode="playing"; s.events=s.events.filter(e=>e.type!=="won"); Abyss.enter(s,0); } return; }
     if (s.lagoon) {
       Lagoon.before(s, dt);
-      const introducing = s.lagoon.axolote?.action === "intro";
+      const introducing = s.lagoon.axolote?.action === "intro"||s.abilityReward?.stage==="absorbing";
       if (introducing) { s.player.vx = 0; s.player.dashTime = 0; s.player.dashActive = false; }
       updatePlayer(s, introducing ? {} : input, dt); updateBlood(s, introducing ? {} : input, dt);
-      updateBloodShots(s, dt); Lagoon.updateMobs(s, dt, damagePlayer, restoreBlood); Lagoon.after(s);
+      updateBloodShots(s, dt); Lagoon.updateMobs(s, dt, damagePlayer, restoreBlood); if(s.lagoon.axolote?.action==="defeated")updateAbilityReward(s,"parry",dt);Lagoon.after(s);
       if (s.campaign && s.mode === "won" && s.lagoon?.complete) { s.mode = "playing"; s.events = s.events.filter(e => e.type !== "won"); Tower.enter(s, 0); }
       return;
     }
@@ -1016,7 +1117,7 @@
     updateBloodShots(s, dt);
   }
 
-  const api = Object.freeze({ C, BLOOD, LAGOON: Lagoon, TOWER: Tower, PLATFORMS, ROOM_PLATFORMS, ROOMS, ENEMIES, BOSS_ROOM, CHECKPOINT_ROOM, REST_ROOM, BULB, BULBS, PUZZLE_PLATFORM, COUNTERWEIGHT, create, createMission, createRewardPreview, createLagoonPreview, teleport, retry, start, pause, step, headOpen, inBossRoom, noxWorn, entranceActive, corruption, exitOpen, platforms, roomPlatforms, enemyOpen });
+  const api = Object.freeze({ C, BLOOD, ABILITIES, LAGOON: Lagoon, TOWER: Tower, ABYSS: Abyss, PLATFORMS, ROOM_PLATFORMS, ROOMS, ENEMIES, BOSS_ROOM, CHECKPOINT_ROOM, REST_ROOM, BULB, BULBS, PUZZLE_PLATFORM, COUNTERWEIGHT, create, createMission, createRewardPreview, createLagoonPreview, createParryPractice, teleport, retry, start, pause, step, headOpen, inBossRoom, noxWorn, entranceActive, corruption, exitOpen, platforms, roomPlatforms, enemyOpen });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.NoxModel = api;
 })(globalThis);

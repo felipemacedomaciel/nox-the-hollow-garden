@@ -1,0 +1,1898 @@
+{
+  "date": "2026-12-30",
+  "viewport": [
+    1366,
+    768
+  ],
+  "warmupMs": 1200,
+  "before": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "chrome": "159.0.8154.113",
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "readyMs": 5001,
+    "cpuThrottle": 1,
+    "movement": false,
+    "sampleMs": 5000,
+    "initial": {
+      "heapMiB": 8.07,
+      "externalMiB": 41.24,
+      "documents": 3,
+      "nodes": 1218,
+      "jsEventListeners": 1964,
+      "objects": 50,
+      "textures": 656,
+      "rgbaMiB": 798.2,
+      "pcmMiB": 0.4,
+      "sources": 0,
+      "voices": 1
+    },
+    "summary": {
+      "fps": 119.7,
+      "frame": {
+        "n": 5390,
+        "avg": 8.35,
+        "p95": 9.1,
+        "p99": 9.5,
+        "peak": 38.8
+      },
+      "over25": 3,
+      "over50": 0,
+      "work": {
+        "n": 5390,
+        "avg": 1.19,
+        "p95": 2.3,
+        "p99": 2.9,
+        "peak": 5.1
+      },
+      "over60Hz": 8
+    },
+    "samples": [
+      {
+        "name": "Estufa",
+        "firstMs": 74,
+        "sorts": 14,
+        "mutations": 11,
+        "mode": "playing",
+        "track": "corruption",
+        "fps": 118.78,
+        "frame": {
+          "n": 594,
+          "avg": 8.42,
+          "p95": 9.1,
+          "p99": 9.9,
+          "peak": 28.5
+        },
+        "over25": 1,
+        "over50": 0,
+        "work": {
+          "n": 594,
+          "avg": 1.16,
+          "p95": 1.9,
+          "p99": 2.4,
+          "peak": 2.7
+        },
+        "over60Hz": 4
+      },
+      {
+        "name": "Jardineiro",
+        "firstMs": 46,
+        "sorts": 3,
+        "mutations": 14,
+        "mode": "playing",
+        "track": "boss",
+        "fps": 118.98,
+        "frame": {
+          "n": 595,
+          "avg": 8.41,
+          "p95": 9,
+          "p99": 9.4,
+          "peak": 38.8
+        },
+        "over25": 2,
+        "over50": 0,
+        "work": {
+          "n": 595,
+          "avg": 0.58,
+          "p95": 1,
+          "p99": 1.2,
+          "peak": 2
+        },
+        "over60Hz": 2
+      },
+      {
+        "name": "Gruta",
+        "firstMs": 58,
+        "sorts": 0,
+        "mutations": 11,
+        "mode": "playing",
+        "track": "lagoon",
+        "fps": 119.98,
+        "frame": {
+          "n": 600,
+          "avg": 8.33,
+          "p95": 8.9,
+          "p99": 9.1,
+          "peak": 9.3
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 600,
+          "avg": 0.66,
+          "p95": 1.1,
+          "p99": 1.2,
+          "peak": 1.5
+        },
+        "over60Hz": 0
+      },
+      {
+        "name": "Axolote",
+        "firstMs": 44,
+        "sorts": 0,
+        "mutations": 13,
+        "mode": "playing",
+        "track": "axolote",
+        "fps": 119.98,
+        "frame": {
+          "n": 600,
+          "avg": 8.33,
+          "p95": 8.9,
+          "p99": 9.1,
+          "peak": 14.4
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 600,
+          "avg": 0.49,
+          "p95": 0.8,
+          "p99": 1.1,
+          "peak": 1.3
+        },
+        "over60Hz": 0
+      },
+      {
+        "name": "Subida",
+        "firstMs": 105,
+        "sorts": 0,
+        "mutations": 11,
+        "mode": "playing",
+        "track": "tower",
+        "fps": 120,
+        "frame": {
+          "n": 600,
+          "avg": 8.33,
+          "p95": 9,
+          "p99": 9.5,
+          "peak": 9.7
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 600,
+          "avg": 1.49,
+          "p95": 2,
+          "p99": 2.2,
+          "peak": 2.6
+        },
+        "over60Hz": 0
+      },
+      {
+        "name": "Caranguejo",
+        "firstMs": 46,
+        "sorts": 5,
+        "mutations": 13,
+        "mode": "playing",
+        "track": "crab",
+        "fps": 119.99,
+        "frame": {
+          "n": 601,
+          "avg": 8.33,
+          "p95": 9.2,
+          "p99": 9.6,
+          "peak": 9.9
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 601,
+          "avg": 1.55,
+          "p95": 2.4,
+          "p99": 2.7,
+          "peak": 4.1
+        },
+        "over60Hz": 0
+      },
+      {
+        "name": "Perseguição",
+        "firstMs": 23,
+        "sorts": 0,
+        "mutations": 18,
+        "mode": "playing",
+        "track": "chase",
+        "fps": 120.01,
+        "frame": {
+          "n": 601,
+          "avg": 8.33,
+          "p95": 9,
+          "p99": 9.4,
+          "peak": 10.9
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 601,
+          "avg": 1.12,
+          "p95": 1.6,
+          "p99": 1.9,
+          "peak": 2.9
+        },
+        "over60Hz": 0
+      },
+      {
+        "name": "Pontes",
+        "firstMs": 114,
+        "sorts": 6,
+        "mutations": 612,
+        "mode": "playing",
+        "track": "abyss",
+        "fps": 120.02,
+        "frame": {
+          "n": 601,
+          "avg": 8.33,
+          "p95": 9.1,
+          "p99": 9.6,
+          "peak": 10.9
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 601,
+          "avg": 1.71,
+          "p95": 2.6,
+          "p99": 3.1,
+          "peak": 5.1
+        },
+        "over60Hz": 0
+      },
+      {
+        "name": "Último Véu",
+        "firstMs": 27,
+        "sorts": 7,
+        "mutations": 610,
+        "mode": "playing",
+        "track": "boss",
+        "fps": 119.56,
+        "frame": {
+          "n": 598,
+          "avg": 8.36,
+          "p95": 9.3,
+          "p99": 10.4,
+          "peak": 19
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 598,
+          "avg": 1.92,
+          "p95": 3,
+          "p99": 3.5,
+          "peak": 4.3
+        },
+        "over60Hz": 2
+      }
+    ],
+    "cycles": [
+      {
+        "transition": {
+          "n": 61,
+          "avg": 31.01,
+          "p95": 52.4,
+          "p99": 57.9,
+          "peak": 57.9
+        },
+        "memory": {
+          "heapMiB": 11.27,
+          "externalMiB": 174.95,
+          "documents": 5,
+          "nodes": 1487,
+          "jsEventListeners": 1964,
+          "objects": 193,
+          "textures": 839,
+          "rgbaMiB": 925.3,
+          "pcmMiB": 49,
+          "sources": 1,
+          "voices": 0
+        },
+        "durations": [
+          45.8,
+          47.3,
+          42.1,
+          39.3,
+          52.4,
+          36.5,
+          43.3,
+          38.2,
+          40.5,
+          38.9,
+          43.3,
+          39.2,
+          34.9,
+          51.8,
+          51.5,
+          53,
+          57.9,
+          38.7,
+          54.2,
+          51,
+          36.6,
+          39.4,
+          25.4,
+          42.4,
+          30.4,
+          29.1,
+          30.7,
+          25.8,
+          34,
+          39.2,
+          11.4,
+          20,
+          16.3,
+          13.3,
+          16.6,
+          18.2,
+          14.1,
+          15.1,
+          12,
+          19.6,
+          17,
+          18.5,
+          13.6,
+          14.8,
+          12.8,
+          7.5,
+          26.9,
+          18.5,
+          33.4,
+          41.3,
+          41,
+          34.4,
+          43.1,
+          30,
+          31.5,
+          10.7,
+          20.8,
+          23.8,
+          8.7,
+          24.2,
+          29.5
+        ]
+      },
+      {
+        "transition": {
+          "n": 61,
+          "avg": 21.75,
+          "p95": 43.2,
+          "p99": 51.2,
+          "peak": 51.2
+        },
+        "memory": {
+          "heapMiB": 11.36,
+          "externalMiB": 174.95,
+          "documents": 5,
+          "nodes": 1492,
+          "jsEventListeners": 1964,
+          "objects": 193,
+          "textures": 839,
+          "rgbaMiB": 925.3,
+          "pcmMiB": 74.8,
+          "sources": 1,
+          "voices": 0
+        },
+        "durations": [
+          23.4,
+          25.8,
+          28.1,
+          27,
+          27.3,
+          26.6,
+          30.3,
+          25.4,
+          33.1,
+          29.4,
+          32.8,
+          33.9,
+          27.6,
+          34.9,
+          37.5,
+          31.9,
+          33.4,
+          34.1,
+          43.2,
+          34,
+          38.6,
+          32.2,
+          46.2,
+          39.9,
+          33.4,
+          33.1,
+          41,
+          44.7,
+          37.7,
+          51.2,
+          9.7,
+          9.9,
+          9.6,
+          8.8,
+          12.9,
+          10.5,
+          7.8,
+          9.2,
+          11.2,
+          7,
+          11.2,
+          9.5,
+          9.6,
+          8.7,
+          19.3,
+          5.3,
+          9.4,
+          10.1,
+          9.8,
+          10.9,
+          11.4,
+          9.4,
+          12,
+          9.6,
+          10.7,
+          6.3,
+          7.4,
+          11.7,
+          5.9,
+          15.5,
+          8.6
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "final": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "chrome": "159.0.8154.113",
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "readyMs": 3626,
+    "cpuThrottle": 1,
+    "movement": false,
+    "sampleMs": 5000,
+    "initial": {
+      "heapMiB": 7.2,
+      "externalMiB": 14.55,
+      "documents": 3,
+      "nodes": 1195,
+      "jsEventListeners": 1287,
+      "objects": 51,
+      "textures": 633,
+      "rgbaMiB": 766,
+      "pcmMiB": 0.4,
+      "sources": 0,
+      "voices": 1
+    },
+    "summary": {
+      "fps": 119.93,
+      "frame": {
+        "n": 5398,
+        "avg": 8.34,
+        "p95": 9,
+        "p99": 9.4,
+        "peak": 25.1
+      },
+      "over25": 1,
+      "over50": 0,
+      "work": {
+        "n": 5398,
+        "avg": 0.87,
+        "p95": 1.6,
+        "p99": 1.9,
+        "peak": 3
+      },
+      "over60Hz": 1
+    },
+    "samples": [
+      {
+        "inputs": 0,
+        "name": "Estufa",
+        "firstMs": 37,
+        "sorts": 14,
+        "mutations": 11,
+        "mode": "playing",
+        "track": "corruption",
+        "fps": 119.96,
+        "frame": {
+          "n": 600,
+          "avg": 8.34,
+          "p95": 9,
+          "p99": 9.3,
+          "peak": 9.5
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 600,
+          "avg": 1.03,
+          "p95": 1.6,
+          "p99": 1.9,
+          "peak": 2.6
+        },
+        "over60Hz": 0
+      },
+      {
+        "inputs": 0,
+        "name": "Jardineiro",
+        "firstMs": 12,
+        "sorts": 3,
+        "mutations": 14,
+        "mode": "playing",
+        "track": "boss",
+        "fps": 119.57,
+        "frame": {
+          "n": 598,
+          "avg": 8.36,
+          "p95": 9,
+          "p99": 9.3,
+          "peak": 25.1
+        },
+        "over25": 1,
+        "over50": 0,
+        "work": {
+          "n": 598,
+          "avg": 0.59,
+          "p95": 1,
+          "p99": 1.2,
+          "peak": 2
+        },
+        "over60Hz": 1
+      },
+      {
+        "inputs": 0,
+        "name": "Gruta",
+        "firstMs": 79,
+        "sorts": 0,
+        "mutations": 11,
+        "mode": "playing",
+        "track": "lagoon",
+        "fps": 119.97,
+        "frame": {
+          "n": 600,
+          "avg": 8.34,
+          "p95": 9,
+          "p99": 9.3,
+          "peak": 9.8
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 600,
+          "avg": 0.76,
+          "p95": 1.3,
+          "p99": 1.5,
+          "peak": 1.7
+        },
+        "over60Hz": 0
+      },
+      {
+        "inputs": 0,
+        "name": "Axolote",
+        "firstMs": 27,
+        "sorts": 0,
+        "mutations": 13,
+        "mode": "playing",
+        "track": "axolote",
+        "fps": 119.98,
+        "frame": {
+          "n": 600,
+          "avg": 8.33,
+          "p95": 8.8,
+          "p99": 9.2,
+          "peak": 11.9
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 600,
+          "avg": 0.54,
+          "p95": 0.9,
+          "p99": 1.1,
+          "peak": 1.4
+        },
+        "over60Hz": 0
+      },
+      {
+        "inputs": 0,
+        "name": "Subida",
+        "firstMs": 38,
+        "sorts": 0,
+        "mutations": 11,
+        "mode": "playing",
+        "track": "tower",
+        "fps": 119.97,
+        "frame": {
+          "n": 600,
+          "avg": 8.34,
+          "p95": 9,
+          "p99": 9.3,
+          "peak": 9.8
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 600,
+          "avg": 0.97,
+          "p95": 1.5,
+          "p99": 1.7,
+          "peak": 2.2
+        },
+        "over60Hz": 0
+      },
+      {
+        "inputs": 0,
+        "name": "Caranguejo",
+        "firstMs": 14,
+        "sorts": 5,
+        "mutations": 13,
+        "mode": "playing",
+        "track": "crab",
+        "fps": 119.99,
+        "frame": {
+          "n": 600,
+          "avg": 8.33,
+          "p95": 9.1,
+          "p99": 9.4,
+          "peak": 10
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 600,
+          "avg": 1.1,
+          "p95": 1.9,
+          "p99": 2.1,
+          "peak": 2.7
+        },
+        "over60Hz": 0
+      },
+      {
+        "inputs": 0,
+        "name": "Perseguição",
+        "firstMs": 14,
+        "sorts": 0,
+        "mutations": 18,
+        "mode": "playing",
+        "track": "chase",
+        "fps": 119.96,
+        "frame": {
+          "n": 600,
+          "avg": 8.34,
+          "p95": 8.9,
+          "p99": 9.1,
+          "peak": 11.4
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 600,
+          "avg": 0.65,
+          "p95": 1,
+          "p99": 1.2,
+          "peak": 3
+        },
+        "over60Hz": 0
+      },
+      {
+        "inputs": 0,
+        "name": "Pontes",
+        "firstMs": 92,
+        "sorts": 6,
+        "mutations": 11,
+        "mode": "playing",
+        "track": "abyss",
+        "fps": 119.97,
+        "frame": {
+          "n": 600,
+          "avg": 8.34,
+          "p95": 9.1,
+          "p99": 9.4,
+          "peak": 9.5
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 600,
+          "avg": 1.26,
+          "p95": 1.9,
+          "p99": 2.2,
+          "peak": 2.5
+        },
+        "over60Hz": 0
+      },
+      {
+        "inputs": 0,
+        "name": "Último Véu",
+        "firstMs": 14,
+        "sorts": 7,
+        "mutations": 12,
+        "mode": "playing",
+        "track": "boss",
+        "fps": 119.99,
+        "frame": {
+          "n": 600,
+          "avg": 8.33,
+          "p95": 9,
+          "p99": 9.4,
+          "peak": 9.9
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 600,
+          "avg": 0.96,
+          "p95": 1.6,
+          "p99": 1.9,
+          "peak": 2.2
+        },
+        "over60Hz": 0
+      }
+    ],
+    "cycles": [
+      {
+        "transition": {
+          "n": 61,
+          "avg": 18.57,
+          "p95": 36.2,
+          "p99": 50.1,
+          "peak": 50.1
+        },
+        "memory": {
+          "heapMiB": 10.08,
+          "externalMiB": 72.85,
+          "documents": 5,
+          "nodes": 1399,
+          "jsEventListeners": 1287,
+          "objects": 194,
+          "textures": 747,
+          "rgbaMiB": 817.2,
+          "pcmMiB": 53.2,
+          "sources": 1,
+          "voices": 0
+        },
+        "durations": [
+          19,
+          15.2,
+          16.1,
+          17.8,
+          19.5,
+          15.6,
+          24.6,
+          18.5,
+          17.7,
+          18.5,
+          17.4,
+          16.8,
+          12.3,
+          48,
+          31.5,
+          50.1,
+          39.4,
+          36.2,
+          30.9,
+          36,
+          33.3,
+          30,
+          25.9,
+          26.4,
+          28.8,
+          29.2,
+          27,
+          27.7,
+          25.1,
+          32.2,
+          12.2,
+          8.9,
+          13.4,
+          10.5,
+          15.3,
+          13.3,
+          11.2,
+          11.3,
+          10.4,
+          10.4,
+          10.5,
+          12.7,
+          9.3,
+          11.8,
+          9.2,
+          3.4,
+          6.6,
+          7.9,
+          8.6,
+          16.9,
+          10.5,
+          11.9,
+          13.6,
+          11,
+          22.4,
+          9.2,
+          6.5,
+          13,
+          7.7,
+          9.2,
+          17.3
+        ]
+      },
+      {
+        "transition": {
+          "n": 61,
+          "avg": 15.79,
+          "p95": 29.9,
+          "p99": 34.5,
+          "peak": 34.5
+        },
+        "memory": {
+          "heapMiB": 10.22,
+          "externalMiB": 72.85,
+          "documents": 5,
+          "nodes": 1399,
+          "jsEventListeners": 1287,
+          "objects": 194,
+          "textures": 747,
+          "rgbaMiB": 817.2,
+          "pcmMiB": 53.2,
+          "sources": 1,
+          "voices": 0
+        },
+        "durations": [
+          16.3,
+          16.6,
+          15,
+          13.1,
+          14.5,
+          18.2,
+          14.4,
+          14.7,
+          17.1,
+          14,
+          16.7,
+          15.5,
+          16.2,
+          28,
+          34.5,
+          31,
+          16.4,
+          33.4,
+          27.7,
+          22.1,
+          29.9,
+          29.9,
+          29.2,
+          23.6,
+          27.7,
+          25,
+          28.7,
+          28.4,
+          22.4,
+          28.7,
+          6.8,
+          8.7,
+          8.5,
+          9,
+          9.9,
+          10.5,
+          9.9,
+          9.3,
+          9.7,
+          9,
+          9.8,
+          10.6,
+          9.2,
+          4,
+          8.9,
+          9.8,
+          8.7,
+          10.2,
+          9.9,
+          11.1,
+          9.8,
+          10.5,
+          12.9,
+          9.8,
+          4.2,
+          10.4,
+          9.8,
+          12,
+          5.3,
+          11.4,
+          14.5
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "stress-before": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "chrome": "159.0.8154.113",
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "readyMs": 3925,
+    "cpuThrottle": 4,
+    "movement": true,
+    "sampleMs": 4000,
+    "initial": {
+      "heapMiB": 7.71,
+      "externalMiB": 41.24,
+      "documents": 3,
+      "nodes": 1218,
+      "jsEventListeners": 1964,
+      "objects": 50,
+      "textures": 656,
+      "rgbaMiB": 798.2,
+      "pcmMiB": 0.4,
+      "sources": 0,
+      "voices": 1
+    },
+    "summary": {
+      "fps": 74.47,
+      "frame": {
+        "n": 2687,
+        "avg": 13.43,
+        "p95": 24.8,
+        "p99": 32.8,
+        "peak": 93.9
+      },
+      "over25": 131,
+      "over50": 2,
+      "work": {
+        "n": 2687,
+        "avg": 8.96,
+        "p95": 18.1,
+        "p99": 24.8,
+        "peak": 47.3
+      },
+      "over60Hz": 604
+    },
+    "samples": [
+      {
+        "inputs": 485,
+        "name": "Estufa",
+        "firstMs": 275,
+        "sorts": 52,
+        "mutations": 211,
+        "mode": "playing",
+        "track": "corruption",
+        "fps": 63.82,
+        "frame": {
+          "n": 256,
+          "avg": 15.67,
+          "p95": 26.2,
+          "p99": 31.2,
+          "peak": 45.9
+        },
+        "over25": 17,
+        "over50": 0,
+        "work": {
+          "n": 256,
+          "avg": 10.59,
+          "p95": 19,
+          "p99": 24.4,
+          "peak": 33.8
+        },
+        "over60Hz": 93
+      },
+      {
+        "inputs": 480,
+        "name": "Jardineiro",
+        "firstMs": 179,
+        "sorts": 38,
+        "mutations": 302,
+        "mode": "playing",
+        "track": "boss",
+        "fps": 95.66,
+        "frame": {
+          "n": 383,
+          "avg": 10.45,
+          "p95": 17,
+          "p99": 24.9,
+          "peak": 93.9
+        },
+        "over25": 3,
+        "over50": 1,
+        "work": {
+          "n": 383,
+          "avg": 5.42,
+          "p95": 10.2,
+          "p99": 13.9,
+          "peak": 19.2
+        },
+        "over60Hz": 23
+      },
+      {
+        "inputs": 482,
+        "name": "Gruta",
+        "firstMs": 314,
+        "sorts": 33,
+        "mutations": 275,
+        "mode": "playing",
+        "track": "lagoon",
+        "fps": 81.66,
+        "frame": {
+          "n": 328,
+          "avg": 12.25,
+          "p95": 21.8,
+          "p99": 29.9,
+          "peak": 45.1
+        },
+        "over25": 8,
+        "over50": 0,
+        "work": {
+          "n": 328,
+          "avg": 7.77,
+          "p95": 14.1,
+          "p99": 16.8,
+          "peak": 24.3
+        },
+        "over60Hz": 52
+      },
+      {
+        "inputs": 481,
+        "name": "Axolote",
+        "firstMs": 206,
+        "sorts": 15,
+        "mutations": 161,
+        "mode": "playing",
+        "track": "axolote",
+        "fps": 108.46,
+        "frame": {
+          "n": 434,
+          "avg": 9.22,
+          "p95": 15.3,
+          "p99": 19.7,
+          "peak": 31.4
+        },
+        "over25": 2,
+        "over50": 0,
+        "work": {
+          "n": 434,
+          "avg": 4.57,
+          "p95": 8.5,
+          "p99": 11.1,
+          "peak": 13
+        },
+        "over60Hz": 12
+      },
+      {
+        "inputs": 483,
+        "name": "Subida",
+        "firstMs": 565,
+        "sorts": 24,
+        "mutations": 236,
+        "mode": "playing",
+        "track": "tower",
+        "fps": 65.34,
+        "frame": {
+          "n": 262,
+          "avg": 15.31,
+          "p95": 26.2,
+          "p99": 38.7,
+          "peak": 41.7
+        },
+        "over25": 18,
+        "over50": 0,
+        "work": {
+          "n": 262,
+          "avg": 11.34,
+          "p95": 20.9,
+          "p99": 28.5,
+          "peak": 31.6
+        },
+        "over60Hz": 84
+      },
+      {
+        "inputs": 473,
+        "name": "Caranguejo",
+        "firstMs": 193,
+        "sorts": 28,
+        "mutations": 205,
+        "mode": "playing",
+        "track": "crab",
+        "fps": 52.5,
+        "frame": {
+          "n": 210,
+          "avg": 19.05,
+          "p95": 31,
+          "p99": 36,
+          "peak": 37.3
+        },
+        "over25": 39,
+        "over50": 0,
+        "work": {
+          "n": 210,
+          "avg": 14.2,
+          "p95": 22.6,
+          "p99": 25,
+          "peak": 29
+        },
+        "over60Hz": 125
+      },
+      {
+        "inputs": 483,
+        "name": "Perseguição",
+        "firstMs": 92,
+        "sorts": 25,
+        "mutations": 238,
+        "mode": "playing",
+        "track": "chase",
+        "fps": 68.78,
+        "frame": {
+          "n": 276,
+          "avg": 14.54,
+          "p95": 24.3,
+          "p99": 31.3,
+          "peak": 36.7
+        },
+        "over25": 11,
+        "over50": 0,
+        "work": {
+          "n": 276,
+          "avg": 10.1,
+          "p95": 17.1,
+          "p99": 22.7,
+          "peak": 24
+        },
+        "over60Hz": 77
+      },
+      {
+        "inputs": 483,
+        "name": "Pontes",
+        "firstMs": 453,
+        "sorts": 65,
+        "mutations": 499,
+        "mode": "playing",
+        "track": "abyss",
+        "fps": 63.02,
+        "frame": {
+          "n": 253,
+          "avg": 15.87,
+          "p95": 30.7,
+          "p99": 45.2,
+          "peak": 52.3
+        },
+        "over25": 16,
+        "over50": 1,
+        "work": {
+          "n": 253,
+          "avg": 11.84,
+          "p95": 21.4,
+          "p99": 37.2,
+          "peak": 47.3
+        },
+        "over60Hz": 73
+      },
+      {
+        "inputs": 477,
+        "name": "Último Véu",
+        "firstMs": 233,
+        "sorts": 49,
+        "mutations": 477,
+        "mode": "playing",
+        "track": "boss",
+        "fps": 71.1,
+        "frame": {
+          "n": 285,
+          "avg": 14.06,
+          "p95": 26,
+          "p99": 30.5,
+          "peak": 34.4
+        },
+        "over25": 17,
+        "over50": 0,
+        "work": {
+          "n": 285,
+          "avg": 10.57,
+          "p95": 20.8,
+          "p99": 26.7,
+          "peak": 29.1
+        },
+        "over60Hz": 65
+      }
+    ],
+    "cycles": [],
+    "errors": []
+  },
+  "stress-final": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "chrome": "159.0.8154.113",
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "readyMs": 3813,
+    "cpuThrottle": 4,
+    "movement": true,
+    "sampleMs": 4000,
+    "initial": {
+      "heapMiB": 8.25,
+      "externalMiB": 14.55,
+      "documents": 3,
+      "nodes": 1195,
+      "jsEventListeners": 1287,
+      "objects": 51,
+      "textures": 633,
+      "rgbaMiB": 766,
+      "pcmMiB": 0.4,
+      "sources": 0,
+      "voices": 1
+    },
+    "summary": {
+      "fps": 98.37,
+      "frame": {
+        "n": 3545,
+        "avg": 10.17,
+        "p95": 17.1,
+        "p99": 21.5,
+        "peak": 71.7
+      },
+      "over25": 12,
+      "over50": 1,
+      "work": {
+        "n": 3545,
+        "avg": 5.37,
+        "p95": 10.4,
+        "p99": 13.9,
+        "peak": 19
+      },
+      "over60Hz": 211
+    },
+    "samples": [
+      {
+        "inputs": 483,
+        "name": "Estufa",
+        "firstMs": 123,
+        "sorts": 34,
+        "mutations": 218,
+        "mode": "playing",
+        "track": "corruption",
+        "fps": 92.9,
+        "frame": {
+          "n": 372,
+          "avg": 10.76,
+          "p95": 18.1,
+          "p99": 21.5,
+          "peak": 36.9
+        },
+        "over25": 3,
+        "over50": 0,
+        "work": {
+          "n": 372,
+          "avg": 6.58,
+          "p95": 12.3,
+          "p99": 16.2,
+          "peak": 18
+        },
+        "over60Hz": 30
+      },
+      {
+        "inputs": 482,
+        "name": "Jardineiro",
+        "firstMs": 35,
+        "sorts": 19,
+        "mutations": 332,
+        "mode": "playing",
+        "track": "boss",
+        "fps": 102.26,
+        "frame": {
+          "n": 410,
+          "avg": 9.78,
+          "p95": 14.8,
+          "p99": 17.3,
+          "peak": 71.7
+        },
+        "over25": 2,
+        "over50": 1,
+        "work": {
+          "n": 410,
+          "avg": 4.33,
+          "p95": 7.4,
+          "p99": 9.6,
+          "peak": 10.9
+        },
+        "over60Hz": 7
+      },
+      {
+        "inputs": 482,
+        "name": "Gruta",
+        "firstMs": 290,
+        "sorts": 13,
+        "mutations": 347,
+        "mode": "playing",
+        "track": "lagoon",
+        "fps": 104.88,
+        "frame": {
+          "n": 420,
+          "avg": 9.53,
+          "p95": 15.4,
+          "p99": 19.9,
+          "peak": 22.5
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 420,
+          "avg": 4.86,
+          "p95": 8.3,
+          "p99": 11.3,
+          "peak": 14.8
+        },
+        "over60Hz": 15
+      },
+      {
+        "inputs": 482,
+        "name": "Axolote",
+        "firstMs": 115,
+        "sorts": 9,
+        "mutations": 182,
+        "mode": "playing",
+        "track": "axolote",
+        "fps": 113.36,
+        "frame": {
+          "n": 454,
+          "avg": 8.82,
+          "p95": 13,
+          "p99": 16.1,
+          "peak": 44.5
+        },
+        "over25": 1,
+        "over50": 0,
+        "work": {
+          "n": 454,
+          "avg": 4.26,
+          "p95": 7.2,
+          "p99": 8.7,
+          "peak": 10.9
+        },
+        "over60Hz": 4
+      },
+      {
+        "inputs": 481,
+        "name": "Subida",
+        "firstMs": 293,
+        "sorts": 8,
+        "mutations": 296,
+        "mode": "playing",
+        "track": "tower",
+        "fps": 92.5,
+        "frame": {
+          "n": 370,
+          "avg": 10.81,
+          "p95": 17.4,
+          "p99": 20.8,
+          "peak": 27.3
+        },
+        "over25": 1,
+        "over50": 0,
+        "work": {
+          "n": 370,
+          "avg": 5.95,
+          "p95": 10.6,
+          "p99": 13.1,
+          "peak": 16.7
+        },
+        "over60Hz": 31
+      },
+      {
+        "inputs": 481,
+        "name": "Caranguejo",
+        "firstMs": 108,
+        "sorts": 10,
+        "mutations": 270,
+        "mode": "playing",
+        "track": "crab",
+        "fps": 79.97,
+        "frame": {
+          "n": 320,
+          "avg": 12.51,
+          "p95": 21.6,
+          "p99": 24.9,
+          "peak": 31.1
+        },
+        "over25": 2,
+        "over50": 0,
+        "work": {
+          "n": 320,
+          "avg": 7.39,
+          "p95": 13.4,
+          "p99": 15.8,
+          "peak": 18.2
+        },
+        "over60Hz": 60
+      },
+      {
+        "inputs": 481,
+        "name": "Perseguição",
+        "firstMs": 28,
+        "sorts": 14,
+        "mutations": 374,
+        "mode": "playing",
+        "track": "chase",
+        "fps": 110.17,
+        "frame": {
+          "n": 441,
+          "avg": 9.08,
+          "p95": 13.8,
+          "p99": 17.8,
+          "peak": 20.8
+        },
+        "over25": 0,
+        "over50": 0,
+        "work": {
+          "n": 441,
+          "avg": 3.73,
+          "p95": 6.7,
+          "p99": 8.9,
+          "peak": 12.7
+        },
+        "over60Hz": 9
+      },
+      {
+        "inputs": 482,
+        "name": "Pontes",
+        "firstMs": 363,
+        "sorts": 48,
+        "mutations": 308,
+        "mode": "playing",
+        "track": "abyss",
+        "fps": 88.6,
+        "frame": {
+          "n": 355,
+          "avg": 11.29,
+          "p95": 18,
+          "p99": 24.5,
+          "peak": 26.5
+        },
+        "over25": 2,
+        "over50": 0,
+        "work": {
+          "n": 355,
+          "avg": 6.85,
+          "p95": 11.8,
+          "p99": 18,
+          "peak": 19
+        },
+        "over60Hz": 33
+      },
+      {
+        "inputs": 474,
+        "name": "Último Véu",
+        "firstMs": 46,
+        "sorts": 39,
+        "mutations": 234,
+        "mode": "playing",
+        "track": "boss",
+        "fps": 100.71,
+        "frame": {
+          "n": 403,
+          "avg": 9.93,
+          "p95": 17.1,
+          "p99": 19.1,
+          "peak": 25.1
+        },
+        "over25": 1,
+        "over50": 0,
+        "work": {
+          "n": 403,
+          "avg": 5.42,
+          "p95": 10.1,
+          "p99": 11.6,
+          "peak": 15.7
+        },
+        "over60Hz": 22
+      }
+    ],
+    "cycles": [],
+    "errors": []
+  },
+  "audioFiles": [
+    {
+      "file": "music/abyss.ogg",
+      "duration": 68.57,
+      "rms": -18.79,
+      "peak": 0.6175,
+      "seam": 0.0043
+    },
+    {
+      "file": "music/axolote.ogg",
+      "duration": 64.62,
+      "rms": -18.8,
+      "peak": 0.6004,
+      "seam": 0.0407
+    },
+    {
+      "file": "music/boss.ogg",
+      "duration": 67.37,
+      "rms": -18.79,
+      "peak": 0.5926,
+      "seam": 0.003
+    },
+    {
+      "file": "music/chase.ogg",
+      "duration": 42.35,
+      "rms": -18.78,
+      "peak": 0.5795,
+      "seam": 0.0081
+    },
+    {
+      "file": "music/corruption.ogg",
+      "duration": 72,
+      "rms": -19.22,
+      "peak": 0.7576,
+      "seam": 0.0181
+    },
+    {
+      "file": "music/crab.ogg",
+      "duration": 58.95,
+      "rms": -18.78,
+      "peak": 0.6592,
+      "seam": 0.0063
+    },
+    {
+      "file": "music/garden.ogg",
+      "duration": 75.79,
+      "rms": -18.78,
+      "peak": 0.5969,
+      "seam": 0.0094
+    },
+    {
+      "file": "music/lagoon.ogg",
+      "duration": 84.71,
+      "rms": -18.77,
+      "peak": 0.6568,
+      "seam": 0.0071
+    },
+    {
+      "file": "music/menu.ogg",
+      "duration": 87.27,
+      "rms": -18.89,
+      "peak": 0.7398,
+      "seam": 0.0064
+    },
+    {
+      "file": "music/tower.ogg",
+      "duration": 70.24,
+      "rms": -19.41,
+      "peak": 0.75,
+      "seam": 0.0028
+    },
+    {
+      "file": "sfx/axolote-roar.ogg",
+      "duration": 1.48,
+      "rms": -7.24,
+      "peak": 0.8217,
+      "seam": 0.0006
+    },
+    {
+      "file": "sfx/bat-1.ogg",
+      "duration": 0.28,
+      "rms": -21.06,
+      "peak": 0.7293,
+      "seam": 0.0013
+    },
+    {
+      "file": "sfx/bat-2.ogg",
+      "duration": 0.28,
+      "rms": -18.15,
+      "peak": 0.7743,
+      "seam": 0.0223
+    },
+    {
+      "file": "sfx/bat-3.ogg",
+      "duration": 0.28,
+      "rms": -20.66,
+      "peak": 0.7398,
+      "seam": 0.0048
+    },
+    {
+      "file": "sfx/blood-impact.ogg",
+      "duration": 0.26,
+      "rms": -17.78,
+      "peak": 0.7512,
+      "seam": 0.0012
+    },
+    {
+      "file": "sfx/blood-spit.ogg",
+      "duration": 0.3,
+      "rms": -16.85,
+      "peak": 0.7246,
+      "seam": 0.0019
+    },
+    {
+      "file": "sfx/bone-1.ogg",
+      "duration": 0.25,
+      "rms": -18.82,
+      "peak": 0.7791,
+      "seam": 0.0099
+    },
+    {
+      "file": "sfx/bone-2.ogg",
+      "duration": 0.25,
+      "rms": -18.1,
+      "peak": 0.7585,
+      "seam": 0
+    },
+    {
+      "file": "sfx/bone-3.ogg",
+      "duration": 0.25,
+      "rms": -17.42,
+      "peak": 0.7279,
+      "seam": 0.0021
+    },
+    {
+      "file": "sfx/boss-roar.ogg",
+      "duration": 1.6,
+      "rms": -7.2,
+      "peak": 0.8023,
+      "seam": 0.0017
+    },
+    {
+      "file": "sfx/checkpoint.ogg",
+      "duration": 1.05,
+      "rms": -17.41,
+      "peak": 0.7646,
+      "seam": 0
+    },
+    {
+      "file": "sfx/crab-bell.ogg",
+      "duration": 1.8,
+      "rms": -17.33,
+      "peak": 0.765,
+      "seam": 0.0018
+    },
+    {
+      "file": "sfx/crack.ogg",
+      "duration": 0.45,
+      "rms": -18.58,
+      "peak": 0.8505,
+      "seam": 0.002
+    },
+    {
+      "file": "sfx/creature-1.ogg",
+      "duration": 0.46,
+      "rms": -12.99,
+      "peak": 0.7679,
+      "seam": 0.0022
+    },
+    {
+      "file": "sfx/creature-2.ogg",
+      "duration": 0.46,
+      "rms": -13.85,
+      "peak": 0.7626,
+      "seam": 0.0014
+    },
+    {
+      "file": "sfx/creature-3.ogg",
+      "duration": 0.46,
+      "rms": -14.04,
+      "peak": 0.766,
+      "seam": 0.0012
+    },
+    {
+      "file": "sfx/dagger.ogg",
+      "duration": 0.24,
+      "rms": -19.5,
+      "peak": 0.7861,
+      "seam": 0.0017
+    },
+    {
+      "file": "sfx/dash.ogg",
+      "duration": 0.32,
+      "rms": -17.35,
+      "peak": 0.7763,
+      "seam": 0.0001
+    },
+    {
+      "file": "sfx/enemy-death.ogg",
+      "duration": 0.52,
+      "rms": -13.88,
+      "peak": 0.7615,
+      "seam": 0.0008
+    },
+    {
+      "file": "sfx/foot-1.ogg",
+      "duration": 0.17,
+      "rms": -17.5,
+      "peak": 0.7962,
+      "seam": 0.0023
+    },
+    {
+      "file": "sfx/foot-2.ogg",
+      "duration": 0.17,
+      "rms": -19.3,
+      "peak": 0.7131,
+      "seam": 0.0051
+    },
+    {
+      "file": "sfx/foot-3.ogg",
+      "duration": 0.17,
+      "rms": -17.96,
+      "peak": 0.7789,
+      "seam": 0.0075
+    },
+    {
+      "file": "sfx/foot-4.ogg",
+      "duration": 0.17,
+      "rms": -17.71,
+      "peak": 0.7013,
+      "seam": 0.0175
+    },
+    {
+      "file": "sfx/fungal-1.ogg",
+      "duration": 0.35,
+      "rms": -15.61,
+      "peak": 0.7762,
+      "seam": 0.0013
+    },
+    {
+      "file": "sfx/fungal-2.ogg",
+      "duration": 0.35,
+      "rms": -17.21,
+      "peak": 0.7305,
+      "seam": 0.0003
+    },
+    {
+      "file": "sfx/fungal-3.ogg",
+      "duration": 0.35,
+      "rms": -17.08,
+      "peak": 0.7784,
+      "seam": 0.0018
+    },
+    {
+      "file": "sfx/gate.ogg",
+      "duration": 0.65,
+      "rms": -16.57,
+      "peak": 0.7774,
+      "seam": 0.0012
+    },
+    {
+      "file": "sfx/hurt.ogg",
+      "duration": 0.36,
+      "rms": -18.73,
+      "peak": 0.7627,
+      "seam": 0.0004
+    },
+    {
+      "file": "sfx/jump-1.ogg",
+      "duration": 0.19,
+      "rms": -17.14,
+      "peak": 0.7087,
+      "seam": 0.0028
+    },
+    {
+      "file": "sfx/jump-2.ogg",
+      "duration": 0.19,
+      "rms": -18.15,
+      "peak": 0.738,
+      "seam": 0.0058
+    },
+    {
+      "file": "sfx/jump-3.ogg",
+      "duration": 0.19,
+      "rms": -16.22,
+      "peak": 0.7953,
+      "seam": 0.0005
+    },
+    {
+      "file": "sfx/land.ogg",
+      "duration": 0.25,
+      "rms": -14.15,
+      "peak": 0.7285,
+      "seam": 0.018
+    },
+    {
+      "file": "sfx/lava-jet.ogg",
+      "duration": 0.65,
+      "rms": -20.35,
+      "peak": 0.8073,
+      "seam": 0.0017
+    },
+    {
+      "file": "sfx/lost.ogg",
+      "duration": 0.75,
+      "rms": -13.17,
+      "peak": 0.7594,
+      "seam": 0.001
+    },
+    {
+      "file": "sfx/menu.ogg",
+      "duration": 0.14,
+      "rms": -15.4,
+      "peak": 0.7707,
+      "seam": 0.0009
+    },
+    {
+      "file": "sfx/metal-1.ogg",
+      "duration": 0.4,
+      "rms": -21.38,
+      "peak": 0.7293,
+      "seam": 0.0001
+    },
+    {
+      "file": "sfx/metal-2.ogg",
+      "duration": 0.4,
+      "rms": -20.72,
+      "peak": 0.7898,
+      "seam": 0.0182
+    },
+    {
+      "file": "sfx/metal-3.ogg",
+      "duration": 0.4,
+      "rms": -21.29,
+      "peak": 0.7103,
+      "seam": 0.0056
+    },
+    {
+      "file": "sfx/meteor-impact.ogg",
+      "duration": 0.55,
+      "rms": -19.57,
+      "peak": 0.7702,
+      "seam": 0.0026
+    },
+    {
+      "file": "sfx/seal.ogg",
+      "duration": 0.55,
+      "rms": -14.71,
+      "peak": 0.7646,
+      "seam": 0.0021
+    },
+    {
+      "file": "sfx/spore.ogg",
+      "duration": 0.24,
+      "rms": -13.63,
+      "peak": 0.7288,
+      "seam": 0.0008
+    },
+    {
+      "file": "sfx/stomp.ogg",
+      "duration": 0.37,
+      "rms": -16.39,
+      "peak": 0.7641,
+      "seam": 0.0045
+    },
+    {
+      "file": "sfx/victory.ogg",
+      "duration": 1.3,
+      "rms": -14.02,
+      "peak": 0.7714,
+      "seam": 0.0007
+    },
+    {
+      "file": "sfx/water-step-1.ogg",
+      "duration": 0.3,
+      "rms": -18.65,
+      "peak": 0.7221,
+      "seam": 0.0021
+    },
+    {
+      "file": "sfx/water-step-2.ogg",
+      "duration": 0.3,
+      "rms": -18.47,
+      "peak": 0.7239,
+      "seam": 0.0073
+    },
+    {
+      "file": "sfx/water-step-3.ogg",
+      "duration": 0.3,
+      "rms": -19.6,
+      "peak": 0.7331,
+      "seam": 0.0041
+    },
+    {
+      "file": "sfx/wing.ogg",
+      "duration": 0.24,
+      "rms": -18.42,
+      "peak": 0.7459,
+      "seam": 0
+    }
+  ]
+}

@@ -77,21 +77,22 @@ test("trilha produz áudio real, muda no boss, silencia na pausa e não duplica 
       return Math.sqrt(samples.reduce((sum, n) => sum + n * n, 0) / samples.length);
     };
   });
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.sound._moodTrack)).toBe("garden");
   await expect.poll(() => page.evaluate(() => window.__MUSIC_RMS__())).toBeGreaterThan(0.002);
   expect(await page.evaluate(() => {
     const s = window.__NOX_TEST__.sound;
     return { running: s.context.state, sources: s.sources.length, loop: s.sources.every(source => source.loop), mood: s.mood };
-  })).toEqual({ running: "running", sources: 5, loop: true, mood: "garden" });
+  })).toEqual({ running: "running", sources: 1, loop: true, mood: "garden" });
   await page.keyboard.press("Escape");
   await expect.poll(() => page.evaluate(() => window.__MUSIC_RMS__())).toBeLessThan(0.0001);
   await page.locator("#play").click();
   await expect.poll(() => page.evaluate(() => window.__MUSIC_RMS__())).toBeGreaterThan(0.002);
   await page.keyboard.press("r");
-  expect(await page.evaluate(() => window.__NOX_TEST__.sound.sources.length)).toBe(5);
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.sound.sources.length)).toBe(1);
   // Room transition changes the real mix; no additional playback source.
   await page.evaluate(() => { window.__NOX_TEST__.state.room = window.NoxModel.BOSS_ROOM; });
   await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.sound.mood)).toBe("boss");
-  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.sound.bossMusic.gain.value)).toBeGreaterThan(0.25);
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.sound._moodTrack==="boss" ? window.__NOX_TEST__.sound._playing?.gain.gain.value || 0 : 0)).toBeGreaterThan(0.25);
   await page.keyboard.press("m");
   await expect.poll(() => page.evaluate(() => window.__MUSIC_RMS__())).toBeLessThan(0.0001);
   expect(errors).toEqual([]);
@@ -124,12 +125,12 @@ test("rugido rouco produz sinal real, efeitos têm mais ganho e a saída tem lim
       return Math.sqrt(data.reduce((sum, v) => sum + v * v, 0) / data.length);
     };
     s.play("bossGrowl");
-    return { roars: s.roarCount, gain: s.effects.gain.value, ratio: s.limiter.ratio.value, duration: s.roarBuffer.duration };
+    return { roars: s.roarCount, gain: s.effects.gain.value, ratio: s.limiter.ratio.value, duration: s.roarBuffer?.duration || 0 };
   });
   expect(setup.roars).toBe(1);
   expect(setup.gain).toBeGreaterThan(0.4);
   expect(setup.ratio).toBeGreaterThan(5);
-  expect(setup.duration).toBeGreaterThan(1.5);
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.sound.roarBuffer?.duration || 0)).toBeGreaterThan(1.5);
   await expect.poll(() => page.evaluate(() => window.__ROAR_RMS__())).toBeGreaterThan(0.01);
   await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.sound.roarVoice === null)).toBe(true);
   await page.keyboard.press("m");

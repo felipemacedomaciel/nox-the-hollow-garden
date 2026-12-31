@@ -181,7 +181,7 @@ test("salas têm percursos distintos e todas as superfícies ficam dentro da ár
       assert.ok(floor.y >= 350 && floor.y < C.ground);
       assert.ok(M.platforms(s).includes(floor));
     }
-    if ([1, 3, 5, 7].includes(room)) assert.ok(staticFloors.length >= 3);
+    if ([1, 3, 5].includes(room)) assert.ok(staticFloors.length >= 3);
   }
   assert.deepEqual(M.roomPlatforms(M.create()), M.PLATFORMS, "arena isolada preservada");
 });
@@ -321,7 +321,7 @@ test("campanha inteira e cálice podem ser vencidos só com comandos, sem editar
   assert.equal(s.reward?.stage, "claimed", JSON.stringify({ room: s.room, hp: s.player.hp }));
   assert.equal(s.player.bloodUnlocked, true);
   assert.equal(rooms.size, M.ROOMS.length);
-  assert.equal(s.kills, 9);
+  assert.equal(s.kills, 11);
   assert.equal(s.stomps, 8);
   assert.ok(s.player.hp > 0);
   assert.equal(s.checkpoint, true);
@@ -366,7 +366,7 @@ test("Larva mantém a cabeça protegida nas duas investidas e abre depois", () =
   assert.equal(M.enemyOpen(e), true);
 });
 
-test("Carcereiro arremessa uma única adaga por animação e abre a guarda", () => {
+test("Carcereiro arremessa três adagas por animação e abre a guarda", () => {
   const s = playing(); reach(s, 7);
   const e = s.enemies[0];
   e.timer = 0; s.player.x = 600; s.player.invulnerable = 50;
@@ -376,7 +376,7 @@ test("Carcereiro arremessa uma única adaga por animação e abre a guarda", () 
     throws += s.events.filter(e => e.type === "dagger").length;
     sawDagger ||= s.projectiles.some(q => q.kind === "dagger");
   }
-  assert.equal(throws, 1);
+  assert.equal(throws, 3);
   assert.equal(e.action, "recover");
   assert.equal(M.enemyOpen(e), true);
   assert.ok(sawDagger);

@@ -1,0 +1,21 @@
+{
+  "name": "Vesper, terceira fase",
+  "format": "RGBA PNG, 512x512",
+  "anchor": [
+    0.5,
+    0.90625
+  ],
+  "renderedSize": [
+    126,
+    126
+  ],
+  "facing": "right",
+  "art": "Four original illustrated sprites generated using the existing approved character poses as references. Original artwork preserved.",
+  "poses": {
+    "idle": "watch-01",
+    "dash": "dash-01",
+    "wings": "wings-open-01",
+    "slash": "grab-02"
+  },
+  "source": "artifacts/vesper-skeletal-original.png"
+}

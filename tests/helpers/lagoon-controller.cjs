@@ -31,7 +31,7 @@ module.exports = function control(s) {
     const jump = p.grounded && (p.y === 660 && p.x > 250 && p.x < 315 || shelf && p.x > shelf.x + shelf.width - 105);
     return { axis: !p.grounded && target && p.x > target.x + target.width / 2 - 35 ? 0 : 1, jumpPressed: !!jump };
   }
-  if (q.room === 5) return { axis: 1, jumpPressed: p.grounded && p.x > 920 && p.x < 1000 };
+  if (q.room === 5) return { axis: 1, jumpPressed: p.grounded && (p.x > 355 && p.x < 440 || p.y === 600 && p.x > 555 && p.x < 890) };
   if (q.room >= 8) {
     const sentinel = q.mobs.find(e => e.kind === "sentinel" && e.hp > 0);
     const parasite = q.mobs.find(e => e.kind === "parasite" && !e.reacted);

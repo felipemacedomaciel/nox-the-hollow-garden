@@ -1,0 +1,207 @@
+{
+  "version": "V2",
+  "replaces": "only folders efeitos/lava-jet, efeitos/lava-bubbles, three surface frames",
+  "assets": [
+    {
+      "file": "efeitos/lava-jet/warning.png",
+      "png_size": [
+        256,
+        640
+      ],
+      "alpha_bbox": [
+        27,
+        453,
+        228,
+        636
+      ],
+      "origin_px": [
+        128,
+        636
+      ]
+    },
+    {
+      "file": "efeitos/lava-jet/rise.png",
+      "png_size": [
+        256,
+        640
+      ],
+      "alpha_bbox": [
+        13,
+        253,
+        242,
+        636
+      ],
+      "origin_px": [
+        128,
+        636
+      ]
+    },
+    {
+      "file": "efeitos/lava-jet/eruption.png",
+      "png_size": [
+        256,
+        640
+      ],
+      "alpha_bbox": [
+        4,
+        64,
+        252,
+        636
+      ],
+      "origin_px": [
+        128,
+        636
+      ]
+    },
+    {
+      "file": "efeitos/lava-jet/dissipate.png",
+      "png_size": [
+        256,
+        640
+      ],
+      "alpha_bbox": [
+        16,
+        312,
+        240,
+        636
+      ],
+      "origin_px": [
+        128,
+        636
+      ]
+    },
+    {
+      "file": "efeitos/lava-surface/surface-01.png",
+      "png_size": [
+        768,
+        64
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        63
+      ],
+      "origin_px": [
+        384,
+        60
+      ]
+    },
+    {
+      "file": "efeitos/lava-surface/surface-02.png",
+      "png_size": [
+        768,
+        64
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        767,
+        63
+      ],
+      "origin_px": [
+        384,
+        60
+      ]
+    },
+    {
+      "file": "efeitos/lava-surface/surface-03.png",
+      "png_size": [
+        768,
+        64
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        63
+      ],
+      "origin_px": [
+        384,
+        60
+      ]
+    },
+    {
+      "file": "efeitos/lava-bubbles/bubble-01.png",
+      "png_size": [
+        192,
+        192
+      ],
+      "alpha_bbox": [
+        47,
+        143,
+        144,
+        188
+      ],
+      "origin_px": [
+        96,
+        188
+      ]
+    },
+    {
+      "file": "efeitos/lava-bubbles/bubble-02.png",
+      "png_size": [
+        192,
+        192
+      ],
+      "alpha_bbox": [
+        4,
+        65,
+        188,
+        188
+      ],
+      "origin_px": [
+        96,
+        188
+      ]
+    },
+    {
+      "file": "efeitos/lava-bubbles/splash-03.png",
+      "png_size": [
+        192,
+        192
+      ],
+      "alpha_bbox": [
+        11,
+        33,
+        180,
+        188
+      ],
+      "origin_px": [
+        96,
+        188
+      ]
+    },
+    {
+      "file": "efeitos/lava-bubbles/splash-04.png",
+      "png_size": [
+        192,
+        192
+      ],
+      "alpha_bbox": [
+        47,
+        38,
+        145,
+        188
+      ],
+      "origin_px": [
+        96,
+        188
+      ]
+    },
+    {
+      "file": "efeitos/lava-surface/body-fill.png",
+      "png_size": [
+        768,
+        128
+      ],
+      "alpha_bbox": [
+        1,
+        0,
+        767,
+        128
+      ],
+      "role": "optional fill beneath horizontal surface; not hazard shape"
+    }
+  ]
+}

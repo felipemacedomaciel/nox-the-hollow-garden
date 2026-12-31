@@ -49,7 +49,7 @@ Os dados PCM das trilhas e do rugido são preparados em `src/audio/prepare.worke
 - Arte do Nox herdada da primeira coleção: há pequenas variações de traço entre quadros.
 - O boss tem três poses com transformações leves, não uma animação esquelética.
 - As salas compartilham a arquitetura-base da estufa, com ambientação adicional por encontro. Não há câmera contínua nem retorno às salas anteriores.
-- Foco em PC e teclado. A página se adapta à tela, mas não há controles de toque/gamepad.
+- Teclado, controle padrão Gamepad API e toque usam a mesma simulação fixa. O seletor mobile cria botões de toque com Pointer Events; cada ponteiro é rastreado independentemente, limpo em pause, blur, cancelamento, perda de captura e troca de modo. A interface se adapta a orientação, sem alterar colisões ou regras.
 - Fullscreen e áudio dependem das permissões do navegador e, quando embutido, das permissões do iframe da hospedagem.
 - Node é necessário apenas para o servidor/testes locais; arquivos publicados não executam Node.
 - Nome provisório e referências visuais não representam pesquisa de disponibilidade comercial de marca.
@@ -63,3 +63,10 @@ O parâmetro `?test=1` expõe uma interface de testes apenas para automação. E
 No CI, as esperas de interface têm até 30 s (60 s para a vitória animada), com 90 s por teste comum. Os runners renderizam WebGL por software e avançam menos tempo simulado por segundo real. As verificações são as mesmas do teste local; não se pula nenhuma etapa para publicar.
 
 O teste da luta completa usa eventos reais de teclado antes de cada passo fixo pelo mesmo `keyboardStep()` da cena, via `advanceKeyboard` disponível somente em `?test=1`. A física avança sem depender do FPS da GPU; não se alteram HP, posições, IA ou dano. Os testes de movimento e dash continuam usando o teclado com o loop de renderização ativo.
+
+## Validação mobile (30/12/2026)
+
+- Três testes de navegação/toque em Chromium emulando smartphone: menu, abertura, dois contatos simultâneos com CDP, dash, sangue, Contra-Maré, pulo duplo, cancelamento, rotação e introdução do Vesper.
+- Teste adicional reproduz 132.940 passos em 61 salas até o reencontro somente pela entrada de Pointer Events do modo mobile, sem teclado ou teleporte. O início da simulação é sincronizado com t=0.
+- 353 testes de lógica, quatro testes de controle e a campanha de teclado também aprovados. Nenhuma mudança em `src/game/model.js`, física, assets da campanha ou replay.
+- Teste em hardware iPhone/Android real ainda pendente; servidor privado via Wi-Fi opcional, sem publicação.

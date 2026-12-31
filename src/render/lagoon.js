@@ -7,6 +7,7 @@
   const noise = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
   // One visual language for shields that must be broken with blood.
   function bloodAura(g, x, y, width, height, time, reduced) {
+    if(root.NoxCombatFX.aura(g,x,y,width,height,time,reduced)) return;
     const pulse = reduced ? 0 : Math.sin(time * 3.5) * 2;
     g.fillStyle(0x912b73, .12); g.fillEllipse(x, y, width + pulse, height + pulse);
     g.lineStyle(5, 0x391835, .55); g.strokeEllipse(x, y, width + pulse, height + pulse);
@@ -28,8 +29,7 @@
   const DECOR = "assets/cenarios/gruta-fungica/decoracao/fungi/";
   const FUNGUS = ["branch", "cluster", "lantern", "pair"];
   const AXO = { idle: 4, swim: 6, emerge: 5, "tail-windup": 3, "tail-strike": 5,
-    "bubble-attack": 4, recovery: 4, enrage: 4, death: 7, dive: 4,
-    hurt: 2, "shield-form": 3, "shield-break": 3 };
+    "bubble-attack": 4, recovery: 4, enrage: 4, death: 7 };
   // Bounds of the visible art in each frame; keep its feet and width aligned.
   const AXO_BOUNDS = {
     idle: [[71,979,457],[63,977,457],[61,979,457],[66,981,457]],
@@ -108,7 +108,7 @@
       scene.load.image(`axo-${name}-${n}`,
         `assets/bosses/axolote/Nox-Axolote-Boss-V1/bosses/axolote/${name}/${name}_${n}.png`);
     }
-    for (const [name, count] of [["wave", 4], ["hostile-bubble", 3], ["bubble-burst", 3]])
+    for (const [name, count] of [["wave", 4], ["hostile-bubble", 3]])
       for (let i = 1; i <= count; i++) {
         const n = String(i).padStart(2, "0");
         scene.load.image(`axo-effect-${name}-${n}`,
@@ -127,9 +127,14 @@
     };
     for (const [mob, frames] of Object.entries(reactiveFrames))
       for (const frame of frames) scene.load.image(`grotto-${mob}-${frame}`, `assets/mobs/fase-2/${mob}/${frame}.png`);
+    // Unique illustrated enemy effects for the Gruta; never replace shared/Nox textures.
+    for (const kind of ["water-shot", "water-impact", "spore-shot", "spore-impact"])
+      for (let i = 1; i <= 3; i++)
+        scene.load.image(`combat-grotto-${kind}-${i}`, `assets/mobs/fase-2/efeitos/${kind}-${i}.png`);
     scene.load.image("lagoon-rock", KIT + "terrain/rock-fill.png");
     for (const name of ["a", "b", "c"]) scene.load.image("lagoon-shelf-" + name, KIT + "platforms/fungal-shelf-" + name + ".png");
     scene.load.image("lagoon-raft-art", KIT + "platforms/mycelium-raft.png");
+    for(let i=1;i<=3;i++)scene.load.image("lagoon-raft-v5-"+i,KIT+"platforms/mycelium-raft-v5-0"+i+".png");
     for (const name of ["stalk-thin", "stalk-thick", "hanging-root"]) scene.load.image("lagoon-" + name, KIT + "supports/" + name + ".png");
     for (const name of FUNGUS) scene.load.image("lagoon-decor-" + name, DECOR + "fungus-" + name + ".png");
     for (const state of ["open", "blocked"]) scene.load.image(`lagoon-tunnel-${state}`,
@@ -167,10 +172,10 @@
     for (let i = 0; i < 7; i++) ellipse(c, 37 + noise(i) * 20, 35 + noise(i + 9) * 18, .8, .8, "#d8e6b840");
   }
   function create(scene) {
-    const raft = scene.textures.createCanvas("lagoon-painted-raft", 256, 64);
+    for(let i=1;i<=3;i++){const raft=scene.textures.createCanvas("lagoon-painted-raft-"+i,256,64);
     // Match the kit landing line (22..234, y=33) to the existing physics.
-    raft.context.drawImage(source(scene, "lagoon-raft-art"), 22, 33, 212, 50, 0, 0, 256, 64);
-    raft.refresh();
+    raft.context.drawImage(source(scene,"lagoon-raft-v5-"+i),22,33,212,50,0,0,256,64);
+    raft.refresh();}
     for (const active of [true, false]) {
       const valve = scene.textures.createCanvas(`lagoon-valve-${active ? "active" : "dormant"}`, 96, 112);
       paintValve(valve.context, active); valve.refresh();
@@ -199,7 +204,7 @@
       lc.fillStyle = band; lc.fillRect(xx - width, yy, width * 2, i % 3 ? 1 : 2);
     }
     light.refresh();
-    const shore = scene.textures.createCanvas("lagoon-shore", 1440, 810);
+    const shore = root.NoxBackdrop.surface(scene,"lagoon-shore",1440,810);
     scene.lagoonArt = {
       background: null, key: null, floats: [], mobs: [],
       axolote: scene.add.image(0, 0, "axo-idle-01").setDepth(31).setVisible(false),
@@ -224,6 +229,8 @@
     const darkness = c.createLinearGradient(0, 0, 0, 810);
     darkness.addColorStop(0, "#040d19"); darkness.addColorStop(.55, "#102a3a");
     darkness.addColorStop(1, "#06151f"); c.fillStyle = darkness; c.fillRect(0, 0, 1440, 810);
+    const illustrated = root.NoxBackdrop?.source(scene,"lagoon");
+    if(illustrated){c.save();c.globalAlpha=.38;root.NoxBackdrop.cover(c,illustrated,1440,810,1.12);c.restore();}
     glow(c, 720, 400, 540, "#34859455");
     // A broken monolithic arch frames a submerged, ancient sanctuary.
     c.save(); c.fillStyle = "#081522"; c.strokeStyle = "#385466"; c.lineWidth = 9;
@@ -271,6 +278,13 @@
   }
   function paintGrotto(c, scene, roomIndex) {
     if (roomIndex === 16) { paintBossCavern(c, scene); return; }
+    const illustrated=root.NoxBackdrop?.source(scene,"lagoon");
+    if(illustrated){
+      root.NoxBackdrop.cover(c,illustrated,1440,810,1+(roomIndex%4)*.035,roomIndex%2===1);
+      // Keep the existing room-specific color rhythm, even with the new art.
+      const tone=["#101d3020","#27203d26","#152e3c14","#1e394322"][roomIndex%4];c.fillStyle=tone;c.fillRect(0,0,1440,810);
+      const shade=c.createRadialGradient(720,425,360,720,425,850);shade.addColorStop(0,"#00101900");shade.addColorStop(1,"#00091275");c.fillStyle=shade;c.fillRect(0,0,1440,810);return;
+    }
     const base = c.createLinearGradient(0, 0, 0, 810);
     const palette = [
       ["#0b192c", "#24485a", "#0c2938"],
@@ -435,11 +449,11 @@
     for (const p of surfaces) {
       if (!p.solid) {
         const i = shelfIndex++, scale = p.width / 212, variant = ["a", "b", "c"][i % 3];
-        const stalkHeight = Math.max(100, 810 - p.y + 12);
+        const stalkHeight = Math.max(100, 810 - p.y + 24);
         c.save(); c.globalAlpha = .90;
         const attach = [128, 90, 70][i % 3];
         const anchorX = p.x + (attach - 22) * scale;
-        const anchorY = p.y + ([77, 70, 77][i % 3] - 33) * scale;
+        const anchorY = p.y - 8 + ([77, 70, 77][i % 3] - 33) * scale;
         const stalkW = p.width * .92;
         c.drawImage(source(scene, i % 2 ? "lagoon-stalk-thick" : "lagoon-stalk-thin"), anchorX - stalkW / 2, anchorY - stalkHeight * 22 / 320, stalkW, stalkHeight);
         if (i % 3 === 1 && p.width > 120) {
@@ -519,6 +533,7 @@
   function renderWater(art, s, room, reduced) {
     const w = room.water, y = L.waterY(s), t = reduced ? 0 : s.lagoon.time;
     const end = w.x + w.width, segments = 80;
+    const profile = art.profile ||= new Float64Array(segments + 1);
     art.water.setVisible(true).setPosition(w.x, y + 11).setDisplaySize(w.width, 810 - y - 11);
     const surface = art.surface, foam = art.foam;
     surface.clear(); foam.clear();
@@ -527,7 +542,8 @@
     surface.beginPath(); surface.moveTo(w.x, y + 12);
     for (let i = 0; i <= segments; i++) {
       const x = w.x + w.width * i / segments;
-      surface.lineTo(x, y + waveHeight(x, t, w));
+      profile[i] = y + waveHeight(x, t, w);
+      surface.lineTo(x, profile[i]);
     }
     surface.lineTo(end, y + 12); surface.closePath(); surface.fillPath();
     // A dark meniscus and a narrow, broken silver rim give the surface thickness.
@@ -536,7 +552,7 @@
       foam.beginPath();
       for (let i = 0; i <= segments; i++) {
         const x = w.x + w.width * i / segments;
-        const yy = y + waveHeight(x, t, w) + (pass ? 0 : 1.5);
+        const yy = profile[i] + (pass ? 0 : 1.5);
         if (i === 0) foam.moveTo(x, yy); else foam.lineTo(x, yy);
       }
       foam.strokePath();
@@ -588,6 +604,7 @@
       art.shore.setVisible(false);
       art.reflections.forEach(image => image.setVisible(false)); art.floats.forEach(image => image.setVisible(false));
       art.passage.setVisible(false);
+      art.grottoShotHistory = null; art.grottoSplashes = []; art.grottoShotRoom = null;
       if (art.key !== null) {
         art.key = null; scene.journeyRoom = null;
         scene.arenaBackground.setTexture("arena-background").clearTint();
@@ -614,22 +631,23 @@
         .setScale(L.AXO_WIDTH / (right - left))
         .setAlpha(boss.action === "intro" && !boss.revealed ? .18 : ["submerged", "ripple"].includes(boss.action) ? .22 : 1);
     }
-    const effects = boss ? [...q.groundWaves.map(v => ({ ...v, type: "wave" })),
-      ...q.shots.map(v => ({ ...v, type: "hostile-bubble" }))] : [];
+    const waveCount = boss ? q.groundWaves.length : 0;
     art.axoEffects.forEach((image, i) => {
-      const effect = effects[i];
+      const wave = i < waveCount;
+      const effect = boss && (wave ? q.groundWaves[i] : q.shots[i-waveCount]);
       image.setVisible(!!effect);
       if (!effect) return;
-      const count = effect.type === "wave" ? 4 : 3;
+      const count = wave ? 4 : 3;
       const n = String(1 + Math.floor(q.time * 8) % count).padStart(2, "0");
-      image.setTexture(`axo-effect-${effect.type}-${n}`).setPosition(effect.x, effect.y - 10)
-        .setDisplaySize(effect.type === "wave" ? 90 : 45, effect.type === "wave" ? 45 : 45);
+      image.setTexture(`axo-effect-${wave ? "wave" : "hostile-bubble"}-${n}`)
+        .setPosition(effect.x, wave ? effect.y - 10 : effect.y)
+        .setDisplaySize(wave ? 102 : 55, wave ? 51 : 55);
     });
-    if (!art.background) art.background = scene.textures.createCanvas("lagoon-background", 1440, 810);
+    if (!art.background) art.background = root.NoxBackdrop.surface(scene,"lagoon-background",1440,810);
     scene.arenaForeground.setVisible(false); scene.corruptionImage.setVisible(false);
     scene.exitDoor.setVisible(false);
-    scene.arenaBackground.setTexture("lagoon-background").clearTint();
     if (art.key !== key) {
+      scene.arenaBackground.setTexture("lagoon-background").clearTint();
       art.key = key;
       const c = scene.platformSurface.context; c.clearRect(0, 0, 1440, 810);
       paintGrotto(art.background.context, scene, key); art.background.refresh();
@@ -638,25 +656,26 @@
       paintShore(scene, room);
       document.getElementById("chapter-label").textContent = `CAPÍTULO DOIS · ${key + 1} / ${L.PLAN.length}`;
     }
-    scene.roomLabel.setText(room.name.toUpperCase());
+    scene.roomLabel.setText(room.name);
     const objectives = [];
     if (q.mobs.length) objectives.push(`INIMIGOS ${q.mobs.filter(e => e.hp <= 0).length}/${q.mobs.length}`);
     if (room.bubbleSequence) objectives.push(`BOLHAS ${q.bubbleProgress}/${q.bubbles.length}`);
+    if(q.reserve) objectives.push("RECARGA NA ENTRADA");
     if (q.valves.length) objectives.push(`SIFÕES ${q.valves.filter(v => v.active).length}/${q.valves.length}`);
     scene.puzzleLabel.setText(objectives.join("   ·   "));
     scene.routeLabel.setText(q.complete ? `FIM DO TRECHO DE TESTE — ${L.ROOMS.length} / ${L.PLAN.length} SALAS` :
-      room.checkpoint ? "ABRIGO - PONTO DE DESCANSO" : boss && boss.action !== "defeated" ? "" : M.exitOpen(s) ? "PASSAGEM ABERTA" : "PASSAGEM BLOQUEADA");
+      room.checkpoint && q.mobs.length===0 && q.valves.length===0 ? "ABRIGO - PONTO DE DESCANSO" : boss && boss.action !== "defeated" ? "" : M.exitOpen(s) ? "PASSAGEM ABERTA" : room.checkpoint ? "CHECKPOINT ATIVADO · PASSAGEM BLOQUEADA" : "PASSAGEM BLOQUEADA");
     renderWater(art, s, room, reduced);
     art.shore.setVisible(true);
     while (art.floats.length < q.floats.length) {
-      const image = scene.add.image(0, 0, "lagoon-painted-raft").setOrigin(0).setDepth(8);
+      const image = scene.add.image(0, 0, "lagoon-painted-raft-1").setOrigin(0).setDepth(8);
       art.floats.push(image); scene.worldLayer.add(image); scene.worldLayer.sort("depth");
     }
     art.floats.forEach((image, i) => {
       const f = q.floats[i];
       image.setVisible(!!f);
       if (f) {
-        image.setPosition(f.x, f.y).setDisplaySize(f.width, 64);
+        image.setTexture("lagoon-painted-raft-"+(reduced?1:[1,2,3,2][Math.floor(q.time*2)%4])).setPosition(f.x, f.y).setDisplaySize(f.width, 64);
       }
     });
     while (art.mobs.length < q.mobs.length) {
@@ -714,6 +733,18 @@
     });
     const bubbles = art.bubbles; bubbles.clear();
     if (boss && boss.action !== "defeated") {
+      if (boss.action === "windup") {
+        const fx=root.NoxCombatFX;
+        if (L.axoTailNext(boss)) {
+          const ledge=L.axoSupport(q,boss);
+          if (ledge) for (const edge of [ledge.x,ledge.x+ledge.width])
+            fx.warn(bubbles,boss.x,ledge.y-12,edge,ledge.y-12,.84);
+        } else {
+          const y=boss.y-110;
+          for(const angle of L.axoFan(boss,s.player))
+            fx.warn(bubbles,boss.x,y,boss.x+185*Math.cos(angle),y+185*Math.sin(angle),.68);
+        }
+      }
       if (boss.action === "ripple") {
         bubbles.lineStyle(4, 0x8bd5d2, .8); bubbles.strokeEllipse(boss.x, q.level, 120 + boss.age * 70, 22);
       }
@@ -721,7 +752,7 @@
         bloodAura(bubbles, boss.x, boss.y - 62, 270, 152, q.time, reduced);
       }
       if (boss.action === "recover" && !boss.shield && boss.hurt <= 0) {
-        root.NoxArena.openingRing(bubbles, boss.x, boss.y - L.AXO_HEAD, 180, 20);
+        root.NoxArena.openingRing(bubbles,L.axoHeadX(boss),boss.y-L.AXO_HEAD,150,20);
       }
     }
     // Same head rings and health dots as the first chapter: gold means open,
@@ -732,16 +763,15 @@
         spider = e.kind === "mycelium-spider", toad = e.kind === "fungal-toad",
         head = L.mobHead(e), open = L.mobOpen(e);
       if (open) root.NoxArena.openingRing(bubbles, e.x, head, (L.stompHalf(e) - 15) * 2);
-      else {
-        bubbles.lineStyle(2, 0xa27abd, .95);
-        bubbles.strokeEllipse(e.x, head, 57, 24);
-        bubbles.lineBetween(e.x - 16, head - 9, e.x + 16, head + 8);
-        bubbles.lineBetween(e.x + 16, head - 9, e.x - 16, head + 8);
-      }
+      else root.NoxCombatFX.closed(bubbles,e.x,head,57,26);
+      if(["attack","leap","dive","drop","pulse"].includes(e.action)&&e.age<.32) root.NoxCombatFX.action(bubbles,"slash",e.x+e.facing*27,e.y-30,65,53,.78,e.facing<0);
+      if(e.action==="recover"&&e.age<.18&&(bat||spider||toad))root.NoxCombatFX.target(bubbles,e.x,e.y-3,95,22,1-e.age/.18);
       if (["sentinel", "parasite", "artillery"].includes(e.kind)) {
         const core = L.reactiveCore(e);
-        if (e.kind === "sentinel") {
-          if (L.bloodShield(e)) bloodAura(bubbles, e.x, e.y - 59, 153, 115, q.time, reduced);
+        if (L.bloodShield(e)) {
+          const sentinel = e.kind === "sentinel";
+          bloodAura(bubbles, e.x, e.y - (sentinel ? 59 : L.mobHeight(e) / 2), sentinel ? 153 : L.mobHalf(e) * 2 + 16,
+            sentinel ? 115 : L.mobHeight(e) + 10, q.time, reduced);
         }
         if (e.kind === "parasite" && !open && e.breakTime <= 0 && e.action !== "recoil") {
           for (const ally of q.mobs.filter(a => a.shielded && a.hp > 0)) {
@@ -756,8 +786,19 @@
         }
         if (e.action === "windup" && e.kind === "sentinel") {
           bubbles.lineStyle(2, 0xe0ad9c, reduced ? .65 : .55 + Math.sin(e.age * 18) * .2);
-          bubbles.lineBetween(e.x + e.facing * 45, e.y - 3, e.x + e.facing * 140, e.y - 3);
+          root.NoxCombatFX.target(bubbles,e.jumpX,e.jumpY-3,130,22,.82);
+          root.NoxCombatFX.warn(bubbles,e.x,e.y-40,e.jumpX,e.jumpY-3,.72);
         }
+        if(e.kind==="sentinel"&&e.action==="leap")root.NoxCombatFX.target(bubbles,e.jumpX,e.jumpY,130,22,.9);
+        if(e.kind==="artillery"&&e.action==="windup"){
+          const angle=Math.atan2(e.aimY-38-(e.y-45),e.aimX-e.x),x=e.x+e.facing*26,y=e.y-40;
+          for(const off of [0,-.09,.09])root.NoxCombatFX.warn(bubbles,x,y,x+Math.cos(angle+off)*265,y+Math.sin(angle+off)*265,off?.48:.9);
+        }
+        if(!open&&!e.shielded&&((e.kind==="artillery"&&e.action==="windup")||
+            (e.kind==="parasite"&&e.action!=="recoil"))){
+          bubbles.lineStyle(2,0xffadd6,.92);bubbles.strokeCircle(core.x,core.y,core.r);
+        }
+        if(e.kind==="parasite"&&e.action==="windup")root.NoxCombatFX.action(bubbles,"aura",core.x,core.y,63,63,.77);
         continue;
       }
       if (spider) {
@@ -772,24 +813,24 @@
       if (e.action === "windup") {
         bubbles.lineStyle(2, 0xe0ad9c, reduced ? .8 : .6 + Math.sin(e.age * 22) * .3);
         if (bat) {
-          bubbles.lineBetween(e.x, e.y - 20, e.targetX, e.targetY - 12);
-          bubbles.strokeEllipse(e.targetX, e.targetY - 2, 70, 12);
+          root.NoxCombatFX.warn(bubbles,e.x,e.y-20,e.targetX,e.targetY-12,.9);
+          root.NoxCombatFX.target(bubbles,e.targetX,e.targetY-2,70,16);
         } else if (spider) {
-          bubbles.lineBetween(e.x, e.y, e.x, e.targetY - 5);
-          bubbles.strokeEllipse(e.x, e.targetY - 2, 65, 12);
+          root.NoxCombatFX.warn(bubbles,e.x,e.y,e.x,e.targetY-5,.9);
+          root.NoxCombatFX.target(bubbles,e.x,e.targetY-2,65,16);
         } else if (toad) {
-          bubbles.lineBetween(e.x, e.y - 10, e.targetX, e.targetY - 10);
-          bubbles.strokeEllipse(e.targetX, e.targetY - 2, 75, 12);
+          root.NoxCombatFX.warn(bubbles,e.x,e.y-10,e.targetX,e.targetY-10,.9);
+          root.NoxCombatFX.target(bubbles,e.targetX,e.targetY-2,75,18);
         } else if (fish) {
           for (const angle of [-.16, 0, .16]) {
             const dx = e.aimX * Math.cos(angle) - e.aimY * Math.sin(angle);
             const dy = e.aimX * Math.sin(angle) + e.aimY * Math.cos(angle);
-            bubbles.lineBetween(e.x, e.y - 35, e.x + dx * 150, e.y - 35 + dy * 150);
+            root.NoxCombatFX.warn(bubbles,e.x+e.facing*18,e.y-35,e.x+e.facing*18+dx*150,e.y-35+dy*150,.85);
           }
         }
         else {
-          bubbles.lineBetween(e.x, e.y - 4, e.x + e.facing * 230, e.y - 4);
-          bubbles.strokeTriangle(e.x + e.facing * 210, e.y - 13, e.x + e.facing * 210, e.y + 3, e.x + e.facing * 230, e.y - 5);
+          root.NoxCombatFX.warn(bubbles,e.x,e.y-4,e.chargeTarget ?? e.x,e.y-4,.85);
+
         }
       }
     }
@@ -797,57 +838,82 @@
       const alpha = b.cooldown ? .35 : .85;
       const done = room.bubbleSequence && i < q.bubbleProgress;
       const next = room.bubbleSequence && i === q.bubbleProgress;
-      bubbles.fillStyle(done ? 0xa3e8b2 : 0x5fc8ce, .18 * alpha); bubbles.fillCircle(b.x, b.y, 27);
-      bubbles.lineStyle(next ? 3 : 2, done ? 0xb5eab0 : 0xb9f4eb, alpha); bubbles.strokeCircle(b.x, b.y, 27);
+      root.NoxProps.draw(bubbles,"bubble",b.x,b.y,56,56,{alpha:next?.95:alpha,depth:33,tint:done?0xc2ebbd:0xffffff});
       if (room.bubbleSequence) for (let dot = 0; dot <= i; dot++) {
         bubbles.fillStyle(0xd8f5d9, .9); bubbles.fillCircle(b.x + (dot - i / 2) * 8, b.y - 37, 2.5);
       }
-      bubbles.lineStyle(2, 0xe0fff7, alpha * .75); bubbles.beginPath(); bubbles.arc(b.x - 3, b.y - 3, 19, 3.6, 4.7); bubbles.strokePath();
+
     }
     for (const h of q.hazards) {
       const live = h.delay <= 0;
+      // The spore column can hit airborne feet up to 85 units above the ground.
+      bubbles.fillStyle(0xe4a2bd,live?.19:.055);
+      bubbles.fillRect(h.x-h.radius,h.y-85,h.radius*2,85);
+      for(const x of [h.x-h.radius,h.x+h.radius]){
+        bubbles.lineStyle(1.5,0xe4a2bd,live?.78:.38);
+        bubbles.lineBetween(x,h.y-85,x,h.y);
+      }
       bubbles.lineStyle(live ? 3 : 1.5, live ? 0xe4a2bd : 0xb986aa, live ? .9 : .65);
-      bubbles.strokeEllipse(h.x, h.y - 3, h.radius * 2, live ? 18 : 7);
-      if (live) {
-        for (let i = -2; i <= 2; i++) {
-          const x = h.x + i * 15, height = 40 + (2 - Math.abs(i)) * 13;
-          bubbles.lineBetween(x, h.y - 2, x + i * 5, h.y - height);
-        }
+      root.NoxCombatFX.target(bubbles,h.x,h.y-3,h.radius*2,live?22:12,live?.95:.6);
+      if(live){
+        const frame=reduced?1:Math.max(1,Math.min(3,1+Math.floor((.35-h.life)*9)));
+        root.NoxCombatFX.draw(bubbles,`grotto-spore-impact-${frame}`,h.x,h.y-42.5,h.radius*2,85,0,.84,32);
       }
     }
     for (const wave of boss ? [] : q.groundWaves) {
       bubbles.lineStyle(3, 0xa5ddd1, .9);
+      if(root.NoxCombatFX.action(bubbles,"wave",wave.x,wave.y-12,60,29,.9,wave.vx<0))continue;
       bubbles.beginPath(); bubbles.arc(wave.x, wave.y, 17, Math.PI, Math.PI * 2); bubbles.strokePath();
       bubbles.lineStyle(1, 0xd3f6df, .7); bubbles.lineBetween(wave.x - 22, wave.y - 1, wave.x + 22, wave.y - 1);
     }
     if (room.checkpoint) {
-      bubbles.fillStyle(0x79d8bd, .08); bubbles.fillCircle(190, 605, 65);
-      bubbles.lineStyle(4, 0x779c91, .9); bubbles.lineBetween(190, 650, 190, 585);
-      bubbles.fillStyle(0x9ed8bd, .9); bubbles.fillEllipse(190, 585, 22, 32);
-      bubbles.lineStyle(2, 0xc1edcb, .7); bubbles.strokeEllipse(190, 658, 90, 12);
+      root.NoxProps.checkpoint(bubbles,190,660,reduced);
     }
     for (const shot of boss ? [] : q.shots) {
       const lob = !!shot.gravity;
+      const frame=reduced?1:1+Math.floor(q.time*12)%3;
+      if(root.NoxCombatFX.draw(bubbles,`grotto-${lob?"spore-shot":"water-shot"}-${frame}`,shot.x,shot.y,lob?48:42,lob?48:42,0,1,32))continue;
       bubbles.fillStyle(lob ? 0xc08abf : 0x82d5d5, .45); bubbles.fillCircle(shot.x, shot.y, lob ? 13 : 10);
       bubbles.lineStyle(2, lob ? 0xf1b3d9 : 0xc3f5e8, .9); bubbles.strokeCircle(shot.x, shot.y, lob ? 13 : 10);
     }
+    // Purely visual impact of a travelling water glob; the game model still
+    // decides collision, damage and removal. Clear on any room/boss change.
+    if(art.grottoShotRoom!==key||art.grottoShotState!==q||boss||q.time<(art.grottoShotTime||0)){
+      art.grottoShotHistory=new Set();art.grottoSplashes=[];art.grottoShotRoom=key;art.grottoShotState=q;
+    }
+    art.grottoShotTime=q.time;
+    if(!boss){
+      const current=new Set(q.shots);
+      for(const shot of art.grottoShotHistory||[]){
+        if(!current.has(shot)&&!shot.gravity&&shot.life<=0&&shot.x>0&&shot.x<1440&&shot.y>0&&shot.y<810)
+          art.grottoSplashes.push({x:shot.x,y:shot.y,start:q.time});
+      }
+      art.grottoShotHistory=current;
+      art.grottoSplashes=art.grottoSplashes.filter(splash=>q.time-splash.start<.21);
+      for(const splash of art.grottoSplashes){
+        const age=q.time-splash.start,frame=reduced?1:Math.min(3,1+Math.floor(age*14.5));
+        root.NoxCombatFX.draw(bubbles,`grotto-water-impact-${frame}`,splash.x,splash.y,49,36,0,1-age/.24,32);
+      }
+    }
+
     art.mechanism.clear();
+    if(q.reserve) root.NoxProps.reservoir(art.mechanism,152,room.spawn.y,q.wait>0);
     [art.valve, art.extraValve].forEach((image, i) => {
-      const b = q.valves[i]; image.setVisible(!!b);
+      const b = q.valves[i]; image.setVisible(false);
       if (!b) return;
-      image.setTexture(`lagoon-valve-${b.active ? "active" : "dormant"}`).setPosition(b.x, b.y);
-      if (room.valve) {
-        // The raised reservoir keeps its original visible organic conduit.
-        for (let pass = 0; pass < 2; pass++) {
-          art.mechanism.lineStyle(pass ? 1 : 6, pass ? 0x668b9e : 0x182e44, pass ? .45 : .8);
-          art.mechanism.beginPath(); art.mechanism.moveTo(b.x, b.y + 25);
-          for (let j = 1; j <= 60; j++) {
-            const t = j / 60;
-            art.mechanism.lineTo(b.x + 625 * t * t + Math.sin(t * 15) * 8,
-              b.y + 25 + 205 * Math.sin(t * Math.PI) - 135 * t * t);
-          }
-          art.mechanism.strokePath();
-        }
+      root.NoxProps.draw(art.mechanism,b.active?"siphon-active":"siphon-dormant",b.x,b.y+8,73,76,{depth:19,tint:b.active?0xffffff:i&&!q.valves[0].active?0x89929a:0xffffff});
+      // Active state is authored, not a coloured disk.
+      const anchor = q.floats[0] || room.surfaces.reduce((best,f) => {
+        const dist = t => Math.hypot(Math.max(t.x-b.x,0,b.x-t.x-t.width),t.y-b.y-32);
+        return dist(f)<dist(best)?f:best;
+      });
+      const ax = Math.max(anchor.x+14, Math.min(b.x,anchor.x+anchor.width-14));
+      // The valve has two feet and an empty centre. Tie each foot to
+      // the actual load, even while the water level is changing.
+      for(const side of [-1,1]){
+        const x=b.x+side*22, y=b.y+41;
+        const end=Math.max(anchor.x+6,Math.min(ax+side*16,anchor.x+anchor.width-6));
+        root.NoxProps.siphonRoot(art.mechanism,x,y,end,anchor.y+12,b.active,side);
       }
     });
     const bank = room.surfaces.find(p => p.id === "bank-right");

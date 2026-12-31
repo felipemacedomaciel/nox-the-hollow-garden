@@ -1,0 +1,2085 @@
+{
+  "version": 1,
+  "notes": "Original 2D enemy imagegen artwork; 16 independent animated frames, transparent, same 320×320 canvas/anchor. Bounding boxes half-open [left,top,right,bottom] at alpha >22. No vulnerability graphics painted into sprites.",
+  "canvas": [
+    320,
+    320
+  ],
+  "origin": [
+    0.5,
+    0.9375
+  ],
+  "facing": 1,
+  "frameOrder": [
+    "idle-1",
+    "idle-2",
+    "idle-3",
+    "idle-4",
+    "windup-1",
+    "windup-2",
+    "windup-3",
+    "hurt-1",
+    "attack-1",
+    "attack-2",
+    "attack-3",
+    "attack-4",
+    "recover-1",
+    "recover-2",
+    "recover-3",
+    "death-1"
+  ],
+  "sequences": {
+    "idle": 4,
+    "windup": 3,
+    "attack": 4,
+    "recover": 3,
+    "hurt": 1,
+    "death": 1
+  },
+  "mobs": {
+    "ember-hopper": {
+      "name": "Saltarilho de Brasa",
+      "display": [
+        80,
+        78
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridColumns": [
+        0,
+        314,
+        627,
+        940,
+        1254
+      ],
+      "gridRows": [
+        0,
+        314,
+        627,
+        940,
+        1254
+      ],
+      "sourceToDisplayScale": 0.2431372549019608,
+      "idleBounds": [
+        44,
+        93,
+        276,
+        300
+      ],
+      "recoverBounds": [
+        25,
+        116,
+        295,
+        300
+      ],
+      "frames": {
+        "idle-1": {
+          "file": "ember-hopper/idle-1.png",
+          "alphaBounds": [
+            45,
+            109,
+            275,
+            300
+          ],
+          "sourceBounds": [
+            41,
+            104,
+            276,
+            295
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 31866,
+          "sha256": "785fff9b28a07f3a670f6f6ca0acc287f09fd6a44179dd7b386ac115a7142ce7"
+        },
+        "idle-2": {
+          "file": "ember-hopper/idle-2.png",
+          "alphaBounds": [
+            44,
+            120,
+            276,
+            300
+          ],
+          "sourceBounds": [
+            352,
+            117,
+            582,
+            295
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 31031,
+          "sha256": "ec619e0bba8314c83df61573ee24a47e1fe9b4972f8305660196d0d233808eba"
+        },
+        "idle-3": {
+          "file": "ember-hopper/idle-3.png",
+          "alphaBounds": [
+            48,
+            93,
+            272,
+            300
+          ],
+          "sourceBounds": [
+            670,
+            86,
+            895,
+            295
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 33466,
+          "sha256": "eb88b9f5a2f0328b5c0aa5cc1163010b6a93bbca37a02c9accc6de993558cea6"
+        },
+        "idle-4": {
+          "file": "ember-hopper/idle-4.png",
+          "alphaBounds": [
+            44,
+            117,
+            275,
+            300
+          ],
+          "sourceBounds": [
+            983,
+            112,
+            1210,
+            295
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 31350,
+          "sha256": "20462d9159f2ac78981873e4db0b177b1811a08a360aa3084241d790f8b0cab4"
+        },
+        "windup-1": {
+          "file": "ember-hopper/windup-1.png",
+          "alphaBounds": [
+            41,
+            117,
+            279,
+            300
+          ],
+          "sourceBounds": [
+            38,
+            423,
+            277,
+            609
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 31540,
+          "sha256": "76aeb921713b2022c8b4992ee3be6f94ffca12c75977085b30ffcc39a3238f8e"
+        },
+        "windup-2": {
+          "file": "ember-hopper/windup-2.png",
+          "alphaBounds": [
+            38,
+            133,
+            282,
+            300
+          ],
+          "sourceBounds": [
+            346,
+            438,
+            593,
+            609
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 30341,
+          "sha256": "ffc0bba4aa58c7ab124f6900716d5e23919ba6c101df7674a9260f67d6e8e28f"
+        },
+        "windup-3": {
+          "file": "ember-hopper/windup-3.png",
+          "alphaBounds": [
+            34,
+            129,
+            286,
+            300
+          ],
+          "sourceBounds": [
+            653,
+            434,
+            912,
+            609
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 31256,
+          "sha256": "66e396c2fe62a03849f3b25a6da663d983a523ed41afe14ce636f2079166a8e7"
+        },
+        "hurt-1": {
+          "file": "ember-hopper/hurt-1.png",
+          "alphaBounds": [
+            50,
+            103,
+            270,
+            300
+          ],
+          "sourceBounds": [
+            983,
+            410,
+            1209,
+            609
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 30476,
+          "sha256": "20f63a3595d26e45863511f03834478f072e395debc17620cc3bfcf081c0d6cf"
+        },
+        "attack-1": {
+          "file": "ember-hopper/attack-1.png",
+          "alphaBounds": [
+            40,
+            100,
+            280,
+            300
+          ],
+          "sourceBounds": [
+            37,
+            720,
+            278,
+            922
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 31522,
+          "sha256": "2bd46864e2ee25455d586f32f05c49b6dcd85bca4dae6671f4d9f2100f968aeb"
+        },
+        "attack-2": {
+          "file": "ember-hopper/attack-2.png",
+          "alphaBounds": [
+            12,
+            98,
+            309,
+            300
+          ],
+          "sourceBounds": [
+            323,
+            718,
+            618,
+            922
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 31602,
+          "sha256": "4d583146a1bb39e1ff91e6b8becbff9eeb685545fb8e5e70d7e296f9bdab7805"
+        },
+        "attack-3": {
+          "file": "ember-hopper/attack-3.png",
+          "alphaBounds": [
+            40,
+            110,
+            280,
+            300
+          ],
+          "sourceBounds": [
+            661,
+            726,
+            909,
+            922
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 30709,
+          "sha256": "e8324463085346ad8a0309033da8b770bdf2120b046a77089cf7231272379907"
+        },
+        "attack-4": {
+          "file": "ember-hopper/attack-4.png",
+          "alphaBounds": [
+            38,
+            119,
+            282,
+            300
+          ],
+          "sourceBounds": [
+            974,
+            741,
+            1219,
+            922
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 31759,
+          "sha256": "5dd1e550d2ac4d30d55488778b0f10aa44b20b7902d041d93b0df490230c84aa"
+        },
+        "recover-1": {
+          "file": "ember-hopper/recover-1.png",
+          "alphaBounds": [
+            39,
+            116,
+            281,
+            300
+          ],
+          "sourceBounds": [
+            33,
+            1048,
+            278,
+            1235
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 32140,
+          "sha256": "3f287192c0858e7f6881e75f3a204a67a2083d73a95ae138bee0dbf2f805680c"
+        },
+        "recover-2": {
+          "file": "ember-hopper/recover-2.png",
+          "alphaBounds": [
+            30,
+            120,
+            290,
+            300
+          ],
+          "sourceBounds": [
+            336,
+            1053,
+            598,
+            1235
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 32192,
+          "sha256": "11030d07beb5cb371833365c9572ab2838cb39dc048ced34627863dbb0eff4ca"
+        },
+        "recover-3": {
+          "file": "ember-hopper/recover-3.png",
+          "alphaBounds": [
+            25,
+            134,
+            295,
+            300
+          ],
+          "sourceBounds": [
+            649,
+            1067,
+            915,
+            1236
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 30392,
+          "sha256": "ca249aea223a9e0de3f9cb15e40eb76133ecc47ac4350e61894228f98d5bd466"
+        },
+        "death-1": {
+          "file": "ember-hopper/death-1.png",
+          "alphaBounds": [
+            24,
+            154,
+            297,
+            300
+          ],
+          "sourceBounds": [
+            962,
+            1088,
+            1235,
+            1236
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 28178,
+          "sha256": "731b41f757e587f8e8f16d1ccbc081b44064aa0c857bebc7169cf2570b060842"
+        }
+      },
+      "redesignNote": "Estufa-art-style 2026-12-30; exact existing alpha bounds and base anchor kept on all 16 frames; individually aligned from ImageGen source."
+    },
+    "ash-bat": {
+      "name": "Morcego de Cinzas",
+      "display": [
+        85,
+        68
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridColumns": [
+        0,
+        314,
+        627,
+        940,
+        1254
+      ],
+      "gridRows": [
+        0,
+        314,
+        627,
+        940,
+        1254
+      ],
+      "sourceToDisplayScale": 0.2597424892703863,
+      "idleBounds": [
+        18,
+        15,
+        301,
+        300
+      ],
+      "recoverBounds": [
+        26,
+        64,
+        295,
+        300
+      ],
+      "frames": {
+        "idle-1": {
+          "file": "ash-bat/idle-1.png",
+          "alphaBounds": [
+            20,
+            18,
+            300,
+            300
+          ],
+          "sourceBounds": [
+            15,
+            12,
+            297,
+            298
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 45439,
+          "sha256": "0f9d10e14e2295673c5689bc6e87b3b5ded3be03e72563f81d98c32434c6e993"
+        },
+        "idle-2": {
+          "file": "ash-bat/idle-2.png",
+          "alphaBounds": [
+            18,
+            48,
+            301,
+            300
+          ],
+          "sourceBounds": [
+            322,
+            50,
+            614,
+            299
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 38894,
+          "sha256": "41a564b59f1f545be30e015ff4b8289f7642794290877ebcda2256dd3b204cab"
+        },
+        "idle-3": {
+          "file": "ash-bat/idle-3.png",
+          "alphaBounds": [
+            40,
+            15,
+            279,
+            300
+          ],
+          "sourceBounds": [
+            659,
+            14,
+            907,
+            299
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 36967,
+          "sha256": "c8dae4b5cb6256c7f583f799ef96b9e136b0d13babfe5be8bf3f1ac8186b4289"
+        },
+        "idle-4": {
+          "file": "ash-bat/idle-4.png",
+          "alphaBounds": [
+            18,
+            61,
+            301,
+            300
+          ],
+          "sourceBounds": [
+            948,
+            63,
+            1244,
+            300
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 40031,
+          "sha256": "060c4efa929b60ca3880515885573f7b807c539d1736df9e56cfed29b80885b7"
+        },
+        "windup-1": {
+          "file": "ash-bat/windup-1.png",
+          "alphaBounds": [
+            21,
+            45,
+            299,
+            300
+          ],
+          "sourceBounds": [
+            13,
+            363,
+            301,
+            611
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 41501,
+          "sha256": "f3d6635066689eb2be4bec27975736f9d8ea52541045d8546a0007ff5c19e3a9"
+        },
+        "windup-2": {
+          "file": "ash-bat/windup-2.png",
+          "alphaBounds": [
+            46,
+            51,
+            273,
+            300
+          ],
+          "sourceBounds": [
+            350,
+            363,
+            589,
+            611
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 36832,
+          "sha256": "d01db529db630eea9b56fd0619f2204faf58557a3fd054fe8ea394f23c375369"
+        },
+        "windup-3": {
+          "file": "ash-bat/windup-3.png",
+          "alphaBounds": [
+            62,
+            53,
+            258,
+            300
+          ],
+          "sourceBounds": [
+            676,
+            365,
+            884,
+            614
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 31981,
+          "sha256": "6f25f1c8bdcfcbadf850923f0a11fc3130017e43890f77ee7f81298cf917e649"
+        },
+        "hurt-1": {
+          "file": "ash-bat/hurt-1.png",
+          "alphaBounds": [
+            21,
+            53,
+            299,
+            300
+          ],
+          "sourceBounds": [
+            954,
+            363,
+            1241,
+            611
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 39510,
+          "sha256": "d4be8be09ef01174e3f124bc7780b755cf8a229958d4f46aac78eb5a2280341b"
+        },
+        "attack-1": {
+          "file": "ash-bat/attack-1.png",
+          "alphaBounds": [
+            26,
+            28,
+            293,
+            300
+          ],
+          "sourceBounds": [
+            23,
+            650,
+            292,
+            927
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 44337,
+          "sha256": "d3354f327de29af7944cb4b611d9a6ca5743b9e79f8448203d13a2c322d715ca"
+        },
+        "attack-2": {
+          "file": "ash-bat/attack-2.png",
+          "alphaBounds": [
+            21,
+            58,
+            299,
+            300
+          ],
+          "sourceBounds": [
+            328,
+            681,
+            611,
+            924
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 41776,
+          "sha256": "b5e70985602739b996fe8e099eec8284c0198ba618d208c0cb6531045a84ca2a"
+        },
+        "attack-3": {
+          "file": "ash-bat/attack-3.png",
+          "alphaBounds": [
+            16,
+            93,
+            305,
+            300
+          ],
+          "sourceBounds": [
+            640,
+            712,
+            930,
+            922
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 34945,
+          "sha256": "3b7d2f052e2771aaaaf9fa079b4135493f02840e8e5ee81c385a944e0483db57"
+        },
+        "attack-4": {
+          "file": "ash-bat/attack-4.png",
+          "alphaBounds": [
+            18,
+            89,
+            303,
+            300
+          ],
+          "sourceBounds": [
+            952,
+            711,
+            1243,
+            926
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 37084,
+          "sha256": "987d56333fca5b16ae253b3bb7847f69a6be1c1c11a8c7eb4d595ffebbdc8acc"
+        },
+        "recover-1": {
+          "file": "ash-bat/recover-1.png",
+          "alphaBounds": [
+            26,
+            64,
+            295,
+            300
+          ],
+          "sourceBounds": [
+            21,
+            1000,
+            295,
+            1237
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 42665,
+          "sha256": "18378305214b1e89584d9d48647a209dab36278bb5dad2d6f2df78f7c8828748"
+        },
+        "recover-2": {
+          "file": "ash-bat/recover-2.png",
+          "alphaBounds": [
+            43,
+            67,
+            277,
+            300
+          ],
+          "sourceBounds": [
+            346,
+            1008,
+            590,
+            1236
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 37978,
+          "sha256": "3684ee5453140b4b6c5235c9d562105da476be229417900cdf48d25704ac8dc7"
+        },
+        "recover-3": {
+          "file": "ash-bat/recover-3.png",
+          "alphaBounds": [
+            41,
+            84,
+            279,
+            300
+          ],
+          "sourceBounds": [
+            658,
+            1024,
+            908,
+            1238
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 31958,
+          "sha256": "128b2387327cc7ec8db42adc46dca46430c3e6e0d447a61ca798d64213e1a46e"
+        },
+        "death-1": {
+          "file": "ash-bat/death-1.png",
+          "alphaBounds": [
+            26,
+            134,
+            295,
+            300
+          ],
+          "sourceBounds": [
+            957,
+            1069,
+            1238,
+            1239
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 30462,
+          "sha256": "a1ec569b3cc3aea3b2e7cdd2701a7714d14dcd659470c6dbe42c368b172e7d17"
+        }
+      },
+      "redesignNote": "Estufa-art-style 2026-12-30; exact existing alpha bounds and base anchor kept on all 16 frames; individually aligned from ImageGen source."
+    },
+    "obsidian-guard": {
+      "name": "Sentinela de Obsidiana",
+      "display": [
+        112,
+        102
+      ],
+      "sourceSize": [
+        1374,
+        1145
+      ],
+      "gridColumns": [
+        0,
+        343,
+        687,
+        1030,
+        1374
+      ],
+      "gridRows": [
+        0,
+        286,
+        572,
+        859,
+        1145
+      ],
+      "sourceToDisplayScale": 0.3285804416403786,
+      "idleBounds": [
+        34,
+        83,
+        287,
+        300
+      ],
+      "recoverBounds": [
+        18,
+        80,
+        302,
+        300
+      ],
+      "frames": {
+        "idle-1": {
+          "file": "obsidian-guard/idle-1.png",
+          "alphaBounds": [
+            39,
+            94,
+            281,
+            300
+          ],
+          "sourceBounds": [
+            53,
+            62,
+            311,
+            262
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 37363,
+          "sha256": "7260a576fff8f48016d4556758380df41d06339e9adcc21acda9e7d9cad3dbf3"
+        },
+        "idle-2": {
+          "file": "obsidian-guard/idle-2.png",
+          "alphaBounds": [
+            38,
+            95,
+            283,
+            300
+          ],
+          "sourceBounds": [
+            394,
+            63,
+            655,
+            262
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 36495,
+          "sha256": "6d6f83c96e2383874751e2d10129660868e582014734817f09952815a65879ac"
+        },
+        "idle-3": {
+          "file": "obsidian-guard/idle-3.png",
+          "alphaBounds": [
+            34,
+            83,
+            287,
+            300
+          ],
+          "sourceBounds": [
+            729,
+            51,
+            999,
+            262
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 37636,
+          "sha256": "4334aa59feb749817ad5321aea3b4d03f6af54c7c55e5a4800b184816dd8f6d5"
+        },
+        "idle-4": {
+          "file": "obsidian-guard/idle-4.png",
+          "alphaBounds": [
+            40,
+            92,
+            281,
+            300
+          ],
+          "sourceBounds": [
+            1075,
+            61,
+            1332,
+            263
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 36976,
+          "sha256": "6fc7871398f6fb813c49218bec12a7d8375a1040eea657ebefe0048dabb5f0da"
+        },
+        "windup-1": {
+          "file": "obsidian-guard/windup-1.png",
+          "alphaBounds": [
+            41,
+            86,
+            280,
+            300
+          ],
+          "sourceBounds": [
+            57,
+            341,
+            311,
+            548
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 37669,
+          "sha256": "70a0a8fe071d0f151b28f775fece1a08c9b7ca6b109d6f7a740dfe6c64717ce7"
+        },
+        "windup-2": {
+          "file": "obsidian-guard/windup-2.png",
+          "alphaBounds": [
+            45,
+            90,
+            275,
+            300
+          ],
+          "sourceBounds": [
+            398,
+            341,
+            643,
+            545
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 35951,
+          "sha256": "589e9fb2822fefc8382e712f91a92c218db84774bce9ebad2cf1a52b05aeff84"
+        },
+        "windup-3": {
+          "file": "obsidian-guard/windup-3.png",
+          "alphaBounds": [
+            45,
+            99,
+            275,
+            300
+          ],
+          "sourceBounds": [
+            737,
+            350,
+            982,
+            545
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 35977,
+          "sha256": "a5ccb36c19677e3188b099433ee2317045ddb903d52e31655265b3860dce54cb"
+        },
+        "hurt-1": {
+          "file": "obsidian-guard/hurt-1.png",
+          "alphaBounds": [
+            36,
+            78,
+            284,
+            300
+          ],
+          "sourceBounds": [
+            1079,
+            329,
+            1343,
+            544
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 39777,
+          "sha256": "727406c25ef16182497301c4f46e4431256d6259e18c8a0b5ce72a2a19c90226"
+        },
+        "attack-1": {
+          "file": "obsidian-guard/attack-1.png",
+          "alphaBounds": [
+            39,
+            86,
+            281,
+            300
+          ],
+          "sourceBounds": [
+            56,
+            615,
+            314,
+            823
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 38968,
+          "sha256": "8c935f3c11c57c7532ff3c10d160c8bccac5af6f397048a9a41ad325b3e3c376"
+        },
+        "attack-2": {
+          "file": "obsidian-guard/attack-2.png",
+          "alphaBounds": [
+            27,
+            90,
+            293,
+            300
+          ],
+          "sourceBounds": [
+            387,
+            618,
+            671,
+            823
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 39949,
+          "sha256": "183401e34ca5da8a7421418ba9d75d14437d9be57a92b8ed716303ef6d17b8a8"
+        },
+        "attack-3": {
+          "file": "obsidian-guard/attack-3.png",
+          "alphaBounds": [
+            11,
+            92,
+            310,
+            300
+          ],
+          "sourceBounds": [
+            703,
+            620,
+            1020,
+            823
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 40652,
+          "sha256": "ef4cd54467c431bce10a4455c675d1bcdb2919ed783d6728158c863b7f304880"
+        },
+        "attack-4": {
+          "file": "obsidian-guard/attack-4.png",
+          "alphaBounds": [
+            32,
+            92,
+            289,
+            300
+          ],
+          "sourceBounds": [
+            1073,
+            620,
+            1347,
+            823
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 40734,
+          "sha256": "b1c73e4c251c8758c7dfd7813932ec1ea0f32d366e71f927c78e8d299c6fa2c5"
+        },
+        "recover-1": {
+          "file": "obsidian-guard/recover-1.png",
+          "alphaBounds": [
+            36,
+            80,
+            284,
+            300
+          ],
+          "sourceBounds": [
+            52,
+            901,
+            316,
+            1114
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 40586,
+          "sha256": "f21400f78e74dd376705e2d12300b9af18d1d169816a5223a4d3e41a93fb2e1c"
+        },
+        "recover-2": {
+          "file": "obsidian-guard/recover-2.png",
+          "alphaBounds": [
+            35,
+            98,
+            286,
+            300
+          ],
+          "sourceBounds": [
+            392,
+            916,
+            658,
+            1112
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 38409,
+          "sha256": "0411c25670d4d66bfd10a61f182722bf7b3063efa1ae50d264081f9716734363"
+        },
+        "recover-3": {
+          "file": "obsidian-guard/recover-3.png",
+          "alphaBounds": [
+            18,
+            109,
+            302,
+            300
+          ],
+          "sourceBounds": [
+            708,
+            929,
+            1010,
+            1114
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 39990,
+          "sha256": "13908be3f76f119c836839d0c1c3e50a01f2b2a40a4a3dd7a807d6d88ca62b0a"
+        },
+        "death-1": {
+          "file": "obsidian-guard/death-1.png",
+          "alphaBounds": [
+            18,
+            128,
+            303,
+            300
+          ],
+          "sourceBounds": [
+            1047,
+            946,
+            1351,
+            1113
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 35023,
+          "sha256": "01dc088e6bca145b7969968122311338bc890823c3134713734af83467b05c0a"
+        }
+      }
+    },
+    "cinder-spitter": {
+      "name": "Cuspidor de Brasas",
+      "display": [
+        90,
+        82
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridColumns": [
+        0,
+        314,
+        627,
+        940,
+        1254
+      ],
+      "gridRows": [
+        0,
+        314,
+        627,
+        940,
+        1254
+      ],
+      "sourceToDisplayScale": 0.27539622641509437,
+      "idleBounds": [
+        40,
+        28,
+        280,
+        300
+      ],
+      "recoverBounds": [
+        29,
+        50,
+        291,
+        300
+      ],
+      "frames": {
+        "idle-1": {
+          "file": "cinder-spitter/idle-1.png",
+          "alphaBounds": [
+            40,
+            43,
+            280,
+            300
+          ],
+          "sourceBounds": [
+            37,
+            35,
+            281,
+            296
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 37477,
+          "sha256": "ae1b31c4f44ae5db21b14b06ac8460ae8922263a47ae22d3ec720cef9f8ad375"
+        },
+        "idle-2": {
+          "file": "cinder-spitter/idle-2.png",
+          "alphaBounds": [
+            44,
+            43,
+            277,
+            300
+          ],
+          "sourceBounds": [
+            350,
+            38,
+            590,
+            297
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 36165,
+          "sha256": "d2b2444833f1ab15087491bf6e8cf6dfc9f2136c56ead20a5097fe97e4979c1b"
+        },
+        "idle-3": {
+          "file": "cinder-spitter/idle-3.png",
+          "alphaBounds": [
+            42,
+            28,
+            278,
+            300
+          ],
+          "sourceBounds": [
+            656,
+            23,
+            909,
+            296
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 36616,
+          "sha256": "853d4970b8b4378373222644cf2d4e69b1518d4f7cbbe32281bcaa799fcadc6d"
+        },
+        "idle-4": {
+          "file": "cinder-spitter/idle-4.png",
+          "alphaBounds": [
+            41,
+            45,
+            279,
+            300
+          ],
+          "sourceBounds": [
+            975,
+            42,
+            1218,
+            298
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 36901,
+          "sha256": "eadcec5fdbd9b29b1401fd44dfc23ab4afffe09abe45aa52f0f6c0715117e8c9"
+        },
+        "windup-1": {
+          "file": "cinder-spitter/windup-1.png",
+          "alphaBounds": [
+            34,
+            63,
+            286,
+            300
+          ],
+          "sourceBounds": [
+            29,
+            368,
+            286,
+            609
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 36774,
+          "sha256": "98c6ca208dd8f905a9df67774f92c600f7977c3759c15c3fe432c0310e66762c"
+        },
+        "windup-2": {
+          "file": "cinder-spitter/windup-2.png",
+          "alphaBounds": [
+            42,
+            39,
+            278,
+            300
+          ],
+          "sourceBounds": [
+            348,
+            348,
+            589,
+            609
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 35900,
+          "sha256": "3e4fde6358df1a3c825ee28faf5a09a6ff0e7aec7ff475fe3915b43cd1fc80b9"
+        },
+        "windup-3": {
+          "file": "cinder-spitter/windup-3.png",
+          "alphaBounds": [
+            48,
+            15,
+            273,
+            300
+          ],
+          "sourceBounds": [
+            669,
+            324,
+            899,
+            610
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 38298,
+          "sha256": "136d85272a8c30863982644e93f24769c3b8ca3c3410038d4439f92bc6694496"
+        },
+        "hurt-1": {
+          "file": "cinder-spitter/hurt-1.png",
+          "alphaBounds": [
+            38,
+            59,
+            283,
+            300
+          ],
+          "sourceBounds": [
+            973,
+            366,
+            1226,
+            609
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 35044,
+          "sha256": "d4ef0e4f7c82d999ca8d4bba1944195d983f0ad3d030f9c70171e49448a95c0c"
+        },
+        "attack-1": {
+          "file": "cinder-spitter/attack-1.png",
+          "alphaBounds": [
+            38,
+            43,
+            283,
+            300
+          ],
+          "sourceBounds": [
+            33,
+            664,
+            287,
+            923
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 36859,
+          "sha256": "163dcf2261a25a9f165506b0e8128535754f91721ebb91d0bb8a9034bfdb3796"
+        },
+        "attack-2": {
+          "file": "cinder-spitter/attack-2.png",
+          "alphaBounds": [
+            32,
+            59,
+            289,
+            300
+          ],
+          "sourceBounds": [
+            336,
+            674,
+            599,
+            923
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 36997,
+          "sha256": "78c21e9b85d3584023abe81920a1917f4c67c66dc0912624bd2e8ab5c5f53dd9"
+        },
+        "attack-3": {
+          "file": "cinder-spitter/attack-3.png",
+          "alphaBounds": [
+            17,
+            58,
+            303,
+            300
+          ],
+          "sourceBounds": [
+            640,
+            678,
+            930,
+            924
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 39734,
+          "sha256": "137823bb958a5135c1388d6d5fb59b7caa4e8a0d35b96827c43fff1bcc62b10e"
+        },
+        "attack-4": {
+          "file": "cinder-spitter/attack-4.png",
+          "alphaBounds": [
+            30,
+            49,
+            291,
+            300
+          ],
+          "sourceBounds": [
+            962,
+            671,
+            1234,
+            922
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 36938,
+          "sha256": "33c6cbb4e639db1cad1d5b13caf8e33cac5f68904d18673fe2b0d3827491adec"
+        },
+        "recover-1": {
+          "file": "cinder-spitter/recover-1.png",
+          "alphaBounds": [
+            32,
+            50,
+            288,
+            300
+          ],
+          "sourceBounds": [
+            29,
+            985,
+            288,
+            1237
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 36673,
+          "sha256": "c962dedeab85a3c9d4847d21df4fba164cabfea07c465a5506596beda8fb8a42"
+        },
+        "recover-2": {
+          "file": "cinder-spitter/recover-2.png",
+          "alphaBounds": [
+            32,
+            63,
+            288,
+            300
+          ],
+          "sourceBounds": [
+            340,
+            996,
+            606,
+            1236
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 36079,
+          "sha256": "592516c07a65efce5bcb301fdf4e174f189727a07ab7ee95571a7d9c2ce3e8da"
+        },
+        "recover-3": {
+          "file": "cinder-spitter/recover-3.png",
+          "alphaBounds": [
+            29,
+            103,
+            291,
+            300
+          ],
+          "sourceBounds": [
+            645,
+            1036,
+            921,
+            1236
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 34093,
+          "sha256": "f6b72015fdd968363955995255c0625d30c07e4aab8e43eff23e99afa3bbc108"
+        },
+        "death-1": {
+          "file": "cinder-spitter/death-1.png",
+          "alphaBounds": [
+            24,
+            158,
+            297,
+            300
+          ],
+          "sourceBounds": [
+            961,
+            1093,
+            1240,
+            1236
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 29959,
+          "sha256": "0dd1484409cd1c96eb1e14255691423eb93622104c04ce47cbeaca8db80d548c"
+        }
+      },
+      "redesignNote": "Estufa-art-style 2026-12-30; exact existing alpha bounds and base anchor kept on all 16 frames; individually aligned from ImageGen source."
+    },
+    "lava-worm": {
+      "name": "Verme de Lava",
+      "display": [
+        103,
+        88
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridColumns": [
+        0,
+        314,
+        627,
+        940,
+        1254
+      ],
+      "gridRows": [
+        0,
+        314,
+        627,
+        940,
+        1254
+      ],
+      "sourceToDisplayScale": 0.28256637168141596,
+      "idleBounds": [
+        60,
+        102,
+        259,
+        300
+      ],
+      "recoverBounds": [
+        43,
+        126,
+        278,
+        300
+      ],
+      "frames": {
+        "idle-1": {
+          "file": "lava-worm/idle-1.png",
+          "alphaBounds": [
+            60,
+            120,
+            259,
+            300
+          ],
+          "sourceBounds": [
+            57,
+            119,
+            256,
+            296
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 27947,
+          "sha256": "405693832b5d723fce7e03962844d6f3aa4d298e38a234bf294ab0f6e6fdc1aa"
+        },
+        "idle-2": {
+          "file": "lava-worm/idle-2.png",
+          "alphaBounds": [
+            63,
+            113,
+            257,
+            300
+          ],
+          "sourceBounds": [
+            372,
+            110,
+            572,
+            296
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 28002,
+          "sha256": "067f538cb94dd18dfaba9b97171c9633a53b97445ada1b87e63cf6773a0da84a"
+        },
+        "idle-3": {
+          "file": "lava-worm/idle-3.png",
+          "alphaBounds": [
+            61,
+            102,
+            258,
+            300
+          ],
+          "sourceBounds": [
+            683,
+            96,
+            884,
+            296
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 27494,
+          "sha256": "5f6ea66eb5aa4693392a004e57dc4a93e43d66ee5c7af3316cdfa89ce2777a72"
+        },
+        "idle-4": {
+          "file": "lava-worm/idle-4.png",
+          "alphaBounds": [
+            63,
+            116,
+            257,
+            300
+          ],
+          "sourceBounds": [
+            998,
+            116,
+            1197,
+            297
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 28518,
+          "sha256": "c2a5b61ff07eda229517f4248ad5ea5382cb6f19f9175a0ab2db43e549e52eff"
+        },
+        "windup-1": {
+          "file": "lava-worm/windup-1.png",
+          "alphaBounds": [
+            59,
+            131,
+            262,
+            300
+          ],
+          "sourceBounds": [
+            55,
+            443,
+            260,
+            608
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 27912,
+          "sha256": "05100177904fa51f392d0278c9e92e086d2cb6691ae209cf057f2d34533e1589"
+        },
+        "windup-2": {
+          "file": "lava-worm/windup-2.png",
+          "alphaBounds": [
+            52,
+            139,
+            268,
+            300
+          ],
+          "sourceBounds": [
+            361,
+            450,
+            581,
+            609
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 27515,
+          "sha256": "e88b9a4b206250c296a3bb2cbaf7cb25b3f8db3ac6ddb7aa0ed4763363662108"
+        },
+        "windup-3": {
+          "file": "lava-worm/windup-3.png",
+          "alphaBounds": [
+            56,
+            60,
+            263,
+            300
+          ],
+          "sourceBounds": [
+            676,
+            368,
+            889,
+            609
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 31994,
+          "sha256": "744c6289c8f0917e400b34da99c82bfe04e50fee42be56443226b09fd1d019ff"
+        },
+        "hurt-1": {
+          "file": "lava-worm/hurt-1.png",
+          "alphaBounds": [
+            68,
+            119,
+            252,
+            300
+          ],
+          "sourceBounds": [
+            1001,
+            429,
+            1192,
+            609
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 25439,
+          "sha256": "1407e489e9c24218f1afc473dd2cfbba51975939abae781007b4e650482bb1bf"
+        },
+        "attack-1": {
+          "file": "lava-worm/attack-1.png",
+          "alphaBounds": [
+            52,
+            78,
+            269,
+            300
+          ],
+          "sourceBounds": [
+            47,
+            703,
+            267,
+            922
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 29554,
+          "sha256": "87f81966c42c410c119a9aeb093599bc6c30d6ebee525d5a1273240ac291a037"
+        },
+        "attack-2": {
+          "file": "lava-worm/attack-2.png",
+          "alphaBounds": [
+            45,
+            56,
+            275,
+            300
+          ],
+          "sourceBounds": [
+            352,
+            681,
+            585,
+            922
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 32313,
+          "sha256": "c65fdb64ce17200422ba33fc448204a46ca4f6695defce4f9ea920213de20dfa"
+        },
+        "attack-3": {
+          "file": "lava-worm/attack-3.png",
+          "alphaBounds": [
+            11,
+            73,
+            309,
+            300
+          ],
+          "sourceBounds": [
+            634,
+            698,
+            930,
+            922
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 34874,
+          "sha256": "a427768e80fcc80121cacef81fd33d5df7e1077961ec7128f6c8ba491efd563f"
+        },
+        "attack-4": {
+          "file": "lava-worm/attack-4.png",
+          "alphaBounds": [
+            34,
+            90,
+            286,
+            300
+          ],
+          "sourceBounds": [
+            971,
+            714,
+            1225,
+            922
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 31668,
+          "sha256": "e0a1d7811ca62a76454497dc82dd3f818a2d7e121f341644d00db07273475410"
+        },
+        "recover-1": {
+          "file": "lava-worm/recover-1.png",
+          "alphaBounds": [
+            51,
+            126,
+            269,
+            300
+          ],
+          "sourceBounds": [
+            42,
+            1063,
+            271,
+            1235
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 28571,
+          "sha256": "935ea74402d0a68ff6914ddd391bab9de6c296b90aa7a18e95e66f68979a88be"
+        },
+        "recover-2": {
+          "file": "lava-worm/recover-2.png",
+          "alphaBounds": [
+            47,
+            144,
+            273,
+            300
+          ],
+          "sourceBounds": [
+            355,
+            1082,
+            586,
+            1237
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 26801,
+          "sha256": "b48502a17597f73365277ca9087141cf7cc367f14e51f9e2e904152686c74b82"
+        },
+        "recover-3": {
+          "file": "lava-worm/recover-3.png",
+          "alphaBounds": [
+            43,
+            148,
+            278,
+            300
+          ],
+          "sourceBounds": [
+            664,
+            1084,
+            904,
+            1237
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 26856,
+          "sha256": "99180316b2885d284662ec622c5cd02b064ab392fe5ccfa76e34e0cf6578e2f0"
+        },
+        "death-1": {
+          "file": "lava-worm/death-1.png",
+          "alphaBounds": [
+            42,
+            154,
+            277,
+            300
+          ],
+          "sourceBounds": [
+            977,
+            1090,
+            1217,
+            1237
+          ],
+          "sourceNearCellBorder": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "opaqueArea": 25823,
+          "sha256": "1d3d8f081965569b52a65ef2e62ffca551e20a2ca2a0b1b68c408e48b260ad93"
+        }
+      },
+      "redesignNote": "Estufa-art-style 2026-12-30; exact existing alpha bounds and base anchor kept on all 16 frames; individually aligned from ImageGen source."
+    }
+  }
+}

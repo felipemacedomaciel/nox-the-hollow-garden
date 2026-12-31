@@ -1,8 +1,10 @@
 (function(root){
   'use strict';
   const C=root.NoxCrab, prefix='crab/';
-  const DEBUG=new URLSearchParams(location.search).has('crabDebug');
-  const paths=Object.keys(C.R).filter(p=>!p.includes('/climb-loop/'));
+  const DEBUG=root.NoxRuntime.flag('crabDebug');
+  // Keep the full rig for collision metadata, only upload poses actually displayed.
+  const unused=/\/climb-loop\/|attack-poses-01\.png$|core-base\.png$|core-03\.png$|bell-wave-large|stone-debris|leg-break/;
+  const paths=Object.keys(C.R).filter(p=>!unused.test(p));
   function preload(scene){for(const p of paths)scene.load.image(prefix+p,'assets/bosses/campanario/caranguejo-do-sino/'+p);}
   // A small cached brass dial fits the rose window of the two horizontal arenas.
   function dial(scene,a,upper){
@@ -71,21 +73,26 @@ put(A.body,g.body);put(A.core,g.core);put(A.chase,g.chase);put(A.clapper,g.clapp
       const progress=landed?1:b.action==='leap'?1-b.timer/1.65:b.age/1.65;
       m.fillStyle(0xff8c67,landed?.38:.08+.12*progress);
       m.fillEllipse(x,650,360,25);
-      m.lineStyle(3,0xffb684,.84);m.strokeEllipse(x,650,360,25);
+      m.lineStyle(3,0xffb684,.84);root.NoxCombatFX.target(m,x,650,360,29,.9);
       for(const side of [-1,1]){
         const edge=x+side*180;
         m.lineBetween(edge,650,edge,633);
         m.lineBetween(edge,650,edge-side*180*progress,650);
       }
     }else if(b.action==='windup'){
-      const l=g.legs.find(v=>v.id===b.target);if(l){const bb=C.bounds(l),alpha=.55+Math.sin(b.age*18)*.22;m.lineStyle(3,0xf0a38c,alpha);m.strokeEllipse(bb.x+bb.w/2,650,bb.w+25,14);
-      if(b.attack==='wave'||b.attack==='waveImpact')m.lineBetween(70,637,1370,637);
-      if(b.attack==='chain'){const x=bb.x+bb.w/2;m.lineBetween(x,602,b.target.endsWith('left')?62:1378,602);}}
+      const l=g.legs.find(v=>v.id===b.target);if(l){const bb=C.bounds(l),alpha=.55+Math.sin(b.age*18)*.22;m.lineStyle(3,0xf0a38c,alpha);root.NoxCombatFX.target(m,bb.x+bb.w/2,650,bb.w+25,18,alpha);
+      if(b.attack==='wave'||b.attack==='waveImpact'){root.NoxCombatFX.warn(m,b.x-100,636,70,636,.8);root.NoxCombatFX.warn(m,b.x+100,636,1370,636,.8);for(const v of b.fragmentPlan||[]){root.NoxCombatFX.warn(m,b.x+v.offset,b.y+223,v.x,v.y,.75);m.fillStyle(0xe8b887,.9);m.fillCircle(b.x+v.offset,b.y+223,7);}}
+      if(b.attack==='chain'){const x=bb.x+bb.w/2;root.NoxCombatFX.warn(m,x,602,b.target.endsWith('left')?62:1378,602,.9);}}
     }
     A.shots.forEach(i=>i.setVisible(false));A.links.forEach(i=>i.setVisible(false));let j=0;
-    b.shots.forEach((z,i)=>{if(!A.shots[i])return;if(z.kind==='bell'){if(z.delay>0){m.lineStyle(3,0xffb78d,reduced?.8:.7+Math.sin(b.time*18)*.16);m.strokeEllipse(z.x,650,60,15);
+    b.shots.forEach((z,i)=>{if(!A.shots[i])return;if(z.kind==='bell'){if(z.delay>0){m.lineStyle(3,0xffb78d,reduced?.8:.7+Math.sin(b.time*18)*.16);root.NoxCombatFX.target(m,z.x,650,60,19,.9);
         m.fillStyle(0xffba82,.88);m.fillTriangle(z.x-6,623,z.x+6,623,z.x,632);
-        m.fillEllipse(z.x,650,60*(1-z.delay/.95),9);A.shots[i].setVisible(false);}else{A.shots[i].setTexture('tower-v1-bellSmall').setOrigin(.5).setPosition(z.x,z.y).setDisplaySize(52,62).setRotation(Math.sin(b.time*12)*.2).setAlpha(1).setVisible(true);} }else if(z.kind==='chain'){effect(A.shots[i],'chain/hook.png',z.x,z.y,58,58);for(let x=Math.min(z.x,z.origin);x<Math.max(z.x,z.origin)&&j<A.links.length;x+=20){effect(A.links[j++],'chain/link.png',x,z.y,23,16);}}else{effect(A.shots[i],'effects/bell-wave-small.png',z.x,z.y,76,62);}});
+        m.fillEllipse(z.x,650,60*(1-z.delay/.95),9);A.shots[i].setVisible(false);}else{A.shots[i].clearTint().setTexture('tower-v1-bellSmall').setOrigin(.5).setPosition(z.x,z.y).setDisplaySize(58,69).setRotation(Math.sin(b.time*12)*.2).setAlpha(1).setVisible(true);} }else if(z.kind==='chain'){effect(A.shots[i],'chain/hook.png',z.x,z.y,65,65);for(let x=Math.min(z.x,z.origin);!z.reflected&&x<Math.max(z.x,z.origin)&&j<A.links.length;x+=20){effect(A.links[j++],'chain/link.png',x,z.y,23,16);}}else if(z.kind==='fragment'){
+      if(z.delay>0){root.NoxCombatFX.warn(m,z.x,z.y,z.targetX,z.targetY,.85);}
+      else{effect(A.shots[i],'effects/bell-wave-small.png',z.x,z.y,43,34);A.shots[i].setRotation(Math.atan2(z.vy,z.vx));}
+    }else{effect(A.shots[i],'effects/bell-wave-small.png',z.x,z.y,87,70);}
+    if(z.reflected&&A.shots[i].visible)A.shots[i].setTint(0xffdd94);
+    });
     A.fx.setVisible(false);
     if(b.action==='landing'){
       effect(A.fx,'effects/impact-dust.png',b.x,635,360,112);
@@ -95,8 +102,8 @@ put(A.body,g.body);put(A.core,g.core);put(A.chase,g.chase);put(A.clapper,g.clapp
     if(b.action==='death'&&b.deathTime<.7){effect(A.fx,'effects/core-burst.png',b.x,565,130+b.deathTime*240,130+b.deathTime*240);A.fx.setAlpha(Math.max(0,1-b.deathTime/.7));}
     if(DEBUG){const show=(n,color)=>{if(!n)return;m.lineStyle(1,color,.7);for(const [x,y,w,h] of C.R[n.path].mask||[])m.strokeRect(n.x+x*n.scale,n.y+y*n.scale,w*n.scale,h*n.scale);};show(g.body,0x46c8ef);show(g.chase,0xf76c66);for(const l of g.legs)if(l.hp>0)show(l,l.active?0xf76c66:0x46c8ef);show(g.core,0x46c8ef);m.lineStyle(3,0xffdd44,1);for(const v of surf)m.lineBetween(v.x,v.y,v.x+v.w,v.y);m.lineStyle(2,0xff5252);for(const z of b.shots){
         if(z.kind==='bell'){if(z.delay<=0)m.strokeRect(z.x-21,z.y-25,42,50);continue;}
-        m.strokeRect(z.x-25,z.y-18,50,36);
-        if(z.kind==='chain')m.strokeRect(Math.min(z.origin,z.x),z.y-6,Math.abs(z.origin-z.x),12);
+        if(z.kind==='fragment'){if(z.delay<=0)m.strokeRect(z.x-17,z.y-15,34,30);continue;}m.strokeRect(z.x-25,z.y-18,50,36);
+        if(z.kind==='chain'&&!z.reflected)m.strokeRect(Math.min(z.origin,z.x),z.y-6,Math.abs(z.origin-z.x),12);
       }
       if(b.action==='landing')m.strokeRect(b.x-180,625,360,35);
     }

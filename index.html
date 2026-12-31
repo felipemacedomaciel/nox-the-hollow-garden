@@ -2,18 +2,38 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090e13">
-  <meta name="description" content="Nox: The Hollow Garden — atravesse uma estufa em corrupção, domine o salto e enfrente seu guardião. Demo de plataforma para PC com teclado.">
+  <meta name="nox-build" content="development">
+  <meta name="description" content="Nox: The Hollow Garden — atravesse uma estufa em corrupção, domine o salto e enfrente seu guardião. Demo de plataforma com teclado, controle ou toque.">
   <title>Nox: The Hollow Garden · Demo 0.4.0</title>
   <link rel="icon" href="assets/ui/emblem.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/ui/nox-portrait-original.png">
+  <link rel="preload" as="image" href="assets/ui/nox-portrait-worn.png">
+  <link rel="preload" as="image" href="assets/ui/nox-portrait-stage2.png">
+  <link rel="preload" as="image" href="assets/ui/nox-portrait-stage3.png">
   <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/game-ui.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <link rel="stylesheet" href="styles/save.css">
+  <link rel="stylesheet" href="styles/menu-v5.css">
+  <link rel="stylesheet" href="styles/browser-shell.css">
+  <link rel="stylesheet" href="styles/hud-v7.css">
+  <script src="src/runtime.js" defer></script>
   <script src="vendor/phaser-3.90.0.min.js" defer></script>
   <script src="src/game/lagoon.js" defer></script>
   <script src="src/game/crab-rig.js" defer></script>
   <script src="src/game/crab.js" defer></script>
   <script src="src/game/tower.js" defer></script>
+  <script src="src/game/abyss.js" defer></script>
   <script src="src/game/model.js" defer></script>
+  <script src="src/game/gamepad.js" defer></script>
+  <script src="src/game/touch.js" defer></script>
+  <script src="src/game/save.js" defer></script>
+  <script src="src/render/type.js" defer></script>
+  <script src="src/render/backdrop.js" defer></script>
+  <script src="src/render/combat.js" defer></script>
+  <script src="src/render/props.js" defer></script>
   <script src="src/render/arena.js" defer></script>
   <script src="src/render/atmosphere.js" defer></script>
   <script src="src/render/boss.js" defer></script>
@@ -21,32 +41,46 @@
   <script src="src/render/lagoon.js" defer></script>
   <script src="src/render/crab.js" defer></script>
   <script src="src/render/tower.js" defer></script>
+  <script src="src/render/abyss.js" defer></script>
   <script src="src/render/journey.js" defer></script>
   <script src="src/render/title.js" defer></script>
   <script src="src/render/opening.js" defer></script>
   <script src="src/audio/sound.js" defer></script>
+  <script src="src/audio/scene-audio.js" defer></script>
+  <script src="src/render/progression.js" defer></script>
+  <script src="src/render/story-trail.js" defer></script>
+  <script src="src/playtest.js" defer></script>
   <script src="src/main.js" defer></script>
+  <script src="src/watch-campaign.js" defer></script>
 </head>
 <body>
   <div class="site-frame">
     <header class="site-header">
       <a href="./" class="wordmark"><img src="assets/ui/emblem.svg" width="25" height="29" alt=""> NOX <span>THE HOLLOW GARDEN</span></a>
-      <span class="edition"><i></i> DEMO 0.4.0 <span class="edition-separator">/</span> PC · NAVEGADOR</span>
+      <span class="edition"><i></i> DEMO <span class="edition-version">0.4.0</span></span>
     </header>
     <main>
-      <div class="chapter-line"><span>UM JARDIM ESQUECIDO. ALGO AINDA RESPIRA.</span><span class="chapter-number" id="chapter-label">CAPÍTULO UM · 01</span></div>
+      <div class="chapter-line"><span class="chapter-caption">A jornada</span><span class="chapter-number" id="chapter-label">CAPÍTULO UM · 01</span></div>
       <section class="game-frame" aria-label="Nox: The Hollow Garden, caminho até a estufa e batalha contra um boss">
         <div id="game" role="application" tabindex="0" aria-label="Jogo. A e D ou setas para andar, espaço para pular, Shift para dash, S ou seta para baixo para descer de plataformas, X para cuspir sangue após obter o cálice."></div>
         <div class="game-vignette" aria-hidden="true"></div>
         <div id="hud" class="hud" hidden>
           <div class="player-status">
-            <span class="hud-eyebrow">NOX</span>
-            <div id="health" class="health" aria-label="5 de 5 pontos de vida"></div>
-            <div class="dash-status"><span id="dash-meter"><i></i></span><span id="dash-label">DASH PRONTO</span></div>
-            <div id="blood-status" class="blood-status" hidden>
-              <span class="hud-eyebrow">SANGUE CORROMPIDO</span>
-              <div id="blood-meter" class="blood-meter" role="progressbar" aria-label="Sangue corrompido" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="blood-fill"></i></div>
-              <small id="blood-warning">X · Cuspir sangue</small>
+            <div class="nox-portrait" aria-hidden="true"><img id="nox-portrait-img" src="assets/ui/nox-portrait-original.png" alt="" width="320" height="320"></div>
+            <div class="player-resources">
+              <span class="hud-eyebrow hud-sr">NOX</span>
+              <div id="health" class="health" aria-label="5 de 5 pontos de vida"></div>
+              <div id="blood-status" class="blood-status" hidden>
+                <div id="blood-meter" class="blood-meter" role="progressbar" aria-label="Sangue corrompido" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="blood-fill" hidden></i><svg class="blood-drop" data-fill="100" viewBox="0 0 28 34" aria-hidden="true"><defs><clipPath id="blood-clip-0"><path d="M14 2C17 9 25 17 25 23C25 29.5 20 33 14 33C8 33 3 29.5 3 23C3 17 10 8 14 2Z"/></clipPath><linearGradient id="blood-color-0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d47f98"/><stop offset="1" stop-color="#93364e"/></linearGradient></defs><path d="M14 2C17 9 25 17 25 23C25 29.5 20 33 14 33C8 33 3 29.5 3 23C3 17 10 8 14 2Z" class="drop-base"/><rect class="drop-liquid" x="0" y="2" width="28" height="31" fill="url(#blood-color-0)" clip-path="url(#blood-clip-0)"/><path d="M14 2C17 9 25 17 25 23C25 29.5 20 33 14 33C8 33 3 29.5 3 23C3 17 10 8 14 2Z" class="drop-outline"/></svg><svg class="blood-drop" data-fill="100" viewBox="0 0 28 34" aria-hidden="true"><defs><clipPath id="blood-clip-1"><path d="M14 2C17 9 25 17 25 23C25 29.5 20 33 14 33C8 33 3 29.5 3 23C3 17 10 8 14 2Z"/></clipPath><linearGradient id="blood-color-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d47f98"/><stop offset="1" stop-color="#93364e"/></linearGradient></defs><path d="M14 2C17 9 25 17 25 23C25 29.5 20 33 14 33C8 33 3 29.5 3 23C3 17 10 8 14 2Z" class="drop-base"/><rect class="drop-liquid" x="0" y="2" width="28" height="31" fill="url(#blood-color-1)" clip-path="url(#blood-clip-1)"/><path d="M14 2C17 9 25 17 25 23C25 29.5 20 33 14 33C8 33 3 29.5 3 23C3 17 10 8 14 2Z" class="drop-outline"/></svg><svg class="blood-drop" data-fill="100" viewBox="0 0 28 34" aria-hidden="true"><defs><clipPath id="blood-clip-2"><path d="M14 2C17 9 25 17 25 23C25 29.5 20 33 14 33C8 33 3 29.5 3 23C3 17 10 8 14 2Z"/></clipPath><linearGradient id="blood-color-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d47f98"/><stop offset="1" stop-color="#93364e"/></linearGradient></defs><path d="M14 2C17 9 25 17 25 23C25 29.5 20 33 14 33C8 33 3 29.5 3 23C3 17 10 8 14 2Z" class="drop-base"/><rect class="drop-liquid" x="0" y="2" width="28" height="31" fill="url(#blood-color-2)" clip-path="url(#blood-clip-2)"/><path d="M14 2C17 9 25 17 25 23C25 29.5 20 33 14 33C8 33 3 29.5 3 23C3 17 10 8 14 2Z" class="drop-outline"/></svg><svg class="blood-drop" data-fill="100" viewBox="0 0 28 34" aria-hidden="true"><defs><clipPath id="blood-clip-3"><path d="M14 2C17 9 25 17 25 23C25 29.5 20 33 14 33C8 33 3 29.5 3 23C3 17 10 8 14 2Z"/></clipPath><linearGradient id="blood-color-3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d47f98"/><stop offset="1" stop-color="#93364e"/></linearGradient></defs><path d="M14 2C17 9 25 17 25 23C25 29.5 20 33 14 33C8 33 3 29.5 3 23C3 17 10 8 14 2Z" class="drop-base"/><rect class="drop-liquid" x="0" y="2" width="28" height="31" fill="url(#blood-color-3)" clip-path="url(#blood-clip-3)"/><path d="M14 2C17 9 25 17 25 23C25 29.5 20 33 14 33C8 33 3 29.5 3 23C3 17 10 8 14 2Z" class="drop-outline"/></svg></div>
+                <small id="blood-warning">X · Cuspir sangue</small>
+              </div>
+              <div class="power-strip">
+                <div class="dash-status" title="Dash">
+                  <svg class="dash-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h11M1 14h8M10 5l11 7-11 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                  <span id="dash-meter" role="progressbar" aria-label="Recarga do dash" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></span><span id="dash-label" class="hud-sr">DASH PRONTO</span>
+                </div>
+                <div id="ability-status" class="ability-status" hidden><span id="parry-status" class="ability-icon tide" hidden title="Contra-Maré (C)" aria-label="Contra-Maré"></span><span id="double-jump-status" class="ability-icon bell" hidden title="Salto do Sino" aria-label="Salto do Sino"></span></div>
+              </div>
             </div>
           </div>
           <div class="hud-actions"><button id="sound" aria-label="Desativar som" title="Ativar/desativar som (M)">SOM ON</button><button id="help" aria-label="Ver controles" title="Ver controles (H)">?</button><button id="pause" aria-label="Pausar" title="Pausar (Esc)">Ⅱ</button><button id="fullscreen" aria-label="Tela cheia" title="Tela cheia (F)">⛶</button></div>
@@ -62,14 +96,60 @@
           <h1 id="overlay-title"><span>NOX</span><small>THE HOLLOW GARDEN</small></h1>
           <p id="overlay-copy">O jardim adoeceu.<br>Uma pequena luz ainda resiste.</p>
           <button id="play" class="primary" disabled><span id="play-label">Preparando o jardim…</span><span aria-hidden="true">→</span></button>
+          <div id="save-card" class="save-card title-only" hidden>
+            <span class="save-caption">PROGRESSO LOCAL</span><span id="save-summary"></span>
+            <button id="new-game" class="menu-secondary" type="button" hidden>Novo jogo <span>→</span></button>
+          </div>
           <div class="menu-extras title-only" aria-label="Opções da tela inicial">
             <button id="menu-controls" class="menu-secondary" disabled>Controles <span aria-hidden="true">H</span></button>
-            <button id="menu-audio" class="menu-secondary" disabled aria-pressed="false">Ouvir o jardim <span aria-hidden="true">M</span></button>
-            <p id="menu-audio-note" class="menu-audio-note" role="status">Clique no cenário para ouvir a música.</p>
+            <button id="menu-options" class="menu-secondary" type="button" disabled>Opções <span>→</span></button>
           </div>
-          <span class="overlay-note" id="overlay-note">ENTER PARA COMEÇAR · PC COM TECLADO</span>
+          <div id="title-mode-slot">
+          <div id="input-mode-selection" class="input-mode-selection" role="group" aria-label="Como você vai jogar?">
+            <span class="input-mode-caption">MODO DE JOGO</span>
+            <div class="input-mode-buttons"><button id="mode-desktop" type="button" aria-pressed="true">Teclado / controle</button><button id="mode-mobile" type="button" aria-pressed="false">Celular / toque</button></div>
+          </div>
+          </div>
+          <div class="pause-only" aria-label="Opções de pausa">
+            <button id="pause-controls" class="menu-secondary">Controles <span>H</span></button>
+            <button id="pause-restart" class="menu-secondary">Voltar ao checkpoint <span>R</span></button>
+            <button id="pause-options" class="menu-secondary" type="button">Opções <span>→</span></button>
+            <button id="pause-menu" class="menu-secondary" hidden>Menu principal <span>→</span></button>
+            <span id="pause-save-status" class="save-caption" hidden></span>
+          </div>
+          <button id="playtest-export" class="menu-secondary" hidden>Salvar relatório de teste <span>JSON</span></button>
+          <span id="gamepad-status" class="gamepad-status" hidden>CONTROLE CONECTADO · A / × CONFIRMA · START PAUSA</span>
+          <span class="overlay-note" id="overlay-note">ENTER PARA COMEÇAR · TECLADO OU CONTROLE</span>
+          <button id="menu-fullscreen" class="fullscreen-suggestion title-only" aria-pressed="false"><kbd>F</kbd><span>Recomendamos jogar em tela cheia.</span></button>
           <div class="title-ornament bottom-ornament" aria-hidden="true">◇</div>
         </div>
+        <dialog id="options-dialog" class="options-dialog" aria-labelledby="options-title">
+          <header class="options-heading"><div><span class="overlay-eyebrow">NOX · PREFERÊNCIAS</span><h2 id="options-title">Opções</h2></div><button id="options-close" class="options-close" type="button" aria-label="Voltar ao menu">Voltar <span>×</span></button></header>
+          <div class="options-columns">
+            <section class="options-section" aria-label="Áudio"><h3>Áudio</h3>
+          <div class="audio-volumes" aria-label="Volumes do jogo">
+            <label class="music-volume" for="master-volume"><span>Geral</span><input type="range" id="master-volume" min="0" max="100" step="5" value="65" aria-label="Volume geral"><output id="master-volume-label" for="master-volume">65%</output></label>
+            <label class="music-volume" for="music-volume"><span>Música</span><input type="range" id="music-volume" min="0" max="100" step="5" value="35" aria-label="Volume da música"><output id="music-volume-label" for="music-volume">35%</output></label>
+            <label class="music-volume" for="effects-volume"><span>Efeitos</span><input type="range" id="effects-volume" min="0" max="100" step="5" value="65" aria-label="Volume dos efeitos sonoros"><output id="effects-volume-label" for="effects-volume">65%</output></label>
+          </div>
+            <button id="menu-audio" class="menu-secondary" disabled aria-pressed="false">Ouvir o jardim <span aria-hidden="true">M</span></button>
+            <p id="menu-audio-note" class="menu-audio-note" role="status">Clique no cenário para ouvir a música.</p>
+              <button id="pause-audio" class="menu-secondary" type="button" hidden>Som ligado <span>M</span></button>
+            </section>
+            <section class="options-section" aria-label="Tela e controle"><h3>Tela e controle</h3>
+              <div id="options-mode-slot"></div>
+              <button id="pause-fullscreen" class="menu-secondary" type="button">Tela cheia <span>F</span></button>
+              <button id="options-reduced" class="menu-secondary" type="button" aria-pressed="false">Reduzir efeitos <span>Desativado</span></button>
+              <p class="options-note">Escolha seu controle e ajuste os efeitos sem alterar a dificuldade do jogo.</p>
+              <button id="options-revisit" class="menu-secondary revisit-option" type="button" hidden>Revisitar salas <span>Jornada concluída</span></button>
+            </section>
+          </div>
+        </dialog>
+        <dialog id="save-confirm" class="save-confirm" aria-labelledby="save-confirm-title">
+          <span class="overlay-eyebrow">NOX · THE HOLLOW GARDEN</span><h2 id="save-confirm-title"></h2><p id="save-confirm-copy"></p>
+          <div class="save-confirm-actions"><button id="save-cancel" type="button">Cancelar</button><button id="save-confirm-ok" type="button" class="primary"><span>Confirmar</span><span aria-hidden="true">→</span></button></div>
+        </dialog>
+        <span id="save-flash" class="save-flash" role="status" hidden>Progresso salvo</span>
         <dialog id="tutorial" class="tutorial" aria-labelledby="tutorial-title" aria-describedby="tutorial-copy">
           <div class="tutorial-layout">
             <div class="tutorial-character" aria-hidden="true"><div class="tutorial-nox"></div><span>FERIDO. NÃO VENCIDO.</span></div>
@@ -77,12 +157,15 @@
               <span class="overlay-eyebrow">ANTES DE DESCER ÀS RAÍZES</span>
               <h2 id="tutorial-title">Aprenda a sobreviver.</h2>
               <p id="tutorial-copy">Você não tem uma espada. Seu salto é sua arma.</p>
+              <section class="touch-tutorial" aria-label="Controles de toque"><p>Use as setas à esquerda para se mover e a seta para baixo para descer plataformas.</p><p>À direita, toque em Pulo para saltar e segure para subir mais. Use Dash para avançar e esquivar. Sangue e Parry aparecem quando forem desbloqueados.</p><p>Segure uma direção enquanto toca nos botões de ação. Para o salto duplo, solte e toque novamente no ar.</p></section>
               <div class="tutorial-controls">
                 <section><div><kbd>A</kbd> <kbd>D</kbd><span>ou ← →</span></div><h3>Mover</h3><p>Escolha sua distância. Não se encurrale.</p></section>
                 <section><div><kbd>Espaço</kbd><span>ou W / ↑</span></div><h3>Saltar e atacar</h3><p>Segure para subir mais; solte cedo para um salto curto.</p></section>
                 <section><div><kbd>Shift</kbd></div><h3>Dash</h3><p>Pressione Shift para avançar rapidamente. Espere a barra recarregar.</p></section>
               </div>
               <p class="tutorial-rule">Cada criatura conta sua história em movimento. <kbd>S</kbd> ou <kbd>↓</kbd> desce de plataformas.</p>
+              <p class="tutorial-rule gamepad-tutorial"><strong>Controle:</strong> analógico / direcional move; A / × pula; B / ○ ou RB / R1 dash; X / □ sangue; LB / L1 Contra-Maré; ↓ desce; Start / Options pausa; View / Share controles.</p>
+              <p id="tutorial-powers" class="tutorial-rule" hidden></p>
               <div class="tutorial-options"><label><input id="tutorial-sound" type="checkbox" checked> Trilha e efeitos sonoros</label><span><kbd>Esc</kbd> pausa · <kbd>R</kbd> checkpoint · <kbd>M</kbd> som</span></div>
               <button id="tutorial-start" class="primary"><span>Começar jornada</span><span aria-hidden="true">→</span></button>
               <p id="tutorial-note" class="tutorial-note">Enter para continuar · H ou ? para rever os controles durante a partida</p>
@@ -91,22 +174,38 @@
         </dialog>
         <dialog id="travel" class="travel" aria-labelledby="travel-title">
           <form id="travel-form">
-            <span class="overlay-eyebrow">NOX · NAVEGAÇÃO</span>
-            <h2 id="travel-title">Selecionar sala</h2>
+            <span class="overlay-eyebrow">NOX · DEPOIS DA JORNADA</span>
+            <h2 id="travel-title">Revisitar salas</h2>
+            <p id="travel-note">Escolha qualquer sala. Sua campanha salva não será alterada.</p>
             <label for="travel-chapter">Fase</label>
             <select id="travel-chapter">
-              <option value="1">1 · Jardim</option>
+              <option value="1">1 · Estufa</option>
               <option value="2">2 · Gruta Fúngica</option>
               <option value="3">3 · Campanário dos Ecos</option>
+              <option value="4">4 — Abismo Carmesim</option>
             </select>
             <label for="travel-room">Sala</label>
             <select id="travel-room"></select>
             <div class="travel-actions">
               <button type="button" id="travel-cancel">Cancelar</button>
-              <button type="submit" class="primary">Teleportar</button>
+              <button type="submit" class="primary">Jogar sala</button>
             </div>
           </form>
         </dialog>
+        <div id="touch-controls" class="touch-controls" aria-label="Controles do celular" hidden>
+          <span class="portrait-hint" aria-hidden="true">Gire o celular para uma visão maior.</span>
+          <div class="touch-movement" role="group" aria-label="Movimento">
+            <button class="touch-drop" data-touch="down" aria-label="Descer plataforma"><span aria-hidden="true">↓</span></button>
+            <button class="touch-left" data-touch="left" aria-label="Andar para a esquerda"><span aria-hidden="true">‹</span></button>
+            <button class="touch-right" data-touch="right" aria-label="Andar para a direita"><span aria-hidden="true">›</span></button>
+          </div>
+          <div class="touch-actions" role="group" aria-label="Ações">
+            <button class="touch-blood" data-touch="shoot" aria-label="Cuspir sangue" hidden><span aria-hidden="true">♦</span><small>SANGUE</small></button>
+            <button class="touch-parry" data-touch="parry" aria-label="Contra-Maré" hidden><span aria-hidden="true">◈</span><small>PARRY</small></button>
+            <button class="touch-dash" data-touch="dash" aria-label="Dash"><span aria-hidden="true">»</span><small>DASH</small></button>
+            <button class="touch-jump" data-touch="jump" aria-label="Pular"><span aria-hidden="true">↑</span><small>PULO</small></button>
+          </div>
+        </div>
         <div id="message" class="message" role="status" aria-live="polite"></div>
         <div id="reward-caption" class="reward-caption" role="status" hidden></div>
         <div class="loading-error" id="loading-error" hidden role="alert"></div>
@@ -126,20 +225,24 @@
           </div>
         </section>
       </section>
+      <div class="browser-strip"><span class="browser-inscription">Um jardim esquecido. Algo ainda respira.</span><button id="browser-pause" type="button" aria-label="Pausar jogo"><span aria-hidden="true">Ⅱ</span> Pausa <kbd>Esc</kbd><span class="browser-start">/ Start</span></button></div>
       <section class="under-game">
         <div class="controls" aria-label="Controles">
           <span><kbd>A</kbd><kbd>D</kbd><em>/</em><kbd>←</kbd><kbd>→</kbd> <b>Andar</b></span>
           <span><kbd>S</kbd><em>/</em><kbd>↓</kbd> <b>Descer plataforma</b></span>
           <span><kbd>Espaço</kbd> <b>Pular</b></span>
           <span><kbd>Shift</kbd> <b>Dash</b></span>
+          <span id="parry-control" hidden><kbd>C</kbd> <b>Contra-Maré</b></span>
+          <span id="double-jump-control" hidden><kbd>Espaço</kbd> <b>Pulo duplo</b></span>
           <span><kbd>X</kbd> <b>Cuspir · após o cálice</b></span>
           <span><kbd>Esc</kbd> <b>Pausar</b></span>
           <span><kbd>R</kbd> <b>Recomeçar</b></span>
         </div>
+        <div id="gamepad-controls" class="gamepad-controls" hidden><span>CONTROLE</span> Analógico / D-pad: mover · A/×: pular · B/○: dash · X/□: sangue · LB/L1: Contra-Maré · ↓: descer · Start: pausa</div>
         <p class="combat-tip"><span>✧</span> Sua arma é o salto. Leia o ataque, desvie e acerte a cabeça na abertura.</p>
       </section>
       <footer class="site-footer"><span>FEITO DE SOMBRAS, RAÍZES E UM POUCO DE CORAGEM.</span><span>Uma demo de <strong>Nox: The Hollow Garden</strong><span class="footer-dot">·</span><button id="accessibility">Reduzir efeitos</button></span></footer>
-      <p class="mobile-note">Esta primeira demo foi feita para PC com teclado. Abra em um computador para jogar.</p>
+      <p class="mobile-note">Escolha Celular / toque para jogar com os botões na tela. Recomendamos girar o celular na horizontal.</p>
     </main>
   </div>
   <noscript>Ative o JavaScript para jogar Nox: The Hollow Garden.</noscript>

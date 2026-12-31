@@ -2,6 +2,7 @@
   "use strict";
   const base = "assets/habilidades/sangue-corrompido/";
   function preload(scene) {
+    for(const stage of [2,3])for(let i=1;i<=4;i++)scene.load.image(`nox-stage${stage}-spit-${i}`,`assets/personagens/progressao/stage${stage}-spit-${String(i).padStart(2,"0")}.png`);
     scene.load.json("blood-manifest", `${base}manifest.json`);
     scene.load.once("filecomplete-json-blood-manifest", (_key, _type, manifest) => {
       const frames = Object.values(manifest.sequences).flatMap(s => s.frames).concat(Object.values(manifest.props));
@@ -24,7 +25,8 @@
     if (p.spitTime <= 0) return false;
     const seq = scene.bloodManifest.sequences["nox-spit"];
     const frame = reduced ? 2 : Math.min(3, Math.floor((root.NoxModel.BLOOD.cast - p.spitTime + 1e-8) * seq.fps));
-    scene.nox.setTexture(seq.frames[frame].key).setPosition(p.x, p.y)
+    const stage=p.doubleJumpUnlocked?3:p.parryUnlocked?2:0;
+    scene.nox.setTexture(stage?`nox-stage${stage}-spit-${frame+1}`:seq.frames[frame].key).setPosition(p.x, p.y)
       .setOrigin(p.spitFacing > 0 ? seq.origin.x : 1 - seq.origin.x, seq.origin.y)
       .setFlipX(p.spitFacing < 0).setRotation(0).clearTint()
       .setAlpha(p.invulnerable > 0 && Math.floor(p.invulnerable * 16) % 2 === 0 ? 0.4 : 1);
@@ -60,10 +62,8 @@
       }
       for (const target of q.targets) {
         if (target.hp <= 0) continue;
-        g.lineStyle(4, 0x3c4f43, 1); g.lineBetween(target.x, 660, target.x, target.y);
-        g.fillStyle(target.hurt > 0 ? 0xf4d6df : 0x75294e, 1);
-        g.fillEllipse(target.x, target.y, 45, 60);
-        g.lineStyle(2, 0x9a6bb7, 1); g.strokeEllipse(target.x, target.y, 45, 60);
+        root.NoxProps.conduit(g,[[target.x,660],[target.x,target.y+20]],false,.7);
+        root.NoxProps.draw(g,"target",target.x,target.y,45,65,{depth:20,tint:target.hurt>0?0xf4d6df:0xffffff});
         for (let h = 0; h < target.hp; h++) {
           g.fillStyle(0xcda0bd, 1); g.fillCircle(target.x - 8 + h * 8, target.y - 42, 2);
         }
@@ -83,24 +83,35 @@
       const frame = reduced ? 0 : Math.min(seq.frames.length - 1,
         seq.repeat === -1 ? Math.floor(age * seq.fps) % seq.frames.length : Math.floor(age * seq.fps));
       image.setTexture(seq.frames[frame].key).setPosition(shot.x, shot.y).setScale(0.32)
-        .setOrigin(shot.facing > 0 ? seq.origin.x : 1 - seq.origin.x, seq.origin.y).setFlipX(shot.facing < 0);
+        .setOrigin(shot.facing > 0 ? seq.origin.x : 1 - seq.origin.x, seq.origin.y).setFlipX(shot.facing < 0).setRotation(0);
     });
-    const value = `${p.blood}:${p.hp}:${p.bloodUnlocked}:${p.extraShield}`;
+    // The simulation retains full precision; only the HUD displays whole percent.
+    const percent = Math.round(Math.max(0, Math.min(100, p.blood)));
+    const low = p.blood <= root.NoxModel.BLOOD.cost;
+    const mobile=document.body.classList.contains("mobile-selected");
+    const value = `${percent}:${low}:${p.hp}:${p.bloodUnlocked}:${p.extraShield}:${mobile}`;
     if (scene.bloodHudValue !== value) {
       scene.bloodHudValue = value;
       const meter = document.getElementById("blood-status");
       meter.hidden = !p.bloodUnlocked;
-      document.getElementById("blood-fill").style.width = `${p.blood}%`;
-      const low = p.blood <= root.NoxModel.BLOOD.cost;
+      document.getElementById("blood-fill").style.width = `${percent}%`;
       meter.classList.toggle("blood-low", low);
       const bar = document.getElementById("blood-meter");
-      bar.setAttribute("aria-valuenow", String(p.blood));
+      bar.setAttribute("aria-valuenow", String(percent));
+      bar.setAttribute("aria-valuetext", String(percent) + "% de sangue");
+      bar.querySelectorAll(".blood-drop").forEach((drop,i)=>{
+        const fill = Math.max(0, Math.min(100, (percent - i * 25) * 4));
+        drop.dataset.fill = String(fill);
+        const liquid = drop.querySelector(".drop-liquid");
+        liquid.setAttribute("y", String(33 - 31 * fill / 100));
+        liquid.setAttribute("height", String(31 * fill / 100));
+      });
       document.getElementById("blood-warning").textContent = low
-        ? p.hp <= 1 && !p.extraShield ? "Último escudo protegido" : "Próximo cuspe: −1 escudo" : "X · Cuspir sangue";
+        ? p.hp <= 1 && !p.extraShield ? "Último escudo protegido" : "Próximo cuspe: −1 escudo" : mobile ? "Toque em Sangue" : "X · Cuspir sangue";
     }
     const lessonAge = state.bloodLessonStart == null ? Infinity : state.time - state.bloodLessonStart;
     const caption = absorbing ? "A corrupção agora corre em mim…"
-      : lessonAge < 4 ? "SANGUE CORROMPIDO · X PARA CUSPIR"
+      : lessonAge < 4 ? (mobile?"SANGUE CORROMPIDO · TOQUE EM SANGUE":"SANGUE CORROMPIDO · X PARA CUSPIR")
       : lessonAge < 14 ? "Aura violeta? Rompa com sangue. Depois, ataque na brecha amarela."
       : q && q.stage !== "claimed" ? "Um cálice pulsa entre as raízes." : "";
     if (scene.rewardCaption !== caption) {

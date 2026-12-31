@@ -11,3 +11,9 @@ _site/
 *.key
 .DS_Store
 Thumbs.db
+
+# Temporários da distribuição estática
+.beta-build-*/
+
+# Novos pacotes de produção são mantidos no computador do autor, não na publicação.
+assets/pacotes/*.zip

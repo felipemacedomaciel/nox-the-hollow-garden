@@ -21,7 +21,7 @@ function towerDriver(M,s,apply){
   for(const input of best.steps)apply(input);if(ground(s)?.id!==id)throw Error('Replay landed on '+ground(s)?.id+' instead of '+id);apply({});jumps++;waits+=best.wait;
  }
  function charge(){const c=M.TOWER.COUNTERWEIGHT;for(let i=0;i<120&&(Math.abs(s.player.x-c.refillX)>12||Math.abs(s.player.vx)>50);i++)apply({axis:move(s,c.refillX)});for(let i=0;i<280&&s.player.blood<99;i++)apply({});if(s.player.blood<90)throw Error('Refill not reached');apply({axis:1});apply({shootPressed:true});for(let i=0;i<100&&!s.tower.weight.activated;i++)apply({});if(!s.tower.weight.activated)throw Error('Blood missed receiver');}
- function exit(){for(let i=0;i<180&&s.mode==='playing'&&ground(s)?.id==='exit';i++)apply({axis:1});}
+ function exit(){const q=s.tower;for(let i=0;i<600&&s.tower===q&&s.mode==='playing'&&ground(s)?.id==='exit';i++)apply({axis:1,parryPressed:q.shots.some(z=>z.echo&&!z.reflected&&Math.abs(z.x-s.player.x)<78)});}
  return {jumpTo,charge,exit,ground:()=>ground(s),get result(){return {jumps,waits,mode:s.mode,room:s.tower.room};}};
 }
 if(typeof module!=='undefined')module.exports=towerDriver;

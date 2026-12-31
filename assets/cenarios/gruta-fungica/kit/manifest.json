@@ -2,7 +2,7 @@
   "name": "Nox: The Hollow Garden — Gruta Fúngica do Lago Submerso",
   "version": 1,
   "stage": "kit principal para aprovação",
-  "assetCount": 21,
+  "assetCount": 24,
   "units": "px; all coordinates local at original PNG size, origin top-left",
   "assets": {
     "ground-center": {
@@ -561,6 +561,75 @@
         300
       ],
       "collision": "game-state-dependent"
+    },
+    "mycelium-raft-v5-01": {
+      "origin": [
+        0,
+        0
+      ],
+      "path": "platforms/mycelium-raft-v5-01.png",
+      "width": 256,
+      "height": 160,
+      "alphaBounds": [
+        22,
+        33,
+        234,
+        81
+      ],
+      "sourceScale": 0.28,
+      "landingLine": {
+        "x1": 22,
+        "x2": 234,
+        "y": 33
+      },
+      "attachmentPoints": [],
+      "collision": "one-way"
+    },
+    "mycelium-raft-v5-02": {
+      "origin": [
+        0,
+        0
+      ],
+      "path": "platforms/mycelium-raft-v5-02.png",
+      "width": 256,
+      "height": 160,
+      "alphaBounds": [
+        22,
+        33,
+        234,
+        83
+      ],
+      "sourceScale": 0.28,
+      "landingLine": {
+        "x1": 22,
+        "x2": 234,
+        "y": 33
+      },
+      "attachmentPoints": [],
+      "collision": "one-way"
+    },
+    "mycelium-raft-v5-03": {
+      "origin": [
+        0,
+        0
+      ],
+      "path": "platforms/mycelium-raft-v5-03.png",
+      "width": 256,
+      "height": 160,
+      "alphaBounds": [
+        22,
+        33,
+        234,
+        79
+      ],
+      "sourceScale": 0.28,
+      "landingLine": {
+        "x1": 22,
+        "x2": 234,
+        "y": 33
+      },
+      "attachmentPoints": [],
+      "collision": "one-way"
     }
   },
   "preview": "room-preview.png",

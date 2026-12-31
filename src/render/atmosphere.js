@@ -44,15 +44,19 @@
     data.room = room; data.reduced = null;
     data.wind.removeAll(true); data.plants.length = 0;
     const c = data.atlas.context;
-    c.clearRect(0, 0, 2048, 352);
+    c.clearRect(0, 210, 2048, 142);
     // The lagoon paints its own aquatic growth with its cached terrain.
     // Do not reuse the garden's grass strips and hanging ivy here.
-    if (state.lagoon) { data.atlas.refresh(); return true; }
-    c.save(); c.beginPath(); c.rect(0, 0, 1440, 90); c.clip();
-    c.translate(0, -600); root.NoxArena.paintVegetation(c, 0, true, true); c.restore();
-    c.save(); c.beginPath(); c.rect(0, 90, 1440, 120); c.clip();
-    c.translate(0, -610); root.NoxArena.paintVegetation(c, 0, true, false, []); c.restore();
-    for (let i = 0; !state.lagoon && i < 18; i++) {
+    if (state.lagoon) return true;
+    // The first two rows (ground and lower ivy) are identical in every room.
+    if (!data.basePainted) {
+      data.basePainted = true;
+      c.save(); c.beginPath(); c.rect(0, 0, 1440, 90); c.clip();
+      c.translate(0, -600); root.NoxArena.paintVegetation(c, 0, true, true); c.restore();
+      c.save(); c.beginPath(); c.rect(0, 90, 1440, 120); c.clip();
+      c.translate(0, -610); root.NoxArena.paintVegetation(c, 0, true, false, []); c.restore();
+    }
+    for (let i = 0; i < 18; i++) {
       addPlant(scene, data.wind, data.plants, `ground-${i}`, i * 80 + 40, 660, 60 / 90, i * 0.48);
       addPlant(scene, data.wind, data.plants, `lower-${i}`, i * 80 + 40, 790, 90 / 120, i * 0.48 + 1);
     }

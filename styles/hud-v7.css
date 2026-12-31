@@ -1,0 +1,59 @@
+/* Approved V3: face medallion, four drops and small silhouettes. */
+:root{--nox-lettering:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif}
+.player-status{display:flex;align-items:flex-start;gap:clamp(6px,.9cqw,13px);padding:3px 3px 7px;filter:drop-shadow(0 1px 2px #0a0b11);min-width:0}
+.player-status::before{inset:-10px -18px -14px -15px;background:radial-gradient(ellipse at 24% 38%,#090f17cf 0%,#090f17a3 40%,#090f1700 78%)}
+.nox-portrait{flex:none;display:grid;place-items:center;position:relative;width:clamp(42px,5.6cqw,79px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#4b4249,#242b30 64%,#151b20);border:1px solid #b5b39a;box-shadow:0 0 0 2px #172026cf,0 0 0 3px #86958277;align-self:flex-start;margin-top:2px;overflow:hidden}
+.nox-portrait img{width:100%;height:100%;object-fit:contain;object-position:center center;display:block}
+.player-resources{display:flex;flex-direction:column;gap:clamp(3px,.45cqw,7px);min-width:0;padding-top:2px}
+.hud-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+.player-resources .health{margin:0;height:auto;gap:clamp(3px,.35cqw,5px);align-items:center;flex-wrap:nowrap}
+.player-resources .heart{width:clamp(13px,1.62cqw,23px);height:clamp(15px,1.8cqw,25px)}
+.player-resources .blood-status{margin:0;width:auto;position:relative}
+.player-resources .blood-meter{display:flex;align-items:center;gap:clamp(4px,.57cqw,8px);height:auto;width:max-content;max-width:none;margin:0;padding:0;background:none;border:0;outline:none;box-shadow:none}
+.player-resources .blood-meter::after{content:none}
+.player-resources .blood-low .blood-meter{outline:none;border:0}
+.blood-drop{display:block;flex:none;width:clamp(17px,2cqw,28px);height:clamp(20px,2.4cqw,34px);overflow:visible;filter:drop-shadow(0 1px 1px #080b0e)}
+.drop-base{fill:#251b2bdd}.drop-outline{stroke:#b78c9b;stroke-width:1.25;fill:none;stroke-linejoin:round}
+.blood-drop[data-fill="0"] .drop-outline{stroke:#8d7487}
+.blood-low .drop-outline{stroke:#d9a0aa}
+.player-resources #blood-warning{display:none;color:#e8c4b8;font:italic clamp(8px,1cqw,12px)/1.25 var(--nox-lettering);letter-spacing:0;text-shadow:0 1px 3px #000;margin:2px 0 0;white-space:normal;max-width:clamp(100px,16cqw,210px)}
+.player-resources .blood-low #blood-warning{display:block}
+.power-strip{display:flex;align-items:center;gap:clamp(7px,.8cqw,12px);min-height:16px}
+.player-resources .dash-status{display:flex;align-items:center;gap:4px;color:#a8baa9}
+.dash-icon{width:clamp(15px,1.7cqw,24px);height:clamp(15px,1.7cqw,24px);display:block}
+.player-resources .dash-ready{color:#e0e5cf}
+.player-resources #dash-meter{width:clamp(19px,2.25cqw,32px);height:3px;background:#65756a66;border-radius:1px;overflow:hidden}
+.player-resources #dash-meter i{background:#b9ceaa;box-shadow:none}
+.player-resources .ability-status{gap:clamp(4px,.6cqw,8px);height:auto;margin:0}
+.player-resources .ability-icon{width:clamp(16px,1.7cqw,24px);height:clamp(17px,1.8cqw,25px);opacity:.93}
+.player-resources .ability-icon.tide:before{left:23%;top:22%;width:51%;height:54%;border:1.5px solid #9ed6d0}
+.player-resources .ability-icon.on-cooldown{opacity:.33}
+/* The same restrained, engraved letterforms in the HUD, world and cutscenes. */
+.game-frame .overlay,.game-frame .options-dialog,.game-frame .save-confirm,.game-frame .travel,.game-frame .tutorial,.game-frame .opening,.game-frame .boss-hud,.game-frame .encounter-label,.game-frame .message,.game-frame .reward-caption,.game-frame .save-flash,.game-frame .loading-error{font-family:var(--nox-lettering)}
+.game-frame .overlay .primary,.game-frame .overlay .menu-secondary,.game-frame .overlay #overlay-copy,.game-frame .overlay .overlay-eyebrow,.game-frame .overlay .overlay-note,.game-frame .overlay .gamepad-status,.game-frame .overlay .fullscreen-suggestion,.game-frame .overlay .save-caption,.game-frame .overlay #save-summary,.game-frame .overlay #pause-save-status,.game-frame .overlay .input-mode-buttons button{font-family:var(--nox-lettering)}
+.game-frame .options-heading h2,.game-frame .options-section h3,.game-frame .options-dialog .options-close,.game-frame .options-dialog .menu-secondary,.game-frame .options-dialog .music-volume,.game-frame .options-dialog .input-mode-buttons button,.game-frame .options-note,.game-frame .menu-audio-note,.game-frame .save-confirm-actions button,.game-frame .tutorial h2,.game-frame .tutorial p,.game-frame .tutorial-start,.game-frame .travel h2,.game-frame .travel label,.game-frame .travel button,.game-frame .travel select{font-family:var(--nox-lettering)}
+.game-frame .encounter-label span,.game-frame .encounter-label strong,.game-frame .boss-name small,.game-frame .boss-name strong{font-family:var(--nox-lettering);color:#eadcc8}
+.game-frame .encounter-label strong,.game-frame .boss-name strong{letter-spacing:.035em}
+.game-frame .encounter-label.final-reveal strong{letter-spacing:.13em;color:#f1decc}
+.game-frame .encounter-label.final-dialogue strong{letter-spacing:.025em;font-style:italic}
+.game-frame .encounter-label span,.game-frame .boss-name small{color:#beb29f}
+.game-frame .message{font-family:var(--nox-lettering);font-style:italic;font-size:clamp(11px,1.4cqw,19px);letter-spacing:.01em;line-height:1.38;padding:7px 24px 8px;color:#f0e6d2;background:linear-gradient(90deg,transparent,#080d14da 14%,#080d14da 86%,transparent);border-image:linear-gradient(90deg,transparent,#a69b7a55,transparent) 1;border-top:1px solid transparent;border-bottom:1px solid transparent}
+.game-frame .reward-caption{font-family:var(--nox-lettering);font-style:italic;letter-spacing:.01em;color:#ebd8d0;text-shadow:0 2px 5px #0a0810,0 0 7px #120c16;line-height:1.35}
+.game-frame .opening-chapter,.game-frame .opening-caption>small,.game-frame .opening-caption>p,.game-frame .opening-actions,.game-frame .opening-actions button{font-family:var(--nox-lettering)}
+.game-frame .opening-chapter{font-size:clamp(9px,1cqw,15px);color:#b7b8a2;letter-spacing:.2em}
+.game-frame .opening-caption>small{font-size:clamp(9px,.85cqw,13px);color:#c7a4b3;letter-spacing:.15em}
+.game-frame .opening-caption>p{font-style:italic;line-height:1.4;color:#eee4d0}
+.game-frame .save-flash{font:italic clamp(11px,1.2cqw,16px)/1.4 var(--nox-lettering)}
+body.mobile-selected .player-resources .blood-status{width:auto}
+body.mobile-selected .player-resources .blood-meter{max-width:none}
+body.mobile-selected .nox-portrait{width:clamp(38px,5.9cqw,60px)}
+body.mobile-selected .player-resources .blood-drop{width:clamp(15px,2cqw,24px);height:clamp(18px,2.4cqw,29px)}
+body.mobile-selected .game-frame .message{font-size:clamp(11px,1.4cqw,15px);padding:5px 13px}
+@media(orientation:portrait){body.mobile-selected .nox-portrait{width:44px}body.mobile-selected .player-resources .heart{width:14px;height:16px}body.mobile-selected .player-resources .blood-drop{width:16px;height:20px}body.mobile-selected .player-resources #blood-warning{font-size:10px}body.mobile-selected .game-frame .message{font-size:13px}}
+
+
+.revisit-option{margin-top:12px!important;color:#e3dbc3!important;border-top:1px solid #8b9c7b50!important}
+.revisit-option>span{font:italic 11px var(--nox-lettering)!important}
+.travel #travel-note{font:italic 14px/1.5 var(--nox-lettering);color:#bcc5ad;margin:0 0 4px}
+.travel select{min-height:44px;min-width:0;width:100%}.travel-actions button{min-height:42px}
+@media(max-width:540px){.travel{max-width:90vw;padding:20px}}

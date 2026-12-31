@@ -1,5 +1,6 @@
 (function(root){
   'use strict';
+  const {dashOpening,stopDashOnHit}=root.NoxLagoonModel||(typeof module!=='undefined'?require('./lagoon.js'):null);
   const R=root.NoxCrabRig||(typeof module!=='undefined'?require('./crab-rig.js'):null);
   const SCALE=.46, X=720, Y=166, FLOOR=660, NAME='Caranguejo do Sino Partido';
   const ids=['front-left','front-right','rear-left','rear-right'];
@@ -73,30 +74,48 @@
     return first;
   }
   function targetFor(b){const eligible=b.legs.filter((l,i)=>l.hp>0&&(b.stage==='lower'?i<2:i>=2));return eligible[b.cycle%eligible.length]?.id;}
+  const shotSpeed=s=>s.player.parryUnlocked?1.5:1;
+  function addShot(s,b,z){const k=shotSpeed(s);b.shots.push({...z,vx:(z.vx||0)*k,vy:(z.vy||0)*k,speedFactor:k});}
+  function fragmentPlan(s,b){
+    if(!s.player.parryUnlocked||!['wave','waveImpact'].includes(b.attack))return null;
+    const p=s.player,upper=b.stage==='upper';
+    // The target stays fixed throughout the warning. Late movement beats both shots.
+    return [{offset:-82,x:clamp(p.x-55,70,1370),y:clamp(p.y-38,250,630),delay:0},
+      {offset:82,x:clamp(p.x+55,70,1370),y:clamp(p.y-(upper?95:38),250,630),delay:upper?.23:.29}];
+  }
   function launch(s,b){
     const g=geometry(b),l=g.legs.find(v=>v.id===b.target),bb=l?bounds(l):null;
     if(b.attack==='wave'){
-      for(const dx of [-1,1])b.shots.push({kind:'wave',x:b.x+dx*100,y:FLOOR-24,vx:dx*(b.stage==='upper'?540:425),life:2});
+      for(const dx of [-1,1])addShot(s,b,{kind:'wave',x:b.x+dx*100,y:FLOOR-24,vx:dx*(b.stage==='upper'?540:425),life:2});
     }
     if(b.attack==='chain'&&bb){
       const dx=b.target.endsWith('left')?-1:1;
-      b.shots.push({kind:'chain',x:bb.x+bb.w/2,y:FLOOR-58,vx:dx*640,life:.7,origin:bb.x+bb.w/2});
+      addShot(s,b,{kind:'chain',x:bb.x+bb.w/2,y:FLOOR-58,vx:dx*640,life:.7,origin:bb.x+bb.w/2});
     }
+    for(const a of b.fragmentPlan||[]){
+      const x=b.x+a.offset,y=b.y+223,dx=a.x-x,dy=a.y-y,dist=Math.max(1,Math.hypot(dx,dy)),speed=b.stage==='upper'?470:420;
+      addShot(s,b,{kind:'fragment',x,y,vx:dx/dist*speed,vy:dy/dist*speed,delay:a.delay,life:2.4,targetX:a.x,targetY:a.y});
+    }
+    b.fragmentPlan=null;
     emit(s,'towerImpact',bb?bb.x+bb.w/2:b.x,FLOOR);
   }
-  function hurtLeg(s,b,hit,restore){
-    const p=s.player;
-    p.y=hit.y-2;p.vy=-580;p.grounded=false;p.coyote=p.jumpBuffer=p.dashTime=0;p.dashActive=false;p.invulnerable=Math.max(p.invulnerable,.38);
-    s.stomps++;restore(s);b.hp--;
-    emit(s,'enemyStomp',p.x,p.y);
+  function hurtLeg(s,b,hit,restore,attack){
+    if(attack==='stomp'){
+      const p=s.player;
+      p.y=hit.y-2;p.vy=-580;p.grounded=false;p.coyote=p.jumpBuffer=p.dashTime=0;p.dashActive=false;
+      p.invulnerable=Math.max(p.invulnerable,.38);
+      s.stomps++;restore(s);
+    }
+    b.hp--;
+    emit(s,attack==='blood'?'bloodHit':'enemyStomp',hit.x,hit.y);
     if(hit.id==='core'){
-      b.shielded=false;b.shots=[];b.deathTime=0;state(b,'death',1.8);emit(s,'bossDying',b.x,p.y);return;
+      b.shielded=false;b.shots=[];b.deathTime=0;state(b,'death',1.8);emit(s,'bossDying',b.x,hit.y);return;
     }
     const l=b.legs.find(l=>l.id===hit.id);l.hp--;l.hurt=.6;
-    if(!l.hp){l.broken=0;emit(s,'towerImpact',p.x,p.y);emit(s,'enemyDeath',p.x,p.y);}
+    if(!l.hp){l.broken=0;emit(s,'towerImpact',hit.x,hit.y);emit(s,'enemyDeath',hit.x,hit.y);}
     b.target=null;state(b,'recoil',.65);
   }
-  function update(s,dt,damage,restore){
+  function update(s,dt,damage,restore,reflect=()=>false){
     const b=s.tower.crab;if(!b)return;const p=s.player;
     b.time+=dt;b.age+=dt;b.timer-=dt;
     if(b.stage==='chase'){
@@ -132,24 +151,24 @@
       b.target=targetFor(b);
       const sequence=b.stage==='lower'?['slam','sweep','wave','double','bells','leap']:['chain','waveImpact','double','sweep','bells','leap'];
       const choices=sequence.filter(a=>a!==b.attack);
-      b.attack=choices[Math.floor(Math.random()*choices.length)];b.cycle++;b.waveSent=false;
+      b.attack=choices[Math.floor(Math.random()*choices.length)];b.cycle++;b.waveSent=false;b.fragmentPlan=fragmentPlan(s,b);
       if(b.attack==='bells'){
         // Shift the entire pattern at walls so each warning maps to just one bell.
         const offsets=b.stage==='upper'?[-300,-150,0,150,300]:[-210,-70,70,210];
         const center=clamp(p.x,95-offsets[0],1345+offsets[0]);
-        for(const off of offsets)b.shots.push({kind:'bell',x:center+off,y:105,vy:0,vx:0,delay:.95,life:3.3});
+        for(const off of offsets)addShot(s,b,{kind:'bell',x:center+off,y:105,vy:0,vx:0,delay:.95,life:3.3});
       }
       if(b.attack==='leap')b.leapTo=clamp(p.x,430,1010);
       state(b,'windup',b.attack==='leap'?.85:(b.stage==='upper'?.56:.7));emit(s,'enemyWarning',b.x,FLOOR-100);
     }
     if(b.action==='windup'&&b.attack==='waveImpact'&&b.age>=.38&&!b.waveSent){
-      b.waveSent=true;for(const dx of [-1,1])b.shots.push({kind:'wave',x:b.x+dx*100,y:FLOOR-24,vx:dx*500,life:2});
+      b.waveSent=true;for(const dx of [-1,1])addShot(s,b,{kind:'wave',x:b.x+dx*100,y:FLOOR-24,vx:dx*500,life:2});
       emit(s,'towerImpact',b.x,FLOOR);
     }
     if(b.action==='windup'&&b.timer<=0){if(b.attack==='leap'){b.leapFrom=b.x;state(b,'leap',.8);emit(s,'bossJump',b.x,FLOOR);}else{state(b,'active',b.attack==='sweep'?.46:.34);launch(s,b);}}
     else if(b.action==='leap'){
       const t=Math.min(1,b.age/.8);b.x=b.leapFrom+(b.leapTo-b.leapFrom)*(t*t*(3-2*t));
-      if(b.timer<=0){b.x=b.leapTo;emit(s,'towerImpact',b.x,FLOOR);for(const dx of [-1,1])b.shots.push({kind:'wave',x:b.x+dx*190,y:FLOOR-24,vx:dx*530,life:1.8});state(b,'landing',.24);}
+      if(b.timer<=0){b.x=b.leapTo;emit(s,'towerImpact',b.x,FLOOR);for(const dx of [-1,1])addShot(s,b,{kind:'wave',x:b.x+dx*190,y:FLOOR-24,vx:dx*530,life:1.8});state(b,'landing',.24);}
     }else if(b.action==='landing'){if(Math.abs(p.x-b.x)<180&&p.y>FLOOR-35)damage(s,b.x);if(b.timer<=0)state(b,'recover',b.stage==='upper'?1.25:1.5);}
     else if(b.action==='active'&&b.timer<=0){
       const next=b.attack==='double'&&b.legs.find(l=>l.hp>0&&l.id!==b.target&&l.id.startsWith(b.stage==='lower'?'front':'rear'));
@@ -158,28 +177,47 @@
     }
     else if(b.action==='recover'&&b.timer<=0){b.target=null;state(b,'idle',b.stage==='upper'?.2:.45);}
     const g=geometry(b),hit=stompSurface(p,g.surfaces);
-    if(hit){hurtLeg(s,b,hit,restore);return;}
+    if(hit){hurtLeg(s,b,hit,restore,'stomp');return;}
+    if(p.dashActive){
+      const crossed=g.surfaces.find(a=>dashOpening(p,a.x+a.w/2,a.y,a.w/2));
+      if(crossed){hurtLeg(s,b,crossed,null,'dash');stopDashOnHit(p,crossed.x+crossed.w/2,crossed.w/2,b.hp);return;}
+    }
     // During telegraph/recovery a player can approach the distal foot. Only the
     // active member and moving projectiles deal attack damage.
     for(const l of g.legs)if(l.active&&masked(l,(...r)=>contact(p,...r)))damage(s,b.x);
     if(b.action==='idle'&&g.body&&masked(g.body,(...r)=>contact(p,...r)))damage(s,b.x);
     for(const z of b.shots){
-      if(z.kind==='bell'){
-        z.delay-=dt;
-        if(z.delay>0)continue;
-        z.vy=Math.min(760,z.vy+1500*dt);z.y+=z.vy*dt;z.life-=dt;
-        if(contact(p,z.x-21,z.y-25,42,50)&&damage(s,z.x))z.life=0;
-        if(z.y>=FLOOR-18){z.life=0;emit(s,'towerImpact',z.x,FLOOR);}
+      if(z.delay>0){z.delay-=dt;if(z.delay>0)continue;}
+      const oldX=z.x,oldY=z.y;
+      if(z.kind==='bell'&&!z.reflected){
+        const k=z.speedFactor||1;z.vy=Math.min(760*k,z.vy+1500*k*k*dt);
+      }
+      z.x+=z.vx*dt;z.y+=(z.vy||0)*dt;z.life-=dt;
+      if(z.life<=0)continue;
+      const hw=z.kind==='bell'?21:z.kind==='fragment'?17:25,hh=z.kind==='bell'?25:z.kind==='fragment'?15:18;
+      const overlaps=(x,y,w,h)=>Math.max(oldX,z.x)+hw>=x&&Math.min(oldX,z.x)-hw<=x+w&&Math.max(oldY,z.y)+hh>=y&&Math.min(oldY,z.y)-hh<=y+h;
+      if(z.reflected){
+        // Reflected projectiles can reach exactly an authored opening. They cannot
+        // unlock the shield, increase vulnerability, or hit another sealed leg.
+        const exposed=g.surfaces.find(a=>overlaps(a.x,a.y-7,a.w,14));
+        if(exposed){z.life=0;hurtLeg(s,b,exposed,null,'blood');return;}
+        if(g.core&&masked(g.core,overlaps)||g.legs.some(l=>l.hp>0&&masked(l,overlaps))||g.body&&masked(g.body,overlaps)){z.life=0;emit(s,'enemyGuard',z.x,z.y);}
         continue;
       }
-      z.x+=z.vx*dt;z.life-=dt;
-      if(contact(p,z.x-25,z.y-18,50,36)&&damage(s,z.x))z.life=0;
-      if(z.kind==='chain'&&contact(p,Math.min(z.origin,z.x),z.y-6,Math.abs(z.origin-z.x),12)&&damage(s,z.origin))z.life=0;
+      if(reflect(s,z,oldX,oldY)){continue;}
+      if(overlaps(p.x-13,p.y-69,26,63)){
+        if(damage(s,z.x))z.life=0;
+      }
+      // The chain remains a physical hazard, not a second invisible projectile.
+      if(z.kind==='chain'&&z.life>0&&contact(p,Math.min(z.origin,z.x),z.y-6,Math.abs(z.origin-z.x),12)&&damage(s,z.origin))z.life=0;
+      if(z.kind==='bell'&&z.y>=FLOOR-18){z.life=0;emit(s,'towerImpact',z.x,FLOOR);}
     }
-    b.shots=b.shots.filter(z=>z.life>0&&z.x>45&&z.x<1395);
+    b.shots=b.shots.filter(z=>z.life>0&&z.x>45&&z.x<1395&&z.y>-80&&z.y<810);
   }
   function shoot(s,overlaps){
     const b=s.tower.crab;if(!b||b.stage==='chase'||b.complete)return false;const g=geometry(b);
+    const exposed=g.surfaces.find(a=>overlaps(a.x,a.y-7,a.w,14));
+    if(exposed){hurtLeg(s,b,exposed,null,'blood');return true;}
     if(g.core&&masked(g.core,overlaps)){
       if(b.action==='core'&&b.shielded){b.shielded=false;state(b,'coreOpen',0);emit(s,'towerShieldBreak',b.x,b.y+95+713*SCALE);}
       else emit(s,'enemyGuard',b.x,b.y+95+713*SCALE);

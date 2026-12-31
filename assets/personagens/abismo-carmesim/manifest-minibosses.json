@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "canvas": [
+    320,
+    320
+  ],
+  "origin": [
+    0.5,
+    0.9375
+  ],
+  "facing": 1,
+  "frameOrder": [
+    "idle-1",
+    "idle-2",
+    "idle-3",
+    "idle-4",
+    "windup-1",
+    "windup-2",
+    "windup-3",
+    "hurt-1",
+    "attack-1",
+    "attack-2",
+    "attack-3",
+    "attack-4",
+    "recover-1",
+    "recover-2",
+    "recover-3",
+    "death-1"
+  ],
+  "sequences": {
+    "idle": 4,
+    "windup": 3,
+    "attack": 4,
+    "recover": 3,
+    "hurt": 1,
+    "death": 1
+  },
+  "mobs": {
+    "furnace-knight": {
+      "name": "Cavaleiro da Fornalha",
+      "display": [
+        160,
+        160
+      ],
+      "idleBounds": [
+        80,
+        123,
+        297,
+        300
+      ],
+      "recoverBounds": [
+        71,
+        121,
+        298,
+        301
+      ],
+      "frames": {
+        "idle-1": {
+          "file": "furnace-knight/idle-1.png",
+          "alphaBounds": [
+            80,
+            123,
+            297,
+            300
+          ],
+          "sha256": "ac1ca28f31d8c1c9b3d0d7ae3af1e7910d1883b9b3d0fe0faf526b6539e395cf"
+        },
+        "idle-2": {
+          "file": "furnace-knight/idle-2.png",
+          "alphaBounds": [
+            80,
+            123,
+            296,
+            300
+          ],
+          "sha256": "0cfdba6e2a2f65e5f409a48403b38968be4508b5d48061a6181b01819e5f2a0d"
+        },
+        "idle-3": {
+          "file": "furnace-knight/idle-3.png",
+          "alphaBounds": [
+            82,
+            121,
+            298,
+            300
+          ],
+          "sha256": "cd383822946f527d926b314677343c48c6570f021b597a3f87a2f6e64d1651a7"
+        },
+        "idle-4": {
+          "file": "furnace-knight/idle-4.png",
+          "alphaBounds": [
+            86,
+            123,
+            290,
+            301
+          ],
+          "sha256": "707fcc74f679e8c5dc68c0072bafeeaacd46ed84d0c1a2425006fe07ce9179f8"
+        },
+        "windup-1": {
+          "file": "furnace-knight/windup-1.png",
+          "alphaBounds": [
+            82,
+            135,
+            294,
+            301
+          ],
+          "sha256": "1bfcc56b1ae201b5df7f64879ed69773685d7241d9fe66a0a128cf673dcbbd02"
+        },
+        "windup-2": {
+          "file": "furnace-knight/windup-2.png",
+          "alphaBounds": [
+            76,
+            127,
+            289,
+            300
+          ],
+          "sha256": "374692cc7b6e984b8b75e594784d7d8bed9e0b3b95f90aa4e8598ea159220ff1"
+        },
+        "windup-3": {
+          "file": "furnace-knight/windup-3.png",
+          "alphaBounds": [
+            80,
+            106,
+            306,
+            300
+          ],
+          "sha256": "70863dc9c65f7b66697a38bfae385d2b05f875746d9781845a74f775b422e61c"
+        },
+        "hurt-1": {
+          "file": "furnace-knight/hurt-1.png",
+          "alphaBounds": [
+            73,
+            106,
+            294,
+            300
+          ],
+          "sha256": "54369b5509a5c39f5daaf2966f53877caff576c4c3423c27f65fd6ea6f294815"
+        },
+        "attack-1": {
+          "file": "furnace-knight/attack-1.png",
+          "alphaBounds": [
+            84,
+            118,
+            295,
+            300
+          ],
+          "sha256": "b94708bad4d03d8787208c8b8349a036bbb12b48bb9319cd8e27e5cb0d2fe5b2"
+        },
+        "attack-2": {
+          "file": "furnace-knight/attack-2.png",
+          "alphaBounds": [
+            52,
+            87,
+            254,
+            301
+          ],
+          "sha256": "94e1378665bca1e432245d75b1810096a631631837007dc62dfefc27aa15d57b"
+        },
+        "attack-3": {
+          "file": "furnace-knight/attack-3.png",
+          "alphaBounds": [
+            67,
+            125,
+            316,
+            301
+          ],
+          "sha256": "388de54aaa28511501b39f6a51e1ba6cf124160f9f88c8000a204d88eea67510"
+        },
+        "attack-4": {
+          "file": "furnace-knight/attack-4.png",
+          "alphaBounds": [
+            73,
+            130,
+            305,
+            301
+          ],
+          "sha256": "1b8591a34337b1f654cb45c8492a2220d430d1317e9bb407695c064d0f27f921"
+        },
+        "recover-1": {
+          "file": "furnace-knight/recover-1.png",
+          "alphaBounds": [
+            71,
+            128,
+            306,
+            302
+          ],
+          "sha256": "9adbf6f42d78b0bf621376a27deef42487198ce5259752f58b4671b27bc1c13e"
+        },
+        "recover-2": {
+          "file": "furnace-knight/recover-2.png",
+          "alphaBounds": [
+            71,
+            121,
+            298,
+            301
+          ],
+          "sha256": "4e6026b07f4efa48641e1c138dc47d8df25b226e7c7b6fdef2824b0e01a89ff0"
+        },
+        "recover-3": {
+          "file": "furnace-knight/recover-3.png",
+          "alphaBounds": [
+            58,
+            143,
+            305,
+            302
+          ],
+          "sha256": "3ded75f04d0087d6bf5b8df86a6d66dbf97120d2987ef931b0eaac13c7830ce6"
+        },
+        "death-1": {
+          "file": "furnace-knight/death-1.png",
+          "alphaBounds": [
+            51,
+            168,
+            310,
+            300
+          ],
+          "sha256": "94f1cfcde764a9a2c445852fb23eb38b2efc622edaeb26674483d0794234e97f"
+        }
+      }
+    },
+    "ash-wraith": {
+      "name": "Espectro das Cinzas",
+      "display": [
+        155,
+        143
+      ],
+      "idleBounds": [
+        66,
+        106,
+        258,
+        303
+      ],
+      "recoverBounds": [
+        66,
+        116,
+        256,
+        303
+      ],
+      "frames": {
+        "idle-1": {
+          "file": "ash-wraith/idle-1.png",
+          "alphaBounds": [
+            66,
+            106,
+            258,
+            303
+          ],
+          "sha256": "c6c50074cd709684101ec6dd7b65b0ccf679886b140c804a09cd7eb143b04e5b"
+        },
+        "idle-2": {
+          "file": "ash-wraith/idle-2.png",
+          "alphaBounds": [
+            66,
+            105,
+            259,
+            302
+          ],
+          "sha256": "9a1eb9dae45caa9726dad452f115965cd3bb1625135a6e33f7802959de85ebc9"
+        },
+        "idle-3": {
+          "file": "ash-wraith/idle-3.png",
+          "alphaBounds": [
+            62,
+            105,
+            261,
+            302
+          ],
+          "sha256": "03cfe4361b1a9c55a123a7c829872f112bbcc98f8c1b7e0eb06232813a28d1be"
+        },
+        "idle-4": {
+          "file": "ash-wraith/idle-4.png",
+          "alphaBounds": [
+            63,
+            105,
+            259,
+            302
+          ],
+          "sha256": "9ae67312386f16b7dabd2989ef66cbbca4980b98db70e956c00871bf1344f951"
+        },
+        "windup-1": {
+          "file": "ash-wraith/windup-1.png",
+          "alphaBounds": [
+            68,
+            120,
+            256,
+            302
+          ],
+          "sha256": "dc92174db8a1817816c7dfe085daf77e6b5cc7d2cdbcf8e172de614b62b58837"
+        },
+        "windup-2": {
+          "file": "ash-wraith/windup-2.png",
+          "alphaBounds": [
+            67,
+            113,
+            264,
+            302
+          ],
+          "sha256": "b85f08b0b46de8f539005f437bd7b9d0b7210a1684bc11a7c6714d38706b1a92"
+        },
+        "windup-3": {
+          "file": "ash-wraith/windup-3.png",
+          "alphaBounds": [
+            59,
+            97,
+            259,
+            303
+          ],
+          "sha256": "60b566c025898da6b8ca9e06ff26f9b906ca541f0ab6418b34b9aa037568f95d"
+        },
+        "hurt-1": {
+          "file": "ash-wraith/hurt-1.png",
+          "alphaBounds": [
+            54,
+            99,
+            262,
+            302
+          ],
+          "sha256": "3bd58fba32a423e143c821c3ff09972cd99406e860c84c9af4c2b38e36d606be"
+        },
+        "attack-1": {
+          "file": "ash-wraith/attack-1.png",
+          "alphaBounds": [
+            60,
+            109,
+            273,
+            302
+          ],
+          "sha256": "57b0dc26e7b965578c3d77ed1dfc579518124d7816a5e817a4b90b3554385889"
+        },
+        "attack-2": {
+          "file": "ash-wraith/attack-2.png",
+          "alphaBounds": [
+            53,
+            96,
+            280,
+            302
+          ],
+          "sha256": "b33089d32fca3121cc6a5dfe13f02dcbeefa1563fd16e2f0ca9253bb4d56e459"
+        },
+        "attack-3": {
+          "file": "ash-wraith/attack-3.png",
+          "alphaBounds": [
+            44,
+            111,
+            318,
+            303
+          ],
+          "sha256": "0789bb246280149c3005951d85e20d363a4240d77d7ac3a3c70e479e39818f89"
+        },
+        "attack-4": {
+          "file": "ash-wraith/attack-4.png",
+          "alphaBounds": [
+            50,
+            108,
+            280,
+            301
+          ],
+          "sha256": "6d5d85bf0b5ace2ff6f553ce943f4c3d764be533495eeaecc71a62693a59c7c1"
+        },
+        "recover-1": {
+          "file": "ash-wraith/recover-1.png",
+          "alphaBounds": [
+            62,
+            106,
+            262,
+            303
+          ],
+          "sha256": "47724bd22836ee6b546d35ee9e43aad7dfddabcb14a3693b1629f14166d62b82"
+        },
+        "recover-2": {
+          "file": "ash-wraith/recover-2.png",
+          "alphaBounds": [
+            66,
+            116,
+            256,
+            303
+          ],
+          "sha256": "bbbb7be69eedc600021849b7a74377c7f1e62486459a71945ed8effe541d7106"
+        },
+        "recover-3": {
+          "file": "ash-wraith/recover-3.png",
+          "alphaBounds": [
+            52,
+            115,
+            260,
+            303
+          ],
+          "sha256": "d1c2437213a841fbc88208756fd845dfbc928bf024ed101ea9c7d100d035a47b"
+        },
+        "death-1": {
+          "file": "ash-wraith/death-1.png",
+          "alphaBounds": [
+            44,
+            162,
+            292,
+            303
+          ],
+          "sha256": "9e0eaccede8ba929c6a93bf39a8b5fd9fa81cfe8f6894571c793fb6ca4c67d5f"
+        }
+      }
+    }
+  }
+}

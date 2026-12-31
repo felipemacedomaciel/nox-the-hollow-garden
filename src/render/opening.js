@@ -28,9 +28,9 @@
     background.width = canvas.width; background.height = canvas.height;
     const bg = background.getContext("2d");
     // Same glasshouse materials as gameplay, without floating combat platforms.
-    root.NoxArena.paintBackground(bg, { platforms: false });
+    root.NoxArena.paintBackground(bg, { platforms: false, illustrated: root.NoxBackdrop.source(scene, "garden") });
     root.NoxArena.paintForeground(bg);
-    bg.fillStyle = "#0c10212b"; bg.fillRect(0, 0, 1440, 810);
+    bg.fillStyle = "#0c102114"; bg.fillRect(0, 0, 1440, 810);
     let active = false, index = 0, time = 0, heldEscape = false, skipTime = 0, paintTime = 0;
     let atmosphereTime = 0;
     const manifest = scene.cache.json.get("opening-manifest");
@@ -52,7 +52,10 @@
     }
     function nox(x, running, reduced) {
       const texture = scene.textures.get(running ? "nox-run" : "nox-idle").getSourceImage();
-      const frame = running && !reduced ? Math.floor(time / 0.09) % 4 : 0;
+      const durations = [1.4, .7, .16, .7];
+      let idleFrame = 0, phase = time % 2.96;
+      while (idleFrame < 3 && phase >= durations[idleFrame]) { phase -= durations[idleFrame]; idleFrame++; }
+      const frame = reduced ? 0 : running ? Math.floor(time / 0.09) % 4 : idleFrame;
       c.drawImage(texture, frame * 320, 0, 320, 350, x - 64, 530, 128, 140);
     }
     function paint(reduced) {

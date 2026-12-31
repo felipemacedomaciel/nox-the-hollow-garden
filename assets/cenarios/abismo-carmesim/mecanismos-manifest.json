@@ -1,0 +1,441 @@
+{
+  "version": "V1",
+  "scale": 2,
+  "purpose": "mecanismos",
+  "coordinates": "pixel coordinates relative to each PNG canvas",
+  "note": "Recommended visual sizes; use exact geometry/actual dimensions specified in ABISMO-ASSETS.md and actual code, without adjusting physical geometry to match drawings.",
+  "assets": [
+    {
+      "file": "efeitos/lava-jet/warning.png",
+      "png_size": [
+        256,
+        640
+      ],
+      "display_size_suggested": [
+        128.0,
+        320.0
+      ],
+      "alpha_bbox": [
+        31,
+        414,
+        224,
+        636
+      ],
+      "origin_px": [
+        128,
+        635
+      ],
+      "role": "hazard-visual",
+      "collision": "game hazard zone is independent of the texture; warning particles/trail/splashes not damaging"
+    },
+    {
+      "file": "efeitos/lava-jet/rise.png",
+      "png_size": [
+        256,
+        640
+      ],
+      "display_size_suggested": [
+        128.0,
+        320.0
+      ],
+      "alpha_bbox": [
+        22,
+        205,
+        234,
+        636
+      ],
+      "origin_px": [
+        128,
+        635
+      ],
+      "role": "hazard-visual",
+      "collision": "game hazard zone is independent of the texture; warning particles/trail/splashes not damaging"
+    },
+    {
+      "file": "efeitos/lava-jet/eruption.png",
+      "png_size": [
+        256,
+        640
+      ],
+      "display_size_suggested": [
+        128.0,
+        320.0
+      ],
+      "alpha_bbox": [
+        4,
+        13,
+        252,
+        636
+      ],
+      "origin_px": [
+        128,
+        635
+      ],
+      "role": "hazard-visual",
+      "collision": "game hazard zone is independent of the texture; warning particles/trail/splashes not damaging"
+    },
+    {
+      "file": "efeitos/lava-jet/dissipate.png",
+      "png_size": [
+        256,
+        640
+      ],
+      "display_size_suggested": [
+        128.0,
+        320.0
+      ],
+      "alpha_bbox": [
+        35,
+        290,
+        220,
+        636
+      ],
+      "origin_px": [
+        128,
+        635
+      ],
+      "role": "hazard-visual",
+      "collision": "game hazard zone is independent of the texture; warning particles/trail/splashes not damaging"
+    },
+    {
+      "file": "efeitos/meteor/body.png",
+      "png_size": [
+        160,
+        160
+      ],
+      "display_size_suggested": [
+        80.0,
+        80.0
+      ],
+      "alpha_bbox": [
+        12,
+        2,
+        148,
+        158
+      ],
+      "origin_px": [
+        80,
+        157
+      ],
+      "role": "hazard-visual",
+      "collision": "game hazard zone is independent of the texture; warning particles/trail/splashes not damaging"
+    },
+    {
+      "file": "efeitos/meteor/trail.png",
+      "png_size": [
+        100,
+        320
+      ],
+      "display_size_suggested": [
+        50.0,
+        160.0
+      ],
+      "alpha_bbox": [
+        9,
+        2,
+        91,
+        318
+      ],
+      "origin_px": [
+        50,
+        317
+      ],
+      "role": "hazard-visual",
+      "collision": "game hazard zone is independent of the texture; warning particles/trail/splashes not damaging"
+    },
+    {
+      "file": "efeitos/meteor/impact.png",
+      "png_size": [
+        320,
+        176
+      ],
+      "display_size_suggested": [
+        160.0,
+        88.0
+      ],
+      "alpha_bbox": [
+        36,
+        2,
+        283,
+        174
+      ],
+      "origin_px": [
+        160,
+        173
+      ],
+      "role": "hazard-visual",
+      "collision": "game hazard zone is independent of the texture; warning particles/trail/splashes not damaging"
+    },
+    {
+      "file": "mecanismos/blood-seal/inactive.png",
+      "png_size": [
+        192,
+        256
+      ],
+      "display_size_suggested": [
+        96.0,
+        128.0
+      ],
+      "alpha_bbox": [
+        2,
+        2,
+        190,
+        254
+      ],
+      "origin_px": [
+        96,
+        253
+      ],
+      "role": "mechanism-state"
+    },
+    {
+      "file": "mecanismos/blood-seal/active.png",
+      "png_size": [
+        192,
+        256
+      ],
+      "display_size_suggested": [
+        96.0,
+        128.0
+      ],
+      "alpha_bbox": [
+        2,
+        2,
+        190,
+        254
+      ],
+      "origin_px": [
+        96,
+        253
+      ],
+      "role": "mechanism-state"
+    },
+    {
+      "file": "mecanismos/blood-seal/solved.png",
+      "png_size": [
+        192,
+        256
+      ],
+      "display_size_suggested": [
+        96.0,
+        128.0
+      ],
+      "alpha_bbox": [
+        2,
+        2,
+        190,
+        254
+      ],
+      "origin_px": [
+        96,
+        253
+      ],
+      "role": "mechanism-state"
+    },
+    {
+      "file": "mecanismos/blood-reservoir/inactive.png",
+      "png_size": [
+        240,
+        176
+      ],
+      "display_size_suggested": [
+        120.0,
+        88.0
+      ],
+      "alpha_bbox": [
+        2,
+        2,
+        238,
+        174
+      ],
+      "origin_px": [
+        120,
+        173
+      ],
+      "role": "mechanism-state"
+    },
+    {
+      "file": "mecanismos/blood-reservoir/recharging.png",
+      "png_size": [
+        240,
+        176
+      ],
+      "display_size_suggested": [
+        120.0,
+        88.0
+      ],
+      "alpha_bbox": [
+        2,
+        2,
+        238,
+        174
+      ],
+      "origin_px": [
+        120,
+        173
+      ],
+      "role": "mechanism-state"
+    },
+    {
+      "file": "efeitos/lava-surface/surface-01.png",
+      "png_size": [
+        768,
+        64
+      ],
+      "display_size_suggested": [
+        384.0,
+        32.0
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        767,
+        63
+      ],
+      "origin_px": [
+        384,
+        62
+      ],
+      "role": "hazard-visual",
+      "collision": "game hazard zone is independent of the texture; warning particles/trail/splashes not damaging"
+    },
+    {
+      "file": "efeitos/lava-surface/surface-02.png",
+      "png_size": [
+        768,
+        64
+      ],
+      "display_size_suggested": [
+        384.0,
+        32.0
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        64
+      ],
+      "origin_px": [
+        384,
+        63
+      ],
+      "role": "hazard-visual",
+      "collision": "game hazard zone is independent of the texture; warning particles/trail/splashes not damaging"
+    },
+    {
+      "file": "efeitos/lava-surface/surface-03.png",
+      "png_size": [
+        768,
+        64
+      ],
+      "display_size_suggested": [
+        384.0,
+        32.0
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        63
+      ],
+      "origin_px": [
+        384,
+        62
+      ],
+      "role": "hazard-visual",
+      "collision": "game hazard zone is independent of the texture; warning particles/trail/splashes not damaging"
+    },
+    {
+      "file": "efeitos/lava-bubbles/bubble-01.png",
+      "png_size": [
+        192,
+        192
+      ],
+      "display_size_suggested": [
+        96.0,
+        96.0
+      ],
+      "alpha_bbox": [
+        47,
+        131,
+        144,
+        188
+      ],
+      "origin_px": [
+        96,
+        187
+      ],
+      "role": "fx-no-collision",
+      "collision": "game hazard zone is independent of the texture; warning particles/trail/splashes not damaging"
+    },
+    {
+      "file": "efeitos/lava-bubbles/bubble-02.png",
+      "png_size": [
+        192,
+        192
+      ],
+      "display_size_suggested": [
+        96.0,
+        96.0
+      ],
+      "alpha_bbox": [
+        4,
+        51,
+        188,
+        188
+      ],
+      "origin_px": [
+        96,
+        187
+      ],
+      "role": "fx-no-collision",
+      "collision": "game hazard zone is independent of the texture; warning particles/trail/splashes not damaging"
+    },
+    {
+      "file": "efeitos/lava-bubbles/splash-03.png",
+      "png_size": [
+        192,
+        192
+      ],
+      "display_size_suggested": [
+        96.0,
+        96.0
+      ],
+      "alpha_bbox": [
+        7,
+        21,
+        184,
+        188
+      ],
+      "origin_px": [
+        96,
+        187
+      ],
+      "role": "fx-no-collision",
+      "collision": "game hazard zone is independent of the texture; warning particles/trail/splashes not damaging"
+    },
+    {
+      "file": "efeitos/lava-bubbles/splash-04.png",
+      "png_size": [
+        192,
+        192
+      ],
+      "display_size_suggested": [
+        96.0,
+        96.0
+      ],
+      "alpha_bbox": [
+        49,
+        32,
+        142,
+        188
+      ],
+      "origin_px": [
+        96,
+        187
+      ],
+      "role": "fx-no-collision",
+      "collision": "game hazard zone is independent of the texture; warning particles/trail/splashes not damaging"
+    }
+  ]
+}

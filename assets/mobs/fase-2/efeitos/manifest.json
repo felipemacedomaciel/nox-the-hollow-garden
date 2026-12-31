@@ -1,0 +1,158 @@
+{
+  "water-shot-1.png": {
+    "canvas": [
+      232,
+      230
+    ],
+    "alphaBounds": [
+      4,
+      4,
+      228,
+      226
+    ],
+    "sha256": "fd32fef56330c97c8934156183d8e80788d5dd10b45b99f87d4b2797bff05989"
+  },
+  "water-shot-2.png": {
+    "canvas": [
+      232,
+      230
+    ],
+    "alphaBounds": [
+      4,
+      4,
+      228,
+      226
+    ],
+    "sha256": "aaaabe5d9b4751521313a8a713d5af0ee6de004b0596b6d8934de2f48bc689f1"
+  },
+  "water-shot-3.png": {
+    "canvas": [
+      232,
+      230
+    ],
+    "alphaBounds": [
+      4,
+      4,
+      228,
+      226
+    ],
+    "sha256": "e63db21268256829f2a041aa4d431dcca7699a88e94e7e37cc7aaace29a65b4a"
+  },
+  "water-impact-1.png": {
+    "canvas": [
+      232,
+      230
+    ],
+    "alphaBounds": [
+      6,
+      58,
+      226,
+      222
+    ],
+    "sha256": "a5a9b28be05ada7fdf7c0083ba94056e1ce1a0f766795b311c7e16a9d5b064a8"
+  },
+  "water-impact-2.png": {
+    "canvas": [
+      232,
+      230
+    ],
+    "alphaBounds": [
+      6,
+      96,
+      226,
+      222
+    ],
+    "sha256": "b99a7102f3260f6ba72e58683bfdf5a513215166a0b0bffd36ad34892f4a55ce"
+  },
+  "water-impact-3.png": {
+    "canvas": [
+      232,
+      230
+    ],
+    "alphaBounds": [
+      6,
+      124,
+      226,
+      222
+    ],
+    "sha256": "90ec7e3d1955006df8af6772faf7d580b6515617bdff9b94bc41659d0fb7c486"
+  },
+  "spore-shot-1.png": {
+    "canvas": [
+      228,
+      230
+    ],
+    "alphaBounds": [
+      4,
+      4,
+      225,
+      226
+    ],
+    "sha256": "62190bc014cce7d0761a092fdfa3b79ca8310a9864edc080b5ef1ec7ac1c9fd2"
+  },
+  "spore-shot-2.png": {
+    "canvas": [
+      228,
+      230
+    ],
+    "alphaBounds": [
+      4,
+      4,
+      225,
+      226
+    ],
+    "sha256": "0e30f4dcf33684596067c8657284313d4a6161fc3409676a2c8704bc067d3a7d"
+  },
+  "spore-shot-3.png": {
+    "canvas": [
+      228,
+      230
+    ],
+    "alphaBounds": [
+      4,
+      4,
+      225,
+      226
+    ],
+    "sha256": "03542eac418250d37f7ab55967b456cfe13270c39beed605bf48074182d4c4f0"
+  },
+  "spore-impact-1.png": {
+    "canvas": [
+      228,
+      230
+    ],
+    "alphaBounds": [
+      6,
+      40,
+      222,
+      222
+    ],
+    "sha256": "626a4ed0ce8ea97e54e9552e3fec444741002045421316cdc90250600276bd96"
+  },
+  "spore-impact-2.png": {
+    "canvas": [
+      228,
+      230
+    ],
+    "alphaBounds": [
+      6,
+      66,
+      222,
+      222
+    ],
+    "sha256": "4034e47a5c17e5630fec60d602fd0ffa75af809430fb066ef893e3143c0f5924"
+  },
+  "spore-impact-3.png": {
+    "canvas": [
+      228,
+      230
+    ],
+    "alphaBounds": [
+      6,
+      99,
+      222,
+      222
+    ],
+    "sha256": "567c10a8d38c0f88c3076df8264c7710501465e8cd0035a47323bb3b36a73baf"
+  }
+}

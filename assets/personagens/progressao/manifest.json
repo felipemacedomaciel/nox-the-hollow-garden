@@ -1,0 +1,546 @@
+{
+  "format": 7,
+  "basePalette": "Exact original wounded Estufa Nox, unchanged black-plum fur, blue scarf, dusty rose ears and simple silver cracked goggles. Approved V5 walk ear corruption patch and scarf wear consistently anchored across all poses; localized purple eye bruise visible and slightly redder after Caranguejo. No global palette transformation or oversized cyan scar.",
+  "stage1": "Existing assets/personagens/nox/atual",
+  "stage2": "Axolote: mancha roxa maior no olho, pequena marca ramificada original na orelha e desgaste contido no tecido, com a mesma anatomia do Nox ferido da Estufa.",
+  "stage3": "Caranguejo: mesmas marcas cumulativas, orelha e tecido com desgaste um pouco mais forte, olho mais vermelho/roxo e escoriacao discreta. Mantem as lentes e contorno originais.",
+  "frameWidth": 320,
+  "frameHeight": 350,
+  "anchorFeet": {
+    "idle": 325,
+    "walk": 325,
+    "run": 325,
+    "jump": [
+      325,
+      269,
+      281,
+      325
+    ]
+  },
+  "files": [
+    {
+      "file": "stage2-idle.png",
+      "size": [
+        1280,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          42,
+          55,
+          279,
+          325
+        ],
+        [
+          42,
+          54,
+          280,
+          326
+        ],
+        [
+          42,
+          54,
+          279,
+          325
+        ],
+        [
+          41,
+          54,
+          280,
+          325
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "228555d5a76d779eb0fc922c5b423c7098dd53dc976f1e3287c118b0bc55a0b6"
+    },
+    {
+      "file": "stage2-walk.png",
+      "size": [
+        1280,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          44,
+          58,
+          277,
+          325
+        ],
+        [
+          45,
+          58,
+          277,
+          326
+        ],
+        [
+          45,
+          58,
+          276,
+          325
+        ],
+        [
+          46,
+          57,
+          276,
+          323
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "c7e97f0799acd40b29c13c96655f1d3528e0f6761b68e5341d2c3ff93451f8d7"
+    },
+    {
+      "file": "stage2-run.png",
+      "size": [
+        1280,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          36,
+          60,
+          285,
+          326
+        ],
+        [
+          41,
+          63,
+          281,
+          315
+        ],
+        [
+          36,
+          66,
+          286,
+          326
+        ],
+        [
+          33,
+          63,
+          289,
+          323
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "931e7599d43aee864395c3bb0a79486da303cfaa0feaca1078d74125f2ce70ef"
+    },
+    {
+      "file": "stage2-jump.png",
+      "size": [
+        1280,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          43,
+          80,
+          278,
+          326
+        ],
+        [
+          43,
+          37,
+          278,
+          276
+        ],
+        [
+          42,
+          44,
+          279,
+          276
+        ],
+        [
+          41,
+          84,
+          280,
+          325
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "d2e9db62b034754fec8352ffd165d10818ac4acf327f67257fb4de3a4819ff4f"
+    },
+    {
+      "file": "stage2-spit-01.png",
+      "size": [
+        320,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          48,
+          50,
+          284,
+          325
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "a4a06310349fa2607715500f3f4b83d333fae8492d31a6d3f3f4ca9bfed7d98f"
+    },
+    {
+      "file": "stage2-spit-02.png",
+      "size": [
+        320,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          53,
+          55,
+          292,
+          325
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "8418cfad403c79e37d6af10d14a1d664a2d3d12d721cd32317c610049e20f778"
+    },
+    {
+      "file": "stage2-spit-03.png",
+      "size": [
+        320,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          61,
+          55,
+          310,
+          325
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "2cc77ca0a909f3e73bae129f88a24c7e5e016ce95f9e8319e82758cfd91a51ad"
+    },
+    {
+      "file": "stage2-spit-04.png",
+      "size": [
+        320,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          46,
+          53,
+          284,
+          326
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "f56615708b4268e3424504bd8000ba987de78732575cc1028f9848cacba819f3"
+    },
+    {
+      "file": "stage3-idle.png",
+      "size": [
+        1280,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          42,
+          55,
+          279,
+          325
+        ],
+        [
+          42,
+          54,
+          280,
+          326
+        ],
+        [
+          42,
+          54,
+          279,
+          325
+        ],
+        [
+          41,
+          54,
+          280,
+          325
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "d884a13374da30c328396d0ae2711edbf21f2a3d04cd46ff7a4e31714e08b796"
+    },
+    {
+      "file": "stage3-walk.png",
+      "size": [
+        1280,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          44,
+          58,
+          277,
+          325
+        ],
+        [
+          45,
+          58,
+          277,
+          326
+        ],
+        [
+          45,
+          58,
+          276,
+          325
+        ],
+        [
+          46,
+          57,
+          276,
+          323
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "bb4fa20a7f39f4be75f771e5d96cb900317df8ada34d9e1f205e8b4a10da6e99"
+    },
+    {
+      "file": "stage3-run.png",
+      "size": [
+        1280,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          36,
+          60,
+          285,
+          326
+        ],
+        [
+          41,
+          63,
+          281,
+          315
+        ],
+        [
+          36,
+          66,
+          286,
+          326
+        ],
+        [
+          33,
+          63,
+          289,
+          323
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "d2125f2375170e9aa188edc5adab835985c9d63e7a2d3a7d6ed6e1569e817bd7"
+    },
+    {
+      "file": "stage3-jump.png",
+      "size": [
+        1280,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          43,
+          80,
+          278,
+          326
+        ],
+        [
+          43,
+          37,
+          278,
+          276
+        ],
+        [
+          42,
+          44,
+          279,
+          276
+        ],
+        [
+          41,
+          84,
+          280,
+          325
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "4f71df80e780f13383e4401fe77125cbbadbd703b81bfc29a9badd3ccbcec480"
+    },
+    {
+      "file": "stage3-spit-01.png",
+      "size": [
+        320,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          48,
+          50,
+          284,
+          325
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "749f75af04165ad36e3e21bc06e1cfcb0a0130392228f53c83bf9a51e380f7fd"
+    },
+    {
+      "file": "stage3-spit-02.png",
+      "size": [
+        320,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          53,
+          55,
+          292,
+          325
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "9cd6992a01e329ae008ebabd91015302fdb8506262186ab8b4932a40c2e083bf"
+    },
+    {
+      "file": "stage3-spit-03.png",
+      "size": [
+        320,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          61,
+          55,
+          310,
+          325
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "5a1e3293dabb4a55075838a9a4371da23fbaff87db8762ff34201192fd6d1bd4"
+    },
+    {
+      "file": "stage3-spit-04.png",
+      "size": [
+        320,
+        350
+      ],
+      "alphaBoundsPerFrame": [
+        [
+          46,
+          53,
+          284,
+          326
+        ]
+      ],
+      "sameFeetBaseline": true,
+      "source": "Exact original wounded Estufa or approved blood-spit body, existing V5 localized markings consistently composited in the anatomical regions; V7 stronger eye bruise and garment wear, alpha unchanged.",
+      "sha256": "e9d50e34efb55aef178b75a26e10e306a7b5766b933c2d823158be187bf73c0c"
+    }
+  ],
+  "hug": {
+    "size": [
+      768,
+      640
+    ],
+    "origin": [
+      0.5,
+      0.953125
+    ],
+    "sequence": [
+      "hug-stage3.png",
+      "../abertura/companion/reunion-hug.png",
+      "hug-stage2.png",
+      "hug-restored.png"
+    ],
+    "alphaBounds": [
+      23,
+      30,
+      745,
+      610
+    ],
+    "art": "Exactly the old drawn reunion composition; corruption marks progressively fade in four corresponding textures (stage3, middle reunion, stage2, fully restored). Companion and alpha identical; positions and timings unchanged.",
+    "sha256": {
+      "hug-stage2.png": "dee9c64ff2df98dd7bb8235b2c3417da8b6c141fa7eacfbd7cb1bdef74d75030",
+      "hug-stage3.png": "7e4f6f39cd7c91a7281d1436be92e784118cc74e87071e545256092b1c05ab8f",
+      "hug-restored.png": "27fa6c7e0c7aaf40736354a1762db7e6e848655ee79efe087ba4e3a52e31bee5",
+      "../abertura/companion/reunion-hug.png": "21612dfc9335a26e27ef7511063a1c3429593c812767caf61aa087da83e4766c"
+    }
+  },
+  "parry": {
+    "originalGenerated": true,
+    "player": [
+      {
+        "file": "stage2-parry.png",
+        "frames": 4,
+        "frameSize": [
+          320,
+          350
+        ],
+        "origin": [
+          0.5,
+          0.9285714285714286
+        ],
+        "poses": [
+          "anticipation",
+          "guard",
+          "repel",
+          "recovery"
+        ],
+        "source": "Same V6 parry head and body/pivots, V7 localized corruption decals anchored to corresponding ear, eye and cloth. Original water effect unaffected.",
+        "sha256": "d52973233b45b93223563bebcfe46b336c6c30ee95ea97a47a0ba7ca3a841dd5"
+      },
+      {
+        "file": "stage3-parry.png",
+        "frames": 4,
+        "frameSize": [
+          320,
+          350
+        ],
+        "origin": [
+          0.5,
+          0.9285714285714286
+        ],
+        "poses": [
+          "anticipation",
+          "guard",
+          "repel",
+          "recovery"
+        ],
+        "source": "Same V6 parry head and body/pivots, V7 localized corruption decals anchored to corresponding ear, eye and cloth. Original water effect unaffected.",
+        "sha256": "8231c391d607a6c70b3b5179814a293d2a2093d43b07ab530c505a34369ac9d7"
+      }
+    ],
+    "water": {
+      "file": "parry-water.png",
+      "frames": 4,
+      "frameSize": [
+        256,
+        256
+      ],
+      "origin": [
+        0.1171875,
+        0.7421875
+      ],
+      "poses": [
+        "gather",
+        "rise",
+        "sweep",
+        "drops"
+      ]
+    }
+  }
+}

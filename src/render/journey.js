@@ -103,7 +103,7 @@
   }
 
   function create(scene) {
-    scene.platformSurface = scene.textures.createCanvas("room-platforms", 1440, 810);
+    scene.platformSurface = root.NoxBackdrop.surface(scene,"room-platforms",1440,810);
     scene.add.image(0, 0, "room-platforms").setOrigin(0).setDepth(4);
     for (const open of [false, true]) {
       const key = open ? "journey-door-open" : "journey-door-closed";
@@ -112,28 +112,17 @@
     }
     scene.exitDoor = scene.add.image(1256, 195, "journey-door-closed").setOrigin(0).setDepth(7);
     scene.roomAtmosphere = scene.add.graphics().setDepth(2);
-    scene.corruptionCanvas = scene.textures.createCanvas("corruption-surface", 1440, 810);
+    scene.corruptionCanvas = root.NoxBackdrop.surface(scene,"corruption-surface",1440,810);
     scene.corruptionImage = scene.add.image(0, 0, "corruption-surface").setOrigin(0).setDepth(3);
     scene.entranceGraphics = scene.add.graphics().setDepth(48);
     scene.journeyGraphics = scene.add.graphics().setDepth(8);
     scene.enemyGraphics = scene.add.graphics().setDepth(24);
-    scene.roomLabel = scene.add.text(720, 102, "", {
-      fontFamily: "Georgia, serif", fontSize: "22px", color: "#c3d3c3",
-      align: "center", stroke: "#0a171c", strokeThickness: 4,
-    }).setOrigin(0.5).setDepth(27);
-    scene.routeLabel = scene.add.text(720, 738, "", {
-      fontFamily: "Arial, sans-serif", fontSize: "17px", color: "#b3c9bc",
-      align: "center", wordWrap: { width: 1040 },
-    }).setOrigin(0.5).setDepth(45);
+    scene.roomLabel = scene.add.text(720, 62, "", root.NoxType.title()).setOrigin(0.5).setDepth(27);
+    scene.routeLabel = scene.add.text(720, 748, "", root.NoxType.notice()).setOrigin(0.5).setDepth(45);
     scene.enemyImages = [];
     scene.shotImages = [];
-    scene.puzzleLabel = scene.add.text(720, 145, "", {
-      fontFamily: "Georgia, serif", fontSize: "19px", color: "#d6c4e4", align: "center",
-      stroke: "#100d1b", strokeThickness: 4,
-    }).setOrigin(0.5).setDepth(27);
-    scene.bulbLabels = M.BULBS.map((b, i) => scene.add.text(b.x, b.y - 31, ["I", "II", "III"][i], {
-      fontFamily: "Georgia, serif", fontSize: "22px", color: "#e6d8ed", stroke: "#1b1029", strokeThickness: 4,
-    }).setOrigin(0.5).setDepth(27));
+    scene.puzzleLabel = scene.add.text(720, 98, "", root.NoxType.goal()).setOrigin(0.5).setDepth(27);
+    scene.bulbLabels = M.BULBS.map((b, i) => scene.add.text(b.x, b.y - 31, ["I", "II", "III"][i], root.NoxType.hint("#e6d8ed","22px")).setOrigin(0.5).setDepth(27));
   }
 
   function paintCorruption(scene, level) {
@@ -199,7 +188,7 @@
     scene.exitDoor.setVisible(active);
     const g = scene.journeyGraphics, markers = scene.enemyGraphics;
     g.clear(); markers.clear();
-    scene.roomLabel.setText(active ? M.ROOMS[s.room].name.toUpperCase() : "");
+    scene.roomLabel.setText(active ? M.ROOMS[s.room].name : "");
     scene.routeLabel.setText(active && s.room !== M.CHECKPOINT_ROOM && M.exitOpen(s) ? "PASSAGEM ABERTA" : "");
     const room = active ? s.room : M.BOSS_ROOM;
     if (scene.journeyRoom !== room) {
@@ -234,15 +223,8 @@
           a.lineStyle(1, 0xab83ba, 0.3); a.strokeEllipse(x + 26, y, 25, 54);
         }
       }
-      if (active && s.puzzle) {
-        a.lineStyle(12, 0x233e43, 0.7); a.lineBetween(85, 380, 1260, 380);
-        a.lineStyle(2, 0x68837c, 0.35); a.lineBetween(85, 374, 1260, 374);
-        for (let x = 130; x < 1260; x += 160) a.strokeRect(x, 370, 12, 22);
-      }
-      if (active && room === M.CHECKPOINT_ROOM) {
-        a.fillStyle(0xb5d6a0, 0.035); a.fillEllipse(290, 440, 340, 580);
-        a.fillEllipse(290, 500, 220, 420);
-      }
+      // The old floating decoration beam did not belong to the room architecture.
+      // Sanctuary lighting is drawn by the shared bonfire prop.
     }
     const intro = scene.entranceGraphics;
     intro.clear();
@@ -290,30 +272,27 @@
       if (dead) return;
       const headY = e.y - def.head;
       const open = M.enemyOpen(e);
-      if (open) root.NoxArena.openingRing(markers, e.x, headY, 56);
-      else {
-        markers.lineStyle(2, 0xa27abd, 0.9);
-        markers.strokeEllipse(e.x, headY, 57, 24);
-        markers.lineBetween(e.x - 16, headY - 9, e.x + 16, headY + 8);
-        markers.lineBetween(e.x + 16, headY - 9, e.x - 16, headY + 8);
-      }
+      if (open) root.NoxArena.openingRing(markers, e.x, headY, Math.max(48,def.stompHalf*2-30));
+      else root.NoxCombatFX.closed(markers,e.x,headY,Math.max(48,def.stompHalf*2-30),26);
       for (let h = 0; h < def.hp; h++) {
         markers.fillStyle(h < e.hp ? 0xc6adcf : 0x3b3448, 0.9);
         markers.fillCircle(e.x - (def.hp - 1) * 5 + h * 10, headY - 23, 3);
       }
-      if (e.action === "windup") {
-        markers.lineStyle(2, 0xe0ad9c, reduced ? 0.8 : 0.6 + Math.sin(e.age * 22) * 0.3);
-        markers.lineBetween(e.x, e.y - 4, e.x + e.facing * 215, e.y - 4);
-        markers.strokeTriangle(e.x + e.facing * 195, e.y - 13, e.x + e.facing * 195, e.y + 3, e.x + e.facing * 216, e.y - 5);
+      const fx=root.NoxCombatFX, pulse=reduced?.85:.73+Math.sin(e.age*15)*.13;
+      if (e.action === "windup" && e.kind !== "fungo") {
+        const range=e.kind==="larva"?620*.32:470*.5;
+        fx.warn(markers,e.x,e.y-5,Math.max(160,Math.min(1250,e.x+e.facing*range)),e.y-5,pulse);
       }
-      if (e.kind === "fungo" && ["windup", "leap"].includes(e.action)) {
-        markers.lineStyle(2, 0xc492d9, 0.7);
-        markers.strokeEllipse(e.targetX, 658, 100, 13);
+      if (e.kind === "fungo" && ["windup","leap"].includes(e.action)) {
+        fx.target(markers,e.targetX,658,100,18,pulse);
       }
-      if (["shoot", "throw"].includes(e.action) && !e.fired) {
-        markers.lineStyle(1, 0xc99cdb, 0.4);
-        markers.lineBetween(e.x, e.y - 36, e.x + e.aimX * 300, e.y - 36 + e.aimY * 300);
+      if (["shoot","throw"].includes(e.action) && !e.fired) {
+        const x=e.x+e.facing*(elite?35:25), y=e.y-(elite?58:36);
+        fx.warn(markers,x,y,x+e.aimX*300,y+e.aimY*300,pulse);
       }
+      if(e.action==="charge")fx.action(markers,"slash",e.x+e.facing*35,e.y-34,75,58,.75,e.facing<0);
+      if(e.kind==="fungo"&&e.action==="recover"&&e.age<.22)fx.target(markers,e.x,e.y-3,115,29,1-e.age/.22);
+      if((e.action==="shoot"||e.action==="throw")&&e.fired&&e.age<.68)fx.action(markers,"slash",e.x+e.facing*35,e.y-(elite?58:36),39,27,.48,e.facing<0);
     });
     const shots = active ? s.projectiles : [];
     while (scene.shotImages.length > shots.length) scene.shotImages.pop().destroy();
@@ -323,9 +302,16 @@
         scene.shotImages[i] = scene.add.image(0, 0, key).setDepth(22);
         scene.worldLayer.add(scene.shotImages[i]); scene.worldLayer.sort("depth");
       }
-      scene.shotImages[i].setPosition(q.x, q.y).setScale(dagger ? 0.12 : q.impact ? 0.16 : 0.12)
-        .setTexture(key, dagger ? Math.floor(q.age * 12) % 4 : q.impact ? 2 + Math.min(1, Math.floor(q.impact * 10)) : Math.floor(q.age * 9) % 2)
-        .setFlipX(q.vx > 0).setAlpha(q.impact ? Math.max(0, 1 - q.impact * 4) : 1);
+      const im=scene.shotImages[i];
+      im.setPosition(q.x,q.y);
+      if(q.impact){
+        im.setTexture(key,dagger?Math.floor(q.age*12)%4:2+Math.min(1,Math.floor(q.impact*10))).setScale(.19)
+          .setRotation(0).setFlipX(q.vx>0).setAlpha(Math.max(0,1-q.impact*4)).clearTint();
+      }else{
+        const pulse=1+.045*Math.sin(q.age*20);
+        im.setTexture(dagger?"combat-dagger-shot":"combat-spore-shot").setDisplaySize(dagger?55:44*pulse,dagger?26:44*pulse)
+          .setRotation(dagger?Math.atan2(q.vy,q.vx):q.age*.7).setFlipX(false).setOrigin(.5).setAlpha(1).setTint(dagger?0xe9dadc:0xe9d6ef);
+      }
     });
     if (!active) return;
     // Exit architecture stays outside combat space; a closed gate spans the
@@ -334,78 +320,49 @@
     scene.exitDoor.setTexture(open ? "journey-door-open" : "journey-door-closed");
     if (["sequence", "resonance"].includes(s.puzzle?.type)) {
       const f = M.PUZZLE_PLATFORM;
-      g.lineStyle(3, s.gateOpen ? 0x9fcca4 : 0x5f586c, 0.6);
-      g.lineBetween(M.BULB.x, f.y, 1240, f.y); g.lineBetween(1240, f.y, 1290, 500);
+      root.NoxProps.conduit(g,[[M.BULB.x,f.y+17],[870,f.y+28],[1240,f.y+28],[1290,500]],s.gateOpen,.76);
       M.BULBS.forEach((b, i) => {
         const resonance = s.puzzle.type === "resonance";
         const ready = resonance && s.puzzle.active.every(Boolean) && s.enemies.every(e => e.hp <= 0);
         const lit = resonance ? i === 1 ? s.gateOpen || ready : s.puzzle.active[i === 0 ? 0 : 1]
           : s.puzzle.order.slice(0, s.puzzle.progress).includes(i);
         if (resonance) {
-          g.lineStyle(lit ? 3 : 2, lit ? 0x8ba97f : 0x3d5050, lit ? 0.8 : 0.5);
-          g.lineBetween(b.x, b.y + 22, b.x, 610);
-          g.lineBetween(b.x, 610, M.BULB.x, 610);
+          root.NoxProps.conduit(g,[[b.x,b.y+22],[b.x+4,610],[M.BULB.x,610]],lit,.65);
           if (i === 1) {
-            g.fillStyle(lit ? 0xc5d4a3 : 0x54455f, 1);
-            g.fillTriangle(b.x, b.y - 16, b.x - 14, b.y + 9, b.x + 14, b.y + 9);
+            // The central relay shares the illustrated pod; its state remains explicit.
             if (!ready && !s.gateOpen) {
               g.lineStyle(1.5, 0x80608f, 0.5);
               for (const enemy of s.enemies.filter(e => e.hp > 0)) {
-                g.lineBetween(b.x, b.y + 22, enemy.x, enemy.y - M.ENEMIES[enemy.kind].head);
+                root.NoxProps.conduit(g,[[b.x,b.y+22],[enemy.x,enemy.y-M.ENEMIES[enemy.kind].head]],false,.55);
               }
             }
           }
         }
-        g.fillStyle(lit ? 0xa4d6a1 : 0x705887, 1);
-        g.fillEllipse(b.x, b.y + 15, 46, 31);
-        g.lineStyle(2, lit ? 0xe4edc1 : 0xc39ae3, 0.9); g.strokeEllipse(b.x, b.y, 46, 10);
-        g.lineBetween(b.x, b.y + 30, b.x, i === 1 ? 444 : 552);
+        const floor=i===1?444:552, h=floor-b.y+7;
+        root.NoxProps.draw(g,lit?"bulb-open":"bulb-closed",b.x,floor-h/2,Math.max(44,h*.81),h,{depth:12});
       });
     }
     if (s.puzzle?.type === "counterweight") renderCounterweight(g, s);
     if ([M.CHECKPOINT_ROOM, M.REST_ROOM].includes(s.room)) {
       const x = s.room === M.REST_ROOM ? 190 : 290;
-      g.fillStyle(0x94c4ab, 0.08); g.fillCircle(x, 604, 90);
-      g.fillStyle(0x49625b, 1); g.fillRoundedRect(x - 26, 620, 52, 40, 8);
-      g.lineStyle(3, 0xb8ddbd, 1); g.lineBetween(x, 635, x, 562);
-      g.fillStyle(0xd1e8bb, 1); g.fillEllipse(x, 566, 28, 40);
-      g.lineStyle(2, 0xa9d4b4, 0.6); g.strokeEllipse(x, 659, 110, 12);
+      root.NoxProps.checkpoint(g,x,660,reduced);
     }
   }
 
   function renderCounterweight(g, s) {
     const q = s.puzzle, c = M.COUNTERWEIGHT;
     // One heavy seed, one pressure plate and an actual moving lift.
-    g.fillStyle(q.plateActive ? 0x8fc498 : 0x8e7455, 1);
-    g.fillRoundedRect(c.plateX - 46, 651, 92, 9, 3);
-    g.lineStyle(3, q.plateActive ? 0x91bfa0 : 0x655568, 0.8);
-    g.lineBetween(c.plateX, 674, 850, 674); g.lineBetween(850, 674, 850, 220);
-    g.lineBetween(850, 220, c.liftX + c.liftWidth, 220);
+    root.NoxProps.draw(g,"plate",c.plateX,655,92,13,{depth:10,tint:q.plateActive?0xbce8b9:0xffffff});
+    root.NoxProps.conduit(g,[[c.plateX,674],[850,674],[850,220],[c.liftX+c.liftWidth,220]],q.plateActive);
     for (const x of [c.liftX + 12, c.liftX + c.liftWidth - 12]) {
-      g.lineStyle(2, 0x8a7a96, 0.7); g.lineBetween(x, 220, x, q.liftY);
+      g.lineStyle(2, 0x8a7a96, 0.7); root.NoxProps.conduit(g,[[x,220],[x,q.liftY]],q.plateActive,.85);
       g.strokeCircle(x, 220, 12);
     }
-    g.fillStyle(q.plateActive ? 0x4c7064 : 0x4a3d58, 1);
-    g.fillRect(c.liftX, q.liftY, c.liftWidth, 20);
-    g.lineStyle(3, q.plateActive ? 0xc3deaf : 0x9d89a8, 1);
-    g.lineBetween(c.liftX, q.liftY, c.liftX + c.liftWidth, q.liftY);
-    g.fillStyle(0x484033, 1); g.fillRoundedRect(q.crateX - 32, c.crateTop, 64, 68, 10);
-    g.lineStyle(3, 0xa58f66, 1); g.strokeRoundedRect(q.crateX - 32, c.crateTop, 64, 68, 10);
-    g.lineStyle(2, 0x76644e, 1);
-    g.lineBetween(q.crateX - 19, 605, q.crateX + 19, 647);
-    g.lineBetween(q.crateX + 19, 605, q.crateX - 19, 647);
-    g.fillStyle(0xafa17c, 1); g.fillEllipse(q.crateX, 621, 18, 26);
+    root.NoxProps.draw(g,"plate",c.liftX+c.liftWidth/2,q.liftY+10,c.liftWidth,21,{depth:10,tint:q.plateActive?0xbce8b9:0xffffff});
+    root.NoxProps.draw(g,"crate",q.crateX,619,64,82,{depth:12});
     const b = c.core;
-    g.lineStyle(2, s.gateOpen ? 0x9cce9b : 0x8c5b9b, 0.8);
-    g.lineBetween(b.x, c.ledge.y, b.x, b.y + 13);
-    g.lineBetween(b.x, c.ledge.y, 1250, c.ledge.y); g.lineBetween(1250, c.ledge.y, 1290, 490);
-    if (!q.coreBroken) {
-      g.fillStyle(0xc58ae6, 0.18); g.fillCircle(b.x, b.y, 33);
-      g.fillStyle(0xd6ade8, 1); g.fillTriangle(b.x, b.y, b.x - 22, b.y + 32, b.x + 22, b.y + 32);
-      g.lineStyle(2, 0x4b285b, 1); g.lineBetween(b.x - 2, b.y + 8, b.x + 5, b.y + 19);
-      g.lineBetween(b.x + 5, b.y + 19, b.x - 4, b.y + 28);
-      g.lineStyle(2, 0xf0dfeb, 1); g.strokeEllipse(b.x, b.y, 44, 9);
-    }
+    root.NoxProps.conduit(g,[[b.x,b.y+13],[b.x,c.ledge.y],[1250,c.ledge.y],[1290,490]],s.gateOpen,.8);
+    if(!q.coreBroken)root.NoxProps.draw(g,"crystal",b.x,b.y+11,47,63,{depth:12});
   }
 
   root.NoxJourney = { preload, create, render };

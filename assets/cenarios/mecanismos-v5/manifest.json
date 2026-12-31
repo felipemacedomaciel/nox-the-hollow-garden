@@ -1,0 +1,35 @@
+{
+  "name": "Nox - organic siphon and echo receptor",
+  "version": 5,
+  "styleReference": "Estufa",
+  "assets": {
+    "siphon-dormant": {
+      "path": "siphon-dormant.png",
+      "width": 315,
+      "height": 313,
+      "sha256": "d5f5260575b7a16daebbed8bd4fa8407fe2356e73398ba16e72c155379c5688b",
+      "anchor": "centre; preserved existing hit target x/y"
+    },
+    "siphon-active": {
+      "path": "siphon-active.png",
+      "width": 315,
+      "height": 313,
+      "sha256": "f3cffece9820dab19d3ec3370d515fe2ea389c2c9d1a4327547fe90007dd84eb",
+      "anchor": "centre; preserved existing hit target x/y"
+    },
+    "echo-dormant": {
+      "path": "echo-dormant.png",
+      "width": 256,
+      "height": 289,
+      "sha256": "63022eb3e35ecbf59b277bf386747798fca42aadcfc8bbde6a9f8e30ffc9e7a3",
+      "anchor": "centre; preserved existing hit target x/y"
+    },
+    "echo-active": {
+      "path": "echo-active.png",
+      "width": 256,
+      "height": 289,
+      "sha256": "e96e59ae5146927874e1759ebd08c1862a1c397a603d688f712738a784d5a121",
+      "anchor": "centre; preserved existing hit target x/y"
+    }
+  }
+}

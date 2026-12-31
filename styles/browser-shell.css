@@ -1,0 +1,47 @@
+/* The browser is a quiet frame for the game, not a dashboard. */
+body:not(.mobile-selected){
+  background:
+    radial-gradient(ellipse at 50% 40%,#12231f66 0%,#080e13d9 68%),
+    linear-gradient(180deg,#071017db,#080d13ed),
+    url("../assets/cenarios/polimento/garden-background-v2.png") center / cover fixed;
+}
+body:not(.mobile-selected) .site-frame{max-width:1760px;min-height:100dvh;padding:0 clamp(18px,3vw,48px);display:flex;flex-direction:column}
+body:not(.mobile-selected) .site-header{height:64px;flex:0 0 64px;border-color:#adbaa125}
+body:not(.mobile-selected) .wordmark{font-size:27px;letter-spacing:.16em;gap:11px}
+body:not(.mobile-selected) .wordmark img{width:24px;height:28px;opacity:.92}
+body:not(.mobile-selected) .wordmark>span{font:11px/1.4 Georgia,serif;letter-spacing:.18em;color:#a2aaa0;padding-left:15px;margin-left:0}
+body:not(.mobile-selected) .edition{font:10px Georgia,serif;letter-spacing:.13em;color:#bac1af;gap:7px}
+.edition-version{font-variant-numeric:tabular-nums;color:#83958b;letter-spacing:.07em}
+body:not(.mobile-selected) main{position:relative;display:flex;flex-direction:column;justify-content:center;flex:1;width:100%;max-width:min(100%,calc((100dvh - 146px)*16/9));margin:0 auto 6px;padding:10px 0 4px}
+body:not(.mobile-selected) .chapter-line{padding:0 1px 10px;align-items:center;gap:12px}
+.chapter-caption{font:italic 13px Georgia,serif;letter-spacing:.015em;color:#b1bca9}
+body:not(.mobile-selected) .chapter-number{font:10px/1.4 Arial,sans-serif;letter-spacing:.13em;color:#94a69a;text-align:right}
+body[data-game-mode="title"] .chapter-number{visibility:hidden}
+body:not(.mobile-selected) .game-frame:not(:fullscreen){width:100%;height:auto;max-height:none;max-width:none;margin:0;aspect-ratio:16/9;border:1px solid #8b9b856e;box-shadow:0 0 0 4px #0a1117,0 0 0 5px #7083712d,0 18px 55px #0009}
+body:not(.mobile-selected) .game-frame:not(:fullscreen)::after{content:"";pointer-events:none;position:absolute;inset:0;z-index:5;background:linear-gradient(#bbc6a5aa,#bbc6a5aa) top left / 16px 1px,linear-gradient(#bbc6a5aa,#bbc6a5aa) top left / 1px 16px,linear-gradient(#bbc6a5aa,#bbc6a5aa) bottom right / 16px 1px,linear-gradient(#bbc6a5aa,#bbc6a5aa) bottom right / 1px 16px;background-repeat:no-repeat}
+.browser-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;margin-top:6px;padding:3px 1px}
+.browser-inscription{font:italic clamp(10px,1.25vw,13px)/1.4 Georgia,serif;color:#92a397}
+#browser-pause{display:none;align-items:center;gap:8px;border:0;background:transparent;color:#b8c6b7;font:13px Georgia,serif;min-height:30px;padding:3px 0 3px 10px}
+#browser-pause>span:first-child{font-size:14px;color:#b9c9a6}
+#browser-pause kbd{font:10px Arial,sans-serif;color:#c0cabb;border-color:#83998554;padding:3px 5px}
+.browser-start{font:10px Arial,sans-serif;color:#899c90}
+body[data-game-mode="playing"]:not(.mobile-selected):not(.watching-campaign) #browser-pause{display:flex}
+body:has(#opening:not([hidden])) #browser-pause{visibility:hidden}
+body:not(.mobile-selected) .under-game,body:not(.mobile-selected) .site-footer,body:not(.mobile-selected) .mobile-note{display:none}
+body.mobile-selected .browser-strip{display:none}
+/* All settings live in Pause > Options. Only touch users need an onscreen pause. */
+.hud-actions{display:none}
+body.mobile-selected .hud-actions{display:flex}
+body.mobile-selected .hud-actions button:not(#pause){display:none}
+body.mobile-selected #pause{min-width:44px;min-height:44px;border-radius:50%;background:#10191d99;border:1px solid #9cafa06b;opacity:.82}
+body.mobile-selected .game-frame:has(.overlay:not([hidden])) .hud-actions{display:none}
+.fps-monitor{display:none}
+body.watching-campaign .fps-monitor{display:none}
+.watch-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;padding:10px 1px 1px;color:#a9bbac;font:11px/1.4 Arial,sans-serif;min-height:39px}
+.watch-toolbar>span{margin-right:auto;font:12px Georgia,serif}
+.game-frame .watch-toolbar{position:absolute;left:12px;right:12px;bottom:12px;z-index:1000;background:#091013e8;padding:7px 10px;border:1px solid #566d60}
+body.watching-campaign .browser-strip{display:none}
+body.mobile-selected .watch-toolbar{position:fixed;z-index:1000;left:8px;right:8px;bottom:8px;background:#091013e8;padding:7px;justify-content:center}
+@media(max-height:580px) and (min-width:761px){body:not(.mobile-selected) .site-header{height:44px;flex-basis:44px}body:not(.mobile-selected) main{max-width:min(100%,calc((100dvh - 110px)*16/9));padding-top:4px}.chapter-caption{font-size:11px}.browser-strip{min-height:28px}}
+@media(max-width:760px){body:not(.mobile-selected) .site-frame{padding:0 12px}body:not(.mobile-selected) .site-header{height:54px;flex-basis:54px}body:not(.mobile-selected) .wordmark{font-size:20px;gap:6px}body:not(.mobile-selected) .wordmark>span{font-size:8px;padding-left:7px;letter-spacing:.12em}body:not(.mobile-selected) .edition{font-size:8px;letter-spacing:.06em}body:not(.mobile-selected) main{max-width:100%;justify-content:flex-start;padding-top:22px}.browser-start{display:none}}
+@media(max-width:520px){body:not(.mobile-selected) .wordmark>span{display:none}body:not(.mobile-selected) .chapter-number{font-size:8px;letter-spacing:.08em}}

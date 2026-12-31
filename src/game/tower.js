@@ -1,5 +1,6 @@
 (function(root) {
   'use strict';
+  const {stopDashOnHit}=root.NoxLagoonModel||(typeof module!=='undefined'?require('./lagoon.js'):null);
   const Crab=root.NoxCrab||(typeof module!=='undefined'?require('./crab.js'):null);
   const ledge = (id,x,y,width,kind='stone',amp=0,phase=0) => ({id,x,y,width,kind,amp,phase});
   const enemy=(kind,x,y,minX=x,maxX=x,hp=2)=>({kind,x,y,minX,maxX,hp});
@@ -28,20 +29,20 @@
     {name:'Claustro dos Sinos', minY:0, spawn:{x:155,y:660}, exit:{x:1330,y:440}, floors:[
       ledge('base',0,660,480),ledge('01',460,550,200),ledge('02',680,660,360),
       {...ledge('03',1010,660,180,'sealLift'),targetY:545,objective:1},ledge('exit',1180,440,260)],
-      enemies:[enemy('walking-bell',845,660,735,985,3),guardian(375,660,325,435)], objectives:[plate(245,660),plate(920,660)]},
+      enemies:[{...enemy('walking-bell',845,660,735,985,3),echoGuard:true},guardian(375,660,325,435)], objectives:[plate(245,660),plate(920,660)]},
     refuge('Alento dos Sinos',470),
     {name:'Poço dos Contrapesos', minY:-770, spawn:{x:150,y:660}, exit:{x:1330,y:-565}, floors:[
       ledge('base',62,660,360),ledge('01',340,545,240),ledge('02',615,430,170,'pendulum',90),
       ledge('03',920,315,235),{...ledge('04',1170,200,165,'piston',-245,1.8),objective:0},
       ledge('05',770,85,250),ledge('06',490,-30,230),ledge('07',215,-145,235),
       ledge('08',460,-260,210,'pendulum',85,2),ledge('09',735,-375,245),ledge('10',1010,-470,185),ledge('exit',1065,-565,375)],
-      enemies:[enemy('glass-watcher',1035,315,1035,1035,2),guardian(890,85,810,980)], objectives:[seal(485,510,250,660),seal(595,-65,350,-145)]},
+      enemies:[{...enemy('glass-watcher',1035,315,1035,1035,2),echoGuard:true},guardian(890,85,810,980)], objectives:[seal(485,510,250,660),seal(595,-65,350,-145)]},
     {name:'Trama das Correntes', minY:-630, spawn:{x:155,y:660}, exit:{x:1330,y:-440}, floors:[
       ledge('base',62,660,360),ledge('01',320,545,230),ledge('02',610,430,160,'pendulum',115),
       ledge('03',925,315,160,'pendulum',95,Math.PI),ledge('04',1070,200,300),
       ledge('05',790,85,240),ledge('06',485,-30,250),ledge('07',205,-145,240),
       {...ledge('08',470,-255,200,'piston',180,1.2),objective:1},ledge('09',795,-340,240),ledge('exit',1080,-440,360)],
-      enemies:[enemy('chain-weaver',1190,145,1090,1320,2),enemy('chain-weaver',570,-65,500,705,2),guardian(915,-340,835,995)],
+      enemies:[enemy('chain-weaver',1190,145,1090,1320,2),{...enemy('chain-weaver',570,-65,500,705,2),pattern:'sweep'},guardian(915,-340,835,995)],
       objectives:[plate(1220,200),plate(320,-145)]},
     {name:'Ressonância Perdida',minY:-150,spawn:{x:150,y:660},exit:{x:1330,y:90},floors:[
       ledge('base',62,660,330),ledge('01',340,545,240),ledge('02',620,430,165,'pendulum',85,1),
@@ -50,7 +51,7 @@
     {name:'Portas sem Alma',minY:0,spawn:{x:150,y:660},exit:{x:1330,y:535},floors:[
       ledge('base',62,660,385),ledge('01',395,555,210),ledge('02',560,660,420),
       ledge('03',735,545,240),ledge('04',1030,660,410),ledge('exit',1140,535,300)],
-      enemies:[mimic(790,660,615,930),guardian(1190,660,1080,1270)],refills:[{x:235,y:660}]},
+      enemies:[mimic(790,660,615,930),enemy('bell-bat',1190,515,1090,1260,2)],refills:[{x:235,y:660}]},
     refuge('Santuário do Bronze',720),
     {name:'Tribunal do Bronze',minY:0,spawn:{x:155,y:660},exit:{x:1330,y:535},arena:true,floors:[
       ledge('base',0,660,1440),ledge('01',320,550,235),ledge('02',690,515,230),
@@ -61,13 +62,13 @@
       {...ledge('03',890,315,165,'piston',-160,1),objective:0},ledge('04',1080,200,280),
       ledge('05',810,85,230),ledge('06',550,-30,240),ledge('07',770,-145,220,'pendulum',70),
       ledge('08',1020,-240,210),ledge('exit',1160,-335,280)],
-      enemies:[guardian(700,430,615,785),enemy('glass-watcher',1220,200,1220,1220,2)],objectives:[seal(450,510,220,660),seal(670,-65,610,-30)]},
+      enemies:[{...guardian(700,430,615,785),pattern:'lunger'},{...enemy('glass-watcher',1220,200,1220,1220,2),echoGuard:true}],objectives:[seal(450,510,220,660),seal(670,-65,610,-30)]},
     {name:'Pendulares do Abismo',minY:-620,spawn:{x:150,y:660},exit:{x:1330,y:-440},floors:[
       ledge('base',62,660,340),ledge('01',320,545,220),ledge('02',600,430,155,'pendulum',110,0),
       ledge('03',930,315,150,'pendulum',110,Math.PI),ledge('04',1100,200,280),
       ledge('05',810,85,230),ledge('06',540,-30,250),ledge('07',280,-145,245),
       {...ledge('08',560,-255,185,'piston',185,1),objective:1},ledge('09',885,-350,230),ledge('exit',1140,-440,300)],
-      enemies:[enemy('chain-weaver',1190,155,1120,1310,2),ghost(660,-65,570,770)],objectives:[plate(1215,200),plate(390,-145)]},
+      enemies:[enemy('chain-weaver',1190,155,1120,1310,2),{...ghost(660,-65,570,770),pattern:'aim-first'}],objectives:[plate(1215,200),plate(390,-145)]},
     refuge('Refúgio das Correntes',570),
     {name:'Jaula do Carrasco',minY:0,spawn:{x:155,y:660},exit:{x:1330,y:535},arena:true,floors:[
       ledge('base',0,660,1440),ledge('01',260,550,210),ledge('02',580,440,225,'pendulum',45,0),
@@ -80,7 +81,7 @@
       ledge('08',490,-220,270),ledge('09',695,-330,255,'pendulum',65),ledge('10',920,-440,270),
       ledge('11',740,-550,270),ledge('12',520,-660,270),ledge('13',355,-770,260),
       ledge('14',570,-880,270,'piston',60),ledge('15',800,-990,280),ledge('16',1020,-1080,260),ledge('exit',1160,-1160,280)]},
-    {name:'O Último Badalo',crab:'upper',arena:true,minY:0,spawn:{x:155,y:660},exit:{x:1330,y:660},floors:[ledge('base',0,660,1440)],refills:[{x:170,y:660},{x:1250,y:660}]},
+    {name:'O Último Badalo',crab:'upper',arena:true,minY:0,spawn:{x:155,y:660},exit:{x:1330,y:660},floors:[ledge('base',0,660,1440)],refills:[{x:170,y:660}]},
 
   ];
   const checkpointFor=room=>{for(let i=room;i>=0;i--)if(ROOMS[i]?.checkpoint)return i;return 0;};
@@ -102,12 +103,13 @@
     if(!r) throw new RangeError('Sala do campanário indisponível');
     const first=!s.player.bloodUnlocked;
     const weight=index===0?{timer:0,complete:false,activated:false,refilling:false}:null;
-    s.tower={room:index,time:0,resetSerial:(s.tower?.resetSerial||0)+1, floors:r.floors.map(f=>({...f,homeX:f.x,homeY:f.y})),mobs:(r.enemies||[]).map(e=>({...e,homeX:e.x,homeY:e.y,facing:-1,action:e.miniboss?'intro':e.kind==='mimico-do-campanario'?'disguise':'patrol',timer:e.miniboss?1.5:e.kind==='guardiao-desmontado'?.8:.65,maxHP:e.hp,cycle:0,age:0,deathTime:0,lastDashHit:-1,dashContactGrace:0})),puzzles:weight?[weight]:(r.objectives||[]).map(o=>({...o,complete:false,progress:0})),weight,shots:[],complete:false};
+    s.tower={room:index,time:0,resetSerial:(s.tower?.resetSerial||0)+1, floors:r.floors.map(f=>({...f,homeX:f.x,homeY:f.y})),mobs:(r.enemies||[]).map(e=>({...e,homeX:e.x,homeY:e.y,echoGuard:!!e.echoGuard&&s.player.parryUnlocked,facing:-1,action:e.miniboss?'intro':e.kind==='mimico-do-campanario'?'disguise':'patrol',timer:e.miniboss?1.5:e.kind==='guardiao-desmontado'?.8:.65,maxHP:e.hp,cycle:0,age:0,deathTime:0,lastDashHit:-1,dashContactGrace:0})),puzzles:weight?[weight]:(r.objectives||[]).map(o=>({...o,complete:false,progress:0})),weight,shots:[],complete:false};
+    if(index===1||index===11)s.tower.echo={x:r.floors.at(-1).x+26,y:r.exit.y-40,dir:1,speed:index===1?355:465,charge:0,complete:false};
     if(r.crab)s.tower.crab=Crab.init(r.crab);
     for(const f of s.tower.floors){place(f,0,weight,0,s.tower.puzzles);f.previousY=f.y;}
-    s.lagoon=null; s.journey=false; s.reward=null; s.puzzle=null; s.entrance=null; s.enemies=[]; s.projectiles=[]; s.bloodShots=[]; s.waves=[]; s.intro=0;
+    s.lagoon=null; s.journey=false; s.reward=null;s.abilityReward=null; s.puzzle=null; s.entrance=null; s.enemies=[]; s.projectiles=[]; s.bloodShots=[]; s.waves=[]; s.intro=0;
     s.boss.hp=0; s.boss.deathTime=2.3;
-    Object.assign(s.player,{...r.spawn,previousY:r.spawn.y,vx:0,vy:0,facing:1,grounded:true,coyote:.11,jumpBuffer:0,dropThroughY:null,dropThroughId:null,towerSupport:"base",dashTime:0,dashActive:false,knockback:0,invulnerable:0,spitTime:0,wet:false,bloodUnlocked:true});
+    Object.assign(s.player,{...r.spawn,previousY:r.spawn.y,vx:0,vy:0,facing:1,grounded:true,coyote:.11,jumpBuffer:0,dropThroughY:null,dropThroughId:null,towerSupport:"base",dashTime:0,dashActive:false,knockback:0,invulnerable:0,stepDistance:0,spitTime:0,wet:false,bloodUnlocked:true,parryTime:0,parryPoseTime:0,airJumpUsed:false});
     if(first){s.player.extraShield=true;s.player.extraShieldCooldown=0;}
     if(r.checkpoint){s.towerCheckpoint=index;s.player.hp=5;s.player.blood=100;s.player.extraShield=true;s.player.extraShieldCooldown=0;s.player.dashCooldown=0;s.player.spitCooldown=0;}
     else if(!Number.isInteger(s.towerCheckpoint))s.towerCheckpoint=0;
@@ -115,7 +117,10 @@
     if(r.checkpoint)emit(s,'towerCheckpoint',r.shrine.x,r.shrine.y-60);
   }
   const platforms=s=>s.tower.crab?.stage==='chase' ? s.tower.floors.filter(f=>!f.collapsed) : s.tower.floors;
-  const exitOpen=s=>(!s.tower.crab||s.tower.crab.stage==='chase'||s.tower.crab.complete)&&s.tower.mobs.every(m=>m.hp<=0&&(!m.miniboss||m.deathTime>=.8))&&s.tower.puzzles.every(p=>p.complete);
+  const PRACTICE={...ROOMS[3],name:"Treino da Contra-Maré",checkpoint:false,rest:false,shrine:null,arena:true,enemies:[enemy("glass-watcher",890,660,890,890,2)]};
+  const practiceMob=()=>({...PRACTICE.enemies[0],homeX:890,homeY:660,facing:-1,action:"patrol",timer:.7,maxHP:2,cycle:0,age:0,deathTime:0,lastDashHit:-1,dashContactGrace:0});
+  function practice(s){const q=s.tower;q.practice={successes:0};q.mobs=[practiceMob()];q.shots=[];Object.assign(s.player,{x:580,y:660,previousY:660,grounded:true,vx:0,vy:0,parryUnlocked:true,doubleJumpUnlocked:false,blood:50,hp:5,extraShield:true});s.campaign=false;}
+  const exitOpen=s=>(!s.tower.echo||s.tower.echo.complete)&&!s.tower.practice&&(!s.tower.crab||s.tower.crab.stage==='chase'||s.tower.crab.complete&&s.player.doubleJumpUnlocked)&&s.tower.mobs.every(m=>m.hp<=0&&(!m.miniboss||m.deathTime>=.8))&&s.tower.puzzles.every(p=>p.complete);
   function before(s,dt){
     const q=s.tower,p=s.player,w=q.weight;q.time+=dt;
     if(w){const previous=w.timer;w.timer=Math.max(0,w.timer-dt);if(previous>0&&w.timer===0)emit(s,'towerWeightOff',COUNTERWEIGHT.x,COUNTERWEIGHT.y);}
@@ -140,7 +145,7 @@
   const active=e=>e.hp>0&&!['dismantle','down','reassemble','disguise','transform','intro'].includes(e.action);
   const miniBoss=s=>s.tower?.crab||s.tower?.mobs.find(e=>e.miniboss);
   const advanced=e=>['sino-fantasma','mimico-do-campanario','cavaleiro-do-bronze','carrasco-das-correntes'].includes(e.kind);
-  const mobOpen=e=>e.hp>0&&!e.shielded&&!(e.hurt>0)&&(e.action==='recover'||e.action==='caught'||(e.kind==='guardiao-desmontado'&&e.action==='patrol'));
+  const mobOpen=e=>e.hp>0&&!e.shielded&&!e.echoGuard&&!(e.hurt>0)&&(e.action==='recover'||e.action==='caught'||(e.kind==='guardiao-desmontado'&&e.action==='patrol'));
   function wound(s,e,how,restore){
     if(!mobOpen(e))return false;
     e.hp--;emit(s,how,e.x,e.y-70);
@@ -159,9 +164,9 @@
     if(!wound(s,e,'bloodHit'))emit(s,'enemyGuard',e.x,e.y-65);
     return true;
   }
-  const height=e=>e.kind==='sino-fantasma'?70:e.kind==='mimico-do-campanario'?115:e.kind==='cavaleiro-do-bronze'?132:e.kind==='carrasco-das-correntes'?125:e.kind==='bell-bat'?48:e.kind==='chain-weaver'?72:e.kind==='walking-bell'?84:80;
-  const half=e=>e.kind==='sino-fantasma'?31:e.kind==='mimico-do-campanario'?43:e.kind==='cavaleiro-do-bronze'?52:e.kind==='carrasco-das-correntes'?48:e.kind==='bell-bat'?(e.action==='patrol'?17:e.action==='windup'?25:34):e.kind==='chain-weaver'?27:e.kind==='walking-bell'?32:31;
-  function fire(s,e,kind,vx,vy,y=e.y-32){s.tower.shots.push({kind,x:e.x,y,vx,vy,life:kind==='wave'||kind==='shock'?1.35:1.8});}
+  const height=e=>e.kind==='sino-fantasma'?70:e.kind==='mimico-do-campanario'?(e.action==='recover'?101:115):e.kind==='cavaleiro-do-bronze'?(e.action==='recover'?116:132):e.kind==='carrasco-das-correntes'?125:e.kind==='bell-bat'?48:e.kind==='chain-weaver'?72:e.kind==='walking-bell'?84:80;
+  const half=e=>e.kind==='sino-fantasma'?31:e.kind==='mimico-do-campanario'?43:e.kind==='cavaleiro-do-bronze'?52:e.kind==='carrasco-das-correntes'?48:e.kind==='bell-bat'?(e.action==='patrol'?17:e.action==='windup'?25:34):e.kind==='chain-weaver'?27:e.kind==='walking-bell'?32:e.kind==='guardiao-desmontado'&&e.action==='patrol'?25:31;
+  function fire(s,e,kind,vx,vy,y=e.y-32){const boost=s.player.parryUnlocked?1.5:1;s.tower.shots.push({kind,x:e.x,y,vx:vx*boost,vy:vy*boost,source:s.tower.mobs.indexOf(e),resonant:!!e.echoGuard,life:(kind==='wave'||kind==='shock'?1.35:1.8)/boost});}
   function warning(s,e,name,duration){action(e,name,duration);emit(s,'enemyWarning',e.x,e.y-height(e));}
   function recover(e,t=1.5){action(e,'recover',t);}
   function shock(s,e){const f=s.tower.floors.find(f=>f.y===e.y&&e.x>=f.x&&e.x<=f.x+f.width);for(const vx of [-480,480]){fire(s,e,'shock',vx,0,e.y-22);const shot=s.tower.shots.at(-1);shot.minX=f?.x??62;shot.maxX=f?f.x+f.width:1378;}emit(s,'towerImpact',e.x,e.y);}
@@ -176,9 +181,9 @@
       if(a==='patrol'){
         e.x=clamp(e.x+e.facing*70*dt,e.minX,e.maxX);if(e.x===e.minX||e.x===e.maxX)e.facing=e.x===e.minX?1:-1;
         e.y=approach(e.y,e.homeY+Math.sin(q.time*2.2)*22,95*dt);
-        if(e.timer<=0&&distance<440&&dy<260){e.facing=p.x>=e.x?1:-1;warning(s,e,'windup',.85);}
-      }else if(a==='windup'&&e.timer<=0){fire(s,e,'spectral',-300,0,e.y-35);fire(s,e,'spectral',300,0,e.y-35);action(e,'emit',.32);}
-      else if(a==='emit'&&e.timer<=0)recover(e,1.75);
+        if(e.timer<=0&&distance<440&&dy<260){e.facing=p.x>=e.x?1:-1;e.attackType=(e.cycle++ + (e.pattern==='aim-first'?1:0))%2?'aimed':'wave';e.aimX=p.x;e.aimY=p.y-42;warning(s,e,'windup',e.attackType==='aimed'?.72:.85);}
+      }else if(a==='windup'&&e.timer<=0){if(e.attackType==='aimed'){const dx=e.aimX-e.x,dy=e.aimY-(e.y-35),len=Math.max(1,Math.hypot(dx,dy));fire(s,e,'spectral',340*dx/len,340*dy/len,e.y-35);}else{fire(s,e,'spectral',-300,0,e.y-35);fire(s,e,'spectral',300,0,e.y-35);}action(e,'emit',.32);}
+      else if(a==='emit'&&e.timer<=0)recover(e,e.attackType==='aimed'?1.45:1.75);
       return;
     }
     if(kind==='mimico-do-campanario'){
@@ -230,7 +235,7 @@
     }else if(a==='windup'&&e.timer<=0){
       action(e,e.attackType,e.attackType==='dive'?.72:.38);
       if(e.attackType==='whip'){for(const y of [e.y-50,e.y-8])fire(s,e,'hook',e.facing*560,0,y);}
-      if(e.attackType==='vertical'){const x=e.targetX;q.shots.push({kind:'hook',x,y:210,vx:0,vy:630,life:.8});}
+      if(e.attackType==='vertical'){const x=e.targetX;q.shots.push({kind:'hook',x,y:210,vx:0,vy:630*(s.player.parryUnlocked?1.5:1),life:.8/(s.player.parryUnlocked?1.5:1)});}
     }else if(['whip','vertical','dive'].includes(a)){
       if(a==='dive'){e.x=approach(e.x,e.targetX,510*dt);e.y=approach(e.y,e.targetY,340*dt);}else e.y=approach(e.y,clamp(e.targetY,445,625),270*dt);
       if(e.timer<=0){e.x=clamp(e.x,e.minX,e.maxX);action(e,'caught',1.8);emit(s,'towerImpact',e.x,e.y);}
@@ -238,7 +243,7 @@
     else if(a==='up'){e.y=approach(e.y,e.homeY,220*dt);if(e.timer<=0)action(e,'patrol',.5);}
   }
   function newMob(s,e,dt){
-    const p=s.player,a=e.action,near=Math.abs(p.x-e.x)<(e.kind==='chain-weaver'?110:390)&&Math.abs(p.y-e.y)<230;
+    const p=s.player,a=e.action,wide=e.kind==='chain-weaver'&&e.pattern==='sweep',near=Math.abs(p.x-e.x)<(e.kind==='chain-weaver'?(wide?180:110):390)&&Math.abs(p.y-e.y)<230;
     if(a==='patrol'){
       if(e.kind==='walking-bell'){
         e.x=clamp(e.x+e.facing*48*dt,e.minX,e.maxX);
@@ -248,22 +253,22 @@
       }else if(e.kind==='bell-bat'){
         e.x=approach(e.x,e.homeX,105*dt);e.y=approach(e.y,e.homeY,115*dt);
       }
-      if(near&&e.timer<=0){e.facing=p.x<e.x?-1:1;e.aimX=p.x;e.aimY=p.y-38;e.targetX=e.kind==='chain-weaver'?e.x:clamp(p.x,e.minX,e.maxX);e.targetY=clamp(p.y-16,e.homeY-45,e.homeY+95);const support=s.tower.floors.filter(f=>e.targetX>=f.x&&e.targetX<=f.x+f.width&&f.y>=e.homeY-20).sort((a,b)=>a.y-b.y)[0];if(support)e.targetY=Math.min(e.targetY,support.y-8);action(e,'windup',e.kind==='walking-bell'?.92:.65);emit(s,'enemyWarning',e.x,e.y-height(e));}
+      if(near&&e.timer<=0){e.facing=p.x<e.x?-1:1;e.aimX=p.x;e.aimY=p.y-38;e.targetX=e.kind==='chain-weaver'&&!wide?e.x:clamp(p.x,e.minX,e.maxX);e.targetY=clamp(p.y-16,e.homeY-45,e.homeY+95);const support=s.tower.floors.filter(f=>e.targetX>=f.x&&e.targetX<=f.x+f.width&&f.y>=e.homeY-20).sort((a,b)=>a.y-b.y)[0];if(support)e.targetY=Math.min(e.targetY,support.y-8);action(e,'windup',e.kind==='walking-bell'?.92:wide?.82:.65);emit(s,'enemyWarning',e.x,e.y-height(e));}
     }else if(a==='windup'&&e.timer<=0){
-      if(e.kind==='walking-bell'){fire(s,e,'wave',-360,0,e.y-20);fire(s,e,'wave',360,0,e.y-20);action(e,'attack',.25);}
-      else if(e.kind==='glass-watcher'){const dx=e.aimX-e.x,dy=e.aimY-(e.y-48),len=Math.max(1,Math.hypot(dx,dy));fire(s,e,'shard',460*dx/len,460*dy/len,e.y-48);action(e,'attack',.23);}
+      if(e.kind==='walking-bell'){if(e.echoGuard){const dx=p.x-e.x,dy=p.y-38-(e.y-38),len=Math.max(1,Math.hypot(dx,dy));fire(s,e,'wave',360*dx/len,360*dy/len,e.y-38);}else{fire(s,e,'wave',-360,0,e.y-20);fire(s,e,'wave',360,0,e.y-20);}action(e,'attack',.25);}
+      else if(e.kind==='glass-watcher'){const dx=(e.echoGuard?p.x:e.aimX)-e.x,dy=(e.echoGuard?p.y-38:e.aimY)-(e.y-48),len=Math.max(1,Math.hypot(dx,dy));const speed=s.tower.practice?460:Math.min(460,310+len*.32);fire(s,e,'shard',speed*dx/len,speed*dy/len,e.y-48);action(e,'attack',.23);}
       else action(e,'attack',.65);
     }else if(a==='attack'){
-      if(e.kind==='bell-bat'||e.kind==='chain-weaver'){e.x=approach(e.x,e.targetX,310*dt);e.y=approach(e.y,e.targetY,260*dt);}
-      if(e.timer<=0)action(e,'recover',e.kind==='walking-bell'?1.65:1.4);
+      if(e.kind==='bell-bat'||e.kind==='chain-weaver'){e.x=approach(e.x,e.targetX,(wide?390:310)*dt);e.y=approach(e.y,e.targetY,260*dt);}
+      if(e.timer<=0)action(e,'recover',e.kind==='walking-bell'?1.65:wide?1.25:1.4);
     }else if(a==='recover'&&e.timer<=0){action(e,'return',.9);}
     else if(a==='return'){
       if(e.kind==='bell-bat'||e.kind==='chain-weaver'){if(e.kind==='bell-bat')e.x=approach(e.x,e.homeX,165*dt);e.y=approach(e.y,e.homeY,150*dt);}
       if(e.timer<=0)action(e,'patrol',.5);
     }
   }
-  function updateMobs(s,dt,damage,restore,dashTouches){
-    if(s.tower.crab)Crab.update(s,dt,damage,restore);
+  function updateMobs(s,dt,damage,restore,dashTouches,reflect=()=>false){
+    if(s.tower.crab)Crab.update(s,dt,damage,restore,reflect);
     const p=s.player;
     for(const e of s.tower.mobs){
       e.age+=dt;e.timer-=dt;e.hurt=Math.max(0,(e.hurt||0)-dt);e.dashContactGrace=Math.max(0,e.dashContactGrace-dt);
@@ -277,35 +282,47 @@
       else if(e.action==='patrol'){
         e.x=clamp(e.x+e.facing*38*dt,e.minX,e.maxX);
         if(e.x<=e.minX)e.facing=1;else if(e.x>=e.maxX)e.facing=-1;
-        if(e.timer<=0&&Math.abs(p.x-e.x)<210&&Math.abs(p.y-e.y)<130){e.facing=p.x<e.x?-1:1;action(e,'charge-windup',.75);emit(s,'enemyWarning',e.x,e.y-70);}
-      }else if(e.action==='charge-windup'&&e.timer<=0)action(e,'charge',.32);
+        if(e.timer<=0&&Math.abs(p.x-e.x)<210&&Math.abs(p.y-e.y)<130){e.facing=p.x<e.x?-1:1;action(e,'charge-windup',e.pattern==='lunger'?.62:.75);emit(s,'enemyWarning',e.x,e.y-70);}
+      }else if(e.action==='charge-windup'&&e.timer<=0)action(e,'charge',e.pattern==='lunger'?.48:.32);
       else if(e.action==='charge'){
-        e.x=clamp(e.x+e.facing*300*dt,e.minX,e.maxX);
-        if(e.timer<=0||e.x<=e.minX||e.x>=e.maxX)action(e,'recover',1.65);
+        e.x=clamp(e.x+e.facing*(e.pattern==='lunger'?370:300)*dt,e.minX,e.maxX);
+        if(e.timer<=0||e.x<=e.minX||e.x>=e.maxX)action(e,'recover',e.pattern==='lunger'?1.3:1.65);
       }else if(e.action==='recover'&&e.timer<=0)action(e,'patrol',.65);
       if(mobOpen(e)&&dashTouches(p,e,half(e),height(e))){
-        e.lastDashHit=p.dashSerial;e.dashContactGrace=p.dashTime+.55;wound(s,e,'enemyStomp');
+        e.lastDashHit=p.dashSerial;e.dashContactGrace=p.dashTime+.55;const w=half(e);
+        if(wound(s,e,'enemyStomp'))stopDashOnHit(p,e.x,w,e.hp);
       }
       if(!active(e))continue;
       const head=e.y-height(e);
       if(Math.abs(p.x-e.x)<=half(e)+15&&p.vy>0&&p.previousY<=previousHead+8&&p.y>=head-2&&p.y<head+32){
         const open=mobOpen(e);p.y=head-2;p.vy=open?-570:-440;p.grounded=false;p.coyote=p.jumpBuffer=p.dashTime=0;p.invulnerable=Math.max(p.invulnerable,.25);
         if(open)wound(s,e,'enemyStomp',restore);else{p.vx=(p.x<e.x?-1:1)*300;p.knockback=.2;emit(s,'enemyGuard',e.x,head);}
-      }else if(e.dashContactGrace<=0&&Math.abs(p.x-e.x)<half(e)+9&&p.y>head+10&&p.y-75<e.y)damage(s,e.x);
+       }else if(e.dashContactGrace<=0&&Math.abs(p.x-e.x)<half(e)+9&&p.y>head+10&&p.y-75<e.y){
+        damage(s,e.x);
+      }
     }
     for(const shot of s.tower.shots){
-      shot.life-=dt;const oldY=shot.y;shot.x+=shot.vx*dt;shot.y+=shot.vy*dt;if(shot.kind==='shock'&&(shot.x<shot.minX||shot.x>shot.maxX)){shot.life=0;continue;}
+      shot.life-=dt;if(shot.life<=0)continue;const oldX=shot.x,oldY=shot.y;shot.x+=shot.vx*dt;shot.y+=shot.vy*dt;if(shot.kind==='shock'&&(shot.x<shot.minX||shot.x>shot.maxX)){shot.life=0;continue;}
       if(shot.kind==='shard'&&s.tower.floors.some(f=>shot.x>=f.x&&shot.x<=f.x+f.width&&Math.min(oldY,shot.y)<=f.y&&Math.max(oldY,shot.y)>=f.y)){shot.life=0;continue;}
-      if(Math.abs(p.x-shot.x)<(['wave','shock','spectral'].includes(shot.kind)?33:23)&&p.y>shot.y-(['spectral','hook'].includes(shot.kind)?22:12)&&p.y-75<shot.y+(['spectral','hook'].includes(shot.kind)?22:12)){if(damage(s,shot.x))shot.life=0;}
+      if(shot.reflected){
+        if(shot.echo)continue;
+        const seal=s.tower.puzzles.find(o=>o.kind==='seal'&&!o.complete&&Math.max(oldX,shot.x)+12>=o.x-23&&Math.min(oldX,shot.x)-12<=o.x+23&&Math.abs(shot.y-o.y)<=37);
+        if(seal){seal.complete=true;seal.at=s.tower.time;emit(s,'towerSeal',seal.x,seal.y);shot.life=0;continue;}
+        const target=s.tower.mobs.find(e=>active(e)&&Math.max(oldX,shot.x)+12>=e.x-half(e)&&Math.min(oldX,shot.x)-12<=e.x+half(e)&&shot.y>=e.y-height(e)-12&&shot.y<=e.y+12);
+        if(target){if(target.echoGuard&&shot.resonant&&s.tower.mobs[shot.source]===target){target.echoGuard=false;action(target,'recover',2.1);target.hurt=0;emit(s,'parryGuardBreak',target.x,target.y-height(target)/2);emit(s,'towerShieldBreak',target.x,target.y-height(target)/2);}else if(mobOpen(target))wound(s,target,'bloodHit');else emit(s,'enemyGuard',target.x,target.y-40);shot.life=0;}continue;
+      }
+      if(!shot.reflected&&["shard","spectral","hook","wave"].includes(shot.kind)&&reflect(s,shot,oldX,oldY))continue;
+      if(!shot.reflected&&Math.abs(p.x-shot.x)<(['wave','shock','spectral'].includes(shot.kind)?33:23)&&p.y>shot.y-(['spectral','hook'].includes(shot.kind)?22:12)&&p.y-75<shot.y+(['spectral','hook'].includes(shot.kind)?22:12)){if(damage(s,shot.x))shot.life=0;}
     }
     s.tower.shots=s.tower.shots.filter(z=>z.life>0&&z.x>60&&z.x<1380);
   }
   function after(s,dt){
     if(s.mode!=='playing')return;
     const q=s.tower,p=s.player,r=ROOMS[q.room],w=q.weight,c=COUNTERWEIGHT;
+    if(q.practice){if(q.mobs[0].hp<=0&&q.mobs[0].deathTime>=1.3){q.mobs[0]=practiceMob();q.shots=[];}return;}
     if(q.crab?.stage==='lower'&&q.crab.action==='pursuit'&&q.crab.timer<=0){enter(s,q.room+1);return;}
     if(q.crab?.stage==='chase'&&q.chaseRetry){enter(s,q.room);emit(s,'towerFall',p.x,p.y);return;}
-    if(p.y>830){enter(s,q.room);s.events.push({type:'towerFall',x:p.x,y:p.y});return;}
+    if(p.y>830){const defeated=q.mobs.map(e=>e.hp<=0);enter(s,q.room);s.tower.mobs.forEach((e,i)=>{if(defeated[i]){e.hp=0;e.action='death';e.deathTime=1;}});s.events.push({type:'towerFall',x:p.x,y:p.y});return;}
     if(w){
       const refill=p.grounded&&Math.abs(p.y-c.refillY)<.1&&Math.abs(p.x-c.refillX)<=c.refillRadius;
       if(refill&&p.blood<100){if(!w.refilling)emit(s,'towerRefill',c.refillX,c.refillY);p.blood=Math.min(100,p.blood+c.refillRate*dt);}
@@ -322,7 +339,7 @@
       if(q.room<ROOMS.length-1)enter(s,q.room+1);else if(!q.complete){q.complete=true;s.mode='won';s.events.push({type:'won',chapter:3,x:p.x,y:p.y});}
     }
   }
-  const api={ROOMS,COUNTERWEIGHT,checkpointFor,enter,platforms,exitOpen,before,shoot,shootMob,updateMobs,after,pistonProgress,height,half,mobOpen,miniBoss};
+  const api={ROOMS,PRACTICE,practice,COUNTERWEIGHT,checkpointFor,enter,platforms,exitOpen,before,shoot,shootMob,updateMobs,after,pistonProgress,height,half,mobOpen,miniBoss};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.NoxTowerModel=api;
 })(globalThis);
 

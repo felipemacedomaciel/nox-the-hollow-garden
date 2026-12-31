@@ -1,0 +1,707 @@
+{
+  "version": "V1",
+  "scale": 2,
+  "purpose": "cenario",
+  "coordinates": "pixel coordinates relative to each PNG canvas",
+  "note": "Recommended visual sizes; use exact geometry/actual dimensions specified in ABISMO-ASSETS.md and actual code, without adjusting physical geometry to match drawings.",
+  "assets": [
+    {
+      "file": "plataformas/obsidian-small.png",
+      "png_size": [
+        224,
+        80
+      ],
+      "display_size_suggested": [
+        112.0,
+        40.0
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        224,
+        80
+      ],
+      "origin_px": [
+        112,
+        79
+      ],
+      "role": "visual-platform",
+      "surface_y_px": 2,
+      "collision": "preserve existing platform rectangular surface; no decorative underside collision"
+    },
+    {
+      "file": "plataformas/obsidian-medium.png",
+      "png_size": [
+        352,
+        80
+      ],
+      "display_size_suggested": [
+        176.0,
+        40.0
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        352,
+        80
+      ],
+      "origin_px": [
+        176,
+        79
+      ],
+      "role": "visual-platform",
+      "surface_y_px": 2,
+      "collision": "preserve existing platform rectangular surface; no decorative underside collision"
+    },
+    {
+      "file": "plataformas/obsidian-large.png",
+      "png_size": [
+        512,
+        80
+      ],
+      "display_size_suggested": [
+        256.0,
+        40.0
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        512,
+        80
+      ],
+      "origin_px": [
+        256,
+        79
+      ],
+      "role": "visual-platform",
+      "surface_y_px": 1,
+      "collision": "preserve existing platform rectangular surface; no decorative underside collision"
+    },
+    {
+      "file": "plataformas/obsidian-edge-left.png",
+      "png_size": [
+        192,
+        80
+      ],
+      "display_size_suggested": [
+        96.0,
+        40.0
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        192,
+        80
+      ],
+      "origin_px": [
+        96,
+        79
+      ],
+      "role": "visual-platform",
+      "surface_y_px": 1,
+      "collision": "preserve existing platform rectangular surface; no decorative underside collision"
+    },
+    {
+      "file": "plataformas/obsidian-middle.png",
+      "png_size": [
+        192,
+        80
+      ],
+      "display_size_suggested": [
+        96.0,
+        40.0
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        192,
+        80
+      ],
+      "origin_px": [
+        96,
+        79
+      ],
+      "role": "visual-platform",
+      "surface_y_px": 1,
+      "collision": "preserve existing platform rectangular surface; no decorative underside collision"
+    },
+    {
+      "file": "plataformas/obsidian-edge-right.png",
+      "png_size": [
+        192,
+        80
+      ],
+      "display_size_suggested": [
+        96.0,
+        40.0
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        192,
+        80
+      ],
+      "origin_px": [
+        96,
+        79
+      ],
+      "role": "visual-platform",
+      "surface_y_px": 1,
+      "collision": "preserve existing platform rectangular surface; no decorative underside collision"
+    },
+    {
+      "file": "plataformas/unstable-intact.png",
+      "png_size": [
+        320,
+        152
+      ],
+      "display_size_suggested": [
+        160.0,
+        76.0
+      ],
+      "alpha_bbox": [
+        2,
+        2,
+        318,
+        85
+      ],
+      "origin_px": [
+        160,
+        84
+      ],
+      "role": "visual-platform",
+      "surface_y_px": 3,
+      "collision": "preserve existing platform rectangular surface; no decorative underside collision",
+      "state": "intact",
+      "note": "Use same collider as current platform while active; crumble visuals are not colliders."
+    },
+    {
+      "file": "plataformas/unstable-cracked.png",
+      "png_size": [
+        320,
+        152
+      ],
+      "display_size_suggested": [
+        160.0,
+        76.0
+      ],
+      "alpha_bbox": [
+        2,
+        2,
+        318,
+        87
+      ],
+      "origin_px": [
+        160,
+        86
+      ],
+      "role": "visual-platform",
+      "surface_y_px": 3,
+      "collision": "preserve existing platform rectangular surface; no decorative underside collision",
+      "state": "cracked",
+      "note": "Use same collider as current platform while active; crumble visuals are not colliders."
+    },
+    {
+      "file": "plataformas/unstable-crumble.png",
+      "png_size": [
+        320,
+        152
+      ],
+      "display_size_suggested": [
+        160.0,
+        76.0
+      ],
+      "alpha_bbox": [
+        2,
+        2,
+        318,
+        139
+      ],
+      "origin_px": [
+        160,
+        138
+      ],
+      "role": "visual-platform",
+      "surface_y_px": 2,
+      "collision": "preserve existing platform rectangular surface; no decorative underside collision",
+      "state": "crumble",
+      "note": "Use same collider as current platform while active; crumble visuals are not colliders."
+    },
+    {
+      "file": "arquitetura/pillar-full.png",
+      "png_size": [
+        136,
+        512
+      ],
+      "display_size_suggested": [
+        68.0,
+        256.0
+      ],
+      "alpha_bbox": [
+        2,
+        177,
+        134,
+        510
+      ],
+      "origin_px": [
+        68,
+        509
+      ],
+      "role": "decorative",
+      "sha256": "379e5e94a41182d2f9370dfb5aedd5a07426b29c285b40b10db3e67fd05fae5a",
+      "art_revision": "evergreen finale 2026-12-30; decorative matte stone, same original alpha bbox/dimensions/origin"
+    },
+    {
+      "file": "arquitetura/pillar-broken.png",
+      "png_size": [
+        136,
+        384
+      ],
+      "display_size_suggested": [
+        68.0,
+        192.0
+      ],
+      "alpha_bbox": [
+        2,
+        12,
+        134,
+        382
+      ],
+      "origin_px": [
+        68,
+        381
+      ],
+      "role": "decorative",
+      "sha256": "a0f9c8d2f9342fa49ec28a2dcb9273f7b2fa4d9955b1efca05eb32f295e0bdeb",
+      "art_revision": "evergreen finale 2026-12-30; decorative matte stone, same original alpha bbox/dimensions/origin"
+    },
+    {
+      "file": "arquitetura/pillar-shaft.png",
+      "png_size": [
+        120,
+        320
+      ],
+      "display_size_suggested": [
+        60.0,
+        160.0
+      ],
+      "alpha_bbox": [
+        20,
+        2,
+        99,
+        318
+      ],
+      "origin_px": [
+        60,
+        317
+      ],
+      "role": "decorative",
+      "sha256": "6a3e2ab8a23fa63a641a06e39077e485a53e2c5ddc2b0bd8d7221c4393d5aa71",
+      "art_revision": "evergreen finale 2026-12-30; decorative matte stone, same original alpha bbox/dimensions/origin"
+    },
+    {
+      "file": "arquitetura/arch-full.png",
+      "png_size": [
+        400,
+        560
+      ],
+      "display_size_suggested": [
+        200.0,
+        280.0
+      ],
+      "alpha_bbox": [
+        9,
+        2,
+        391,
+        558
+      ],
+      "origin_px": [
+        200,
+        557
+      ],
+      "role": "decorative",
+      "sha256": "144f3ca74527b85afefdf3778161a90b331a6bd648beb385f58638606dff4c42",
+      "art_revision": "evergreen finale 2026-12-30; decorative matte stone, same original alpha bbox/dimensions/origin"
+    },
+    {
+      "file": "arquitetura/arch-broken.png",
+      "png_size": [
+        400,
+        560
+      ],
+      "display_size_suggested": [
+        200.0,
+        280.0
+      ],
+      "alpha_bbox": [
+        2,
+        2,
+        398,
+        558
+      ],
+      "origin_px": [
+        200,
+        557
+      ],
+      "role": "decorative",
+      "sha256": "351468f09c0e9ec5a2c54717cc5c4c5cfb1ca5833c61f070d546db5ecd3e967a",
+      "art_revision": "evergreen finale 2026-12-30; decorative matte stone, same original alpha bbox/dimensions/origin"
+    },
+    {
+      "file": "arquitetura/door-closed.png",
+      "png_size": [
+        192,
+        288
+      ],
+      "display_size_suggested": [
+        96.0,
+        144.0
+      ],
+      "alpha_bbox": [
+        2,
+        2,
+        190,
+        286
+      ],
+      "origin_px": [
+        96,
+        285
+      ],
+      "role": "door-visual-state",
+      "state": "closed",
+      "collision": "original door state/interaction controls collision"
+    },
+    {
+      "file": "arquitetura/door-open.png",
+      "png_size": [
+        192,
+        288
+      ],
+      "display_size_suggested": [
+        96.0,
+        144.0
+      ],
+      "alpha_bbox": [
+        2,
+        2,
+        190,
+        286
+      ],
+      "origin_px": [
+        96,
+        285
+      ],
+      "role": "door-visual-state",
+      "state": "open",
+      "collision": "original door state/interaction controls collision"
+    },
+    {
+      "file": "decoracao/volcanic-rock-01.png",
+      "png_size": [
+        256,
+        144
+      ],
+      "display_size_suggested": [
+        128.0,
+        72.0
+      ],
+      "alpha_bbox": [
+        8,
+        2,
+        247,
+        142
+      ],
+      "origin_px": [
+        128,
+        141
+      ],
+      "role": "decorative"
+    },
+    {
+      "file": "decoracao/volcanic-rock-02.png",
+      "png_size": [
+        176,
+        224
+      ],
+      "display_size_suggested": [
+        88.0,
+        112.0
+      ],
+      "alpha_bbox": [
+        2,
+        28,
+        174,
+        196
+      ],
+      "origin_px": [
+        88,
+        195
+      ],
+      "role": "decorative"
+    },
+    {
+      "file": "decoracao/volcanic-rock-03.png",
+      "png_size": [
+        144,
+        132
+      ],
+      "display_size_suggested": [
+        72.0,
+        66.0
+      ],
+      "alpha_bbox": [
+        3,
+        2,
+        141,
+        130
+      ],
+      "origin_px": [
+        72,
+        129
+      ],
+      "role": "decorative"
+    },
+    {
+      "file": "decoracao/root-horizontal.png",
+      "png_size": [
+        640,
+        280
+      ],
+      "display_size_suggested": [
+        320.0,
+        140.0
+      ],
+      "alpha_bbox": [
+        2,
+        16,
+        638,
+        264
+      ],
+      "origin_px": [
+        320,
+        263
+      ],
+      "role": "decorative"
+    },
+    {
+      "file": "decoracao/root-hanging.png",
+      "png_size": [
+        280,
+        540
+      ],
+      "display_size_suggested": [
+        140.0,
+        270.0
+      ],
+      "alpha_bbox": [
+        3,
+        16,
+        277,
+        523
+      ],
+      "origin_px": [
+        140,
+        522
+      ],
+      "role": "decorative"
+    },
+    {
+      "file": "decoracao/root-low.png",
+      "png_size": [
+        512,
+        240
+      ],
+      "display_size_suggested": [
+        256.0,
+        120.0
+      ],
+      "alpha_bbox": [
+        2,
+        45,
+        510,
+        195
+      ],
+      "origin_px": [
+        256,
+        194
+      ],
+      "role": "decorative"
+    },
+    {
+      "file": "decoracao/root-wall.png",
+      "png_size": [
+        360,
+        480
+      ],
+      "display_size_suggested": [
+        180.0,
+        240.0
+      ],
+      "alpha_bbox": [
+        2,
+        83,
+        358,
+        396
+      ],
+      "origin_px": [
+        180,
+        395
+      ],
+      "role": "decorative"
+    },
+    {
+      "file": "decoracao/crimson-plant-01.png",
+      "png_size": [
+        192,
+        160
+      ],
+      "display_size_suggested": [
+        96.0,
+        80.0
+      ],
+      "alpha_bbox": [
+        2,
+        24,
+        190,
+        158
+      ],
+      "origin_px": [
+        96,
+        157
+      ],
+      "role": "decorative"
+    },
+    {
+      "file": "decoracao/crimson-plant-02.png",
+      "png_size": [
+        192,
+        160
+      ],
+      "display_size_suggested": [
+        96.0,
+        80.0
+      ],
+      "alpha_bbox": [
+        45,
+        2,
+        147,
+        158
+      ],
+      "origin_px": [
+        96,
+        157
+      ],
+      "role": "decorative"
+    },
+    {
+      "file": "decoracao/crimson-plant-03.png",
+      "png_size": [
+        192,
+        160
+      ],
+      "display_size_suggested": [
+        96.0,
+        80.0
+      ],
+      "alpha_bbox": [
+        33,
+        2,
+        159,
+        158
+      ],
+      "origin_px": [
+        96,
+        157
+      ],
+      "role": "decorative"
+    },
+    {
+      "file": "decoracao/crimson-plant-04.png",
+      "png_size": [
+        192,
+        160
+      ],
+      "display_size_suggested": [
+        96.0,
+        80.0
+      ],
+      "alpha_bbox": [
+        2,
+        68,
+        190,
+        158
+      ],
+      "origin_px": [
+        96,
+        157
+      ],
+      "role": "decorative"
+    },
+    {
+      "file": "parallax/ruined-castle.png",
+      "png_size": [
+        1280,
+        760
+      ],
+      "display_size_suggested": [
+        640.0,
+        380.0
+      ],
+      "alpha_bbox": [
+        2,
+        123,
+        1278,
+        758
+      ],
+      "origin_px": [
+        640,
+        757
+      ],
+      "role": "parallax-no-collision"
+    },
+    {
+      "file": "parallax/ruined-towers.png",
+      "png_size": [
+        960,
+        1024
+      ],
+      "display_size_suggested": [
+        480.0,
+        512.0
+      ],
+      "alpha_bbox": [
+        2,
+        68,
+        958,
+        1022
+      ],
+      "origin_px": [
+        480,
+        1021
+      ],
+      "role": "parallax-no-collision"
+    },
+    {
+      "file": "parallax/ruined-bridge.png",
+      "png_size": [
+        1280,
+        512
+      ],
+      "display_size_suggested": [
+        640.0,
+        256.0
+      ],
+      "alpha_bbox": [
+        2,
+        91,
+        1278,
+        510
+      ],
+      "origin_px": [
+        640,
+        509
+      ],
+      "role": "parallax-no-collision"
+    }
+  ]
+}

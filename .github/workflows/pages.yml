@@ -1,11 +1,16 @@
-name: Testar e publicar a demo
+name: Validar e publicar a beta
 
 on:
   push:
-    branches: [main, trabalho/campanario-prototipo]
+    branches: [main, "trabalho/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publicar a beta no GitHub Pages (somente main)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -16,60 +21,76 @@ concurrency:
 
 jobs:
   test:
-    name: Validar a demo
+    name: Lógica e pacote estático
     runs-on: ubuntu-24.04
     steps:
-      - name: Baixar o projeto
-        uses: actions/checkout@v4
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - name: Instalar dependências de teste
-        run: npm ci
-      - name: Verificar arquivos
-        run: npm run check
-      - name: Testar regras e servidor
-        run: npm test
-      - name: Instalar Chromium para os testes
-        run: npx playwright install --with-deps chromium
-      - name: Testar no navegador
-        run: npm run test:browser
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:beta
+      - run: npm run test:beta
       - name: Guardar diagnóstico em caso de falha
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: browser-test-diagnostics
+          name: beta-smoke-diagnostics
+          path: artifacts/beta-pages-*.png
+          retention-days: 7
+          if-no-files-found: ignore
+
+  browser:
+    name: Navegador (grupo ${{ matrix.shard }}/4)
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser -- --shard=${{ matrix.shard }}/4
+      - name: Guardar diagnóstico em caso de falha
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-test-diagnostics-${{ matrix.shard }}
           path: test-results/
           retention-days: 7
           if-no-files-found: ignore
 
   deploy:
     name: Publicar no GitHub Pages
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/trabalho/campanario-prototipo')
-    needs: test
+    # Publication is explicit: manual publish=true, or an expressly authorized release commit.
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.publish == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publicar-beta]')))
+    needs: [test, browser]
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       pages: write
+      actions: read
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Baixar o projeto
-        uses: actions/checkout@v4
-      - name: Configurar Pages
-        uses: actions/configure-pages@v5
-      - name: Separar somente os arquivos do jogo
-        run: |
-          mkdir _site
-          cp index.html _site/
-          cp -R assets src styles vendor _site/
-          touch _site/.nojekyll
-      - name: Enviar arquivos da demo
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run build:beta
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - name: Publicar

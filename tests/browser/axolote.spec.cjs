@@ -98,10 +98,13 @@ test("parasita e artilheiro exibem marca amarela na abertura", async ({ page }) 
       L.enter(s, index);
       const e = s.lagoon.mobs[0];
       Object.assign(e, { action: "recover", hurt: 0, shielded: false });
-      const g = scene.lagoonArt.bubbles, original = g.lineStyle.bind(g), seen = [];
-      g.lineStyle = (width, color, alpha) => { if (color === 0xffdc70) seen.push({ width, color }); return original(width, color, alpha); };
-      scene.update(1000, 0);
-      g.lineStyle = original;
+      const original = window.NoxArena.openingRing, seen = [];
+      window.NoxArena.openingRing = (graphics, x, y, width, height) => {
+        if (graphics === scene.lagoonArt.bubbles && x === e.x && y === L.mobHead(e)) seen.push({ width });
+        return original(graphics, x, y, width, height);
+      };
+      try { scene.update(1000, 0); }
+      finally { window.NoxArena.openingRing = original; }
       return { kind: e.kind, open: L.mobOpen(e), markers: seen.length };
     });
   });
@@ -117,13 +120,11 @@ test("sentinela e axolote compartilham a mesma aura de sangue", async ({ page })
       L.enter(s, room);
       const e = room === 8 ? s.lagoon.mobs[0] : s.lagoon.axolote;
       if (room === 16) Object.assign(e, { shield: true, action: "recover" });
-      const g = scene.lagoonArt.bubbles, original = g.lineStyle.bind(g), colors = [];
-      g.lineStyle = (width, color, alpha) => { if (color === 0xe09acb) colors.push(color); return original(width, color, alpha); };
       scene.update(1000, 0);
-      g.lineStyle = original;
-      return { active: L.bloodShield(e), colors };
+      const sprites=scene.combatPool.filter(im=>im.visible&&im.texture.key==="combat-aura");
+      return {active:L.bloodShield(e),auras:sprites.map(im=>({key:im.texture.key,tint:im.tintTopLeft,center:Math.abs(im.x-e.x)<1,wide:im.displayWidth>100}))};
     });
   });
-  expect(auras).toEqual([{ active: true, colors: [0xe09acb] }, { active: true, colors: [0xe09acb] }]);
+  expect(auras).toEqual([0,1].map(()=>({active:true,auras:[{key:"combat-aura",tint:0xd6b5ea,center:true,wide:true}]})));
   await page.screenshot({ path: "artifacts/axolote-aura.png" });
 });

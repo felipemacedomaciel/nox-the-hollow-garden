@@ -3,7 +3,7 @@
 
   // A quiet antechamber, not the first encounter with a menu pasted over it.
   // Native canvas art is rasterized once, like the arena artwork.
-  function paint(c) {
+  function paint(c, illustrated) {
     const bg = c.createLinearGradient(0, 0, 1440, 810);
     bg.addColorStop(0, "#071015"); bg.addColorStop(0.55, "#10242b"); bg.addColorStop(1, "#17152b");
     c.fillStyle = bg; c.fillRect(0, 0, 1440, 810);
@@ -17,6 +17,7 @@
     light.addColorStop(0, "#c7d5ca26"); light.addColorStop(1, "#abcac500");
     c.fillStyle = light; c.beginPath(); c.moveTo(1032, 75); c.lineTo(1085, 75);
     c.lineTo(1270, 690); c.lineTo(980, 690); c.closePath(); c.fill();
+    if (illustrated) c.drawImage(illustrated,0,0,1440,810);
     // Moss-covered resting ledge. The character's feet meet its lit surface.
     c.fillStyle = "#101c24"; c.beginPath(); c.moveTo(850, 672); c.lineTo(1390, 672);
     c.lineTo(1440, 810); c.lineTo(750, 810); c.closePath(); c.fill();
@@ -57,8 +58,8 @@
   }
 
   function create(scene) {
-    const bg = scene.textures.createCanvas("title-background", 1440, 810);
-    paint(bg.context); bg.refresh();
+    root.NoxBackdrop.bake(scene,"title-background",1440,810,
+      c=>paint(c,root.NoxBackdrop.source(scene,"garden")));
     scene.titleLayer = scene.add.container(0, 0).setDepth(60);
     scene.titleLayer.add(scene.add.image(0, 0, "title-background").setOrigin(0));
     scene.titleWind = root.NoxAtmosphere.title(scene);

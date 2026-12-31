@@ -126,13 +126,13 @@ test("habilidade persiste na nova tentativa, sem reutilizar projéteis ou sangue
   assert.equal(retry.player.hp, 5); assert.deepEqual(retry.bloodShots, []);
 });
 
-test("escudo do cálice absorve dano e regenera depois de dez segundos sem perdas", () => {
+test("escudo do cálice absorve dano e regenera depois de quatorze segundos sem perdas", () => {
   const s = claimed();
   assert.equal(s.player.extraShield, true);
   for (let i = 0; i < 4; i++) shoot(s);
   assert.equal(s.player.extraShield, false);
   assert.equal(s.player.hp, 5);
-  advance(s, 8); assert.equal(s.player.extraShield, false);
+  advance(s, 12); assert.equal(s.player.extraShield, false);
   M.pause(s); advance(s, 4); assert.equal(s.player.extraShield, false); M.start(s);
   advance(s, 3); assert.equal(s.player.extraShield, true);
 });
@@ -153,3 +153,17 @@ test("dash atinge cada mob da primeira fase uma vez apenas na abertura", () => {
   }
   assert.equal(seen.size, 5);
 });
+
+
+test("fractional refill precision cannot bypass the sacrifice threshold",()=>{
+ const s=claimed();s.player.blood=25.00000000000003;shoot(s);assert.equal(s.player.blood,100);assert.equal(s.player.extraShield,false);
+ const last=claimed();Object.assign(last.player,{blood:25.00000000000003,hp:1,extraShield:false,extraShieldCooldown:10});
+ M.step(last,{shootPressed:true});assert.ok(last.events.some(e=>e.type==="bloodBlocked"));assert.equal(last.player.blood,25);assert.equal(last.player.hp,1);
+});
+test("blood remains fractional where intended and canonical across simulation steps",()=>{
+ const s=claimed();s.player.blood=29.99999999999999;M.step(s);assert.equal(s.player.blood,30);
+ s.player.blood=35.34999999999999;M.step(s);assert.equal(s.player.blood,35.35);
+ s.player.blood=100.0000000000001;M.step(s);assert.equal(s.player.blood,100);
+});
+
+test("economy: a clean hit still restores blood, with a moderate 20 percent reduction",()=>{assert.equal(M.BLOOD.restore,8);assert.equal(M.BLOOD.cost,25);assert.equal(M.ABILITIES.parryBlood,15);assert.equal(M.LAGOON.EXTRA_SHIELD_DELAY,14);});

@@ -8,14 +8,29 @@ const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(match => match[1]
 for (const reference of refs) {
   if (!fs.existsSync(path.join(root, reference))) throw new Error(`Arquivo ausente: ${reference}`);
 }
-const scriptFiles = [
-  "src/main.js", "src/game/lagoon.js", "src/game/tower.js", "src/render/tower.js", "src/game/model.js", "src/render/arena.js", "src/render/atmosphere.js", "src/render/boss.js", "src/render/blood.js", "src/render/lagoon.js", "src/render/journey.js", "src/render/title.js", "src/render/opening.js", "src/audio/sound.js", "src/audio/prepare.worker.js",
-];
-scriptFiles.push("src/game/crab-rig.js","src/game/crab.js","src/render/crab.js");
+// Discover every source module, including new chapters and rendering/audio helpers.
+function collectJS(dir){
+  return fs.readdirSync(path.join(root,dir),{withFileTypes:true}).flatMap(e=>{
+    const rel=path.posix.join(dir,e.name);return e.isDirectory()?collectJS(rel):e.isFile()&&e.name.endsWith(".js")?[rel]:[];
+  });
+}
+const scriptFiles=collectJS("src").sort();
 for (const file of scriptFiles) new vm.Script(fs.readFileSync(path.join(root, file), "utf8"), { filename: file });
 for (const variant of ["original", "atual"]) for (const name of ["idle", "walk", "run", "jump"]) {
   const data = fs.readFileSync(path.join(root, `assets/personagens/nox/${variant}/nox-${name}.png`));
   if (data.readUInt32BE(16) !== 1280 || data.readUInt32BE(20) !== 350) throw new Error(`Tamanho inválido: ${name}`);
+}
+// New progression sheets use the exact original pixel grid and full-body anchor.
+for(const stage of [2,3])for(const name of ["idle","walk","run","jump","spit-01","spit-02","spit-03","spit-04"]){
+  const png=fs.readFileSync(path.join(root,"assets/personagens/progressao",`stage${stage}-${name}.png`));
+  const width=name.startsWith("spit")?320:1280;
+  if(png.readUInt32BE(16)!==width||png.readUInt32BE(20)!==350||png[25]!==6)throw Error("Sprite de progressão inválido: "+name);
+}
+for(const stage of [2,3]){const png=fs.readFileSync(path.join(root,"assets/personagens/progressao","stage"+stage+"-parry.png"));if(png.readUInt32BE(16)!==1280||png.readUInt32BE(20)!==350||png[25]!==6)throw Error("Parry sprite dimensions");}
+{const png=fs.readFileSync(path.join(root,"assets/personagens/progressao","parry-water.png"));if(png.readUInt32BE(16)!==1024||png.readUInt32BE(20)!==256||png[25]!==6)throw Error("Parry water dimensions");}
+for(const name of ["stage3","stage2","restored"]){
+  const png=fs.readFileSync(path.join(root,"assets/personagens/progressao","hug-"+name+".png"));
+  if(png.readUInt32BE(16)!==768||png.readUInt32BE(20)!==640||png[25]!==6)throw Error("Abraço inválido: "+name);
 }
 for (const name of ["idle", "attack", "hurt"]) {
   const svg = fs.readFileSync(path.join(root, `assets/bosses/jardineiro-oco/arte-antiga/boss-${name}.svg`), "utf8");
@@ -55,6 +70,12 @@ for (const spec of [...Object.values(blood.sequences), ...Object.values(blood.pr
   }
 }
 if (bloodFrames !== blood.frameCount) throw new Error("Contagem de assets de sangue inválida");
+// Illustrated V5 mechanisms preserve the old dimensions and target anchors.
+for(const [name,w,h] of [["siphon-dormant",315,313],["siphon-active",315,313],["echo-dormant",256,289],["echo-active",256,289]]) {
+  const b=fs.readFileSync(path.join(root,"assets/cenarios/mecanismos-v5",name+".png"));
+  if(b.readUInt32BE(16)!==w||b.readUInt32BE(20)!==h||b[25]!==6)throw Error("Invalid mechanism sprite: "+name);
+}
+{ const b=fs.readFileSync(path.join(root,"assets/cenarios/polimento/lagoon-background-v3.png"));if(b.readUInt32BE(16)!==1440||b.readUInt32BE(20)!==810)throw Error("Invalid lagoon background."); }
 const lagoonBase = path.join(root, "assets/cenarios/gruta-fungica/kit");
 const lagoon = JSON.parse(fs.readFileSync(path.join(lagoonBase, "manifest.json"), "utf8"));
 for (const [name, spec] of Object.entries(lagoon.assets)) {
@@ -183,3 +204,18 @@ for(const [file,frame] of Object.entries(crabManifest.frames)){
 }
 console.log("Caranguejo: "+Object.keys(crabManifest.frames).length+" PNGs de produção validados.");
 console.log(`OK: ${refs.length} referências HTML, ${scriptFiles.length} scripts, ${bossFrames} quadros do boss, ${bloodFrames} assets de sangue, ${Object.keys(lagoon.assets).length} assets da gruta, atlas dos inimigos, ${phase2Frames + reactiveFrames} quadros dos mobs da gruta, ${axoloteFrames} quadros e efeitos do axolote e ${openingFrames} quadros da abertura e ${tower.assets.length} assets do campanario; ${towerV2Frames} quadros e ${Object.keys(towerV2.effects).length} efeitos V2.`);
+
+// Verify every actual Abismo mob frame and the shared bonfire.
+const abyssMobRoot=path.join(root,"assets/personagens/abismo-carmesim");
+const abyssMobs=JSON.parse(fs.readFileSync(path.join(abyssMobRoot,"manifest.json"),"utf8"));
+let abyssFrames=0;
+for(const [name,mob] of Object.entries(abyssMobs.mobs)){
+ if(Object.keys(mob.frames).length!==16)throw Error("Mob do Abismo incompleto: "+name);
+ for(const key of abyssMobs.frameOrder){const f=mob.frames[key],data=fs.readFileSync(path.join(abyssMobRoot,f.file));
+  if(data.toString("ascii",1,4)!=="PNG"||data.readUInt32BE(16)!==320||data.readUInt32BE(20)!==320||data[25]!==6||require("node:crypto").createHash("sha256").update(data).digest("hex")!==f.sha256)throw Error("Frame do Abismo invalido: "+f.file);
+  const [x1,y1,x2,y2]=f.alphaBounds;if(x1<0||y1<0||x2>320||y2>320||x1>=x2||y1>=y2)throw Error("Limites alfa invalidos: "+f.file);abyssFrames++;
+ }
+}
+if(abyssFrames!==112)throw Error("Abismo: quadros incompletos");
+const bonfire=fs.readFileSync(path.join(root,"assets/cenarios/checkpoint-bonfire.png"));if(bonfire.toString("ascii",1,4)!=="PNG"||bonfire[25]!==6)throw Error("Fogueira invalida");
+console.log("Abismo: "+abyssFrames+" quadros PNG autorais e fogueira compartilhada verificados.");

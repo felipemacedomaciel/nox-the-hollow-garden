@@ -1,0 +1,12 @@
+# Combat V2
+- Dash: 1100 -> 880 px/s (20% less distance; duration 0.2s and protection unchanged), illustrated teal streak and stronger afterimages.
+- Blood shot: 720 -> 828 px/s (+15%), same cost, cooldown and lifetime.
+- Music bus: 0.52 -> 0.42 (-19.2% amplitude); effects and master unchanged.
+- New original alpha textures in assets/habilidades/combate-v2, archived at assets/pacotes/Nox-Combate-V2.zip. Reusable sprite pool; no per-frame raster creation.
+- Common signals: gold illustrated opening, purple illustrated closed crest, blood aura, dashed warning with gold arrowheads; directional warnings originate from actual attack and impact positions.
+- Garden: broto, mariposa, fungo, larva, carcereiro. Individual body/stomp widths; locked moth facing, real reachable fungus target, muzzle trajectory, charge visual.
+- Lagoon: snail, fish, bat, spider, toad, sentinel, parasite, artillery. Shared dimensions for dash/blood, bat recovery head height, corrected warning locations, visible attack/ground/shot effects. Sentinel's jump shows landing only once actually selected. Axolote opening centered toward its head, not tail.
+- Tower: guardian, bell bat, walking bell, glass watcher, chain weaver, ghost bell, mimic, bronze knight, executioner. Guard/shield indicators, attacks/warnings; mimic and knight recovery heights align with art; skeleton patrol width narrower. Crab retains verified modular alpha collision surfaces; illustrated warning replaces its primitive arrows.
+- Abyss currently contains hazards only, no mobs yet. Meteor alerts use the same direction system; unchanged lava/jet art.
+- Add ?hitboxes=1 (or &hitboxes=1) for diagnostic footprints and accepted stomp lines. Add crabDebug=1 for individual crab alpha masks. This is not an on-screen feature in normal gameplay.
+- Validation: 216 logic tests; browser inspection of all 22 current enemy/subboss types in controlled recovery state and the 3 implemented bosses, plus dash input and stage transitions; no page errors. Not a manual playthrough of every room or every attack.

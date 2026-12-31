@@ -56,12 +56,13 @@ test("comporta é alcançável apenas com movimento e saltos normais", async ({ 
 
 test("checkpoint cura, reinicia junto do boss e a vitória libera o cálice", async ({ page }) => {
   await start(page);
-  await reach(page, 8);
+  const checkpoint = await page.evaluate(() => window.NoxModel.CHECKPOINT_ROOM);
+  await reach(page, checkpoint - 1);
   await page.evaluate(() => { window.__NOX_TEST__.state.player.hp = 1; });
-  await reach(page, 9);
+  await reach(page, checkpoint);
   expect(await page.evaluate(() => window.__NOX_TEST__.state.player.hp)).toBe(5);
   await page.screenshot({ path: "artifacts/11-checkpoint.png", fullPage: true });
-  await reach(page, 10);
+  await reach(page, checkpoint + 1);
   await expect(page.locator("#boss-hud")).toBeVisible();
   await page.evaluate(() => {
     const t = window.__NOX_TEST__, s = t.state;
@@ -74,7 +75,7 @@ test("checkpoint cura, reinicia junto do boss e a vitória libera o cálice", as
   expect(await page.evaluate(() => {
     const s = window.__NOX_TEST__.state;
     return { room: s.room, hp: s.player.hp, checkpoint: s.checkpoint, boss: s.boss.hp };
-  })).toEqual({ room: 9, hp: 5, checkpoint: true, boss: 8 });
+  })).toEqual({ room: checkpoint, hp: 5, checkpoint: true, boss: 8 });
   await page.keyboard.down("d");
   await expect(page.locator("#boss-hud")).toBeVisible();
   await page.keyboard.up("d");

@@ -14,11 +14,11 @@ async function start(page, arena = true) {
   await expect(page.locator("#overlay")).toBeHidden();
 }
 
-test("carrega offline, sem erros nem pedidos externos; tela inicial", async ({ page }) => {
-  const errors = [], external = [];
+test("carrega offline, sem erros nem pedidos externos; tela inicial", async ({ page, baseURL }) => {
+  const errors = [], external = [], localOrigin=new URL(baseURL).origin;
   page.on("pageerror", error => errors.push(error.message));
   page.on("request", request => {
-    if (!request.url().startsWith("http://127.0.0.1:8788") && !request.url().startsWith("blob:") && !request.url().startsWith("data:")) external.push(request.url());
+    const url=request.url(); if (!url.startsWith("blob:") && !url.startsWith("data:") && new URL(url).origin!==localOrigin) external.push(url);
   });
   await load(page, false);
   await expect(page.locator("#game canvas")).toHaveCount(1);
@@ -170,9 +170,13 @@ test("reiniciar durante dash não acumula imagens órfãs", async ({ page }) => 
 test("som, efeitos reduzidos e escala em notebook", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await start(page);
-  await page.locator("#sound").click();
+  await page.locator("#browser-pause").click();
+  await page.locator("#pause-options").click();
+  await page.locator("#pause-audio").click();
   await expect(page.locator("#sound")).toHaveText("SOM OFF");
-  await page.locator("#accessibility").click();
+  await page.locator("#options-reduced").click();
+  await page.locator("#options-close").click();
+  await page.locator("#play").click();
   expect(await page.evaluate(() => window.__NOX_TEST__.reduced)).toBe(true);
   const canvas = await page.locator("#game canvas").boundingBox();
   expect(canvas.width).toBeGreaterThan(1100);
@@ -207,7 +211,7 @@ test("luta mais difícil pode ser vencida com aberturas e dash pelo teclado", as
   // the model via render-rate RAF made the bot miss inputs on slow CI GPUs.
   // No HP, positions, AI or damage rules are changed by this driver.
   await start(page);
-  await page.locator("#sound").click();
+  await page.keyboard.press("m");
   await page.evaluate(source => {
     const decide = (0, eval)(`(${source})`);
     const pressed = new Set();
@@ -314,9 +318,9 @@ test("original Nox until Jardineiro defeat; worn sprite after death and in later
   await page.evaluate(()=>window.__NOX_TEST__.advance({},300));
   await expect.poll(tex).toContain("nox-worn-");
   expect(await page.evaluate(()=>!!window.__NOX_TEST__.state.reward&&!window.__NOX_TEST__.state.player.bloodUnlocked)).toBe(true);
-  for(const query of ["lagoon=1","tower=1"]){
+  for(const [query,variant] of [["lagoon=1","nox-worn-"],["tower=1","nox-stage2-"],["abyss=1","nox-stage3-"]]){
     await page.goto("/?"+query+"&test=1");await expect(page.locator("#play")).toBeEnabled();await page.locator("#play").click();
-    await expect.poll(tex).toContain("nox-worn-");
+    await expect.poll(tex).toContain(variant);
   }
   expect(errors).toEqual([]);
 });

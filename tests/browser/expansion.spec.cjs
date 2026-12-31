@@ -48,7 +48,7 @@ test("corrupção muda cenário e raízes; chegada silencia, revela e troca a co
   const late = await page.evaluate(() => window.__NOX_TEST__.game.scene.scenes[0].arenaBackground.tintTopLeft);
   expect(late).not.toBe(initial);
   await page.screenshot({ path: "artifacts/expansion-corruption.png", fullPage: true });
-  await reach(page, 10, false);
+  await reach(page, await page.evaluate(()=>window.NoxModel.BOSS_ROOM), false);
   // Stop automatic time so CI screenshots cannot skip the cinematic beats.
   await page.evaluate(() => window.__NOX_TEST__.game.loop.sleep());
   expect(await page.evaluate(() => window.__NOX_TEST__.sound.mood)).toBe("silence");
@@ -64,7 +64,7 @@ test("corrupção muda cenário e raízes; chegada silencia, revela e troca a co
     t.advance({}, 360);
   });
   await expect(page.locator("#boss-hud")).toBeVisible();
-  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.sound.bossMusic.gain.value)).toBeGreaterThan(0.4);
+  await expect.poll(() => page.evaluate(() => window.__NOX_TEST__.sound._moodTrack==="boss" ? window.__NOX_TEST__.sound._playing?.gain.gain.value || 0 : 0)).toBeGreaterThan(0.4);
 });
 
 test("primeiro acerto fecha a cabeça e afasta o mob; Nox parado não mata por rebotes", async ({ page }) => {

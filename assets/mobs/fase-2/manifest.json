@@ -50,7 +50,7 @@
         "idle-01": {
           "path": "armored-snail/idle-01.png",
           "key": "armored-snail:idle-01",
-          "sha256": "def9b9d39e10262106c2eb1a64d436e52c370084af40a00b31d093e013816125",
+          "sha256": "2e58e7347f475c25fec1a071a480e9311ea82c01fc9b04352ef868919116d7b6",
           "alphaBounds": [
             68,
             141,
@@ -61,7 +61,7 @@
         "idle-02": {
           "path": "armored-snail/idle-02.png",
           "key": "armored-snail:idle-02",
-          "sha256": "739ca5ef56b4457b40b1f0193e5e92fe8af6aca5b0e7efaa1ad38ee0ce3d117e",
+          "sha256": "d16cb0ff83f4d78b2fc2b74f1cbea8749534d37a354785f15249839c42b45404",
           "alphaBounds": [
             64,
             141,
@@ -72,7 +72,7 @@
         "walk-01": {
           "path": "armored-snail/walk-01.png",
           "key": "armored-snail:walk-01",
-          "sha256": "572d067812790088ef424f6692e04f433e412fccf07b9c0744de1c485b53ac42",
+          "sha256": "afb47d980ac9990347197138952f592044861cf3a115782b2d3f09d3478c2d0b",
           "alphaBounds": [
             24,
             145,
@@ -83,7 +83,7 @@
         "walk-02": {
           "path": "armored-snail/walk-02.png",
           "key": "armored-snail:walk-02",
-          "sha256": "2f5879fede77e738b73187e2e13e75cf0ade8a933908346c9a9094ae56d1a99d",
+          "sha256": "dc1a0c29c60b80683673ada40bf701ea9ee3c8d3b9f5644bdc95e49db305102a",
           "alphaBounds": [
             55,
             142,
@@ -94,7 +94,7 @@
         "windup-01": {
           "path": "armored-snail/windup-01.png",
           "key": "armored-snail:windup-01",
-          "sha256": "35573bb66f4a22f10948727cfacf0a61d4305ad43c496eeb6bf94d9e218b79a4",
+          "sha256": "b011be297e5ced37d9ae77497713019d7319ceaf1c868783e309505b5c434ee6",
           "alphaBounds": [
             125,
             142,
@@ -105,7 +105,7 @@
         "attack-01": {
           "path": "armored-snail/attack-01.png",
           "key": "armored-snail:attack-01",
-          "sha256": "a19e429f583a04b67e81839082b81a2586d6ff84d64b496b793b17682801ab02",
+          "sha256": "4957769eae6e935f3a792bd463d6a5c5123ca015c2a9048ee36f07a89ca05d58",
           "alphaBounds": [
             136,
             142,
@@ -158,7 +158,7 @@
         "idle-01": {
           "path": "fungal-fish/idle-01.png",
           "key": "fungal-fish:idle-01",
-          "sha256": "8911115a07257d615bee3f6644f126ac9976e24899cd4196942477a578416a23",
+          "sha256": "176808f0b3d3663b64ba68776ed3bd5fc3d5a84173588066c81f18a90e45eafa",
           "alphaBounds": [
             65,
             81,
@@ -169,7 +169,7 @@
         "idle-02": {
           "path": "fungal-fish/idle-02.png",
           "key": "fungal-fish:idle-02",
-          "sha256": "476ab4bcbcafedca89d44e1438b4326898e2dab59c800f02836c3ab977a7d8e9",
+          "sha256": "581f2ab7545d6acd2a2e8b139409e4a03db8c61c4ee48f0a9554f15b3eb91561",
           "alphaBounds": [
             65,
             82,
@@ -180,7 +180,7 @@
         "swim-01": {
           "path": "fungal-fish/swim-01.png",
           "key": "fungal-fish:swim-01",
-          "sha256": "50220504e01b7100fa4625f636b9081cc68af86db2617eea9486a9ed4d9294a2",
+          "sha256": "92183ec2e51b72b54ec0c0e84109256a21499e2354383444f9f3edcca3a3afc5",
           "alphaBounds": [
             69,
             93,
@@ -191,7 +191,7 @@
         "swim-02": {
           "path": "fungal-fish/swim-02.png",
           "key": "fungal-fish:swim-02",
-          "sha256": "bf7bd247159d4e1b39aa9f5d3a8e187ce60f8a7383b63698dd83bd5fc8298bce",
+          "sha256": "d34d9cf7856d2821cb63a07e809c85ef0f5dd89e0de45eace3c2832686a311a5",
           "alphaBounds": [
             64,
             83,
@@ -202,7 +202,7 @@
         "windup-01": {
           "path": "fungal-fish/windup-01.png",
           "key": "fungal-fish:windup-01",
-          "sha256": "3e5087bcdc7ec36f6b647bfb5d5d6412e1cd504d67b2501d11f899aad8166f54",
+          "sha256": "6518f61f25702063114919dca7fd83b805dc7e36b2c9328afbd1ae54e8c2dcbd",
           "alphaBounds": [
             61,
             83,
@@ -213,7 +213,7 @@
         "attack-01": {
           "path": "fungal-fish/attack-01.png",
           "key": "fungal-fish:attack-01",
-          "sha256": "d61395b95cefe68d5bb5bf83354bbde983e61b27243555917aa3afe7179c6701",
+          "sha256": "197f7d5d5e9ec0d35ccc681bbf9433b5925560bf091da87d8cb899f38e41b45f",
           "alphaBounds": [
             57,
             96,

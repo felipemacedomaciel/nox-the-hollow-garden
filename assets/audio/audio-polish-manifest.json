@@ -1,0 +1,186 @@
+{
+  "music": {
+    "garden": {
+      "duration": 63.158,
+      "rms": 0.10667,
+      "peak": 0.54298,
+      "sha256": "6475ceb19821674cffb553df2b293a03f119e007e3f4126fd3d3be3d4158b87c"
+    },
+    "corruption": {
+      "duration": 54.545,
+      "rms": 0.1077,
+      "peak": 0.49066,
+      "sha256": "aa5f498e0509a055211e78e5a9c7d44cceec0cd8c050a6362347c5b61cd6b8a4"
+    },
+    "lagoon": {
+      "duration": 64.719,
+      "rms": 0.10659,
+      "peak": 0.59292,
+      "sha256": "d3d6c778e1bebe10eb9c1273a1c5fa52e0eedc32b09b75470208e4853a669fe5"
+    },
+    "tower": {
+      "duration": 60.0,
+      "rms": 0.10281,
+      "peak": 0.57164,
+      "sha256": "8570d03f7ac151e43447c4535997e09404c11a9341c0662836f71db6cd61038e"
+    },
+    "abyss": {
+      "duration": 62.609,
+      "rms": 0.10968,
+      "peak": 0.46575,
+      "sha256": "a4314539b597b8cf0b12219b6c34a8cb735b93e114cfbdd8c74887707e2d5d56"
+    },
+    "boss": {
+      "duration": 47.603,
+      "rms": 0.11403,
+      "peak": 0.53898,
+      "sha256": "7f729009e448531db943f1ec53af7a0ab358dd131cfa3e54434d279d1ee59f0e"
+    },
+    "axolote": {
+      "duration": 55.862,
+      "rms": 0.11313,
+      "peak": 0.53779,
+      "sha256": "e09d6ea6c4732ef62e8f5fc7346713fba34bf9fbe68f0d1453e972f625dcf548"
+    },
+    "crab": {
+      "duration": 57.692,
+      "rms": 0.11267,
+      "peak": 0.60085,
+      "sha256": "4abc1e6ec269ae4aabe1942b6021755098432bd0471ba593e47e65857e16115d"
+    },
+    "vesper": {
+      "duration": 53.333,
+      "rms": 0.07795,
+      "peak": 0.45076,
+      "sha256": "8662ce766b59973cd1217d980b020104e1a6bbf11efebf1e1706f21950c2d541"
+    }
+  },
+  "effects": {
+    "combat-stomp-1": {
+      "duration": 0.25,
+      "rms": 0.16537,
+      "peak": 0.68999,
+      "sha256": "d53668daefc6d542659f47e030acadf4d7916cd4146e1e7244dcc0062a6a31d2"
+    },
+    "combat-stomp-2": {
+      "duration": 0.25,
+      "rms": 0.15961,
+      "peak": 0.68999,
+      "sha256": "83d1adb6c302d70f5aa3d43045c8ebe6339c594c9bd85eac7219befc4f84ee27"
+    },
+    "combat-stomp-3": {
+      "duration": 0.25,
+      "rms": 0.15922,
+      "peak": 0.68999,
+      "sha256": "338e4d71ec4d0b51ed2f3a21502369faa8bf29552fa6c2d3c915dd083dc6818d"
+    },
+    "combat-clash-1": {
+      "duration": 0.29,
+      "rms": 0.08247,
+      "peak": 0.58999,
+      "sha256": "c3f16f3e2d5df8c331307c3ecba766d4a3e3cb6d63764fd07cdbd075b26ce809"
+    },
+    "combat-clash-2": {
+      "duration": 0.29,
+      "rms": 0.09215,
+      "peak": 0.58999,
+      "sha256": "e032a6c178463cda223ea03fea1951151cef641d31372963d7e17bfe8a4ce351"
+    },
+    "combat-clash-3": {
+      "duration": 0.29,
+      "rms": 0.08563,
+      "peak": 0.58999,
+      "sha256": "a5ee6f75f174d83d2071c99bd1a2766eb1a95c3d230a6ac5a19f63ec003cd937"
+    },
+    "combat-blood-1": {
+      "duration": 0.24,
+      "rms": 0.13164,
+      "peak": 0.6,
+      "sha256": "0c7f58f5dceade8d501a028692fd1840b23fc985b867720a56772abbc18ec9bd"
+    },
+    "combat-blood-2": {
+      "duration": 0.24,
+      "rms": 0.11931,
+      "peak": 0.6,
+      "sha256": "006dbb41215e4e584aae4b56e9e747918edc651923d4169030feeed520c82820"
+    },
+    "combat-blood-3": {
+      "duration": 0.24,
+      "rms": 0.11591,
+      "peak": 0.6,
+      "sha256": "31509c5e06b15ea536bf24231ce25bb0b50f2364198a8313a65c1849624e96d2"
+    },
+    "combat-hurt-1": {
+      "duration": 0.28,
+      "rms": 0.1543,
+      "peak": 0.66001,
+      "sha256": "bd232544989e79e327f9f1c70a210930fbb5a36faeb074e284c7b7c0f77a9656"
+    },
+    "combat-hurt-2": {
+      "duration": 0.28,
+      "rms": 0.15515,
+      "peak": 0.66001,
+      "sha256": "6d37266cff3569b06d25a170c5e31b805dcfd9d62e3e6323c6b57d5874649ff2"
+    },
+    "combat-hurt-3": {
+      "duration": 0.28,
+      "rms": 0.16102,
+      "peak": 0.66001,
+      "sha256": "ac9a551e7c01443c189f8c02ddb2a7c504bdc77ce072026b6bff2626b2a7761b"
+    },
+    "combat-break-1": {
+      "duration": 0.4,
+      "rms": 0.10175,
+      "peak": 0.63001,
+      "sha256": "4f7e59dc64642146479a2c7e3786a528fc7eff160427f97c08bb2a4bebb26fd9"
+    },
+    "combat-break-2": {
+      "duration": 0.4,
+      "rms": 0.10372,
+      "peak": 0.63001,
+      "sha256": "a833ca2bfd4bb6458d705cb3ba38054ac32444794fd136a4241d4ee82fc5a182"
+    },
+    "combat-break-3": {
+      "duration": 0.4,
+      "rms": 0.10081,
+      "peak": 0.63001,
+      "sha256": "2658b0e14159e4c6051645abf273d994a37a54a2c28f2bd32539c6bfbb55bcb9"
+    },
+    "combat-death-1": {
+      "duration": 0.31,
+      "rms": 0.17666,
+      "peak": 0.51001,
+      "sha256": "3b5a4888ab22e720d814b236a631e25ce3b2f748018077149f16c04efbac9a8c"
+    },
+    "combat-death-2": {
+      "duration": 0.31,
+      "rms": 0.17449,
+      "peak": 0.51001,
+      "sha256": "2af5570ff172e3227f9763978ea8d235ab80d0fc4d8e60271bd06101285e4017"
+    },
+    "combat-death-3": {
+      "duration": 0.31,
+      "rms": 0.18343,
+      "peak": 0.51001,
+      "sha256": "7a520d48681d63bff846f42de61bd2a217f58ed94f373f1ade86e89087a878c8"
+    },
+    "combat-spore-1": {
+      "duration": 0.28,
+      "rms": 0.08544,
+      "peak": 0.46999,
+      "sha256": "86e2f6e2ff4b7a94c21aed8b992cbbe3a4bd98ae739d62efb034b504c8d3ff76"
+    },
+    "combat-spore-2": {
+      "duration": 0.28,
+      "rms": 0.09412,
+      "peak": 0.46999,
+      "sha256": "809d5cb8c9eb424e4939116ce312c9eb8fc4d89a35fa7cc7a28c94095a09a29c"
+    },
+    "combat-spore-3": {
+      "duration": 0.28,
+      "rms": 0.08349,
+      "peak": 0.46999,
+      "sha256": "807d04b8ba93bc64893256c47ef6c1d2bae9b68a84921be03a5e71b7292cfb9f"
+    }
+  }
+}

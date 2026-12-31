@@ -1,5 +1,18 @@
 # Atualizações
 
+## Beta 0.4.0 — candidata local (30/12/2026)
+
+- Campanha completa em quatro capítulos, 61 espaços e reencontro final; três habilidades progressivas, chefes e mecanismos próprios de cada fase.
+- Revisão da identidade visual, animações e áudio; ajuste de economia de sangue e dificuldade; parry exclusivo de projéteis e Salto do Sino.
+- Teclado, controle e toque; save por ponto seguro, menus renovados e controle independente de volume.
+- HUD V7 com retrato da evolução do Nox, quatro gotas e tipografia unificada. Moldura do navegador sem atalhos sobre a partida.
+- Preparação de distribuição estática separada, com modo de desenvolvimento desativado, teste em subpasta e publicação manual. Nenhuma publicação nesta etapa.
+- Revisitar salas em Opções após a vitória, sem sobrescrever o save, com desbloqueio persistente. Removido o código secreto antigo.
+
+## Histórico de desenvolvimento
+
+As entradas seguintes registram protótipos anteriores, não o estado da campanha atual.
+
 ## Em desenvolvimento — A gruta submersa
 
 - Revisão das três salas: fundo sem sprites de plataformas, canal sem apoios redundantes na água, leito raso mais legível, ruínas, lanternas, raízes e margens refinadas. Testes de regressão verificam as colisões antigas e o alinhamento dos apoios.
