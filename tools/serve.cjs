@@ -6,7 +6,7 @@ const { URL } = require("node:url");
 const ROOT = path.resolve(__dirname, "..");
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8", ".json": "application/json",
+  ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".webmanifest": "application/manifest+json",
   ".png": "image/png", ".ogg":"audio/ogg", ".wav":"audio/wav", ".svg": "image/svg+xml", ".ico": "image/x-icon",
 };
 function createServer() {
@@ -23,7 +23,7 @@ function createServer() {
     if (pathname.endsWith("/")) pathname += "index.html";
     const target = path.resolve(ROOT, "." + pathname);
     const relative = path.relative(ROOT, target);
-    const publicPath = relative === "index.html" || ["assets", "src", "styles", "vendor"].includes(relative.split(path.sep)[0]);
+    const publicPath = relative === "index.html" || relative === "manifest.webmanifest" || ["assets", "src", "styles", "vendor"].includes(relative.split(path.sep)[0]);
     if (!target.startsWith(ROOT + path.sep) || !publicPath || !TYPES[path.extname(target)]) {
       res.writeHead(404).end("Not found");
       return;

@@ -54,3 +54,11 @@ A primeira execução do CI validou a lógica, a distribuição e 122 de 124 cen
 ### Correção de memória para celulares (31/12/2026)
 
 O Safari no iPhone reiniciava a página durante o carregamento e acabava mostrando uma tela preta. A beta agora gera imagens compactas específicas para dispositivos móveis, escolhidas automaticamente antes do preload. As dimensões lógicas dos sprites/atlas e os pivôs são mantidos; os PNGs originais e a experiência no desktop continuam intactos. O gerador produz 588 cópias e reduz o RGBA teórico dessas imagens de 815,2 para 101,1 MiB (aproximadamente 88% a menos; não equivale à memória total do navegador). O carregador mobile limita downloads simultâneos a quatro e renderiza até 60 Hz, preservando a simulação fixa de 120 Hz. O pacote exige Python 3 com Pillow; o GitHub Actions instala a dependência automaticamente. O teste público usa o perfil iPhone 13 em WebKit e Chromium, mas o aparelho físico continua sendo a validação definitiva. Saves e jogabilidade não foram modificados.
+
+### Mobile: modo aplicativo e tela útil
+
+- No iPhone, abrir o endereço publicado no Safari, tocar em Compartilhar → Adicionar à Tela de Início, ativar Abrir como App Web se a opção aparecer e abrir o ícone Nox. Girar na horizontal. A barra do Safari não pode ser removida à força por uma página comum; o modo aplicativo é a alternativa.
+- No Android, usar a opção de instalação/atalho do navegador quando disponível. A aplicação continua hospedada no Pages, sem download de APK ou serviço pago e sem promessa de funcionamento offline.
+- O quadro de jogo usa toda a área disponível, com proporção original preservada e margens laterais para controles em telas ultralargas. Botões maiores, áreas seguras do entalhe e parte inferior, e proteção contra zoom por toques rápidos durante o jogo. Menus mantêm rolagem e sliders.
+- A instalação não apaga o progresso da aba normal. Dependendo do navegador/sistema, o armazenamento do app da Tela de Início pode ser independente; teste o botão Continuar antes de começar outra campanha.
+- A primeira validação no iPhone físico confirmou que a correção compacta anterior abriu e funcionou. Revalidar o layout, movimentos combinados e toques rápidos no Safari e Chrome iOS; Android físico fica para quando houver um aparelho disponível.

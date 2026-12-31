@@ -76,7 +76,7 @@
     modeButtons[0].setAttribute("aria-pressed",String(!mobileMode));modeButtons[1].setAttribute("aria-pressed",String(mobileMode));
     $("game").setAttribute("aria-label",mobileMode?"Jogo. Use os botões de toque na tela.":"Jogo. A e D ou setas para andar, espaço para pular, Shift para dash, S ou seta para baixo para descer de plataformas, X para cuspir sangue após obter o cálice.");
     $("opening-next").textContent=mobileMode?"Continuar":padConnected?"Continuar · A / ×":"Continuar · Enter / Espaço";
-    syncTouchUI();requestAnimationFrame(()=>scene?.scale?.refresh());
+    syncTouchUI();syncFullscreenUI();requestAnimationFrame(()=>scene?.scale?.refresh());
   }
   const playtestMode=new URLSearchParams(location.search).get("playtest")==="1"&&!bossPreview&&!watchLocal&&!testMode;
   const playtest=playtestMode?window.NoxPlaytest.create():null;
@@ -517,11 +517,51 @@
     syncSound();
     sound.setActive(audioCanPlay());
   }
+  const appleMobile = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const installedMode = () => navigator.standalone === true || matchMedia("(display-mode: standalone)").matches ||
+    (!document.fullscreenElement && matchMedia("(display-mode: fullscreen)").matches);
+  function syncFullscreenUI(){
+    const installed=installedMode(), active=!!document.fullscreenElement;
+    const native=!!document.fullscreenEnabled && typeof document.querySelector(".game-frame").requestFullscreen==="function";
+    const mobile=mobileMode||NoxMobileArt.mobile;
+    const label=installed?"Modo aplicativo ativo":active?"Sair da tela cheia":mobile&&(!native||appleMobile())?"Jogar como aplicativo":"Tela cheia";
+    $("menu-fullscreen").setAttribute("aria-pressed",String(active||installed));
+    $("menu-fullscreen").lastElementChild.textContent=mobile||active?label:"Recomendamos jogar em tela cheia.";
+    $("pause-fullscreen").firstChild.nodeValue=label+" ";
+    $("fullscreen").setAttribute("aria-label",label);
+    $("menu-fullscreen").disabled=installed;$("pause-fullscreen").disabled=installed;
+  }
+  function showInstallHelp(){
+    $("install-copy").textContent=appleMobile()?
+      "Abra no Safari, toque em Compartilhar → Adicionar à Tela de Início. Se aparecer, ative Abrir como App Web. Abra o ícone do Nox e gire o celular.":
+      "No menu do navegador, escolha Instalar app ou Adicionar à tela inicial, se disponível. Depois abra o ícone do Nox e gire o celular.";
+    $("install-dialog").showModal();
+  }
   async function fullscreen() {
+    if(installedMode())return;
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.querySelector(".game-frame").requestFullscreen();
-    } catch { toast("Tela cheia indisponível neste navegador."); }
+      else if(appleMobile())showInstallHelp();
+      else if(document.fullscreenEnabled && typeof document.querySelector(".game-frame").requestFullscreen==="function")
+        await document.querySelector(".game-frame").requestFullscreen();
+      else if(mobileMode||NoxMobileArt.mobile)showInstallHelp();
+      else toast("Tela cheia indisponível neste navegador.");
+    } catch {
+      if(mobileMode||NoxMobileArt.mobile)showInstallHelp();
+      else toast("Tela cheia indisponível neste navegador.");
+    }
+  }
+  $("install-close").addEventListener("click",()=>$("install-dialog").close());
+  // iOS may otherwise interpret very fast successive taps as page gestures.
+  // Scrollable menus and range controls keep their normal touch behavior.
+  touchPanel.addEventListener("touchend",event=>{
+    if(mobileMode&&!touchPanel.hidden&&event.target.closest("[data-touch]")&&event.cancelable)event.preventDefault();
+  },{passive:false});
+  document.querySelector(".game-frame").addEventListener("dblclick",event=>{
+    if(mobileMode&&event.cancelable)event.preventDefault();
+  });
+  for(const name of ["gesturestart","gesturechange"]){
+    touchPanel.addEventListener(name,event=>{if(mobileMode&&event.cancelable)event.preventDefault();},{passive:false});
   }
   $("play").addEventListener("click", begin);
   modeButtons[0].addEventListener("click",()=>setInputMode(false));
@@ -551,13 +591,10 @@
   $("pause-controls").addEventListener("click", () => showTutorial());
   $("pause-restart").addEventListener("click", restart);
   $("pause-audio").addEventListener("click", toggleSound);
-  document.addEventListener("fullscreenchange", () => {
-    const active = !!document.fullscreenElement;
-    $("menu-fullscreen").setAttribute("aria-pressed", String(active));
-    $("menu-fullscreen").lastElementChild.textContent = active ? "Sair da tela cheia" : "Recomendamos jogar em tela cheia.";
-    $("pause-fullscreen").firstChild.nodeValue = active ? "Sair da tela cheia " : "Tela cheia ";
-    $("fullscreen").setAttribute("aria-label", active ? "Sair da tela cheia" : "Tela cheia");
+  document.addEventListener("fullscreenchange",()=>{
+    syncFullscreenUI();requestAnimationFrame(()=>scene?.scale?.refresh());
   });
+  for(const mode of ["standalone","fullscreen"]) matchMedia("(display-mode: "+mode+")").addEventListener?.("change",syncFullscreenUI);
   function syncReducedUI(){
     $("accessibility").textContent=reduced?"Efeitos reduzidos ✓":"Reduzir efeitos";
     $("options-reduced").setAttribute("aria-pressed",String(reduced));$("options-reduced").lastElementChild.textContent=reduced?"Ativado":"Desativado";
@@ -569,6 +606,7 @@
   const motionKeys = new Set(["KeyA", "KeyD", "ArrowLeft", "ArrowRight", ...jumpKeys, ...dashKeys]);
   window.addEventListener("keydown", event => {
     if (event.ctrlKey || event.altKey || event.metaKey || !ready) return;
+    if($("install-dialog").open)return;
     if(optionsDialog.open){
       if(event.code==="Escape"){event.preventDefault();closeOptions();}
       else if(["ArrowUp","ArrowDown"].includes(event.code)){event.preventDefault();optionsMove(event.code==="ArrowDown"?1:-1);}
@@ -861,6 +899,7 @@
     if(!padFrame.connected)return;
     if(Math.abs(padFrame.axis)>.05||Object.values(pressed).some(Boolean))padUsed=true;
     if(opening?.active){if(pressed.jump||pressed.pause)opening.advance();if(pressed.back)opening.escape(true);if(released.back)opening.escape(false);return;}
+    if($("install-dialog").open){if(pressed.back||pressed.pause||pressed.jump)$("install-dialog").close();return;}
     if(optionsDialog.open){
       if(pressed.back||pressed.pause){closeOptions();return;}
       if(pressed.down||pressed.up)optionsMove(pressed.down?1:-1);

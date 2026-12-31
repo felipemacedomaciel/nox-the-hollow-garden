@@ -1,0 +1,97 @@
+/* Phone presentation uses the entire available viewport, not the desktop shell.
+   Keep the 16:9 combat view intact: no cropped hazards or stretched sprites.
+   Extra space on ultrawide phones is useful for the thumbs. */
+body.mobile-selected {
+  width:100%;height:100vh;height:100dvh;overflow:hidden;
+  overscroll-behavior:none;touch-action:manipulation;
+}
+body.mobile-selected .game-frame {
+  position:fixed;inset:0;width:100%;height:100vh;height:100dvh;
+  max-width:none;max-height:none;aspect-ratio:auto;margin:0;
+  background:#0b161e;
+  --safe-l:max(14px,calc(env(safe-area-inset-left,0px) + 7px));
+  --safe-r:max(14px,calc(env(safe-area-inset-right,0px) + 7px));
+  --safe-b:max(12px,calc(env(safe-area-inset-bottom,0px) + 7px));
+  --safe-t:max(8px,calc(env(safe-area-inset-top,0px) + 4px));
+}
+body.mobile-selected #game {touch-action:none;user-select:none;-webkit-user-select:none}
+body.mobile-selected #game canvas {
+  /* Phaser FIT supplies its own centering margins. With a CSS-sized canvas
+     those margins would shift the entire image and clip its right/bottom side. */
+  position:absolute;inset:0;margin:0!important;object-fit:contain;
+}
+body.mobile-selected .touch-controls,body.mobile-selected .touch-controls button{
+  touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;
+}
+body.mobile-selected .touch-controls button{
+  width:var(--btn);height:var(--btn);min-width:56px;min-height:56px;
+  font-size:clamp(32px,8.4vmin,48px);opacity:.85;
+}
+body.mobile-selected .touch-controls button.held{opacity:1}
+body.mobile-selected .touch-controls button small{font-size:clamp(9px,2.4vmin,12px)}
+body.mobile-selected .touch-drop,body.mobile-selected .touch-jump{transform:none}
+body.mobile-selected .touch-movement{grid-template-rows:repeat(2,var(--btn))}
+body.mobile-selected .hud #pause{width:48px;height:48px;min-width:48px;min-height:48px}
+body.mobile-selected .overlay,body.mobile-selected dialog{
+  touch-action:pan-y;overscroll-behavior:contain;
+}
+body.mobile-selected .overlay button,body.mobile-selected dialog button{touch-action:manipulation}
+body.mobile-selected .options-dialog input[type="range"]{touch-action:pan-x}
+body.mobile-selected .opening-actions{left:var(--safe-l);right:var(--safe-r);bottom:var(--safe-b)}
+body.mobile-selected .opening-caption{left:var(--safe-l);right:var(--safe-r);bottom:calc(var(--safe-b) + 52px)}
+body.mobile-selected .opening-chapter{top:var(--safe-t)}
+body.mobile-selected .fullscreen-suggestion{min-height:44px!important;font-size:12px!important}
+body.mobile-selected .fullscreen-suggestion:disabled{opacity:.75;cursor:default}
+.install-dialog {
+  width:min(420px,90vw);max-height:85dvh;overflow:auto;
+  color:#deded0;background:radial-gradient(ellipse at 0 0,#283a33,#101b22 68%);
+  border:1px solid #829380;box-shadow:0 20px 90px #000b;padding:20px;
+  font-family:Georgia,serif;touch-action:pan-y;
+}
+.install-dialog::backdrop{background:#04080edc}
+.install-dialog h2{font:400 25px/1.2 Georgia,serif;margin:9px 0;color:#e8e3d0}
+.install-dialog p{font:14px/1.5 Georgia,serif;margin:10px 0}
+.install-dialog .install-note{font-size:12px;color:#a6b6a0}
+.install-dialog .primary{min-height:44px;width:100%;margin-top:8px}
+@media(orientation:landscape){
+ body.mobile-selected .game-frame {
+   --btn:clamp(60px,18dvh,88px);--gap:clamp(7px,2dvh,12px);
+   background:radial-gradient(ellipse at center,#17252a,#080e13 92%);
+ }
+ body.mobile-selected .game-frame #game{inset:0;width:100%;height:100%}
+ body.mobile-selected .touch-movement,body.mobile-selected .touch-actions{bottom:var(--safe-b)}
+ /* Make the action area larger while keeping the boss bar and prompts clear. */
+ body.mobile-selected .boss-hud,body.mobile-selected .game-frame .message {
+   max-width:calc(100% - 2*(max(var(--safe-l),var(--safe-r)) + 2*var(--btn) + var(--gap) + 5px));
+ }
+ body.mobile-selected .reward-caption{max-width:46%}
+ body.mobile-selected .overlay.title-screen{
+   padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+ }
+}
+@media(orientation:landscape) and (max-height:500px){
+ body.mobile-selected .overlay.title-screen,body.mobile-selected .overlay.title-screen:has(.save-card:not([hidden])){
+   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+   grid-template-rows:auto auto auto auto;align-content:safe center;
+   align-items:center;justify-items:start;column-gap:clamp(14px,4vw,40px);row-gap:4px;
+   padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+ }
+ body.mobile-selected .title-screen .overlay-eyebrow{grid-area:1/1}
+ body.mobile-selected .title-screen #overlay-title{grid-area:2/1}
+ body.mobile-selected .title-screen #play{grid-area:3/1}
+ body.mobile-selected .title-screen .save-card{grid-area:4/1}
+ body.mobile-selected .title-screen #title-mode-slot{grid-area:1/2/3/3}
+ body.mobile-selected .title-screen .menu-extras{grid-area:3/2;align-self:center}
+ body.mobile-selected .title-screen .fullscreen-suggestion{grid-area:4/2;align-self:start}
+ body.mobile-selected .title-screen #play,body.mobile-selected .title-screen .save-card,
+ body.mobile-selected .title-screen .menu-extras,body.mobile-selected .title-screen #title-mode-slot,
+ body.mobile-selected .title-screen .fullscreen-suggestion{width:100%;max-width:340px;margin:0}
+ body.mobile-selected .title-screen .menu-secondary,body.mobile-selected .title-screen .input-mode-buttons button{min-height:44px}
+ body.mobile-selected .title-screen #play{min-height:44px}
+ body.mobile-selected .overlay.paused-screen{padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l)}
+}
+@media(orientation:portrait){
+ body.mobile-selected .game-frame{--btn:clamp(64px,18vw,88px);--gap:clamp(8px,2.4vw,13px);--safe-b:max(26px,calc(env(safe-area-inset-bottom,0px) + 10px))}
+ body.mobile-selected .opening-caption{bottom:23%}
+ body.mobile-selected .opening-actions{bottom:11%}
+}

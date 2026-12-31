@@ -5,7 +5,7 @@ const {use}=require("../playwright.config.cjs");
 const Save=require("../src/game/save.js"),M=require("../src/game/model.js"),{KEY}=Save;
 const root=fs.realpathSync(path.resolve(__dirname,"../_site"));
 const prefix="/nox-the-hollow-garden/";
-const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json",".png":"image/png",".svg":"image/svg+xml",".ogg":"audio/ogg",".wav":"audio/wav",".jpg":"image/jpeg",".gif":"image/gif",".webp":"image/webp"};
+const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json",".webmanifest":"application/manifest+json",".png":"image/png",".svg":"image/svg+xml",".ogg":"audio/ogg",".wav":"audio/wav",".jpg":"image/jpeg",".gif":"image/gif",".webp":"image/webp"};
 const server=http.createServer((req,res)=>{
   try{
     let url=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
@@ -25,6 +25,14 @@ const server=http.createServer((req,res)=>{
   const browser=await chromium.launch({...use.launchOptions,headless:true});
   const issues=[];
   try{
+    const manifest=JSON.parse(fs.readFileSync(path.join(root,"manifest.webmanifest"),"utf8"));
+    assert.equal(manifest.display,"standalone");
+    assert.equal(new URL(manifest.start_url,base+"manifest.webmanifest").href,base);
+    assert.equal(new URL(manifest.scope,base+"manifest.webmanifest").href,base);
+    for(const icon of manifest.icons){
+      const data=fs.readFileSync(path.join(root,icon.src));
+      assert.equal(data.readUInt32BE(16)+"x"+data.readUInt32BE(20),icon.sizes);
+    }
     const context=await browser.newContext({viewport:{width:1280,height:800}});
     const p=await context.newPage();
     const watch=req=>{if(!req.url().startsWith(base)&&!req.url().startsWith("blob:")&&!req.url().startsWith("data:"))issues.push("Pedido externo: "+req.url());};
@@ -91,11 +99,50 @@ const server=http.createServer((req,res)=>{
         assert.equal(await apple.locator("#mode-mobile").getAttribute("aria-pressed"),"true");
         assert.ok(art.size>400,"WebKit não selecionou as imagens compactas");
         await apple.setViewportSize({width:844,height:390});
+        // iPhone Safari often lacks element fullscreen. Exercise that exact fallback
+        // independently of the engine's synthetic desktop capability.
+        await apple.evaluate(()=>Object.defineProperty(document,"fullscreenEnabled",{configurable:true,value:false}));
+        await apple.locator("#menu-fullscreen").tap();
+        await apple.locator("#install-dialog").waitFor();
+        assert.match(await apple.locator("#install-copy").textContent(),/Adicionar à Tela de Início/);
+        await apple.locator("#install-close").tap();
+        await apple.evaluate(()=>{
+          Object.defineProperty(navigator,"standalone",{configurable:true,value:true});
+          document.dispatchEvent(new Event("fullscreenchange"));
+        });
+        assert.equal(await apple.locator("#menu-fullscreen").getAttribute("aria-pressed"),"true");
+        assert.match(await apple.locator("#menu-fullscreen").textContent(),/Modo aplicativo ativo/);
+        await apple.evaluate(()=>{
+          Object.defineProperty(navigator,"standalone",{configurable:true,value:false});
+          document.dispatchEvent(new Event("fullscreenchange"));
+        });
         await apple.locator("#play").tap();await apple.locator("#tutorial-start").tap();await apple.locator("#opening-skip").tap();
         await apple.locator("#touch-controls").waitFor({timeout:30000});
+        for(const [width,height] of [[844,390],[844,320],[390,844],[844,390]]){
+          await apple.setViewportSize({width,height});
+          await apple.waitForTimeout(200);
+          const geometry=await apple.evaluate(()=>{
+            const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}};
+            return {view:{w:innerWidth,h:innerHeight},frame:rect(document.querySelector(".game-frame")),
+              canvas:rect(document.querySelector("#game canvas")),
+              buttons:[...document.querySelectorAll("#touch-controls button:not([hidden])")].map(e=>({...rect(e),action:getComputedStyle(e).touchAction})),
+              fit:getComputedStyle(document.querySelector("#game canvas")).objectFit};
+          });
+          assert.ok(Math.abs(geometry.frame.w-width)<2&&Math.abs(geometry.frame.h-height)<2,"Mobile frame does not fill viewport");
+          assert.equal(geometry.fit,"contain");
+          assert.ok(geometry.canvas.x>=-1&&geometry.canvas.y>=-1&&geometry.canvas.x+geometry.canvas.w<=width+1&&geometry.canvas.y+geometry.canvas.h<=height+1,"Canvas clipped");
+          for(const b of geometry.buttons){
+            assert.ok(b.w>=59&&b.h>=59&&b.x>=0&&b.y>=0&&b.x+b.w<=width+1&&b.y+b.h<=height+1,"Touch button outside safe viewport or too small");
+            assert.equal(b.action,"none");
+          }
+        }
+        const jump=apple.locator(".touch-jump");
+        await jump.tap();await jump.tap();await jump.tap();
+        assert.ok(await apple.evaluate(()=>Math.abs(visualViewport.scale-1)<.01),"Rapid touch changed viewport zoom");
+        await apple.screenshot({path:"artifacts/beta-pages-webkit-gameplay.png"});
         await apple.locator("#pause").tap();await apple.locator("#pause-options").waitFor();
         await apple.screenshot({path:"artifacts/beta-pages-webkit.png"});
-        console.log("WebKit iPhone 13: URL padrão, menu, rotação, abertura, comandos touch e pausa OK.");
+        console.log("WebKit iPhone 13: URL padrão, menu, rotação, área útil, botões grandes, toques rápidos, ajuda de instalação, abertura e pausa OK.");
         await ctx.close();
       }finally{await safari.close();}
     }

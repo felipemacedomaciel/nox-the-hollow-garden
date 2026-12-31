@@ -12,7 +12,7 @@ after(async () => { server.closeAllConnections(); await new Promise(resolve => s
 
 test("serve HTML, scripts, PNG e SVG com tipos corretos", async () => {
   for (const [file, type] of [
-    ["/", "text/html"], ["/src/main.js", "text/javascript"],
+    ["/", "text/html"], ["/manifest.webmanifest", "application/manifest+json"], ["/assets/ui/app-icon-192.png", "image/png"], ["/src/main.js", "text/javascript"],
     ["/styles/main.css", "text/css"], ["/assets/personagens/nox/atual/nox-idle.png", "image/png"],
     ["/assets/bosses/jardineiro-oco/arte-antiga/boss-idle.svg", "image/svg+xml"],
     ["/vendor/phaser-3.90.0.min.js", "text/javascript"],
