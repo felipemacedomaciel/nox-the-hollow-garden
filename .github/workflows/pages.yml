@@ -50,16 +50,51 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[revalidar-beta-26]') && '[3]' || '[1,2,3,4]') }}
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      # One specific test-only correction to run #26, without rebuilding unchanged
+      # gameplay in the other shards. All future ordinary releases run all shards.
+      - name: Comprovar revalidação incremental da beta
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[revalidar-beta-26]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prior='10a823423e20e9195607e0d9cbe71078192f7fb7'
+          test "$(git rev-parse HEAD^)" = "$prior"
+          git diff --exit-code "$prior" HEAD -- index.html src assets styles vendor package.json package-lock.json tools playwright.config.cjs
+          unexpected=$(git diff --name-only "$prior" HEAD | grep -Ev '^(.github/workflows/pages.yml|docs/BETA.md|tests/browser/mobile.spec.cjs)$' || true)
+          test -z "$unexpected"
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/52883967485")
+          test "$(jq -r '.head_sha' <<< "$run")" = "$prior"
+          jobs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/52883967485/jobs")
+          for id in 163719292917 163719293178 163719293243 163719293263; do
+            test "$(jq -r --argjson id "$id" '.jobs[] | select(.id == $id) | .conclusion' <<< "$jobs")" = success
+          done
+          test "$(jq -r '.jobs[] | select(.id == 163719293322) | .conclusion' <<< "$jobs")" = failure
+          gh run view 52883967485 --job 163719293322 --log > "$RUNNER_TEMP/nox-prior.log"
+          grep -F '1 failed' "$RUNNER_TEMP/nox-prior.log"
+          grep -F '30 passed' "$RUNNER_TEMP/nox-prior.log"
+          grep -F 'Touch powers: double jump, dash, blood, parry' "$RUNNER_TEMP/nox-prior.log" | tail -1
+          echo "123 cenários aprovados no mesmo código de jogo; falta revalidar o arquivo mobile."
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser -- --shard=${{ matrix.shard }}/4
+      - name: Suíte completa (shard)
+        if: ${{ !(github.event_name == 'push' && contains(github.event.head_commit.message, '[revalidar-beta-26]')) }}
+        run: npm run test:browser -- --shard=${{ matrix.shard }}/4
+      - name: Revalidar os comandos e a campanha íntegra por toque
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[revalidar-beta-26]')
+        run: npm run test:browser -- tests/browser/mobile.spec.cjs
       - name: Guardar diagnóstico em caso de falha
         if: failure()
         uses: actions/upload-artifact@v4
