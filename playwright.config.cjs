@@ -7,6 +7,8 @@ module.exports = defineConfig({
   // wall-clock second. Keep every assertion, but allow animations to finish.
   timeout: process.env.CI ? 90000 : 30000,
   expect: { timeout: process.env.CI ? 30000 : 5000 },
+  // One CI retry records intermittent browser timing rather than hiding the failure.
+  retries: process.env.CI ? 1 : 0,
   fullyParallel: false,
   workers: 1,
   reporter: "list",

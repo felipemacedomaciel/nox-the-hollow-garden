@@ -97,8 +97,12 @@ test("parasita e artilheiro exibem marca amarela na abertura", async ({ page }) 
     return [14, 10].map(index => {
       L.enter(s, index);
       const e = s.lagoon.mobs[0];
-      Object.assign(e, { action: "recover", hurt: 0, shielded: false });
+      Object.assign(e, { action: "recover", timer: 5, hurt: 0, shielded: false });
       const original = window.NoxArena.openingRing, seen = [];
+      const wasSealed=L.bloodShield(e), hp=e.hp;
+      const core=L.reactiveCore(e);
+      const hit=L.shootMob(s,(x,y,w,h)=>core.x>=x&&core.x<=x+w&&core.y>=y&&core.y<=y+h,{y:core.y});
+      if(!wasSealed||!hit||e.bloodSealed||e.hp!==hp)throw Error("Proteção não foi quebrada pela bolha sem dano gratuito: "+e.kind);
       window.NoxArena.openingRing = (graphics, x, y, width, height) => {
         if (graphics === scene.lagoonArt.bubbles && x === e.x && y === L.mobHead(e)) seen.push({ width });
         return original(graphics, x, y, width, height);

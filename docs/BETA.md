@@ -46,3 +46,7 @@ Link deverá ser criado e testado antes de integrar. Sem obrigar login, e-mail o
 - A campanha foi percorrida por 132.940 passos fixos, com os marcos de save até o reencontro. A vitória real libera a revisita; a revisita não grava progresso e pode ser usada após iniciar outra campanha. O antigo código 2702 não existe no código de execução.
 - Pacote local 0.4.0: 1.138 arquivos (286,3 MiB), sem ZIPs de produção e replay. Acesso inicial no navegador novo medido em 46,3 MB de recursos até o menu; considerar conexões móveis. O teste em subpasta verificou desktop, mobile emulado, opções, save, retorno, revisita pós-vitória e restrição de atalhos.
 - Ainda necessária validação humana em dispositivos reais e execução integral do CI antes da publicação. O repositório e o Pages não foram alterados remotamente.
+
+### Validação no GitHub
+
+A primeira execução do CI validou a lógica, a distribuição e 122 de 124 cenários do navegador. Dois testes exigiram atualização: a marca amarela deve ser verificada após romper a proteção de sangue e o teste de toque simultâneo deve esperar a entrega dos dois ponteiros pelo navegador. Os casos corrigidos passaram localmente (incluindo três repetições do multitoque). Nenhuma regra de gameplay mudou. Nova validação completa exigida para publicar.
