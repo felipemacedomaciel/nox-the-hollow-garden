@@ -1,10 +1,13 @@
 # Nox: The Hollow Garden
 
-**Beta 0.4.0 — candidata a testes**
+**Beta 0.4.0 — disponível para testes**
 
 Um jogo de plataforma 2D sombrio, ilustrado à mão. Atravesse um jardim consumido pela corrupção, enfrente seus guardiões e encontre quem Nox perdeu. Aprenda os ataques, encontre as aberturas e domine suas novas habilidades.
 
 ## Jogar
+
+[**Jogar no navegador**](https://felipemacedomaciel.github.io/nox-the-hollow-garden/) · [**Jogar no celular**](https://felipemacedomaciel.github.io/nox-the-hollow-garden/?mobile=1)
+
 
 No Windows, abra **`INICIAR-JOGO.cmd`**. Ele abre a versão local atual no navegador, normalmente na porta 8799, e reutiliza o servidor quando possível. Mantenha o servidor aberto enquanto joga.
 
@@ -13,7 +16,7 @@ No Windows, abra **`INICIAR-JOGO.cmd`**. Ele abre a versão local atual no naveg
 - Recomenda-se tela cheia. O menu de opções oferece volume geral, trilha, efeitos, modo de entrada e efeitos reduzidos.
 - Para iniciar pelo terminal: Node.js 20+ e `npm start` (porta 8787 por padrão). Não abra `index.html` diretamente como arquivo.
 
-**Status da publicação:** a versão atual está em preparação local. A versão histórica no Pages pode ser diferente; a beta só deve ser anunciada depois da validação e publicação explícita.
+**Status da publicação:** Beta 0.4.0 disponível no GitHub Pages desde 30/12/2026 (horário de Brasília). O código publicado é o commit 2722153, com o HUD V7 e a revisita de salas pós-vitória.
 
 ## A jornada
 

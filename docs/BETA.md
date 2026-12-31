@@ -1,6 +1,6 @@
 # Preparação da beta 0.4.0
 
-**Candidata local; ainda não publicada.** A campanha possui quatro capítulos, 61 espaços, final completo, teclado, controle, toque, save por ponto seguro, menus e efeitos reduzidos. Os testes de automação complementam, mas não substituem jogadores reais.
+**Beta publicada em 30/12/2026:** [Nox no GitHub Pages](https://felipemacedomaciel.github.io/nox-the-hollow-garden/). A campanha possui quatro capítulos, 61 espaços, final completo, teclado, controle, toque, save por ponto seguro, menus e efeitos reduzidos. Os testes de automação complementam, mas não substituem jogadores reais.
 
 ## Checklist antes do envio aos primeiros jogadores
 
@@ -8,14 +8,14 @@
 - [x] Interface e HUD V7, menu, pausa, configurações e save local.
 - [x] Repositório organizado; distribuição estática separada sem pacotes de arte de produção, ferramentas e replay local.
 - [x] Registrar resultado atualizado da auditoria e do teste da distribuição.
-- [ ] Executar a suíte completa de navegador no CI da revisão final (além da bateria dirigida já aprovada).
+- [x] Validar os 124 cenários de navegador no CI para o mesmo código de jogo, incluindo a revalidação incremental de toque.
 - [ ] Uma rodada de playtest cego com pelo menos 3–5 pessoas: teclado/controle, dificuldade, clareza, bugs e duração (incluindo alguém que não conhece o jogo).
 - [ ] Testar no aparelho real: iPhone/Safari e Android/Chrome, principalmente multitoque, resolução, som, pausa e retomar save após fechar a aba.
 - [ ] Preparar formulário curto de feedback com link validado; botão opcional após o reencontro. Não coletar e-mail obrigatório; não enviar dados do jogador sem escolha.
 - [ ] Resolver regressões que impeçam jogar, salvar, retomar ou progredir; não atrasar a beta por ajuste cosmético menor.
 - [ ] Verificar créditos/procedência de todos os assets e uso autorizado na distribuição; manter licença do Phaser.
-- [ ] Revisar diferenças locais, decidir a visibilidade do repositório/Pages, autorizar a publicação e só então enviar a versão aprovada.
-- [ ] Confirmar URL real no telefone e no navegador de teste; compartilhar inicialmente com grupo pequeno. O link não representa acesso privado autenticado.
+- [x] Revisar diferenças locais, confirmar repositório público existente, autorização do autor e publicação da versão aprovada.
+- [ ] Confirmar a jogabilidade em telefone real e compartilhar inicialmente com grupo pequeno. A URL pública foi confirmada via HTTP 200; o link não representa acesso privado autenticado.
 
 ## Distribuição
 
@@ -50,4 +50,4 @@ Link deverá ser criado e testado antes de integrar. Sem obrigar login, e-mail o
 ### Validação no GitHub
 
 A primeira execução do CI validou a lógica, a distribuição e 122 de 124 cenários do navegador. Dois testes exigiram atualização: a marca amarela deve ser verificada após romper a proteção de sangue e o teste de toque simultâneo deve esperar a entrega dos dois ponteiros pelo navegador. Os casos corrigidos passaram localmente (incluindo três repetições do multitoque). Nenhuma regra de gameplay mudou. Nova validação completa exigida para publicar.
-\nExecução #26 (10a8234): lógica e distribuição aprovadas, **123/124** cenários de navegador aprovados; o único caso restante foi o dash de multitoque executado numa sala hostil. O teste foi isolado no refúgio seguro do Abismo, com as mesmas habilidades e comandos, sem alteração do jogo. Três repetições locais aprovadas. Para esta revalidação única, o pipeline comprova que o código e todos os assets são idênticos ao commit já validado, verifica os resultados do GitHub #26 e reexecuta o arquivo mobile inteiro, incluindo a campanha real por toque. Demais versões voltam a executar a suíte completa.\n
+\nExecução #26 (10a8234): lógica e distribuição aprovadas, **123/124** cenários de navegador aprovados; o único caso restante foi o dash de multitoque executado numa sala hostil. O teste foi isolado no refúgio seguro do Abismo, com as mesmas habilidades e comandos, sem alteração do jogo. Três repetições locais aprovadas. Para esta revalidação única, o pipeline comprova que o código e todos os assets são idênticos ao commit já validado, verifica os resultados do GitHub #26 e reexecuta o arquivo mobile inteiro, incluindo a campanha real por toque. Demais versões voltam a executar a suíte completa.\n\n### Publicação concluída\n\n[Execução #27](https://github.com/felipemacedomaciel/nox-the-hollow-garden/actions/runs/52885286480) aprovada, deploy GitHub Pages confirmado. Commit publicado 2722153d0ae8549855f01d6333871767674f4118. O endereço público retornou HTTP 200 com marcador beta, HUD V7 e revisitas; os atalhos de desenvolvimento não estão ativos. Os quatro testes mobile da revalidação passaram, além da validação estática; jogo idêntico aos 123 cenários já aprovados.\n
