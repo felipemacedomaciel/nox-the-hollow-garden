@@ -65,7 +65,7 @@
     scene.titleWind = root.NoxAtmosphere.title(scene);
     scene.titleLayer.add(scene.titleWind.group);
     scene.titleNox = scene.add.sprite(1100, 670, "nox-idle", 0)
-      .setOrigin(0.5, 325 / 350).setScale(0.65).setFlipX(true).setTint(0xd4dccc);
+      .setOrigin(0.5, 325 / 350).setScale(0.65*root.NoxMobileArt.factor("nox-idle")).setFlipX(true).setTint(0xd4dccc);
     scene.titleLayer.add(scene.titleNox);
     scene.titleMotes = scene.add.graphics();
     scene.titleLayer.add(scene.titleMotes);
@@ -78,7 +78,7 @@
     const t = reduced ? 0 : scene.visualTime;
     root.NoxAtmosphere.sway(scene.titleWind.plants, t, reduced);
     const breath = reduced ? 0 : Math.sin(t * 1.3) * 0.004;
-    scene.titleNox.setScale(0.65, 0.65 + breath);
+    const f=root.NoxMobileArt.factor("nox-idle");scene.titleNox.setScale(0.65*f, (0.65 + breath)*f);
     scene.titleMotes.clear();
     for (let i = 0; i < 11; i++) {
       const x = 780 + (i * 83 % 570) + Math.sin(t * 0.35 + i * 2) * 13;

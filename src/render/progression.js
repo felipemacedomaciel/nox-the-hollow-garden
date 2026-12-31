@@ -3,10 +3,10 @@
   const info={parry:{name:"CONTRA-MARÉ",color:0x89c4c5,tint:0x8dbfc7,help:"C / LB — rebata projéteis no instante certo."},doubleJump:{name:"SALTO DO SINO",color:0xc6ad7e,tint:0xd4b983,help:"Pressione salto novamente no ar (Espaço / A)."}};
   const base="assets/personagens/progressao/";
   function preload(scene){scene.load.svg("ability-bell-spirit",base+"bell-spirit.svg");for(const stage of [2,3])scene.load.spritesheet("nox-stage"+stage+"-parry",base+"stage"+stage+"-parry.png",{frameWidth:320,frameHeight:350});scene.load.spritesheet("parry-water",base+"parry-water.png",{frameWidth:256,frameHeight:256});}
-  function pose(scene,s,reduced){const p=s.player;if(!p.parryPoseTime||p.dashActive||s.abyss?.ending)return false;const stage=p.doubleJumpUnlocked?3:2,key="nox-stage"+stage+"-parry";if(!scene.textures.exists(key))return false;const t=Math.max(0,.36-p.parryPoseTime),frame=reduced?1:t<.06?0:t<.14?1:t<.26?2:3;scene.nox.setTexture(key,frame).setOrigin(.5,325/350).setPosition(p.x,p.y).setFlipX(p.facing<0).setScale(.34).setAlpha(1).setRotation(0).clearTint();return true;}
+  function pose(scene,s,reduced){const p=s.player;if(!p.parryPoseTime||p.dashActive||s.abyss?.ending)return false;const stage=p.doubleJumpUnlocked?3:2,key="nox-stage"+stage+"-parry";if(!scene.textures.exists(key))return false;const t=Math.max(0,.36-p.parryPoseTime),frame=reduced?1:t<.06?0:t<.14?1:t<.26?2:3;scene.nox.setTexture(key,frame).setOrigin(.5,325/350).setPosition(p.x,p.y).setFlipX(p.facing<0).setScale(.34*root.NoxMobileArt.factor(key)).setAlpha(1).setRotation(0).clearTint();return true;}
   function create(scene){
     const graphic=scene.add.graphics().setDepth(27);graphic.combatArt=true;
-    const chalice=scene.add.image(0,0,"chalice.full").setOrigin(.5,.90625).setScale(.27).setDepth(22).setVisible(false);chalice.combatArt=true;
+    const chalice=scene.add.image(0,0,"chalice.full").setOrigin(.5,.90625).setScale(.27*root.NoxMobileArt.factor("chalice.full")).setDepth(22).setVisible(false);chalice.combatArt=true;
     const bell=scene.add.image(0,0,"ability-bell-spirit").setDepth(27).setVisible(false);bell.combatArt=true;
     const crest=scene.add.image(0,0,"ability-bell-spirit").setDepth(23).setVisible(false);crest.combatArt=true;
     const water=scene.add.sprite(0,0,"parry-water",0).setDepth(27).setVisible(false);water.combatArt=true;
@@ -31,7 +31,7 @@
     g.clear();a.chalice.setVisible(!!ability&&!s.abyss?.ending);a.crest.setVisible(false);a.bell.setVisible(false);
     if(ability&&!s.abyss?.ending){
       const rise=q.stage==="absorbing"?Math.min(1,q.time/.5)*32:0,claimed=q.stage==="claimed",cy=q.y-rise;
-      a.chalice.setTexture(claimed?"chalice.empty":"chalice.full").setPosition(q.x,cy).setTint(ability.tint).setAlpha(claimed?.80:1);
+      a.chalice.setTexture(claimed?"chalice.empty":"chalice.full").setScale(.27*root.NoxMobileArt.factor(a.chalice.texture.key)).setPosition(q.x,cy).setTint(ability.tint).setAlpha(claimed?.80:1);
       if(!claimed){
         const pulse=reduced?1:.84+Math.sin(s.time*4)*.14;
         g.fillStyle(ability.color,.11*pulse);g.fillEllipse(q.x,cy-27,87,64);

@@ -56,7 +56,8 @@
       let idleFrame = 0, phase = time % 2.96;
       while (idleFrame < 3 && phase >= durations[idleFrame]) { phase -= durations[idleFrame]; idleFrame++; }
       const frame = reduced ? 0 : running ? Math.floor(time / 0.09) % 4 : idleFrame;
-      c.drawImage(texture, frame * 320, 0, 320, 350, x - 64, 530, 128, 140);
+      const f=root.NoxMobileArt.factor(running?"nox-run":"nox-idle");
+      c.drawImage(texture, frame * 320/f, 0, 320/f, 350/f, x - 64, 530, 128, 140);
     }
     function paint(reduced) {
       c.clearRect(0, 0, 1440, 810); c.drawImage(background, 0, 0);

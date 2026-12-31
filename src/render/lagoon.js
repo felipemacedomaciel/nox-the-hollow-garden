@@ -628,7 +628,7 @@
         .setFlipX(boss.facing > 0)
         .setOrigin(boss.facing > 0 ? 1 - (left + right) / 2048 : (left + right) / 2048, bottom / 512)
         .setPosition(boss.x, ["submerged", "ripple"].includes(boss.action) ? q.level + 100 : boss.y)
-        .setScale(L.AXO_WIDTH / (right - left))
+        .setScale(L.AXO_WIDTH / (right - left)*root.NoxMobileArt.factor(art.axolote.texture.key))
         .setAlpha(boss.action === "intro" && !boss.revealed ? .18 : ["submerged", "ripple"].includes(boss.action) ? .22 : 1);
     }
     const waveCount = boss ? q.groundWaves.length : 0;
@@ -728,7 +728,7 @@
       };
       image.setTexture(`grotto-${e.kind}-${frame}`).setPosition(e.x, e.y)
         .setOrigin(.5, (reactive ? reactiveBottom[e.kind][frame] : spider ? spiderBottom[frame] : toad ? toadBottom[frame] : bat ? batBottom[frame] : fish ? 358.4 : 450) / 512)
-        .setScale(reactive ? e.kind === "sentinel" ? .35 : e.kind === "parasite" ? .26 : .30 : spider ? .17 : toad ? .20 : bat ? .17 : fish ? .18 : .22).setFlipX(e.facing > 0)
+        .setScale((reactive ? e.kind === "sentinel" ? .35 : e.kind === "parasite" ? .26 : .30 : spider ? .17 : toad ? .20 : bat ? .17 : fish ? .18 : .22)*root.NoxMobileArt.factor(image.texture.key)).setFlipX(e.facing > 0)
         .setAlpha(e.hp <= 0 ? Math.max(0, 1 - e.deathTime / .65) : e.hurt > 0 ? .65 : 1);
     });
     const bubbles = art.bubbles; bubbles.clear();

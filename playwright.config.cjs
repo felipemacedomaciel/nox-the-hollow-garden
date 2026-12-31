@@ -17,7 +17,7 @@ module.exports = defineConfig({
     viewport: { width: 1440, height: 1080 },
     screenshot: "only-on-failure",
     launchOptions: {
-      ...(fs.existsSync(chrome) ? { executablePath: chrome } : {}),
+      ...(process.env.NOX_BROWSER_PATH ? { executablePath: process.env.NOX_BROWSER_PATH } : fs.existsSync(chrome) ? { executablePath: chrome } : {}),
       args: ["--autoplay-policy=no-user-gesture-required"],
     },
   },

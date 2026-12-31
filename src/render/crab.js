@@ -39,7 +39,7 @@
     const add=(depth)=>{const i=scene.add.image(0,0,prefix+'body/base/body-base-01.png').setOrigin(0).setDepth(depth).setVisible(false);scene.worldLayer.add(i);a.tiles.push(i);return i;};
     return {body:add(20),legs:[add(23),add(23),add(19),add(19)],core:add(24),clapper:add(21),chase:add(20),shots:Array.from({length:24},()=>add(25)),links:Array.from({length:32},()=>add(24)),fx:add(25)};
   }
-  function put(img,n){if(!n){img.setVisible(false);return;}img.setTexture(prefix+n.path).setPosition(n.x,n.y).setOrigin(0).setScale(n.scale).setRotation(0).setAlpha(1).clearTint().setVisible(true);if(n.hurt>0)img.setTint(0xffc1b8);}
+  function put(img,n){if(!n){img.setVisible(false);return;}img.setTexture(prefix+n.path).setPosition(n.x,n.y).setOrigin(0).setScale(n.scale*root.NoxMobileArt.factor(img.texture.key)).setRotation(0).setAlpha(1).clearTint().setVisible(true);if(n.hurt>0)img.setTint(0xffc1b8);}
   function effect(img,path,x,y,w,h){img.setTexture(prefix+path).setOrigin(.5).setPosition(x,y).setDisplaySize(w,h).setRotation(0).setVisible(true).setAlpha(1).clearTint();}
   function render(scene,a,b,m,reduced){
     const A=a.crabArt,g=C.geometry(b);

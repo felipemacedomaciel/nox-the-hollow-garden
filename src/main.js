@@ -16,7 +16,7 @@
     return;
   }
 
-  const M = window.NoxModel, C = M.C;
+  const M = window.NoxModel, C = M.C, artScale = NoxMobileArt.factor;
   const runtime = window.NoxRuntime, query = new URLSearchParams(location.search), testMode = runtime.flag("test");
   const sound = new window.GardenSound();
   for(const [key,dflt,set] of [["master",65,"setMasterVolume"],["music",35,"setMusicVolume"],["effects",65,"setEffectsVolume"]]){
@@ -936,7 +936,8 @@
       const c = texture.context;
       for (let i = 0; i < 3; i++) {
         c.save(); c.translate(i * 320, 0);
-        c.drawImage(source, 640, 0, 320, 350, 0, 0, 320, 350);
+        const f=artScale(`nox-${variant}idle`);
+        c.drawImage(source, 640/f, 0, 320/f, 350/f, 0, 0, 320, 350);
         // The mouth sits below the nose, inside the existing dark muzzle outline.
         const x = 226.5, y = 220, h = [4, 7, 10][i], w = [8, 10, 12][i];
         c.lineWidth = 3; c.strokeStyle = "#100c15"; c.fillStyle = "#20121d";
@@ -975,7 +976,7 @@
     } else if (animation === "land") frame = 3;
     else if (animation === "jump") frame = p.vy < -280 ? 0 : p.vy < 70 ? 1 : 2;
     else frame = Math.floor(animationTime / (animation === "run" ? 0.07 : 0.11)) % 4;
-    scene.nox.setVisible(true).setScale(0.34);
+    scene.nox.setVisible(true);
     if (window.NoxProgression.pose(scene,state,reduced)) { animation="";animationTime=0;return; }
     if (NoxBlood.pose(scene, state, reduced)) { animation = ""; animationTime = 0; return; }
     const variant = p.doubleJumpUnlocked ? "stage3-" : p.parryUnlocked ? "stage2-" : M.noxWorn(state) ? "worn-" : "";
@@ -989,7 +990,7 @@
       texture = `nox-${variant}yawn`;
       frame = phase < .20 ? 0 : phase < .38 ? 1 : phase < .82 ? 2 : phase < 1.03 ? 1 : 0;
     }
-    scene.nox.setTexture(texture, frame);
+    scene.nox.setTexture(texture, frame).setScale(.34*artScale(texture));
     const feet = animation === "jump" ? [325, 269, 281, 325][frame] : 325;
     scene.nox.setOrigin(0.5, feet / 350).setPosition(p.x, p.y).setFlipX(p.facing < 0);
     const blink = p.invulnerable > 0 && Math.floor(p.invulnerable * 16) % 2 === 0;
@@ -999,7 +1000,7 @@
     // Gentle breathing, always anchored to the feet; no wing stretch or flourishes.
     const resting = personality && animation === "idle";
     const breath = resting ? Math.sin(animationTime * 2.25) * .009 : 0;
-    if (resting) scene.nox.setScale(.34 * (1 - breath * .25), .34 * (1 + breath));
+    if (resting) scene.nox.setScale(.34 * artScale(texture) * (1 - breath * .25), .34 * artScale(texture) * (1 + breath));
     scene.nox.setRotation(p.dashTime > 0 ? p.facing * .12 : 0);
     if (p.dashTime > 0 && !reduced && state.mode === "playing" && scene.visualTime - scene.lastGhost > 0.025) {
       // A dash ends before the next one can start. Reuse the slots in draw
@@ -1014,7 +1015,7 @@
       }
       ghost.life = .24;
       ghost.image.setTexture(texture, frame).setPosition(p.x, p.y)
-        .setOrigin(.5, feet / 350).setScale(.34).setFlipX(p.facing < 0)
+        .setOrigin(.5, feet / 350).setScale(.34*artScale(texture)).setFlipX(p.facing < 0)
         .setAlpha(.45).setVisible(true);
       scene.lastGhost = scene.visualTime;
     }
@@ -1117,6 +1118,7 @@
   class GardenScene extends Phaser.Scene {
     constructor() { super("Garden"); this.visualTime = 0; this.lastGhost = 0; this.lastMist = 0; }
     preload() {
+      NoxMobileArt.install(this);
       this.load.on("loaderror", file => fail(`Não foi possível carregar ${file.src}. Verifique se todos os arquivos foram publicados e recarregue.`));
       let lastPercent = -1;
       this.load.on("progress", progress => {
@@ -1161,7 +1163,7 @@
         NoxJourney.create(this);
         this.bossSprite = NoxBoss.create(this);
         this.nox = this.add.sprite(state.player.x, C.ground, "nox-idle", 0)
-          .setOrigin(0.5, 325 / 350).setScale(0.34).setDepth(25);
+          .setOrigin(0.5, 325 / 350).setScale(0.34*artScale("nox-idle")).setDepth(25);
         NoxBlood.create(this);
         NoxProgression.create(this);
         NoxLagoon.create(this);
@@ -1288,12 +1290,12 @@
       const collapse = dead ? Phaser.Math.Clamp((death - 0.3) / 0.7, 0, 1) : 0;
       const tremble = dead && !reduced && death < 0.7 ? Math.sin(death * 65) * (1 - death / 0.7) * 4 : 0;
       this.bossSprite.setPosition(b.x + tremble, b.y).setFlipX(b.facing > 0);
-      this.bossSprite.setScale(0.36 + collapse * 0.045, 0.36 - collapse * 0.19);
+      {const f=artScale(this.bossSprite.texture.key);this.bossSprite.setScale((0.36 + collapse * 0.045)*f, (0.36 - collapse * 0.19)*f);}
       this.bossSprite.setRotation(dead && !reduced ? collapse * 0.07 : 0);
       this.bossSprite.setAlpha(dead ? 1 - Phaser.Math.Clamp((death - 0.85) / 1.1, 0, 1) : 1);
       if (entrance) {
         const progress = state.entrance.time / state.entrance.duration;
-        this.bossSprite.setScale(0.36 + (reduced ? 0 : (1 - progress) * 0.065), 0.36);
+        {const f=artScale(this.bossSprite.texture.key);this.bossSprite.setScale((0.36 + (reduced ? 0 : (1 - progress) * 0.065))*f, 0.36*f);}
         this.bossSprite.setAlpha(state.entrance.revealed ? 1 : 0.45);
       }
       this.bossSprite.setVisible(M.inBossRoom(state) && state.mode !== "won");
@@ -1319,13 +1321,13 @@
   const game = new Phaser.Game({
     type: Phaser.AUTO, parent: "game", width: C.width, height: C.height,
     backgroundColor: "#0b161e", antialias: true, transparent: false,
-    powerPreference: "high-performance", banner: false,
+    powerPreference: NoxMobileArt.mobile ? "low-power" : "high-performance", banner: false,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     render: { roundPixels: false, pixelArt: false },
-    loader: { imageLoadType: "HTMLImageElement" },
+    loader: { imageLoadType: "HTMLImageElement", maxParallelDownloads: NoxMobileArt.mobile ? 4 : 32 },
     input: { keyboard: false, mouse: false, touch: false, gamepad: false },
     // Render on the display clock. The fixed 120 Hz simulation above owns gameplay time.
-    fps: { target: 120, limit: 0, smoothStep: false },
+    fps: { target: NoxMobileArt.mobile ? 60 : 120, limit: NoxMobileArt.mobile ? 60 : 0, smoothStep: false },
     scene: GardenScene,
   });
   // Test hooks exist only when explicitly requested, never on the public page.

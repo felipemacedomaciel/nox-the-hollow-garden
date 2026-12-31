@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node tools/serve.cjs",
     "mobile": "node tools/serve.cjs --lan",
-    "test": "node --test tests/model.test.cjs tests/mission.test.cjs tests/server.test.cjs tests/audio.test.cjs tests/audio-v2.test.cjs tests/audio-polish.test.cjs tests/art.test.cjs tests/blood.test.cjs tests/lagoon.test.cjs tests/tower.test.cjs tests/crab.test.cjs tests/abyss.test.cjs tests/combat-v2.test.cjs tests/audit.test.cjs tests/abilities.test.cjs tests/gamepad.test.cjs tests/playtest.test.cjs tests/save.test.cjs",
+    "test": "node --test tests/model.test.cjs tests/mission.test.cjs tests/server.test.cjs tests/audio.test.cjs tests/audio-v2.test.cjs tests/audio-polish.test.cjs tests/art.test.cjs tests/blood.test.cjs tests/lagoon.test.cjs tests/tower.test.cjs tests/crab.test.cjs tests/abyss.test.cjs tests/combat-v2.test.cjs tests/audit.test.cjs tests/abilities.test.cjs tests/gamepad.test.cjs tests/playtest.test.cjs tests/save.test.cjs tests/mobile-art.test.cjs",
     "test:browser": "playwright test",
     "check": "node tools/check.cjs",
     "build:beta": "node tools/build-beta.cjs",

@@ -18,7 +18,7 @@
     scene.bossVisualAction = null;
     scene.bossVisualStart = scene.bossVisualTime = 0;
     return scene.add.image(0, 0, manifest.sequences.idle.frames[0].key)
-      .setOrigin(manifest.origin.x, manifest.origin.y).setScale(0.36).setDepth(20);
+      .setOrigin(manifest.origin.x, manifest.origin.y).setScale(0.36*root.NoxMobileArt.factor(manifest.sequences.idle.frames[0].key)).setDepth(20);
   }
 
   function update(scene, state, reduced) {

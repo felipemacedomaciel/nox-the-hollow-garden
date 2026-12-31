@@ -1,6 +1,6 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),http=require("node:http"),assert=require("node:assert/strict");
-const {chromium}=require("playwright");
+const {chromium,webkit,devices}=require("playwright");
 const {use}=require("../playwright.config.cjs");
 const Save=require("../src/game/save.js"),M=require("../src/game/model.js"),{KEY}=Save;
 const root=fs.realpathSync(path.resolve(__dirname,"../_site"));
@@ -57,7 +57,12 @@ const server=http.createServer((req,res)=>{
     await context.close();
     const mobile=await browser.newContext({viewport:{width:844,height:390},deviceScaleFactor:1,isMobile:true,hasTouch:true});
     const m=await mobile.newPage();m.on("pageerror",e=>issues.push(e.message));m.on("request",watch);m.on("response",r=>{if(r.status()>=400)issues.push(r.status()+" "+r.url());});
+    const mobileAssets=new Set();m.on("request",req=>{const url=new URL(req.url());if(url.pathname.endsWith(".png")&&url.pathname.startsWith(prefix))mobileAssets.add(decodeURIComponent(url.pathname.slice(prefix.length)));});
     await m.goto(base+"?mobile=1");await m.locator("#play:enabled").waitFor({timeout:90000});
+    assert.equal(await m.evaluate(()=>NoxMobileArt.compact),true);
+    const estimate=[...mobileAssets].reduce((sum,rel)=>{const data=fs.readFileSync(path.join(root,rel));return sum+data.readUInt32BE(16)*data.readUInt32BE(20)*4;},0)/1048576;
+    console.log("Arte RGBA solicitada em mobile: "+estimate.toFixed(1)+" MiB; "+[...mobileAssets].filter(rel=>rel.startsWith("mobile-art/")).length+" imagens compactas.");
+    assert.ok(estimate<220,"Orçamento RGBA mobile excedido");
     assert.equal(await m.locator("#play-label").textContent(),"Novo jogo");
     await m.locator("#play").tap();await m.locator("#tutorial-start").tap();await m.locator("#opening-skip").tap();
     await m.locator("#touch-controls").waitFor();await m.locator("#pause").tap();await m.locator("#pause-options").waitFor();
@@ -72,6 +77,28 @@ const server=http.createServer((req,res)=>{
     await q.goto(base);await q.locator("#play:enabled").waitFor({timeout:90000});await q.locator("#menu-options").click();await q.locator("#options-revisit").click();await q.locator("#travel-chapter").selectOption("4");assert.equal(await q.locator("#travel-room option").count(),13);
     await q.locator("#travel-room").selectOption("12");await q.locator("#travel-form button[type=submit]").click();await q.locator("#overlay").waitFor({state:"hidden"});assert.equal(await q.locator("#nox-portrait-img").getAttribute("data-stage"),"stage3");assert.deepEqual(await q.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY),record);
     await finished.close();
+    if(process.env.NOX_WEBKIT==="1"){
+      const safari=await webkit.launch({headless:true});
+      try{
+        const ctx=await safari.newContext({...devices["iPhone 13"],viewport:{width:390,height:844}});
+        const apple=await ctx.newPage();
+        apple.on("pageerror",e=>issues.push("WebKit: "+e.message));apple.on("request",watch);
+        apple.on("response",r=>{if(r.status()>=400)issues.push("WebKit: "+r.status()+" "+r.url());});
+        const art=new Set();apple.on("request",req=>{if(req.url().includes("/mobile-art/"))art.add(req.url());});
+        // Start from the actual public URL without a mobile query. Rotate after load.
+        await apple.goto(base);await apple.locator("#play:enabled").waitFor({timeout:120000});
+        assert.equal(await apple.evaluate(()=>NoxMobileArt.compact),true);
+        assert.equal(await apple.locator("#mode-mobile").getAttribute("aria-pressed"),"true");
+        assert.ok(art.size>400,"WebKit não selecionou as imagens compactas");
+        await apple.setViewportSize({width:844,height:390});
+        await apple.locator("#play").tap();await apple.locator("#tutorial-start").tap();await apple.locator("#opening-skip").tap();
+        await apple.locator("#touch-controls").waitFor({timeout:30000});
+        await apple.locator("#pause").tap();await apple.locator("#pause-options").waitFor();
+        await apple.screenshot({path:"artifacts/beta-pages-webkit.png"});
+        console.log("WebKit iPhone 13: URL padrão, menu, rotação, abertura, comandos touch e pausa OK.");
+        await ctx.close();
+      }finally{await safari.close();}
+    }
     assert.deepEqual(issues,[]);console.log("Beta estática em subpasta: desktop, áudio/ajustes, mobile, save independente, continue, links e bloqueio de atalhos de desenvolvimento: OK.");
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>{server.closeAllConnections();server.close();});

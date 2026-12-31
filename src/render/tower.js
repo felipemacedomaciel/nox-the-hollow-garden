@@ -186,7 +186,8 @@ for(const [name,file] of Object.entries(ASSETS))scene.load.image(key(name),ASSET
     return m;
   }
   function build(scene,a,r,room){
-    a.tiles.forEach(t=>t.destroy());a.tiles=[];a.background=[];a.platformImages.clear();a.mechanisms.clear();a.weight=null;a.hints=[];a.guardian=null;a.door=null;a.mobImages=[];a.mobChains=[];a.mobParts=[];a.refills=[];a.objectives=[];a.shotImages=[];a.shardPrevious=new Map();a.shardImpacts=[];a.shardImpactImages=[];a.crabArt=r.crab?root.NoxCrabArt.create(scene,a,r.crab):null;
+    const stale=root.NoxMobileArt.compact?new Set(a.tiles.map(t=>t.texture?.key).filter(k=>k&&/^tower-v1-(bg|stone)-/.test(k))):[];
+    a.tiles.forEach(t=>t.destroy());for(const k of stale)scene.textures.remove(k);a.tiles=[];a.background=[];a.platformImages.clear();a.mechanisms.clear();a.weight=null;a.hints=[];a.guardian=null;a.door=null;a.mobImages=[];a.mobChains=[];a.mobParts=[];a.refills=[];a.objectives=[];a.shotImages=[];a.shardPrevious=new Map();a.shardImpacts=[];a.shardImpactImages=[];a.crabArt=r.crab?root.NoxCrabArt.create(scene,a,r.crab):null;
     const art=Object.fromEntries(['link','bellSmall','bellLarge'].map(n=>[n,source(scene,n)]));
     art.illustrated=root.NoxBackdrop?.source(scene,'tower');
     // One overscanned painting moves slowly with the climb; no ghosted windows or repeated seams.
@@ -203,7 +204,7 @@ for(const [name,file] of Object.entries(ASSETS))scene.load.image(key(name),ASSET
       const guard=e.kind==='guardiao-desmontado',v2=scene.cache.json.get('tower-v2-manifest').characters[e.kind];
       const frame=guard?'idle':v2?Object.values(v2)[0][0]:Object.values(NEW_MOBS[e.kind])[0][0];
       const img=scene.add.image(0,0,guard?guardianKey('idle',1):v2?v2Key(frame):mobKey(e.kind,frame)).setDepth(23);
-      if(guard){img.setOrigin(.5,460/512).setScale(.2);if(!a.guardian)a.guardian=img;}
+      if(guard){img.setOrigin(.5,460/512).setScale(.2*root.NoxMobileArt.factor(img.texture.key));if(!a.guardian)a.guardian=img;}
       scene.worldLayer.add(img);a.tiles.push(img);a.mobImages.push(img);
       const chain=[];if(e.kind==='chain-weaver'){for(let j=0;j<10;j++){const link=scene.add.image(0,0,'tower-effect-chain-link').setDepth(21).setVisible(false);scene.worldLayer.add(link);a.tiles.push(link);chain.push(link);}}a.mobChains.push(chain);
       const parts={};
@@ -286,7 +287,7 @@ for(const [name,file] of Object.entries(ASSETS))scene.load.image(key(name),ASSET
     const scale=ghost?.28:mimic?(state==='disguise'?.43:.30):knight?.25:(fh<350?.44:.23);
     const ox=(x1+x2)/2/f.size+(knight?fw*.13/f.size:0);
     const flip=e.facing>0; 
-    img.setTexture(v2Key(f)).setOrigin(flip?1-ox:ox,y2/f.size).setScale(scale).setPosition(e.x,e.y).setFlipX(flip).setTint(ghost?0xd4c8dc:knight?0xe4d6d6:0xeadce5).setAlpha(alive?1:Math.max(0,1-e.deathTime/.9)).setVisible(visible);
+    img.setTexture(v2Key(f)).setOrigin(flip?1-ox:ox,y2/f.size).setScale(scale*root.NoxMobileArt.factor(img.texture.key)).setPosition(e.x,e.y).setFlipX(flip).setTint(ghost?0xd4c8dc:knight?0xe4d6d6:0xeadce5).setAlpha(alive?1:Math.max(0,1-e.deathTime/.9)).setVisible(visible);
     if(!alive||!visible)return;
     if(carrasco){
       const top=80,cx=e.x,tip=e.y-h+3;
@@ -333,7 +334,7 @@ for(const [name,file] of Object.entries(ASSETS))scene.load.image(key(name),ASSET
         const name=e.action==='patrol'?'walk':e.action,seq=GUARDIAN[name]||GUARDIAN.idle;
         const frame=name==='down'?1:['walk','idle'].includes(name)?Math.floor(e.age*seq[1])%seq[0]+1:Math.min(seq[0],Math.floor(e.age*seq[1])+1);
         const visible=e.y>=a.cam-100&&e.y<=a.cam+H+140&&(e.action!=='death'||e.deathTime<.5);
-        img.setTexture(guardianKey(name,frame)).setPosition(e.x,e.y).setFlipX(e.facing<0).setTint(0xe4d6d8).setVisible(visible);
+        img.setTexture(guardianKey(name,frame)).setScale(.2*root.NoxMobileArt.factor(img.texture.key)).setPosition(e.x,e.y).setFlipX(e.facing<0).setTint(0xe4d6d8).setVisible(visible);
         if(visible&&e.hp>0){
           for(let j=0;j<e.hp;j++){mark.fillStyle(0xc4a3c2,.95);mark.fillCircle(e.x+(j-(e.hp-1)/2)*10,e.y-106,3);}
           if(e.echoGuard)root.NoxCombatFX.echoGuard?.(mark,e.x,e.y-h/2,hw*2+22,h+14,q.time,reduced);else if(T.mobOpen(e))root.NoxArena.openingRing(mark,e.x,e.y-h,hw*2,16);else if(!['disguise','intro','transform','down','dismantle','rebuild','remount'].includes(e.action))root.NoxCombatFX.closed(mark,e.x,e.y-h,Math.max(40,hw*1.4),24);

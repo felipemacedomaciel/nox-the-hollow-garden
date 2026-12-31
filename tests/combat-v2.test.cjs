@@ -51,7 +51,7 @@ test("twelve simple original-style interactive sprites are transparent PNGs",()=
 test("V3 and V4 archives remain; refined V3 loads while approved dash and original blood frames remain",()=>{
  const root=path.resolve(__dirname,"..");
  for(const [folder,names] of [["assets/habilidades/combate-v4",["open","closed","aura","arrow","slash","wave","impact","water-shot","spore-shot","dagger-shot"]],["assets/cenarios/mecanismos-v4",["bulb-closed","bulb-open","crystal","checkpoint","crate","plate","reservoir","receiver","bubble","valve","target","ribbon"]],["assets/habilidades/combate-v2",["dash"]]]){for(const n of names){const b=fs.readFileSync(path.join(root,folder,n+".png"));assert.equal(b.toString("ascii",1,4),"PNG");assert.equal(b[25],6);}}
- const combat=fs.readFileSync(path.join(root,"src/render/combat.js"),"utf8"),blood=fs.readFileSync(path.join(root,"src/render/blood.js"),"utf8");assert.ok(combat.includes('name==="dash"?"2":"3"'));assert.ok(blood.includes("setScale(0.32)"));assert.ok(!blood.includes("blood-projectile-cartoon"));
+ const combat=fs.readFileSync(path.join(root,"src/render/combat.js"),"utf8"),blood=fs.readFileSync(path.join(root,"src/render/blood.js"),"utf8");assert.ok(combat.includes('name==="dash"?"2":"3"'));assert.ok(blood.includes("setScale(0.32*root.NoxMobileArt.factor(seq.frames[frame].key))"));assert.ok(!blood.includes("blood-projectile-cartoon"));
 });
 
 test("sentinel armor breaking in the air preserves landing and exposes on ground (core and body)",()=>{

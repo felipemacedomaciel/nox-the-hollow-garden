@@ -1,5 +1,5 @@
 "use strict";
-const fs=require("node:fs"), path=require("node:path"), crypto=require("node:crypto");
+const fs=require("node:fs"), path=require("node:path"), crypto=require("node:crypto"), {spawnSync}=require("node:child_process");
 const root=fs.realpathSync(path.resolve(__dirname,".."));
 const target=path.resolve(root,"_site");
 const marker=".nox-beta-build.json";
@@ -24,15 +24,22 @@ function copy(rel){
 function write(rel,text){fs.writeFileSync(path.join(staging,rel),text);count++;bytes+=Buffer.byteLength(text);}
 try{
   for(const dir of ["assets","src","styles","vendor"])copy(dir);
+  const compact=spawnSync(process.env.NOX_PYTHON || (process.platform==="win32"?"python":"python3"), [path.join(root,"tools/build-mobile-art.py"),staging], {stdio:"inherit"});
+  if(compact.error||compact.status!==0)throw Error("Falha ao gerar arte mobile (Python 3 + Pillow necessários).");
+  function tally(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())tally(file);else if(entry.isFile()){count++;bytes+=fs.statSync(file).size;}}}
+  tally(path.join(staging,"mobile-art"));count++;bytes+=fs.statSync(path.join(staging,"src/mobile-art-map.js")).size;
+  const assetRevision=crypto.createHash("sha256").update(fs.readFileSync(path.join(staging,"src/mobile-art-map.js"))).update(fs.readFileSync(path.join(staging,"src/main.js"))).digest("hex").slice(0,12);
   const index=fs.readFileSync(path.join(root,"index.html"),"utf8");
   if(!index.includes('name="nox-build" content="development"'))throw Error("Marcador de desenvolvimento ausente.");
   const html=index.replace('name="nox-build" content="development"','name="nox-build" content="beta"')
+    .replace('<script src="src/mobile-art.js" defer></script>','<script src="src/mobile-art-map.js" defer></script>\n  <script src="src/mobile-art.js" defer></script>')
     .replace(/\s*<script src="src\/watch-campaign\.js" defer><\/script>/,"")
-    .replace(/Demo 0\.4\.0/i,"Beta "+version).replace("> DEMO <span","> BETA <span");
+    .replace(/Demo 0\.4\.0/i,"Beta "+version).replace("> DEMO <span","> BETA <span")
+    .replace(/src="(src\/[^"]+\.js)"/g,(_m,rel)=>'src="'+rel+'?v='+assetRevision+'"');
   write("index.html",html);write(".nojekyll","");
   // Every literal stylesheet, script and image preload in the entry point must exist.
   for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g)){
-    const rel=match[1];if(rel.startsWith("http")||rel==="."||rel==="./"||rel.startsWith("#"))continue;
+    const rel=match[1].split("?")[0];if(rel.startsWith("http")||rel==="."||rel==="./"||rel.startsWith("#"))continue;
     if(!fs.existsSync(path.join(staging,rel)))throw Error("Referência ausente na beta: "+rel);
   }
   // Preserve runtime manifests and original source assets; only explicit archives/debug are excluded.

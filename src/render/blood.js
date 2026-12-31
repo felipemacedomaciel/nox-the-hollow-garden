@@ -13,7 +13,7 @@
     scene.bloodManifest = scene.cache.json.get("blood-manifest");
     const prop = scene.bloodManifest.props.full;
     scene.chalice = scene.add.image(0, 0, prop.key).setOrigin(prop.origin.x, prop.origin.y)
-      .setScale(0.25).setDepth(21).setVisible(false);
+      .setScale(0.25*root.NoxMobileArt.factor(prop.key)).setDepth(21).setVisible(false);
     scene.bloodGraphics = scene.add.graphics().setDepth(19);
     scene.rewardBars = scene.add.graphics().setDepth(46);
     scene.bloodImages = [];
@@ -28,7 +28,7 @@
     const stage=p.doubleJumpUnlocked?3:p.parryUnlocked?2:0;
     scene.nox.setTexture(stage?`nox-stage${stage}-spit-${frame+1}`:seq.frames[frame].key).setPosition(p.x, p.y)
       .setOrigin(p.spitFacing > 0 ? seq.origin.x : 1 - seq.origin.x, seq.origin.y)
-      .setFlipX(p.spitFacing < 0).setRotation(0).clearTint()
+      .setFlipX(p.spitFacing < 0).setScale(.34*root.NoxMobileArt.factor(scene.nox.texture.key)).setRotation(0).clearTint()
       .setAlpha(p.invulnerable > 0 && Math.floor(p.invulnerable * 16) % 2 === 0 ? 0.4 : 1);
     return true;
   }
@@ -41,7 +41,7 @@
       if (q.stage === "claimed") scene.exitDoor.setVisible(true).setTexture("journey-door-open");
       const prop = scene.bloodManifest.props[q.stage === "claimed" ? "empty" : "full"];
       const rise = absorbing ? Math.min(1, q.time / 0.6) * 40 : 0;
-      scene.chalice.setTexture(prop.key).setPosition(q.x, q.y - rise);
+      scene.chalice.setTexture(prop.key).setScale(.25*root.NoxMobileArt.factor(prop.key)).setPosition(q.x, q.y - rise);
       const pulse = reduced ? 0.7 : 0.65 + Math.sin(state.time * 4) * 0.15;
       if (q.stage !== "claimed") {
         g.fillStyle(0x9c274e, 0.12 * pulse); g.fillEllipse(q.x, q.y - 18 - rise, 104, 80);
@@ -82,7 +82,7 @@
       const age = shot.impact > 0 ? shot.impact : shot.age;
       const frame = reduced ? 0 : Math.min(seq.frames.length - 1,
         seq.repeat === -1 ? Math.floor(age * seq.fps) % seq.frames.length : Math.floor(age * seq.fps));
-      image.setTexture(seq.frames[frame].key).setPosition(shot.x, shot.y).setScale(0.32)
+      image.setTexture(seq.frames[frame].key).setPosition(shot.x, shot.y).setScale(0.32*root.NoxMobileArt.factor(seq.frames[frame].key))
         .setOrigin(shot.facing > 0 ? seq.origin.x : 1 - seq.origin.x, seq.origin.y).setFlipX(shot.facing < 0).setRotation(0);
     });
     // The simulation retains full precision; only the HUD displays whole percent.

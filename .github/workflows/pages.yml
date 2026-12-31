@@ -32,9 +32,15 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install Pillow==11.3.0
       - run: npm run build:beta
       - run: npm run test:beta
+        env:
+          NOX_WEBKIT: "1"
       - name: Guardar diagnóstico em caso de falha
         if: failure()
         uses: actions/upload-artifact@v4
@@ -124,6 +130,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install Pillow==11.3.0
       - run: npm run build:beta
       - uses: actions/upload-pages-artifact@v3
         with:

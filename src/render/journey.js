@@ -267,7 +267,7 @@
       // Transparent margins do not participate in collision. Feet are aligned
       // independently for the walking creature and the airborne mariposa.
       image.setTexture(texture(e.kind), frame).setPosition(e.x, e.y + (e.kind === "mariposa" ? 3 : 0))
-        .setOrigin(0.5, 0.94).setScale(def.scale)
+        .setOrigin(0.5, 0.94).setScale(def.scale*root.NoxMobileArt.factor(texture(e.kind)))
         .setFlipX(e.facing > 0).setAlpha(alpha).setVisible(alpha > 0);
       if (dead) return;
       const headY = e.y - def.head;
@@ -305,7 +305,7 @@
       const im=scene.shotImages[i];
       im.setPosition(q.x,q.y);
       if(q.impact){
-        im.setTexture(key,dagger?Math.floor(q.age*12)%4:2+Math.min(1,Math.floor(q.impact*10))).setScale(.19)
+        im.setTexture(key,dagger?Math.floor(q.age*12)%4:2+Math.min(1,Math.floor(q.impact*10))).setScale(.19*root.NoxMobileArt.factor(key))
           .setRotation(0).setFlipX(q.vx>0).setAlpha(Math.max(0,1-q.impact*4)).clearTint();
       }else{
         const pulse=1+.045*Math.sin(q.age*20);
