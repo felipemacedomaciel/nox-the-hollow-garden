@@ -321,7 +321,7 @@ test("campanha inteira e cálice podem ser vencidos só com comandos, sem editar
   assert.equal(s.reward?.stage, "claimed", JSON.stringify({ room: s.room, hp: s.player.hp }));
   assert.equal(s.player.bloodUnlocked, true);
   assert.equal(rooms.size, M.ROOMS.length);
-  assert.equal(s.kills, 11);
+  assert.equal(s.kills, 15);
   assert.equal(s.stomps, 8);
   assert.ok(s.player.hp > 0);
   assert.equal(s.checkpoint, true);
@@ -579,4 +579,20 @@ test("broto aceita as duas bordas do pisão e rejeita o espaço ao lado", () => 
     assert.equal(e.hp, touches ? 1 : 2);
     assert.equal(s.player.vy < 0, touches);
   }
+});
+
+test("As duas salas pré-Jardineiro têm encontros distintos e a saída espera os três inimigos", () => {
+  for(const [room,kinds] of [[M.CHECKPOINT_ROOM-2,["broto","fungo","mariposa"]],[M.CHECKPOINT_ROOM-1,["fungo","larva","mariposa"]]]){
+    const s=M.teleport(1,room);M.start(s);
+    assert.deepEqual(s.enemies.map(e=>e.kind),kinds);
+    assert.equal(s.player.bloodUnlocked,false);
+    assert.equal(M.exitOpen(s),false);
+    s.enemies[0].hp=0;s.enemies[1].hp=0;
+    assert.equal(M.exitOpen(s),false,"último inimigo ainda bloqueia a porta");
+    s.enemies[2].hp=0;
+    assert.equal(M.exitOpen(s),true);
+  }
+  assert.equal(M.ROOMS[0].enemies.length,1);
+  assert.equal(M.ROOMS[1].enemies.length,1);
+  assert.equal(M.ROOMS[M.CHECKPOINT_ROOM].enemies.length,0);
 });

@@ -145,6 +145,12 @@
             <section class="options-section" aria-label="Tela e controle"><h3>Tela e controle</h3>
               <div id="options-mode-slot"></div>
               <button id="pause-fullscreen" class="menu-secondary" type="button">Tela cheia <span>F</span></button>
+              <section id="touch-preferences" class="touch-preferences" aria-label="Aparência dos controles de toque" hidden>
+                <h4>Botões na tela</h4>
+                <label for="touch-size"><span>Tamanho visual</span><input type="range" id="touch-size" min="55" max="90" step="5" value="70"><output id="touch-size-label" for="touch-size">70%</output></label>
+                <label for="touch-opacity"><span>Opacidade</span><input type="range" id="touch-opacity" min="15" max="75" step="5" value="35"><output id="touch-opacity-label" for="touch-opacity">35%</output></label>
+                <p>A área de toque continua grande, mesmo com ícones menores.</p>
+              </section>
               <button id="options-reduced" class="menu-secondary" type="button" aria-pressed="false">Reduzir efeitos <span>Desativado</span></button>
               <p class="options-note">Escolha seu controle e ajuste os efeitos sem alterar a dificuldade do jogo.</p>
               <button id="options-revisit" class="menu-secondary revisit-option" type="button" hidden>Revisitar salas <span>Jornada concluída</span></button>

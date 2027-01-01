@@ -48,3 +48,39 @@ test("Full campaign through the touch command path, without keyboard or teleport
    }}for(let i=0;i<buttons.length;i++)dispatch(i,false);return {initial,mode:t.state.mode,steps,rooms:visited.size,reunion:t.state.abyss?.ending?.done,hp:t.state.player.hp,chapter:t.state.abyss?4:t.state.tower?3:t.state.lagoon?2:1,room:(t.state.abyss||t.state.tower||t.state.lagoon||t.state).room};
  },replay);console.log("Mobile campaign",result);expect(result).toMatchObject({mode:"won",rooms:61,reunion:true});expect(errors).toEqual([]);await context.close();
 });
+
+test("Touch overlay keeps generous edge targets with sparse art, all powers and persisted preferences",async({browser})=>{
+ const context=await browser.newContext(phone),page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
+ await startPreview(page,"/?abyss=3&mobile=1&test=1");
+ const all=page.locator("#touch-controls button:not([hidden])");await expect(all).toHaveCount(7);
+ const geometry=()=>page.evaluate(()=>[...document.querySelectorAll("#touch-controls button:not([hidden])")].map(b=>{
+   const r=b.getBoundingClientRect(),ring=getComputedStyle(b,"::before"),style=getComputedStyle(b);
+   return {w:r.width,h:r.height,x:r.x,y:r.y,canvas:bg(style.backgroundColor),inset:ring.left.endsWith("%")?parseFloat(ring.left)/100:parseFloat(ring.left)/r.width,opacity:Number(ring.opacity),action:style.touchAction};
+   function bg(c){return c==="transparent"||c==="rgba(0, 0, 0, 0)";}
+ }));
+ for(const [width,height] of [[844,390],[844,320]]){
+   await page.setViewportSize({width,height});await page.waitForTimeout(100);
+   const allRects=await geometry();expect(allRects).toHaveLength(7);
+   for(const b of allRects){expect(b.w).toBeGreaterThanOrEqual(59);expect(b.h).toBeGreaterThanOrEqual(59);expect(b.x).toBeGreaterThanOrEqual(0);expect(b.y).toBeGreaterThanOrEqual(0);expect(b.x+b.w).toBeLessThanOrEqual(width+1);expect(b.y+b.h).toBeLessThanOrEqual(height+1);expect(b.canvas).toBe(true);expect(b.inset).toBeCloseTo(.15,1);expect(b.opacity).toBeCloseTo(.35);expect(b.action).toBe("none");}
+ }
+ await page.setViewportSize({width:844,height:390});
+ const cdp=await context.newCDPSession(page);await page.evaluate(()=>window.__NOX_TEST__.game.loop.sleep());
+ const right=await touchAt(page,".touch-right",1),left=await touchAt(page,".touch-left",1),jump=await touchAt(page,".touch-jump",2);
+ const b=await page.locator(".touch-right").boundingBox();right.x+=b.width*.42; // outside the 70% painted circle, inside the original touch circle
+ await pointers(cdp,"touchStart",[right,jump]);
+ await expect(page.locator(".touch-right")).toHaveClass(/held/);await expect(page.locator(".touch-jump")).toHaveClass(/held/);
+ await page.evaluate(()=>window.__NOX_TEST__.advanceKeyboard(12));
+ await pointers(cdp,"touchMove",[left,jump]);
+ await expect(page.locator(".touch-left")).toHaveClass(/held/);await expect(page.locator(".touch-right")).not.toHaveClass(/held/);
+ // Rotation must not leave a stuck movement button.
+ await page.setViewportSize({width:390,height:844});await expect(page.locator(".touch-left")).not.toHaveClass(/held/);
+ await pointers(cdp,"touchCancel",[]);await page.setViewportSize({width:844,height:390});
+ await page.evaluate(()=>window.__NOX_TEST__.game.loop.wake());await page.locator("#pause").tap();await page.locator("#pause-options").tap();
+ await page.locator("#touch-size").fill("85");await page.locator("#touch-opacity").fill("55");
+ await expect(page.locator("#touch-size-label")).toHaveText("85%");await expect(page.locator("#touch-opacity-label")).toHaveText("55%");
+ await page.locator("#options-close").tap();await page.locator("#play").tap();await expect(all).toHaveCount(7);await page.waitForTimeout(150);
+ const adjusted=await geometry();expect(adjusted[0].inset).toBeCloseTo(.075,2);expect(adjusted[0].opacity).toBeCloseTo(.55);
+ await page.reload();await expect(page.locator("#play")).toBeEnabled({timeout:45000});await page.locator("#play").tap();await expect(all).toHaveCount(7);await page.waitForTimeout(150);
+ const saved=await geometry();expect(saved[0].inset).toBeCloseTo(.075,2);expect(saved[0].opacity).toBeCloseTo(.55);expect(saved[0].w).toBeCloseTo(adjusted[0].w);expect(errors).toEqual([]);
+ await context.close();
+});

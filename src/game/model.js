@@ -28,8 +28,8 @@
     { name: "Contrapeso das raízes", corruption: 0.63, puzzle: "counterweight", enemies: [] },
     { name: "Pátio do Carcereiro", corruption: 0.75, enemies: [["carcereiro", 880, 660]] },
     { name: "Coração do viveiro", corruption: 0.87, puzzle: "resonance", pulseDuration: 22, enemies: [["fungo", 720, 660], ["mariposa", 1080, 492]] },
-    { name: "Corredor das raízes", corruption: 0.9, enemies: [["broto", 760, 660]] },
-    { name: "Átrio dos esporos", corruption: 0.92, enemies: [["mariposa", 1030, 492]] },
+    { name: "Corredor das raízes", corruption: 0.9, enemies: [["broto", 620, 660], ["fungo", 975, 660], ["mariposa", 1150, 492]] },
+    { name: "Átrio dos esporos", corruption: 0.92, enemies: [["fungo", 520, 660], ["larva", 800, 660], ["mariposa", 1100, 492]] },
     { name: "Última luz", corruption: 0.94, enemies: [] },
     { name: "Estufa das raízes", corruption: 1, enemies: [] },
   ]);

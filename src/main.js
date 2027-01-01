@@ -51,6 +51,22 @@
   const watchLocal=runtime.value("watch")==="1";
   const touchPanel=$("touch-controls"),modeButtons=[$("mode-desktop"),$("mode-mobile")];
   let mobileMode=false;
+  // Preferences change only the painted controls, never their touch targets.
+  for(const [name,min,max,dflt,apply] of [
+    ["size",55,90,70,value=>{
+      touchPanel.style.setProperty("--touch-art-inset",((100-value)/2)+"%");
+      touchPanel.style.setProperty("--touch-art-size",String(value/100));
+    }],
+    ["opacity",15,75,35,value=>touchPanel.style.setProperty("--touch-art-opacity",String(value/100))]
+  ]){
+    const slider=$("touch-"+name),label=$("touch-"+name+"-label"),key="nox.touch."+name;
+    let value=dflt;try{const raw=localStorage.getItem(key);if(raw!==null&&Number.isFinite(Number(raw)))value=Number(raw);}catch{}
+    function update(raw,save=false){
+      value=Math.max(min,Math.min(max,Math.round((Number(raw)||dflt)/5)*5));slider.value=String(value);label.textContent=value+"%";apply(value);
+      if(save)try{localStorage.setItem(key,String(value));}catch{}
+    }
+    update(value);slider.addEventListener("input",()=>update(slider.value,true));
+  }
   const touch=NoxTouch.create(touchPanel,(action,pressed)=>{
     if(state.mode!=="playing"||opening?.active)return;
     if(action==="jump"){
@@ -73,6 +89,7 @@
   }
   function setInputMode(useTouch){
     mobileMode=!!useTouch;clearInput();document.body.classList.toggle("mobile-selected",mobileMode);
+    $("touch-preferences").hidden=!mobileMode;
     modeButtons[0].setAttribute("aria-pressed",String(!mobileMode));modeButtons[1].setAttribute("aria-pressed",String(mobileMode));
     $("game").setAttribute("aria-label",mobileMode?"Jogo. Use os botões de toque na tela.":"Jogo. A e D ou setas para andar, espaço para pular, Shift para dash, S ou seta para baixo para descer de plataformas, X para cuspir sangue após obter o cálice.");
     $("opening-next").textContent=mobileMode?"Continuar":padConnected?"Continuar · A / ×":"Continuar · Enter / Espaço";
@@ -252,7 +269,7 @@
     else toggleSound();
   }
   const optionsDialog=$("options-dialog");let optionsReturnFocus=null;
-  function optionsChoices(){return [state.mode==="title"?$("menu-audio"):$("pause-audio"),$("master-volume"),$("music-volume"),$("effects-volume"),...modeButtons,$("pause-fullscreen"),$("options-reduced"),$("options-revisit"),$("options-close")].filter(e=>!e.hidden&&!e.disabled);}
+  function optionsChoices(){return [state.mode==="title"?$("menu-audio"):$("pause-audio"),$("master-volume"),$("music-volume"),$("effects-volume"),...modeButtons,$("pause-fullscreen"),...(mobileMode?[$("touch-size"),$("touch-opacity")]:[]),$("options-reduced"),$("options-revisit"),$("options-close")].filter(e=>!e.hidden&&!e.disabled);}
   function optionsMove(direction){const list=optionsChoices(),at=list.indexOf(document.activeElement);list[at<0?0:(at+direction+list.length)%list.length]?.focus({preventScroll:true});}
   function showOptions(){
     if(!ready||optionsDialog.open||!["title","paused"].includes(state.mode))return;
@@ -566,6 +583,8 @@
   $("play").addEventListener("click", begin);
   modeButtons[0].addEventListener("click",()=>setInputMode(false));
   modeButtons[1].addEventListener("click",()=>setInputMode(true));
+  const touchOrientation=matchMedia("(orientation: landscape)");
+  touchOrientation.addEventListener?.("change",()=>{if(mobileMode)clearInput();});
   const inputQuery=new URLSearchParams(location.search).get("mobile");
   const autoMobile=matchMedia("(pointer: coarse)").matches||(navigator.maxTouchPoints>0&&innerWidth<=1024);
   setInputMode(inputQuery==="1"||(!watchLocal&&inputQuery!=="0"&&autoMobile));

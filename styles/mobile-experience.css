@@ -95,3 +95,46 @@ body.mobile-selected .fullscreen-suggestion:disabled{opacity:.75;cursor:default}
  body.mobile-selected .opening-caption{bottom:23%}
  body.mobile-selected .opening-actions{bottom:11%}
 }
+
+/* Mobile V2: hit targets keep their generous original dimensions. Only the
+   painted ring, icon and label shrink. No opaque disc hiding enemies. */
+body.mobile-selected .touch-controls{
+  --touch-art-inset:15%;--touch-art-size:.7;--touch-art-opacity:.35;
+}
+body.mobile-selected .touch-controls button,
+body.mobile-selected .touch-controls button.held{
+  position:relative;isolation:isolate;
+  background:transparent!important;border:0!important;box-shadow:none!important;opacity:1;
+  font-size:calc(clamp(32px,8.4vmin,48px)*var(--touch-art-size));
+  text-shadow:0 1px 3px #03080c;
+}
+body.mobile-selected .touch-controls button::before{
+  content:"";position:absolute;inset:var(--touch-art-inset);border-radius:50%;
+  pointer-events:none;z-index:-1;
+  border:1.5px solid currentColor;background:rgba(9,15,18,.12);
+  opacity:var(--touch-art-opacity);transition:opacity .1s,background .1s;
+}
+body.mobile-selected .touch-controls button>span,
+body.mobile-selected .touch-controls button>small{
+  opacity:calc(.45 + .55 * var(--touch-art-opacity));pointer-events:none;
+}
+body.mobile-selected .touch-controls button small{
+  font-size:calc(clamp(10px,2.8vmin,13px)*var(--touch-art-size));letter-spacing:.025em;
+}
+body.mobile-selected .touch-controls button.held::before{
+  opacity:.95;background:rgba(44,61,57,.56);
+  box-shadow:0 0 8px #a6c4ad38;
+}
+body.mobile-selected .touch-controls button.held>span,
+body.mobile-selected .touch-controls button.held>small{opacity:1}
+body.mobile-selected .touch-movement,body.mobile-selected .touch-actions{gap:clamp(5px,1.5dvh,9px)}
+body.mobile-selected .game-frame{
+  --safe-l:max(10px,calc(env(safe-area-inset-left,0px) + 5px));
+  --safe-r:max(10px,calc(env(safe-area-inset-right,0px) + 5px));
+}
+.touch-preferences{border-top:1px solid #8d9f8e38;padding-top:8px;margin-top:9px}
+.touch-preferences h4{font:15px/1.4 Georgia,serif;font-weight:400;margin:0 0 5px;color:#e4e0cf}
+.touch-preferences label{display:grid;grid-template-columns:85px minmax(40px,1fr) 36px;gap:8px;align-items:center;min-height:34px;font:12px/1.3 Georgia,serif;color:#d0d8cb}
+.touch-preferences input{width:100%;min-width:0;accent-color:#9eb39b}
+.touch-preferences output{text-align:right;font:11px Arial,sans-serif}
+.touch-preferences p{font:11px/1.4 Georgia,serif;color:#9fb39f;margin:4px 0 8px}

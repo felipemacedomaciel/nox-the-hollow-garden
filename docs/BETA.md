@@ -62,3 +62,9 @@ O Safari no iPhone reiniciava a página durante o carregamento e acabava mostran
 - O quadro de jogo usa toda a área disponível, com proporção original preservada e margens laterais para controles em telas ultralargas. Botões maiores, áreas seguras do entalhe e parte inferior, e proteção contra zoom por toques rápidos durante o jogo. Menus mantêm rolagem e sliders.
 - A instalação não apaga o progresso da aba normal. Dependendo do navegador/sistema, o armazenamento do app da Tela de Início pode ser independente; teste o botão Continuar antes de começar outra campanha.
 - A primeira validação no iPhone físico confirmou que a correção compacta anterior abriu e funcionou. Revalidar o layout, movimentos combinados e toques rápidos no Safari e Chrome iOS; Android físico fica para quando houver um aparelho disponível.
+
+### Ajuste de leitura mobile e final da Estufa
+
+- O tamanho real de toque permanece entre 60 e 88 px na horizontal; o anel de desenho começa com 70% desse diâmetro e 35% de opacidade, com fundo quase transparente. Ao segurar, apenas o botão pressionado ganha contraste. Configurável em Pausa → Opções → Botões na tela (tamanho visual e opacidade); salva apenas preferências locais, independente do progresso.
+- Corredor das raízes: Broto Corrompido, Fungo Oco e Mariposa de Esporos. Átrio dos esporos: Fungo Oco, Larva Espinhosa e Mariposa de Esporos. Três inimigos em cada sala e desbloqueio somente ao derrotar todos. Checkpoint antes do Jardineiro preservado.
+- `node tools/record-campaign-model.cjs --write` regrava a rota por comandos sem precisar abrir navegador. O replay resultante deve passar os testes independentes de campanha por teclado, toque e save em navegador; o gravador lógico não afirma verificar sprites.

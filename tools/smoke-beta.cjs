@@ -125,7 +125,7 @@ const server=http.createServer((req,res)=>{
             const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}};
             return {view:{w:innerWidth,h:innerHeight},frame:rect(document.querySelector(".game-frame")),
               canvas:rect(document.querySelector("#game canvas")),
-              buttons:[...document.querySelectorAll("#touch-controls button:not([hidden])")].map(e=>({...rect(e),action:getComputedStyle(e).touchAction})),
+              buttons:[...document.querySelectorAll("#touch-controls button:not([hidden])")].map(e=>({...rect(e),action:getComputedStyle(e).touchAction,bg:getComputedStyle(e).backgroundColor,ringInset:getComputedStyle(e,"::before").left.endsWith("%")?e.getBoundingClientRect().width*parseFloat(getComputedStyle(e,"::before").left)/100:parseFloat(getComputedStyle(e,"::before").left),ringOpacity:Number(getComputedStyle(e,"::before").opacity)})),
               fit:getComputedStyle(document.querySelector("#game canvas")).objectFit};
           });
           assert.ok(Math.abs(geometry.frame.w-width)<2&&Math.abs(geometry.frame.h-height)<2,"Mobile frame does not fill viewport");
@@ -134,6 +134,8 @@ const server=http.createServer((req,res)=>{
           for(const b of geometry.buttons){
             assert.ok(b.w>=59&&b.h>=59&&b.x>=0&&b.y>=0&&b.x+b.w<=width+1&&b.y+b.h<=height+1,"Touch button outside safe viewport or too small");
             assert.equal(b.action,"none");
+            assert.ok(b.bg==="transparent"||b.bg==="rgba(0, 0, 0, 0)","Opaque mobile button");
+            assert.ok(Math.abs(b.ringInset/b.w-.15)<.03&&Math.abs(b.ringOpacity-.35)<.02,"Mobile art must be smaller and translucent");
           }
         }
         const jump=apple.locator(".touch-jump");
@@ -142,6 +144,12 @@ const server=http.createServer((req,res)=>{
         await apple.screenshot({path:"artifacts/beta-pages-webkit-gameplay.png"});
         await apple.locator("#pause").tap();await apple.locator("#pause-options").waitFor();
         await apple.screenshot({path:"artifacts/beta-pages-webkit.png"});
+        await apple.locator("#pause-options").tap();await apple.locator("#touch-size").fill("85");await apple.locator("#touch-opacity").fill("55");
+        assert.equal(await apple.locator("#touch-size-label").textContent(),"85%");
+        assert.equal(await apple.locator("#touch-opacity-label").textContent(),"55%");
+        await apple.locator("#options-close").tap();await apple.locator("#play").tap();await apple.locator("#touch-controls").waitFor();
+        assert.equal(await apple.locator("#touch-controls").evaluate(e=>e.style.getPropertyValue("--touch-art-size")),"0.85");
+        assert.equal(await apple.locator("#touch-controls").evaluate(e=>e.style.getPropertyValue("--touch-art-opacity")),"0.55");
         console.log("WebKit iPhone 13: URL padrão, menu, rotação, área útil, botões grandes, toques rápidos, ajuda de instalação, abertura e pausa OK.");
         await ctx.close();
       }finally{await safari.close();}
