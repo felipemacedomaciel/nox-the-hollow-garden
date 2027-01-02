@@ -2,7 +2,7 @@
 
 Criação e direção: Felipe Macedo.
 
-A produção de código, arte e áudio contou com ferramentas de IA.
+A produção de código, arte e áudio contou com a ajuda de ferramentas de IA.
 
 ## Arte e áudio
 
