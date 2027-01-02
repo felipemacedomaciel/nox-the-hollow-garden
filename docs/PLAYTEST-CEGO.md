@@ -1,12 +1,12 @@
 # Playtest cego — Nox: The Hollow Garden
 
-Antes de publicar, faça pelo menos três partidas com pessoas que nunca jogaram. Não explique os ataques, as soluções ou os chefes. A orientação inicial do próprio jogo é suficiente. Não intervenha a menos que um erro impeça a partida.
+Durante a beta, acompanhe pelo menos três partidas de pessoas que nunca jogaram. Não explique os ataques, as soluções ou os chefes. A orientação inicial do próprio jogo é suficiente. Não intervenha a menos que um erro impeça a partida.
 
 ## Preparação
 
-- No computador que executa o jogo, abra http://127.0.0.1:8799/?playtest=1 (INICIAR-JOGO.cmd se o servidor estiver fechado).
+- Para gerar um relatório opcional, abra [o modo playtest](https://felipemacedomaciel.github.io/nox-the-hollow-garden/?playtest=1). No desenvolvimento local, use `http://127.0.0.1:8799/?playtest=1` (com o launcher aberto).
 - A campanha é a mesma; o modo de teste apenas conta acontecimentos reais da partida, sem desbloquear ou modificar poderes.
-- Pode jogar com teclado ou controle. Não use o painel de teleporte 2702: isso invalida o relatório como campanha completa.
+- Jogue com teclado, controle ou toque, sem pular salas. O modo playtest não grava o save normal.
 - Na pausa, na derrota ou no final, clique em **Salvar relatório de teste** (também acessível por controle). Guarde o JSON antes de recarregar ou começar uma nova campanha.
 - Nenhum dado é enviado automaticamente; a exportação é um arquivo local. A duração é tempo ativo de simulação (120 passos/s), não inclui o menu, pausas nem toda a duração de relógio real.
 
@@ -26,5 +26,5 @@ Antes de publicar, faça pelo menos três partidas com pessoas que nunca jogaram
 - Salas onde a habilidade recém-adquirida nunca foi usada sugerem revisão do encontro; considerar se o uso faz sentido, sem forçar toda sala.
 - Cruzar duração e mortes por sala com a percepção: morrer repetidamente nem sempre é problema se o jogador entende e quer tentar de novo.
 - Diferenciar ativação (`parryAttempts`, `bloodShots`, `doubleJumps`) de resultado (`parries`, `parryGuards`, `bloodGuards`); `bloodHits` é o evento de impacto existente e pode incluir um disparo rebatido.
-- As simulações previas representam caminhos conhecidos; não são a média de um usuário novo. Não estimar média humana sem as partidas reais.
-- Não alterar as quatro fases ou o Vesper por preferencia isolada. Corrigir primeiro bloqueios, clareza e consistencia.
+- As simulações prévias representam caminhos conhecidos; não são a média de um usuário novo. Não estimar média humana sem as partidas reais.
+- Não alterar as quatro fases ou o Vesper por preferência isolada. Corrigir primeiro bloqueios, clareza e consistência.

@@ -1,98 +1,91 @@
+<p align="center">
+  <img src="assets/ui/app-icon-192.png" width="112" alt="Nox">
+</p>
+
 # Nox: The Hollow Garden
 
-**Beta 0.4.0 — disponível para testes**
+Nox é um pequeno morcego que atravessa um jardim corrompido em busca da sua companheira. O jogo mistura plataformas 2D, combate baseado em esquivas e aberturas, desafios de precisão e exploração.
 
-Um jogo de plataforma 2D sombrio, ilustrado à mão. Atravesse um jardim consumido pela corrupção, enfrente seus guardiões e encontre quem Nox perdeu. Aprenda os ataques, encontre as aberturas e domine suas novas habilidades.
+**Beta 0.4.0** · [Jogar agora](https://felipemacedomaciel.github.io/nox-the-hollow-garden/) · [Versão mobile](https://felipemacedomaciel.github.io/nox-the-hollow-garden/?mobile=1)
 
-## Jogar
+## O jogo
 
-[**Jogar no navegador**](https://felipemacedomaciel.github.io/nox-the-hollow-garden/) · [**Jogar no celular**](https://felipemacedomaciel.github.io/nox-the-hollow-garden/?mobile=1)
+São quatro capítulos e 61 salas, com inimigos, mecanismos e chefes próprios. Novas habilidades são desbloqueadas ao longo da campanha e mudam a maneira de enfrentar os próximos desafios.
 
+- **Estufa:** o início da jornada.
+- **Gruta Fúngica:** cavernas inundadas e criaturas do lago.
+- **Campanário dos Ecos:** plataformas suspensas, sinos e escaladas.
+- **Abismo Carmesim:** ruínas, lava e o último confronto.
 
-No Windows, abra **`INICIAR-JOGO.cmd`**. Ele abre a versão local atual no navegador, normalmente na porta 8799, e reutiliza o servidor quando possível. Mantenha o servidor aberto enquanto joga.
+A beta já inclui a campanha e o final. Ainda estamos ajustando dificuldade, controles e desempenho com o feedback de quem joga.
 
-- No PC: teclado ou controle USB/Bluetooth.
-- No celular: selecione **Celular / toque** e jogue preferencialmente na horizontal.
-- Recomenda-se tela cheia. O menu de opções oferece volume geral, trilha, efeitos, modo de entrada e efeitos reduzidos.
-- Para iniciar pelo terminal: Node.js 20+ e `npm start` (porta 8787 por padrão). Não abra `index.html` diretamente como arquivo.
+## Como jogar
 
-**Status da publicação:** Beta 0.4.0 disponível no GitHub Pages desde 30/12/2026 (horário de Brasília). O código publicado é o commit 2722153, com o HUD V7 e a revisita de salas pós-vitória.
+Não é necessário instalar nada. Abra o link acima no computador ou celular.
 
-## A jornada
-
-| Capítulo | Espaços |
-| :-- | --: |
-| Estufa | 13 |
-| Gruta Fúngica | 17 |
-| Campanário dos Ecos | 18 |
-| Abismo Carmesim | 13 |
-| **Total** | **61** |
-
-Quatro capítulos, quatro chefes principais, inimigos e mecanismos próprios de cada ambiente, cálices com novas habilidades, fogueiras e um encerramento completo.
-
-## Controles
-
-| Ação | Teclado | Controle (Xbox / PlayStation) |
-| :-- | :-- | :-- |
-| Mover | A/D ou ←/→ | Analógico esquerdo ou direcional |
-| Pular / salto duplo¹ | Espaço | A / ✕ |
+| Ação | Teclado | Controle Xbox / PlayStation |
+| --- | --- | --- |
+| Mover | A/D ou ←/→ | Analógico esquerdo / direcional |
+| Pular | Espaço | A / × |
 | Dash | Shift | B / ○ ou RB / R1 |
-| Descer plataforma | S ou ↓ | Direcional ou analógico para baixo |
+| Descer de plataformas | S ou ↓ | ↓ |
 | Bolha de sangue¹ | X | X / □ |
 | Contra-Maré¹ | C | LB / L1 |
-| Pausar | Esc / P | Start / Options |
-| Reiniciar do checkpoint | R | Pausa → Voltar ao checkpoint |
-| Som | M | Pausa → Opções |
-| Tela cheia | F | Pausa → Opções |
+| Pausar | Esc ou P | Start / Options |
+| Voltar ao checkpoint | R | Menu de pausa |
+| Som | M | Opções |
+| Tela cheia | F | Opções |
 
-¹ As habilidades são desbloqueadas durante a campanha. O salto duplo usa o mesmo botão de pulo no ar. A Contra-Maré rebate projéteis elegíveis, não investidas. O dash para ao acertar um inimigo que sobrevive; no golpe fatal, continua. Controle e teclado podem coexistir; desconectar o controle em uso pausa o jogo. Ative o áudio com uma interação inicial, conforme as regras do navegador.
+¹ Desbloqueada durante a campanha. O segundo salto usa o mesmo botão de pulo; a Contra-Maré rebate projéteis, não investidas.
 
-### Saves e interface
+### Celular
 
-O jogo salva automaticamente em locais seguros: início de capítulo, fogueiras/refúgios, conquistas de cálices e conclusão. **Continuar** restaura o último ponto seguro, com os recursos e habilidades correspondentes; não restaura a posição em meio a um combate. Novo jogo pede confirmação antes de substituir a jornada.
+Jogue na horizontal. Os botões de toque aparecem no modo celular e podem ter tamanho visual e opacidade ajustados em **Pausa → Opções → Botões na tela**.
 
-Ao concluir a campanha, **Opções → Revisitar salas** libera os 61 espaços. Revisitas não sobrescrevem o progresso e o desbloqueio permanece mesmo depois de iniciar um novo jogo neste navegador.
+No iPhone, abra pelo Safari e use **Compartilhar → Adicionar à Tela de Início** para jogar sem as barras do navegador. Ative “Abrir como App Web” se a opção aparecer. No Android, use o atalho de instalação do navegador quando disponível. É necessário estar conectado à internet.
 
-O save fica somente no navegador, sem conta ou sincronização entre aparelhos. Limpar dados do site ou trocar de navegador/domínio pode apagar ou separar o progresso. As preferências de áudio também são locais.
+### Progresso
 
-O HUD mostra o retrato de Nox conforme sua evolução, escudos, quatro gotas de sangue (25% por gota) e as habilidades já desbloqueadas. Os menus concentram ajustes e controles.
+O jogo salva automaticamente nos pontos seguros. Use **Continuar** para retomar a campanha. O save fica no navegador, não em uma conta; outro aparelho, navegador ou modo aplicativo pode ter um save separado. Depois de zerar, é possível revisitar as salas sem alterar a campanha salva.
 
-### Celular no Wi-Fi local
+## Executar localmente
 
-`npm run mobile` inicia um servidor separado na rede privada (porta padrão 8800). Abra o endereço exibido no celular conectado ao mesmo Wi-Fi confiável. Ctrl+C encerra. Não encaminhe portas no roteador. Também é possível visualizar no PC com `?mobile=1`.
+É necessário ter Node.js 20 ou superior.
+
+```sh
+git clone https://github.com/felipemacedomaciel/nox-the-hollow-garden.git
+cd nox-the-hollow-garden
+npm start
+```
+
+Abra `http://localhost:8787/`. No Windows, também é possível usar `INICIAR-JOGO.cmd`, que abre o navegador automaticamente (normalmente na porta 8799). Não abra `index.html` diretamente.
+
+Para testar no celular pela mesma rede Wi-Fi, use `npm run mobile` e abra o endereço indicado no terminal. Para reproduzir a distribuição mobile otimizada, siga o [guia da beta](docs/BETA.md).
 
 ## Desenvolvimento
 
-Instale as dependências opcionais de testes com `npm ci`; o jogo em si utiliza Phaser incluído localmente.
+JavaScript, Phaser 3, HTML, CSS e Web Audio. A campanha é executada no navegador, sem servidor de jogo ou conta de usuário.
 
 ```sh
-npm run check       # referências e integridade dos assets
-npm test            # lógica, física, combate, áudio e save
-npm run test:browser # Playwright (instale Chromium se necessário)
-npm run audit:rooms # auditoria diagnóstica das 61 salas
-npm run build:beta  # distribuição estática local em _site/
-npm run test:beta   # teste da distribuição em subpasta, como no Pages
+npm ci
+npm run check
+npm test
+npx playwright install chromium webkit
+npm run test:browser
 ```
 
-O launcher usa o servidor local, não o conteúdo de `releases/` nem uma publicação histórica. Os atalhos de desenvolvimento funcionam apenas no checkout local, em loopback; veja o [guia de desenvolvimento](docs/README.md).
-
-## Estrutura
-
 | Pasta | Conteúdo |
-| :-- | :-- |
-| `assets/` | Arte, sprites, efeitos, áudio, manifestos de assets |
-| `src/game/` | Regras, fases, colisões, entrada e salvamento |
-| `src/render/` | Cenários, efeitos, personagens e tipografia |
-| `src/audio/` | Trilha, efeitos sonoros e mixagem |
-| `styles/` | Interface, menus e layout mobile |
-| `tools/` | Servidor, validação, auditoria e geração da beta |
-| `tests/` | Testes de lógica e de navegador |
-| `docs/` | [Índice da documentação](docs/README.md) |
-| `vendor/` | Phaser e respectiva licença |
-| `assets/pacotes/`, `releases/` | Arquivos de produção e versões históricas preservadas |
-| `artifacts/`, `test-results/`, `_site/` | Saídas locais geradas, fora do Git |
+| --- | --- |
+| `src/game/` | Física, combate, salas, entrada e save |
+| `src/render/` | Personagens, cenários e efeitos |
+| `src/audio/` | Reprodução, trilhas e efeitos sonoros |
+| `assets/` | Arte, animações e áudio |
+| `styles/` | Interface e controles de toque |
+| `tests/` e `tools/` | Testes, servidor e ferramentas de produção |
+| `docs/` | Documentação e histórico |
 
-A publicação usa somente a distribuição gerada em `_site/`: sem ZIPs de produção, replay de desenvolvimento, testes ou relatórios internos. Consulte [preparação da beta](docs/BETA.md) e [créditos e procedência](docs/CREDITS.md).
+A distribuição do GitHub Pages é gerada separadamente em `_site/` com `npm run build:beta` (Python 3 e Pillow). Os pacotes de trabalho e versões antigas não são necessários para jogar.
 
----
-Projeto de Felipe Macedo · Nox: The Hollow Garden
+[Documentação](docs/README.md) · [Atualizações](docs/CHANGELOG.md) · [Playtest](docs/PLAYTEST-CEGO.md) · [Créditos e licenças](docs/CREDITS.md)
+
+Projeto de Felipe Macedo.

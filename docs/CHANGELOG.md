@@ -1,5 +1,17 @@
 # Atualizações
 
+## 01/01/2027 — Controles mobile e Estufa
+
+- Área de toque preservada, botões menores e translúcidos, com ajustes no menu.
+- Três inimigos em cada uma das duas salas anteriores ao Jardineiro.
+- Campanha completa e save verificados novamente.
+
+## 31/12/2026 — Correções no celular
+
+- Texturas compactas para reduzir o consumo de memória no iPhone.
+- Modo aplicativo pela tela de início, tela adaptável à orientação e proteção contra zoom por toques rápidos.
+- Áreas de toque maiores e posicionamento respeitando as bordas da tela.
+
 ## Beta 0.4.0 — publicada no GitHub Pages (30/12/2026)
 
 - Campanha completa em quatro capítulos, 61 espaços e reencontro final; três habilidades progressivas, chefes e mecanismos próprios de cada fase.

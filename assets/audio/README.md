@@ -1,6 +1,8 @@
-# Nox — Audio V2
-Original procedural compositions rendered offline with the installed General MIDI instrument soundfont (TimGM6mb), not borrowed tracks or recordings. 10 stereo Ogg Vorbis tracks, 42–87 seconds. Music for menu, garden, corruption, lagoon, tower, abyss, gardener, axolotl, crab and chase. 47 original synthesized noise, impacts, calls and interface effects. No copyrighted game music or recognizable melodies used. Audio core remains local and does not use an external service. Tracks are loaded on demand and crossfaded; short clips have variation and per-event volumes. Existing original synth retained as emergency music fallback.
-Source code authored for assets/audio, can be kept in project. Run integration/install-audio.cjs only on verified current checkout; --dry-run validates anchors first. It modifies only audio wiring, script tag, test command and static MIME if required. No gameplay model changes. Test media, sound toggle, phase routing, spatial volume, visibility/mute, transitions and performance in Chromium. Do not publish without approval.
+# Áudio do Nox
+
+Trilhas originais produzidas para cada região e chefe. O primeiro pacote reúne dez faixas Ogg Vorbis em estéreo e 47 efeitos sonoros. Os instrumentos foram renderizados com o soundfont General MIDI TimGM6mb; os efeitos foram sintetizados localmente. A reprodução carrega as faixas conforme necessário e faz transições de volume. O sintetizador original continua como fallback.
+
+As músicas e efeitos ficam no próprio projeto, sem serviço de streaming. A origem e as condições de redistribuição dos instrumentos devem ser conferidas na revisão de licenças.
 
 ## Vesper V3
 O duelo final inclui a trilha original vesper.wav (48 s estéreo) e oito efeitos WAV próprios, gerados deterministicamente por tools/build-vesper-audio.py, sem gravações ou samples externos. A exploração silencia ao iniciar a cena; aproximação e rugido são sincronizados com a simulação. A música retorna como um tema original dedicado durante o confronto, e ataques têm efeitos pela técnica.

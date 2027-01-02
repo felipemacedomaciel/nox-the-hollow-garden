@@ -19,5 +19,5 @@ Pacote V1, 29 PNGs transparentes individuais (512×512), em nove animações, de
 - Primeiro acerto válido: desmontar (dismantle), depois down por alguns segundos, sem dano de contato; reassemble e voltar a patrulhar. Primeiro quadro de reassemble reutiliza intencionalmente down, evitando salto visual entre estados.
 - Segundo acerto válido: death e remover a entidade após a animação; liberar contagem de inimigos para as portas.
 - Testar primeiro mob sozinho em patamar largo. Manter visualização e colisões coerentes durante cada estado. Não usar a largura da pilha como hitbox de um inimigo ativo.
-- Os FPS são ponto de partida; o Codex pode ajustar timing e alinhamento em jogo. O pacote não altera código nem inclui efeitos ou outros mobs.
+- Os FPS são valores iniciais; ajuste o tempo e o alinhamento durante os testes. O pacote não altera código nem inclui efeitos ou outros mobs.
 

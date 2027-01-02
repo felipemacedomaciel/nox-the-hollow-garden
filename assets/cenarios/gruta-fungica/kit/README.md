@@ -10,10 +10,10 @@ A direção visual toma como base o tom azul-petróleo contido da tela enviada e
 - **platforms/** — 4 peças 256 × 160: três prateleiras fúngicas e uma balsa de micélio. Os caules são separados.
 - **supports/** — 4 peças: dois caules, raízes pendentes (256 × 320) e base de micélio (256 × 160).
 - **passages/** — túnel aberto e bloqueado (320 × 320), alinhados ao mesmo piso.
-- **manifest.json** — dimensões, caminhos e metadados geométricos úteis ao Codex.
+- **manifest.json** — dimensões, caminhos e metadados geométricos para a integração.
 - **technical-guide.png** — posições de encaixe, linhas de pouso e referências de repetição. **Não usar como textura do jogo.**
 - **room-preview.png** — montagem estática demonstrativa com peças reais e água ilustrativa separada. O fundo simples é temporário.
-- **sources/** — cartelas/arte geradas e referências originais entregues pelo usuário. Não importar como assets de runtime.
+- **sources/** — cartelas de arte e referências originais. Não importar como assets de runtime.
 
 ## Integração
 
@@ -53,4 +53,4 @@ Criar o retângulo/mesh/shader de água separado, controlado pelo código. A fac
 - Composição visual testada em imagem estática usando as peças separadas. Não foi executado dentro do Phaser; ainda falta aprovação em jogo para confirmar proporções, colisões e escala no viewport real.
 - A textura repetida fica perceptível em paredões muito extensos; para as próximas salas variar enquadramentos e usar decoração independente quando o kit for aprovado.
 
-Nenhuma alteração no jogo ou no repositório GitHub foi realizada.
+Registro do kit original, anterior à integração na campanha.
