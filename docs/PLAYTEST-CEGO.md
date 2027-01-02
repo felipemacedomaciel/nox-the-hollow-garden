@@ -1,30 +1,16 @@
-# Playtest cego — Nox: The Hollow Garden
+# Playtest
 
-Durante a beta, acompanhe pelo menos três partidas de pessoas que nunca jogaram. Não explique os ataques, as soluções ou os chefes. A orientação inicial do próprio jogo é suficiente. Não intervenha a menos que um erro impeça a partida.
+O Nox está em beta. Se você estiver testando o jogo, fique à vontade para me contar o que achou, mesmo que não tenha chegado ao final.
 
-## Preparação
+## Jogar
 
-- Para gerar um relatório opcional, abra [o modo playtest](https://felipemacedomaciel.github.io/nox-the-hollow-garden/?playtest=1). No desenvolvimento local, use `http://127.0.0.1:8799/?playtest=1` (com o launcher aberto).
-- A campanha é a mesma; o modo de teste apenas conta acontecimentos reais da partida, sem desbloquear ou modificar poderes.
-- Jogue com teclado, controle ou toque, sem pular salas. O modo playtest não grava o save normal.
-- Na pausa, na derrota ou no final, clique em **Salvar relatório de teste** (também acessível por controle). Guarde o JSON antes de recarregar ou começar uma nova campanha.
-- Nenhum dado é enviado automaticamente; a exportação é um arquivo local. A duração é tempo ativo de simulação (120 passos/s), não inclui o menu, pausas nem toda a duração de relógio real.
+- [Campanha normal](https://felipemacedomaciel.github.io/nox-the-hollow-garden/)
+- [Modo playtest](https://felipemacedomaciel.github.io/nox-the-hollow-garden/?playtest=1)
 
-## Depois de jogar (perguntar só depois, sem induzir durante o jogo)
+O modo playtest é opcional. Ele registra a duração da partida, mortes e uso das habilidades sem alterar a campanha normal. Para baixar o relatório, use **Salvar relatório de teste** no menu de pausa ou no final. O arquivo fica no seu aparelho; nada é enviado automaticamente. Esse modo não utiliza o save da campanha normal.
 
-1. Quanto tempo levou? Terminou? Em que momento parou?
-2. Qual sala ou chefe foi mais divertido? Qual foi mais frustrante? Por quê?
-3. Entendeu como quebrar os escudos? Usou cada habilidade espontaneamente? Alguma parecia inútil?
-4. Algum ataque pareceu injusto ou impossível de ler? Qual foi a sala/inimigo?
-5. Notou algum elemento destoante da arte, um som alto demais, colisão errada ou passagem confusa?
-6. Daria vontade de jogar novamente? Nota de 1 a 5 para visual, combate, controles, som e dificuldade.
+## Feedback
 
-## Como decidir o que mudar
+Se puder, me diga em qual aparelho jogou, qual fase mais gostou e onde encontrou dificuldade ou algum bug. Prints e vídeos ajudam bastante, mas não são obrigatórios.
 
-- Uma falha que impede avançar ou perda de controle exige correção; não esperar votação.
-- Se duas pessoas ficarem presas no mesmo encontro por não entenderem a janela, ajustar avisos/ritmo antes de reduzir vida ou dano.
-- Salas onde a habilidade recém-adquirida nunca foi usada sugerem revisão do encontro; considerar se o uso faz sentido, sem forçar toda sala.
-- Cruzar duração e mortes por sala com a percepção: morrer repetidamente nem sempre é problema se o jogador entende e quer tentar de novo.
-- Diferenciar ativação (`parryAttempts`, `bloodShots`, `doubleJumps`) de resultado (`parries`, `parryGuards`, `bloodGuards`); `bloodHits` é o evento de impacto existente e pode incluir um disparo rebatido.
-- As simulações prévias representam caminhos conhecidos; não são a média de um usuário novo. Não estimar média humana sem as partidas reais.
-- Não alterar as quatro fases ou o Vesper por preferência isolada. Corrigir primeiro bloqueios, clareza e consistência.
+Valeu por testar o Nox!
